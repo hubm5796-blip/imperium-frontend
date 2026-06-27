@@ -1,0 +1,235 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+
+const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '#1a1917' };
+
+const NavBar = () => (
+  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: colors.dark, borderBottom: `1px solid ${colors.gold}33`, padding: '1rem 1.5rem' }}>
+    <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
+        <img src="/logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
+        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }}>Imperium MC</span>
+      </Link>
+      <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.875rem' }}>
+        <Link href="/features" style={{ color: colors.cream, textDecoration: 'none' }}>Features</Link>
+        <Link href="/why" style={{ color: colors.cream, textDecoration: 'none' }}>Why Imperium</Link>
+        <Link href="/roadmap" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Roadmap</Link>
+        <Link href="/faq" style={{ color: colors.cream, textDecoration: 'none' }}>FAQ</Link>
+        <Link href="/community" style={{ color: colors.cream, textDecoration: 'none' }}>Community</Link>
+        <a href="https://store.imperiummc.net/" target="_blank" rel="noopener noreferrer" style={{ color: colors.cream, textDecoration: 'none' }}>Shop</a>
+        <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Discord</a>
+        <Link href="/login" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Sign In</Link>
+      </div>
+    </div>
+  </nav>
+);
+
+export default function RoadmapPage() {
+  const [expandedPhase, setExpandedPhase] = useState(0);
+
+  const phases = [
+    {
+      title: 'Launch Phase',
+      timeline: 'Late 2026',
+      status: 'In Development',
+      color: '#d4a54f',
+      items: [
+        '25 Roman Ranks (I-XXV)',
+        '6 Public Mines with scaling payouts',
+        'Private Mines unlock at high ranks',
+        'Mining economy with player-set marketplace prices',
+        'Colosseum PvP arena with tournaments',
+        '50+ Cosmetics (skins, particles, titles)',
+        '6 Enchantment types with rare drops',
+        'Global leaderboards (rank, wealth, PvP)',
+        'Zero pay-to-win economy',
+        'Core server infrastructure and balance',
+      ]
+    },
+    {
+      title: 'Season 1 (Weeks 9-12)',
+      timeline: 'Early 2027',
+      status: 'Planned',
+      color: '#a67c3a',
+      items: [
+        'Story Campaigns (optional narrative layer)',
+        '4 NPC Factions (Imperial, Republican, Underclass, Merchant)',
+        '10+ Story Branches with branching choices',
+        '3-4 Story Endings based on faction decisions',
+        'Story-Exclusive Cosmetics',
+        '+20% Bonus earnings for story engagement',
+        'NPC Dialogue and world-building',
+        'Quest system tied to story progression',
+        'Ranked Choice consequences (NPC deaths, locked factions)',
+        'Seasonal balance updates based on feedback',
+      ]
+    },
+    {
+      title: 'Season 2 (Weeks 13-16)',
+      timeline: '2027 Q1',
+      status: 'Planned',
+      color: '#7a5520',
+      items: [
+        'Prestige System Launch (reset for 1.5x earnings)',
+        'Prestige Tier 1: Ranks 26-50',
+        'Era System Tier 1: Republic Era',
+        'Prestige-Exclusive Cosmetics',
+        'Harder difficulty curve for prestige grinding',
+        'Prestige-specific story branches',
+        'Economy balance for prestige tier',
+        'New leaderboard categories (prestige ranking)',
+        'Community-requested balance tweaks',
+      ]
+    },
+    {
+      title: 'Seasons 3-8 (Post-2027)',
+      timeline: '2027 Ongoing',
+      status: 'Planned',
+      color: '#5a3f18',
+      items: [
+        'Additional Prestige Tiers (P2-P7): 8 historical eras total',
+        '8 Distinct Eras: Republic → Imperial → Medieval → Ottoman',
+        'Each Prestige Tier = New era cosmetics, mechanics, lore',
+        '2000 Years of Roman History progression',
+        'Cosmetics accumulate across all eras (permanent)',
+        'New story branches for each era',
+        'Community-voted seasonal events',
+        'Economy optimization for long-term inflation management',
+        'Regular balance patches and content updates',
+      ]
+    },
+  ];
+
+  return (
+    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh' }}>
+      <NavBar />
+
+      <main style={{ maxWidth: '1400px', margin: '0 auto', padding: '4rem 1.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
+          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', fontWeight: 900, color: colors.gold, marginBottom: '1.5rem', letterSpacing: '0.5px' }}>The Imperium Roadmap</h1>
+          <p style={{ fontSize: '1.1rem', color: colors.cream, opacity: 0.85, maxWidth: '700px', margin: '0 auto', lineHeight: 1.8 }}>
+            From launch to 8 historical eras. Transparency, balance, and community feedback drive our development.
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+          {phases.map((phase, idx) => (
+            <div key={idx} style={{ backgroundColor: colors.charcoal, border: `2px solid ${phase.color}33`, borderRadius: '16px', overflow: 'hidden', transition: 'all 300ms' }} onMouseEnter={e => { e.currentTarget.style.borderColor = phase.color; e.currentTarget.style.boxShadow = `0 15px 40px ${phase.color}15`; }} onMouseLeave={e => { e.currentTarget.style.borderColor = `${phase.color}33`; e.currentTarget.style.boxShadow = 'none'; }}>
+              <button
+                onClick={() => setExpandedPhase(expandedPhase === idx ? -1 : idx)}
+                style={{
+                  width: '100%',
+                  padding: '2.5rem',
+                  backgroundColor: colors.charcoal,
+                  border: 'none',
+                  color: colors.cream,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  transition: 'all 200ms'
+                }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${phase.color}08`; }}
+                onMouseLeave={e => { e.currentTarget.style.backgroundColor = colors.charcoal; }}
+              >
+                <div>
+                  <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: phase.color, margin: '0 0 0.75rem 0', letterSpacing: '0.2px' }}>
+                    {phase.title}
+                  </h3>
+                  <div style={{ display: 'flex', gap: '2rem', fontSize: '0.9rem', flexWrap: 'wrap' }}>
+                    <span style={{ color: colors.cream, opacity: 0.7 }}>⏱ {phase.timeline}</span>
+                    <span style={{ backgroundColor: `${phase.color}33`, color: phase.color, padding: '0.35rem 1rem', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.2px' }}>
+                      {phase.status}
+                    </span>
+                  </div>
+                </div>
+                <div style={{ fontSize: '1.4rem', color: phase.color, transition: 'transform 200ms', fontWeight: 900 }}>
+                  {expandedPhase === idx ? '−' : '+'}
+                </div>
+              </button>
+
+              {expandedPhase === idx && (
+                <div style={{ padding: '0 2.5rem 2.5rem 2.5rem', borderTop: `1px solid ${phase.color}33` }}>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                    {phase.items.map((item, itemIdx) => (
+                      <li key={itemIdx} style={{ display: 'flex', gap: '1.25rem', marginBottom: '1rem', color: colors.cream, fontSize: '0.95rem', lineHeight: 1.6 }}>
+                        <span style={{ color: phase.color, fontWeight: 700, minWidth: '1.5rem', marginTop: '0.1rem' }}>✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div style={{ backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3.5rem', marginTop: '4rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.2rem)', fontWeight: 900, color: colors.gold, marginBottom: '3rem', textAlign: 'center', letterSpacing: '0.3px' }}>Why This Timeline?</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2.5rem', maxWidth: '1000px', margin: '0 auto' }}>
+            <div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>First</div>
+              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+                We launch core mechanics first: ranks, mining, economy, PvP. These are tested and balanced before adding story complexity.
+              </p>
+            </div>
+            <div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Story Optional</div>
+              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+                Narrative launches Week 9, not Day 1. Grind-focused players aren't gated by story. Story players get bonuses without breaking economy.
+              </p>
+            </div>
+            <div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Prestige Later</div>
+              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+                Prestige system launches Week 13+. Gives max-rank players reason to stay, but doesn't pressure fresh players. Cosmetics carry over permanently.
+              </p>
+            </div>
+            <div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Community-Driven</div>
+              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+                Feedback shapes Season 1 content. Players decide what gets priority. Transparency always. No surprise pay-to-win additions.
+              </p>
+            </div>
+            <div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Cosmetics Permanent</div>
+              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+                Earn cosmetics in any era. They never disappear when you prestige. Prestige adds NEW cosmetics; old ones stay equipped.
+              </p>
+            </div>
+            <div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Long-Term Scaling</div>
+              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+                8 eras represent 2000 years of Rome. Each prestige tier is a new historical epoch. Grind scales properly; economy stays healthy.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3.5rem', marginTop: '3rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginBottom: '1.5rem', letterSpacing: '0.3px' }}>Have Questions?</h2>
+          <p style={{ color: colors.cream, opacity: 0.8, marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto 2.5rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
+            Check the FAQ for launch date, progression timeline, economy details, and more.
+          </p>
+          <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/faq" style={{ backgroundColor: colors.gold, color: colors.charcoal, padding: '1.25rem 3rem', borderRadius: '8px', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: 'all 300ms', display: 'inline-block', border: 'none', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 50px ${colors.gold}50`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
+              Read FAQ
+            </Link>
+            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: colors.gold, padding: '1.25rem 3rem', border: `2.5px solid ${colors.gold}`, borderRadius: '8px', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: 'all 300ms', display: 'inline-block', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${colors.gold}15`; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.transform = 'none'; }}>
+              Join Discord
+            </a>
+          </div>
+        </div>
+      </main>
+
+      <footer style={{ backgroundColor: colors.dark, borderTop: `1px solid ${colors.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
+        <div style={{ fontSize: '0.875rem', color: colors.cream, opacity: 0.7 }}>
+          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium MC</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
