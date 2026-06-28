@@ -19,7 +19,7 @@ export default function PlayerDashboard() {
       const response = await fetch('https://api.imperiummc.net/api/auth/me', { credentials: 'include' });
       if (!response.ok) { router.push('/login'); return; }
       const data = await response.json();
-      setUser(data.user);
+      setUser(data);
     } catch (error) {
       router.push('/login');
     } finally {
@@ -30,8 +30,8 @@ export default function PlayerDashboard() {
   if (loading) return <div style={{ backgroundColor: colors.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: colors.charcoal }}>Loading...</p></div>;
   if (!user) return null;
 
-  const currentRank = getRankInfo(user.rank);
-  const nextRank = getRankInfo(Math.min(user.rank + 1, 25));
+  const currentRank = getRankInfo(user.player?.rank || 1);
+  const nextRank = getRankInfo(Math.min((user.player?.rank || 1) + 1, 10));
 
   return (
     <div style={{ backgroundColor: colors.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
@@ -62,8 +62,8 @@ export default function PlayerDashboard() {
               <div>
                 <p style={{ color: colors.charcoal, fontWeight: 600, margin: '1rem 0 0.5rem 0' }}>Linked Accounts</p>
                 <div style={{ display: 'grid', gap: '0.5rem' }}>
-                  <Link href="/account/link-minecraft" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.minecraftUUID ? '✓ Minecraft' : '◯ Link Minecraft'}</Link>
-                  <Link href="/account/link-discord" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.discordId ? '✓ Discord' : '◯ Link Discord'}</Link>
+                  <Link href="/account/link-minecraft" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.player?.minecraftUsername ? '✓ Minecraft' : '◯ Link Minecraft'}</Link>
+                  <Link href="/account/link-discord" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.user?.discordId ? '✓ Discord' : '◯ Link Discord'}</Link>
                 </div>
               </div>
             </div>
