@@ -8,7 +8,7 @@ const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '
 
 export default function FAQPage() {
   const faqs = [
-    { q: 'What is Imperium MC?', a: 'Imperium is a Rome-themed OP prison server with grind-based progression, true economy mechanics, and zero pay-to-win.' },
+    { q: 'What is Imperium?', a: 'Imperium is a Rome-themed OP prison server with grind-based progression, true economy mechanics, and zero pay-to-win.' },
     { q: 'Is the server free?', a: 'Yes, completely free. All progression achieved without spending money.' },
     { q: 'When does Imperium launch?', a: 'Late 2026. Join Discord to stay updated.' },
     { q: 'How long to max level?', a: 'Estimated 180-220 hours to reach Level 25.' },
@@ -28,7 +28,7 @@ export default function FAQPage() {
       <main style={{ flex: 1, maxWidth: '1400px', margin: '0 auto', width: '100%', padding: '3rem 1.5rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <h1 style={{ fontSize: 'clamp(2rem, 6vw, 3rem)', fontWeight: 900, color: colors.gold, marginBottom: '1rem', letterSpacing: '0.5px' }}>FAQ</h1>
-          <p style={{ fontSize: '1.1rem', color: colors.cream, opacity: 0.85, maxWidth: '800px', margin: '0 auto', lineHeight: 1.8 }}>Everything you need to know about Imperium MC</p>
+          <p style={{ fontSize: '1.1rem', color: colors.cream, opacity: 0.85, maxWidth: '800px', margin: '0 auto', lineHeight: 1.8 }}>Everything you need to know about Imperium</p>
         </div>
 
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>

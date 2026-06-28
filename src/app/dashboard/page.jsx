@@ -31,7 +31,7 @@ export default function DashboardPage() {
 
       <main style={{ flex: 1, maxWidth: '1400px', margin: '0 auto', width: '100%', padding: '3rem 1.5rem' }}>
         <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginBottom: '0.5rem' }}>Welcome, {user.username}</h1>
-        <p style={{ color: colors.cream, opacity: 0.75, marginBottom: '3rem' }}>Your Imperium MC account dashboard</p>
+        <p style={{ color: colors.cream, opacity: 0.75, marginBottom: '3rem' }}>Your Imperium account dashboard</p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
           <div style={{ backgroundColor: colors.charcoal, border: '1px solid ' + colors.gold + '33', borderRadius: '12px', padding: '2rem' }}>

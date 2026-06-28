@@ -1,4 +1,4 @@
-// Imperium MC: Rome-Themed Design System
+// Imperium: Rome-Themed Design System
 // Professional, sophisticated, Roman aesthetic
 
 export const colors = {

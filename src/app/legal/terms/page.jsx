@@ -17,19 +17,19 @@ export default function Terms() {
 
         <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', lineHeight: 1.8 }}>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>1. Agreement to Terms</h2>
-          <p style={{ color: colors.charcoal }}>By accessing and playing Imperium MC, you accept and agree to be bound by the terms and provision of this agreement.</p>
+          <p style={{ color: colors.charcoal }}>By accessing and playing Imperium, you accept and agree to be bound by the terms and provision of this agreement.</p>
 
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>2. User Accounts</h2>
           <p style={{ color: colors.charcoal }}>You are responsible for maintaining the confidentiality of your account information and password.</p>
 
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>3. User Conduct</h2>
-          <p style={{ color: colors.charcoal }}>You agree not to engage in any conduct that restricts or inhibits anyone's use or enjoyment of Imperium MC.</p>
+          <p style={{ color: colors.charcoal }}>You agree not to engage in any conduct that restricts or inhibits anyone's use or enjoyment of Imperium.</p>
 
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>4. Termination</h2>
           <p style={{ color: colors.charcoal }}>We may terminate your account at any time in our sole discretion.</p>
 
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>5. Disclaimer</h2>
-          <p style={{ color: colors.charcoal }}>Imperium MC is provided on an "as is" basis without warranties of any kind.</p>
+          <p style={{ color: colors.charcoal }}>Imperium is provided on an "as is" basis without warranties of any kind.</p>
 
           <p style={{ color: colors.charcoal, marginTop: '2rem', fontSize: '0.9rem', borderTop: `1px solid rgba(212, 165, 79, 0.2)`, paddingTop: '1.5rem' }}>Last updated: June 2026</p>
         </div>

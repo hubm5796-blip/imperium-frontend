@@ -54,7 +54,7 @@ export default function Footer() {
           </div>
         </div>
         <div style={{ borderTop: `1px solid ${colors.gold}33`, paddingTop: '2.5rem', textAlign: 'center', fontSize: '0.875rem', color: colors.cream, opacity: 0.65 }}>
-          <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem' }}>© 2026 Imperium MC. All rights reserved.</p>
+          <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem' }}>© 2026 Imperium. All rights reserved.</p>
           <p style={{ margin: 0, fontSize: '0.8rem', letterSpacing: '0.5px' }}>Grind-Based • Rome-Themed • Zero Pay-to-Win</p>
         </div>
       </div>

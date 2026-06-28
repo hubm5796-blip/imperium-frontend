@@ -69,7 +69,7 @@ export default function BlogPage() {
       {/* Footer */}
       <footer style={{ backgroundColor: colors.dark, borderTop: `1px solid ${colors.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '3rem' }}>
         <div style={{ fontSize: '0.875rem', color: colors.cream, opacity: 0.7 }}>
-          <p style={{ margin: '0 0 0.25rem 0' }}>© 2026 Imperium MC</p>
+          <p style={{ margin: '0 0 0.25rem 0' }}>© 2026 Imperium</p>
           <p style={{ margin: 0 }}>Building legends through gameplay and community</p>
         </div>
       </footer>

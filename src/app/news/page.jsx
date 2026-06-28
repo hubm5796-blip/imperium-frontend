@@ -8,8 +8,8 @@ const NavBar = () => (
   <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: colors.dark, borderBottom: `1px solid ${colors.gold}33`, padding: '1rem 1.5rem' }}>
     <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-        <img src="/logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
-        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }}>Imperium MC</span>
+        <img src="/logo.png" alt="Imperium" style={{ height: '40px', width: 'auto' }} />
+        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }}>Imperium</span>
       </Link>
       <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.875rem' }}>
         <Link href="/features" style={{ color: colors.cream, textDecoration: 'none' }}>Features</Link>
@@ -40,7 +40,7 @@ export default function NewsPage() {
       full: 'Economy is player-driven. You mine ore, other players buy it. Marketplace prices are set by players-no fixed economy. Smart traders buy low-tier ore when abundant and sell when supply dries up. Wealth compounds through reinvestment. Early game: focus on mining. Mid game: start trading. Late game: control supply chains. Prestige multiplies earnings 1.5x, making late-game grinding actually profitable again.'
     },
     {
-      title: 'Imperium MC Launches-Here\'s What to Expect',
+      title: 'Imperium Launches-Here\'s What to Expect',
       date: '2026-06-01',
       excerpt: 'launch day guide. What\'s available at launch. 25 ranks, mining, economy, PvP, and 50+ cosmetics. What\'s coming later (story, prestige). Launch expectations and server status.',
       full: 'Week 1 includes: 25 ranks, 6 public mines, Colosseum PvP arena, 50+ cosmetics, leaderboards, zero pay-to-win. Server launches late 2026. Launch will be stable but expect balance tweaks. Week 9: story arrives (optional). Week 13+: prestige system. Cosmetics earned Day 1 carry forward forever. Economy resets are NOT planned (cosmetics persist). Community feedback drives balance patches.'
@@ -94,7 +94,7 @@ export default function NewsPage() {
 
       <footer style={{ backgroundColor: colors.dark, borderTop: `1px solid ${colors.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
         <div style={{ fontSize: '0.875rem', color: colors.cream, opacity: 0.7 }}>
-          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium MC</p>
+          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
         </div>
       </footer>
     </div>

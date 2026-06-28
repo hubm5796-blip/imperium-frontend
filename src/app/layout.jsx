@@ -2,8 +2,8 @@ import './globals.css';
 import Script from 'next/script';
 
 export const metadata = {
-  title: 'Imperium MC - Rome-Themed OP Prison Server | Coming 2026',
-  description: 'Play Imperium MC, a free Rome-themed OP prison server with grind-based progression, true player economy, skill-based PvP, and zero pay-to-win. Story-driven MMORPG Minecraft gameplay with 25 levels, historical eras, and persistent cosmetics. Coming late 2026.',
+  title: 'Imperium - Rome-Themed OP Prison Server | Coming 2026',
+  description: 'Play Imperium, a free Rome-themed OP prison server with grind-based progression, true player economy, skill-based PvP, and zero pay-to-win. Story-driven MMORPG Minecraft gameplay with 25 levels, historical eras, and persistent cosmetics. Coming late 2026.',
   keywords: 'best OP prison server, Rome-themed Minecraft server, RPG prison server, MMORPG Minecraft, story-driven prison, free prison server, grind-based progression, no P2W prison, custom enchantments, Minecraft economy, player-driven marketplace, skill-based PvP, Minecraft leaderboards, OP prison 2026',
   authors: [{ name: 'IMPERIUM MC' }],
   creator: 'IMPERIUM MC',
@@ -15,8 +15,8 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://imperiummc.net',
-    siteName: 'Imperium MC',
-    title: 'Imperium MC - Rome-Themed OP Prison Server',
+    siteName: 'Imperium',
+    title: 'Imperium - Rome-Themed OP Prison Server',
     description: 'A Rome-themed OP prison server where grind matters more than money. Free-to-play with true economy, skill-based PvP, persistent cosmetics, and branching story campaigns. Build your empire. Coming 2026.',
     images: [
       {
@@ -29,7 +29,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Imperium MC | Rome Prison Server',
+    title: 'Imperium | Rome Prison Server',
     description: 'Rome-themed OP prison with RPG story. Grind your way from Slave to Emperor. No P2W. Coming 2026.',
     creator: '@imperiummc',
     image: 'https://imperiummc.net/Logo.png',
@@ -53,7 +53,7 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'VideoGame',
-              name: 'Imperium MC',
+              name: 'Imperium',
               description: 'Rome-themed OP prison server with grind-based progression and player economy',
               url: 'https://imperiummc.net',
               image: 'https://imperiummc.net/Logo.png',

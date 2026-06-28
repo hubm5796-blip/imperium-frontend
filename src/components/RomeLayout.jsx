@@ -252,7 +252,7 @@ export function RomeLayout({ children, user }) {
           </div>
 
           <div className="pt-8 border-t text-center text-sm" style={{ borderColor: `rgba(212, 175, 55, 0.1)`, color: colors.charcoal[500] }}>
-            <p>&copy; 2026 Imperium MC. All rights reserved.</p>
+            <p>&copy; 2026 Imperium. All rights reserved.</p>
             <p style={{ fontSize: '0.75rem', opacity: 0.8, marginTop: '0.5rem' }}>A Minecraft prison server with economy, story, and progression.</p>
           </div>
         </div>

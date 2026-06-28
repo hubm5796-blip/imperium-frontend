@@ -8,8 +8,8 @@ const NavBar = () => (
   <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: colors.dark, borderBottom: `1px solid ${colors.gold}33`, padding: '1rem 1.5rem' }}>
     <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-        <img src="/logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
-        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }}>Imperium MC</span>
+        <img src="/logo.png" alt="Imperium" style={{ height: '40px', width: 'auto' }} />
+        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }}>Imperium</span>
       </Link>
       <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.875rem' }}>
         <Link href="/features" style={{ color: colors.cream, textDecoration: 'none' }}>Features</Link>
@@ -141,7 +141,7 @@ export default function StatsPage() {
 
       <footer style={{ backgroundColor: colors.dark, borderTop: `1px solid ${colors.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
         <div style={{ fontSize: '0.875rem', color: colors.cream, opacity: 0.7 }}>
-          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium MC</p>
+          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
         </div>
       </footer>
     </div>
