@@ -16,9 +16,10 @@ export default function PlayerDashboard() {
 
   const fetchUser = async () => {
     try {
-      const response = await fetch('https://api.imperiummc.net/api/auth/user', { credentials: 'include' });
+      const response = await fetch('https://api.imperiummc.net/api/auth/me', { credentials: 'include' });
       if (!response.ok) { router.push('/login'); return; }
-      setUser(await response.json());
+      const data = await response.json();
+      setUser(data.user);
     } catch (error) {
       router.push('/login');
     } finally {
