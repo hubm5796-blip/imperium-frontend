@@ -20,10 +20,10 @@ export const metadata = {
     description: 'A Rome-themed OP prison server where grind matters more than money. Free-to-play with true economy, skill-based PvP, persistent cosmetics, and branching story campaigns. Build your empire. Coming 2026.',
     images: [
       {
-        url: 'https://imperiummc.net/Logo.png',
+        url: 'https://imperiummc.net/banner.png',
         width: 1200,
         height: 630,
-        alt: 'IMPERIUM MC Logo',
+        alt: 'IMPERIUM MC',
       },
     ],
   },
@@ -32,7 +32,7 @@ export const metadata = {
     title: 'Imperium | Rome Prison Server',
     description: 'Rome-themed OP prison with RPG story. Grind your way from Slave to Emperor. No P2W. Coming 2026.',
     creator: '@imperiummc',
-    image: 'https://imperiummc.net/Logo.png',
+    image: 'https://imperiummc.net/banner.png',
   },
 };
 
