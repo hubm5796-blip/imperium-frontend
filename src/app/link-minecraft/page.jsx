@@ -18,7 +18,7 @@ export default function LinkMinecraftPage() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await fetch('/api/auth/me');
+        const res = await fetch('https://api.imperiummc.net/api/auth/me');
         const data = await res.json();
         if (!data.user) {
           router.push('/login');
@@ -40,7 +40,7 @@ export default function LinkMinecraftPage() {
     setError('');
 
     try {
-      const res = await fetch('/api/auth/link-minecraft', {
+      const res = await fetch('https://api.imperiummc.net/api/auth/link-minecraft', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ minecraftUsername }),

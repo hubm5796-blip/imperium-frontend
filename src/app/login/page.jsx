@@ -13,7 +13,7 @@ export default function LoginPage() {
   useEffect(() => {
     const fetchAuthUrl = async () => {
       try {
-        const res = await fetch('/api/auth/login');
+        const res = await fetch('https://api.imperiummc.net/api/auth/login');
         const data = await res.json();
         setAuthUrl(data.authUrl);
       } catch (error) {

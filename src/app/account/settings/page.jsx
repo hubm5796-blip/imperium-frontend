@@ -17,7 +17,7 @@ export default function AccountSettings() {
   const [changingPassword, setChangingPassword] = useState(false);
 
   useEffect(() => {
-    fetch('/api/auth/user', { credentials: 'include' })
+    fetch('https://api.imperiummc.net/api/auth/user', { credentials: 'include' })
       .then(r => !r.ok ? Promise.reject() : r.json())
       .then(setUser)
       .catch(() => router.push('/login'))
@@ -41,7 +41,7 @@ export default function AccountSettings() {
 
     setChangingPassword(true);
     try {
-      const res = await fetch('/api/account/change-password', {
+      const res = await fetch('https://api.imperiummc.net/api/account/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -75,7 +75,7 @@ export default function AccountSettings() {
           <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
             <Link href="/player/dashboard" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Dashboard</Link>
-            <button onClick={() => { fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: colors.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
+            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: colors.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
           </div>
         </div>
       </header>

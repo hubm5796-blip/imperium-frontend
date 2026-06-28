@@ -10,7 +10,7 @@ export default function NavBar() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    fetch('/api/auth/me').then(r => r.json()).then(d => d.user && setUser(d.user));
+    fetch('https://api.imperiummc.net/api/auth/me').then(r => r.json()).then(d => d.user && setUser(d.user));
   }, []);
 
   return (
@@ -31,7 +31,7 @@ export default function NavBar() {
               <Link href="/dashboard" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Dashboard</Link>
               <button
                 onClick={async () => {
-                  await fetch('/api/auth/logout', { method: 'POST' });
+                  await fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST' });
                   setUser(null);
                   window.location.href = '/';
                 }}

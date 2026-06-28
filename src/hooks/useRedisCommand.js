@@ -6,7 +6,7 @@ export function useRedisCommand() {
   const sendCommand = async (payload) => {
     setIsProcessing(true);
     try {
-      const response = await fetch('/api/redis/command', {
+      const response = await fetch('https://api.imperiummc.net/api/redis/command', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

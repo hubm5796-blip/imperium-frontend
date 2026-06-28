@@ -13,7 +13,7 @@ export default function DashboardPage() {
   const router = useRouter();
 
   useEffect(() => {
-    fetch('/api/auth/me')
+    fetch('https://api.imperiummc.net/api/auth/me')
       .then(r => r.json())
       .then(d => {
         if (d.user) setUser(d.user);

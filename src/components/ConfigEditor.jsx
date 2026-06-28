@@ -170,7 +170,7 @@ export default function ConfigEditor({ filename, configKey = null, readonly = fa
     let ok = 0, fail = 0, lastErr = '';
     for (const [key, value] of changes) {
       try {
-        const res = await fetch('/api/config', {
+        const res = await fetch('https://api.imperiummc.net/api/config', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
@@ -192,7 +192,7 @@ export default function ConfigEditor({ filename, configKey = null, readonly = fa
     if (!editable || !rawDirty) return;
     setSaving(true);
     try {
-      const res = await fetch('/api/config/raw', {
+      const res = await fetch('https://api.imperiummc.net/api/config/raw', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

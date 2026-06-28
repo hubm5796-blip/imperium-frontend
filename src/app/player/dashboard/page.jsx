@@ -16,7 +16,7 @@ export default function PlayerDashboard() {
 
   const fetchUser = async () => {
     try {
-      const response = await fetch('/api/auth/user', { credentials: 'include' });
+      const response = await fetch('https://api.imperiummc.net/api/auth/user', { credentials: 'include' });
       if (!response.ok) { router.push('/login'); return; }
       setUser(await response.json());
     } catch (error) {
@@ -39,7 +39,7 @@ export default function PlayerDashboard() {
           <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
             <Link href="/account/settings" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Settings</Link>
-            <button onClick={() => { fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: colors.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
+            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: colors.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
           </div>
         </div>
       </header>

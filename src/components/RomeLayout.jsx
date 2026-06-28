@@ -13,7 +13,7 @@ export function RomeLayout({ children, user }) {
 
   const handleLogout = async () => {
     try {
-      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+      await fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' });
     } finally {
       window.location.href = '/login';
     }
