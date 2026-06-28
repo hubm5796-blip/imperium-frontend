@@ -5,6 +5,15 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/api/auth/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-store, no-cache, must-revalidate, proxy-revalidate'
+          }
+        ]
+      },
+      {
         source: '/(.*)',
         headers: [
           {
