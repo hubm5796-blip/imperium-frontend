@@ -34,7 +34,7 @@ export default function LoginPage() {
           </div>
 
           {authUrl && (
-            <
+            <a
               href={authUrl}
               style={{
                 display: 'inline-block',
