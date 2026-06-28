@@ -22,11 +22,16 @@ export async function GET(request) {
     }
 
     const data = JSON.parse(text);
-    const setCookieHeader = response.headers.get('Set-Cookie');
-    const headers = { 'Content-Type': 'text/html' };
-    if (setCookieHeader) {
-      headers['Set-Cookie'] = setCookieHeader;
+    const backendSetCookie = response.headers.get('Set-Cookie') || '';
+    const tokenMatch = backendSetCookie.match(/auth_token=([^;]+)/);
+    const token = tokenMatch ? tokenMatch[1] : null;
+
+    if (!token) {
+      return new Response('Failed to extract session token', { status: 400 });
     }
+
+    const headers = { 'Content-Type': 'text/html' };
+    headers['Set-Cookie'] = `auth_token=${token}; Path=/; Domain=imperiummc.net; HttpOnly; Secure; SameSite=None; Max-Age=604800`;
 
     return new Response(
       `<html><body>Redirecting...<script>window.location.href='/player/dashboard';</script></body></html>`,
