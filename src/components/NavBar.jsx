@@ -25,6 +25,7 @@ export default function NavBar() {
           <Link href="/progression" style={{ color: colors.cream, textDecoration: 'none' }}>Progression</Link>
           <Link href="/economy" style={{ color: colors.cream, textDecoration: 'none' }}>Economy</Link>
           <Link href="/leaderboards" style={{ color: colors.cream, textDecoration: 'none' }}>Leaderboards</Link>
+          <a href="https://store.imperiummc.net/" target="_blank" rel="noopener noreferrer" style={{ color: colors.cream, textDecoration: 'none' }}>Shop</a>
           <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Discord</a>
           {user ? (
             <>
