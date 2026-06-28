@@ -8,22 +8,14 @@ const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '
 
 export default function LoginPage() {
   const [authUrl, setAuthUrl] = useState('');
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchAuthUrl = async () => {
-      try {
-        const res = await fetch('https://api.imperiummc.net/api/auth/login');
-        const data = await res.json();
-        setAuthUrl(data.authUrl);
-      } catch (error) {
-        console.error('Failed to fetch auth URL:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchAuthUrl();
+    const url = new URL('https://discord.com/api/oauth2/authorize');
+    url.searchParams.set('client_id', '1520285608906330293');
+    url.searchParams.set('redirect_uri', 'https://imperiummc.net/api/auth/discord-callback');
+    url.searchParams.set('response_type', 'code');
+    url.searchParams.set('scope', 'identify');
+    setAuthUrl(url.toString());
   }, []);
 
   return (
@@ -41,10 +33,8 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {loading ? (
-            <div style={{ color: colors.gold, fontSize: '0.95rem' }}>Loading...</div>
-          ) : authUrl ? (
-            <a
+          {authUrl && (
+            <
               href={authUrl}
               style={{
                 display: 'inline-block',
@@ -63,8 +53,6 @@ export default function LoginPage() {
             >
               Login with Discord
             </a>
-          ) : (
-            <div style={{ color: '#ff6b6b', fontSize: '0.95rem' }}>Failed to load Discord login. Please try again.</div>
           )}
 
           <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid ' + colors.gold + '33' }}>
