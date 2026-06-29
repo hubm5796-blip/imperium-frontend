@@ -1,19 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
+import { theme } from '@/utils/theme';
 
-const colors = {
-  gold: '#d4a54f',
-  dark: '#0f0e0c',
-  cream: '#f5f1e8',
-  charcoal: '#1a1917',
-};
+const c = theme.colors;
 
 export default function FAQPage() {
   const [expandedIndex, setExpandedIndex] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const faqs = [
     {
@@ -99,36 +103,36 @@ export default function FAQPage() {
   ];
 
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
-      <main style={{ flex: 1, maxWidth: '1000px', margin: '0 auto', width: '100%', padding: '4rem 1.5rem' }}>
+      <main style={{ flex: 1, maxWidth: '1000px', margin: '0 auto', width: '100%', padding: isMobile ? '2rem 1rem' : '4rem 1.5rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <h1 style={{ fontSize: 'clamp(2rem, 6vw, 3rem)', fontWeight: 900, color: colors.gold, marginBottom: '1rem', fontFamily: 'Georgia, serif' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 6vw, 3rem)', fontWeight: 900, color: c.gold, marginBottom: '1rem', fontFamily: 'Georgia, serif' }}>
             Frequently Asked Questions
           </h1>
-          <p style={{ fontSize: '1rem', color: colors.cream, opacity: 0.8, maxWidth: '600px', margin: '0 auto' }}>
+          <p style={{ fontSize: '1rem', color: c.cream, opacity: 0.8, maxWidth: '600px', margin: '0 auto' }}>
             Everything you need to know about Imperium. Can'"'"'t find your answer? Join Discord.
           </p>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '0.75rem' : '1rem' }}>
           {faqs.map((faq, idx) => (
             <div
               key={idx}
               style={{
-                backgroundColor: colors.charcoal,
-                border: `1px solid ${colors.gold}33`,
-                borderRadius: '8px',
+                backgroundColor: c.background.secondary,
+                border: `1px solid ${c.border}`,
+                borderRadius: theme.radius.md,
                 overflow: 'hidden',
-                transition: 'all 200ms',
+                transition: theme.transitions.fast,
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = colors.gold;
-                e.currentTarget.style.boxShadow = `0 8px 20px ${colors.gold}15`;
+                e.currentTarget.style.borderColor = c.gold;
+                e.currentTarget.style.boxShadow = `0 8px 20px ${c.gold}15`;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = `${colors.gold}33`;
+                e.currentTarget.style.borderColor = c.border;
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
@@ -136,35 +140,35 @@ export default function FAQPage() {
                 onClick={() => setExpandedIndex(expandedIndex === idx ? null : idx)}
                 style={{
                   width: '100%',
-                  padding: '1.5rem',
+                  padding: isMobile ? '1rem' : '1.5rem',
                   backgroundColor: 'transparent',
                   border: 'none',
-                  color: colors.cream,
+                  color: c.cream,
                   cursor: 'pointer',
                   textAlign: 'left',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  transition: 'all 200ms',
+                  transition: theme.transitions.fast,
                   fontSize: '1rem',
                   fontWeight: 600,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = `${colors.gold}08`;
+                  e.currentTarget.style.backgroundColor = `${c.gold}08`;
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'transparent';
                 }}
               >
-                <span style={{ color: colors.gold, fontWeight: 700 }}>{faq.question}</span>
-                <span style={{ color: colors.gold, fontSize: '1.3rem', fontWeight: 900, minWidth: '1.5rem', textAlign: 'center' }}>
+                <span style={{ color: c.gold, fontWeight: 700 }}>{faq.question}</span>
+                <span style={{ color: c.gold, fontSize: '1.3rem', fontWeight: 900, minWidth: '1.5rem', textAlign: 'center' }}>
                   {expandedIndex === idx ? '−' : '+'}
                 </span>
               </button>
 
               {expandedIndex === idx && (
-                <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', borderTop: `1px solid ${colors.gold}33` }}>
-                  <p style={{ color: colors.cream, opacity: 0.85, margin: 0, fontSize: '0.95rem', lineHeight: 1.7 }}>
+                <div style={{ padding: isMobile ? '0 1rem 1rem 1rem' : '0 1.5rem 1.5rem 1.5rem', borderTop: `1px solid ${c.border}` }}>
+                  <p style={{ color: c.cream, opacity: 0.85, margin: 0, fontSize: '0.95rem', lineHeight: 1.7 }}>
                     {faq.answer}
                   </p>
                 </div>
@@ -173,11 +177,11 @@ export default function FAQPage() {
           ))}
         </div>
 
-        <div style={{ backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2.5rem', marginTop: '4rem', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: colors.gold, marginBottom: '1rem', marginTop: 0, fontFamily: 'Georgia, serif' }}>
+        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem' : '2.5rem', marginTop: '4rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: c.gold, marginBottom: '1rem', marginTop: 0, fontFamily: 'Georgia, serif' }}>
             Still have questions?
           </h2>
-          <p style={{ color: colors.cream, opacity: 0.8, marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+          <p style={{ color: c.cream, opacity: 0.8, marginBottom: '1.5rem', fontSize: '0.95rem' }}>
             Join our Discord community. We answer questions in real-time and value player feedback.
           </p>
           <a
@@ -186,17 +190,17 @@ export default function FAQPage() {
             rel="noopener noreferrer"
             style={{
               display: 'inline-block',
-              backgroundColor: colors.gold,
-              color: colors.charcoal,
+              backgroundColor: c.gold,
+              color: c.background.secondary,
               padding: '0.75rem 2rem',
-              borderRadius: '6px',
+              borderRadius: theme.radius.md,
               textDecoration: 'none',
               fontWeight: 700,
-              transition: 'all 200ms',
+              transition: theme.transitions.fast,
             }}
             onMouseEnter={(e) => {
               e.target.style.transform = 'translateY(-3px)';
-              e.target.style.boxShadow = `0 12px 30px ${colors.gold}55`;
+              e.target.style.boxShadow = `0 12px 30px ${c.gold}55`;
             }}
             onMouseLeave={(e) => {
               e.target.style.transform = 'translateY(0)';

@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
 
-const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '#1a1917' };
+import { theme } from '@/utils/theme';
+
+const c = theme.colors;
 
 export default function LinkMinecraftPage() {
   const [minecraftUsername, setMinecraftUsername] = useState('');
@@ -13,6 +15,7 @@ export default function LinkMinecraftPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [user, setUser] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -33,6 +36,13 @@ export default function LinkMinecraftPage() {
 
     checkAuth();
   }, [router]);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -64,38 +74,38 @@ export default function LinkMinecraftPage() {
   if (!user) return null;
 
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 1.5rem' }}>
+      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: isMobile ? '1.5rem 1rem' : '3rem 1.5rem' }}>
         <div style={{ width: '100%', maxWidth: '450px' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginBottom: '1rem', letterSpacing: '0.5px' }}>
+            <h1 style={{ fontSize: isMobile ? '1.75rem' : '2.5rem', fontWeight: 900, color: c.gold, marginBottom: '1rem', letterSpacing: '0.5px' }}>
               Link Minecraft
             </h1>
-            <p style={{ fontSize: '1rem', color: colors.cream, opacity: 0.85 }}>
+            <p style={{ fontSize: '1rem', color: c.cream, opacity: 0.85 }}>
               Connect your Minecraft username to your Discord account.
             </p>
-            <p style={{ fontSize: '0.9rem', color: colors.cream, opacity: 0.6, marginTop: '0.5rem' }}>
+            <p style={{ fontSize: '0.9rem', color: c.cream, opacity: 0.6, marginTop: '0.5rem' }}>
               Logged in as <strong>{user.username}</strong>
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1rem' : '1.5rem' }}>
             {error && (
-              <div style={{ backgroundColor: '#7f1d1d', color: '#fca5a5', padding: '1rem', borderRadius: '8px', fontSize: '0.9rem' }}>
+              <div style={{ backgroundColor: '#7f1d1d', color: '#fca5a5', padding: '1rem', borderRadius: theme.radius.md, fontSize: '0.9rem' }}>
                 {error}
               </div>
             )}
 
             {success && (
-              <div style={{ backgroundColor: '#166534', color: '#86efac', padding: '1rem', borderRadius: '8px', fontSize: '0.9rem' }}>
+              <div style={{ backgroundColor: '#166534', color: '#86efac', padding: '1rem', borderRadius: theme.radius.md, fontSize: '0.9rem' }}>
                 Success! Redirecting to dashboard...
               </div>
             )}
 
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 600, color: colors.gold }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 600, color: c.gold }}>
                 Minecraft Username
               </label>
               <input
@@ -108,17 +118,17 @@ export default function LinkMinecraftPage() {
                 style={{
                   width: '100%',
                   padding: '0.75rem 1rem',
-                  backgroundColor: colors.charcoal,
-                  border: `1px solid ${colors.gold}33`,
-                  borderRadius: '8px',
-                  color: colors.cream,
+                  backgroundColor: c.background.tertiary,
+                  border: `1px solid ${c.border}`,
+                  borderRadius: theme.radius.md,
+                  color: c.cream,
                   fontSize: '0.95rem',
                   boxSizing: 'border-box',
                   opacity: loading || success ? 0.6 : 1,
                   cursor: loading || success ? 'not-allowed' : 'text',
                 }}
               />
-              <p style={{ fontSize: '0.8rem', color: colors.cream, opacity: 0.6, marginTop: '0.5rem' }}>
+              <p style={{ fontSize: '0.8rem', color: c.cream, opacity: 0.6, marginTop: '0.5rem' }}>
                 Your Java Edition username. This can't be changed later.
               </p>
             </div>
@@ -127,10 +137,10 @@ export default function LinkMinecraftPage() {
               type="submit"
               disabled={loading || success || !minecraftUsername.trim()}
               style={{
-                backgroundColor: colors.gold,
-                color: colors.charcoal,
+                backgroundColor: c.gold,
+                color: c.background.secondary,
                 padding: '0.9rem 1.5rem',
-                borderRadius: '8px',
+                borderRadius: theme.radius.md,
                 border: 'none',
                 fontWeight: 700,
                 fontSize: '1rem',
@@ -143,7 +153,7 @@ export default function LinkMinecraftPage() {
             </button>
 
             <div style={{ textAlign: 'center' }}>
-              <p style={{ fontSize: '0.85rem', color: colors.cream, opacity: 0.6 }}>
+              <p style={{ fontSize: '0.85rem', color: c.cream, opacity: 0.6 }}>
                 You can change this later in account settings.
               </p>
             </div>
@@ -155,3 +165,4 @@ export default function LinkMinecraftPage() {
     </div>
   );
 }
+
