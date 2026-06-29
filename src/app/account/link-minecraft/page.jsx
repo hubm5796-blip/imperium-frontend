@@ -56,8 +56,8 @@ export default function LinkMinecraft() {
                 <p style={{ color: c.charcoal, fontSize: '0.9rem', margin: 0 }}>UUID: {user.minecraftUUID}</p>
               </div>
             </div>
-            <button style={{ backgroundColor: c.error, color: c.white, padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', minHeight: '44px' }}>
-              Unlink Account
+            <button disabled style={{ backgroundColor: c.status.error, color: c.white, padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'not-allowed', fontWeight: 600, fontSize: '0.9rem', minHeight: '44px', opacity: 0.5 }}>
+              Unlink Account (Coming Soon)
             </button>
           </div>
         ) : (

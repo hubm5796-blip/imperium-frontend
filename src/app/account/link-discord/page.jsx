@@ -33,7 +33,7 @@ export default function LinkDiscord() {
 
   return (
     <div style={{ backgroundColor: c.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
-      <header style={{ backgroundColor: '#ffffff', borderBottom: '1px solid rgba(212, 165, 79, 0.2)', padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
+      <header style={{ backgroundColor: c.white, borderBottom: `1px solid ${c.border}`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Link href="/" style={{ color: c.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
@@ -56,8 +56,8 @@ export default function LinkDiscord() {
                 <p style={{ color: c.charcoal, fontSize: '0.9rem', margin: 0 }}>ID: {user.discordId}</p>
               </div>
             </div>
-            <button style={{ backgroundColor: c.success, color: c.white, padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', minHeight: '44px' }}>
-              Unlink Account
+            <button disabled style={{ backgroundColor: c.status.success, color: c.white, padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'not-allowed', fontWeight: 600, fontSize: '0.9rem', minHeight: '44px', opacity: 0.5 }}>
+              Unlink Account (Coming Soon)
             </button>
           </div>
         ) : (

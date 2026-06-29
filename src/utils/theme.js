@@ -7,6 +7,9 @@ export const theme = {
     charcoal: '#1a1917',
     darkCharcoal: '#0a0908',
     cream: '#f5f1e8',
+    white: '#f5f1e8',
+    burgundy: '#8b3a50',
+    teal: '#4ecdc4',
     text: {
       primary: '#f5f1e8',
       secondary: '#a89968',
