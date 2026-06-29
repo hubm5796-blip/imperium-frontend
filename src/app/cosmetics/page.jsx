@@ -6,14 +6,7 @@ import Footer from '@/components/Footer';
 import { theme } from '@/utils/theme';
 
 const c = theme.colors;
-const cosmetics = [
-  { name: 'Gold Crown', rarity: 'Legendary', owned: true },
-  { name: 'Dragon Wings', rarity: 'Epic', owned: true },
-  { name: 'Shadow Cloak', rarity: 'Rare', owned: false },
-  { name: 'Crystal Aura', rarity: 'Epic', owned: false },
-  { name: 'Obsidian Armor', rarity: 'Legendary', owned: false },
-  { name: 'Victory Laurel', rarity: 'Rare', owned: true },
-];
+const cosmetics = [];
 export default function Cosmetics() {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -39,8 +32,8 @@ export default function Cosmetics() {
               <div style={{ fontSize: '0.75rem', color: c.cream, opacity: 0.7, padding: '0.75rem', backgroundColor: c.background.secondary, borderRadius: theme.radius.md, marginBottom: '1rem' }}>
                 {item.owned ? '✓ Owned' : 'Locked'}
               </div>
-              <button style={{ backgroundColor: item.owned ? c.gold : c.borderLight, color: c.background.secondary, padding: '0.5rem 1rem', border: 'none', borderRadius: theme.radius.md, fontWeight: 600, cursor: item.owned ? 'pointer' : 'not-allowed', fontSize: '0.875rem', opacity: item.owned ? 1 : 0.5, minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {item.owned ? 'Equip' : 'Unlock'}
+              <button disabled={!item.owned} style={{ backgroundColor: item.owned ? c.gold : c.borderLight, color: c.background.secondary, padding: '0.5rem 1rem', border: 'none', borderRadius: theme.radius.md, fontWeight: 600, cursor: item.owned ? 'pointer' : 'not-allowed', fontSize: '0.875rem', opacity: item.owned ? 1 : 0.5, minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {item.owned ? 'Equip (Coming Soon)' : 'Unlock (Coming Soon)'}
               </button>
             </div>
           ))}

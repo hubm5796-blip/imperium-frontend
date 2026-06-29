@@ -17,26 +17,7 @@ export default function NewsPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const posts = [
-    {
-      title: 'Your First 25 Levels: The Progression Guide',
-      date: '2026-06-15',
-      excerpt: 'Break down the progression curve. How long each level takes, optimal mining routes, cosmetic rewards at milestones, and tips for early-game wealth building.',
-      full: 'Level 1 starts you off. You\'ll have access to public mines earning ~5k per hour. By Level 5, private mines unlock, doubling your earnings. Levels 10 and 15 unlock new cosmetics and higher-tier enchantments. Most players reach Level 25 in 40-80 hours depending on playstyle. Mining is passive wealth; trading is active wealth. Optimize your route.'
-    },
-    {
-      title: 'Economy 101: Mining, Trading, Marketplace',
-      date: '2026-06-10',
-      excerpt: 'How the Imperium economy works. Supply and demand. Mining payouts scale with rank. Player-set marketplace prices. Strategic tips to build real wealth.',
-      full: 'Economy is player-driven. You mine ore, other players buy it. Marketplace prices are set by players-no fixed economy. Smart traders buy low-tier ore when abundant and sell when supply dries up. Wealth compounds through reinvestment. Early game: focus on mining. Mid game: start trading. Late game: control supply chains. Prestige multiplies earnings 1.5x, making late-game grinding actually profitable again.'
-    },
-    {
-      title: 'Imperium Launches-Here\'s What to Expect',
-      date: '2026-06-01',
-      excerpt: 'launch day guide. What\'s available at launch. 25 ranks, mining, economy, PvP, and 50+ cosmetics. What\'s coming later (story, prestige). Launch expectations and server status.',
-      full: 'Week 1 includes: 25 ranks, 6 public mines, Colosseum PvP arena, 50+ cosmetics, leaderboards, zero pay-to-win. Server launches late 2026. Launch will be stable but expect balance tweaks. Week 9: story arrives (optional). Week 13+: prestige system. Cosmetics earned Day 1 carry forward forever. Economy resets are NOT planned (cosmetics persist). Community feedback drives balance patches.'
-    },
-  ];
+  const posts = [];
 
   return (
     <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>

@@ -17,12 +17,7 @@ export default function BlogPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const posts = [
-    { title: 'Economy Mastery: 10 Tips to Multiply Your Wealth', excerpt: 'Strategies used by top players.', date: 'Jun 26, 2026', category: 'Strategy', readTime: '5 min' },
-    { title: 'From Level 1 to Level 25: The Complete Guide', excerpt: 'Understanding the 25-level progression system.', date: 'Jun 25, 2026', category: 'Guide', readTime: '8 min' },
-    { title: 'Getting Started: Your First Hours', excerpt: 'Everything you need to know.', date: 'Jun 24, 2026', category: 'Guide', readTime: '5 min' },
-    { title: 'Community Spotlight: Player Stories', excerpt: 'Celebrating incredible players.', date: 'Jun 23, 2026', category: 'Community', readTime: '4 min' },
-  ];
+  const posts = [];
 
   return (
     <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
