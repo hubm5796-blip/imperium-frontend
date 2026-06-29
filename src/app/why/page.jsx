@@ -21,7 +21,7 @@ export default function WhyImperiumPage() {
     <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
-      <main style={{ flex: 1, maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '4rem 1.5rem' }}>
+      <main style={{ flex: 1, maxWidth: '1200px', margin: '0 auto', width: '100%', padding: isMobile ? '2rem 1rem' : '4rem 1.5rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontWeight: 900, color: c.gold, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
             Why Imperium?
@@ -51,7 +51,7 @@ export default function WhyImperiumPage() {
                 imperium: ['Skill-based tournaments', 'Focused rank system', 'Exponential progression', 'Infinite prestige']
               }
             ].map((comp, idx) => (
-              <div key={idx} style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+              <div key={idx} style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
                 <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
                   {comp.title}
                 </h3>
@@ -85,7 +85,7 @@ export default function WhyImperiumPage() {
         </section>
 
         {/* Core Pillars */}
-        <section style={{ marginBottom: '4rem', backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem' }}>
+        <section style={{ marginBottom: '4rem', backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
             Our Core Pillars
           </h2>
@@ -133,7 +133,7 @@ export default function WhyImperiumPage() {
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
             Progression Philosophy
           </h2>
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2.5rem' }}>
+          <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2.5rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
               <div>
                 <div style={{ fontSize: '0.85rem', fontWeight: 700, color: c.gold, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
@@ -156,7 +156,7 @@ export default function WhyImperiumPage() {
         </section>
 
         {/* Community */}
-        <section style={{ marginBottom: '4rem', backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem', textAlign: 'center' }}>
+        <section style={{ marginBottom: '4rem', backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', textAlign: 'center' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
             Community-Driven Design
           </h2>

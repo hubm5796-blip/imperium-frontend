@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { theme } from '@/utils/theme'
+import { theme } from '@/utils/theme';
 import { RANKS, getRankInfo } from '@/lib/gamedata';
+
+const c = theme.colors;
 
 export default function PlayerDashboard() {
   const router = useRouter();

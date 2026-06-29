@@ -31,25 +31,25 @@ export default function StatsPage() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
-          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
+          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
             <div style={{ fontSize: '3rem', fontWeight: 900, color: c.gold, marginBottom: '0.5rem' }}>25</div>
             <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>Ranks (I-XXV)</div>
           </div>
-          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
+          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
             <div style={{ fontSize: '3rem', fontWeight: 900, color: c.gold, marginBottom: '0.5rem' }}>100+</div>
             <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>Enchantments</div>
           </div>
-          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
+          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
             <div style={{ fontSize: '3rem', fontWeight: 900, color: c.gold, marginBottom: '0.5rem' }}>∞</div>
             <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>Prestige Levels</div>
           </div>
-          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
+          <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem', textAlign: 'center' }}>
             <div style={{ fontSize: '3rem', fontWeight: 900, color: c.gold, marginBottom: '0.5rem' }}>0%</div>
             <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>P2W</div>
           </div>
         </div>
 
-        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
+        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '2rem' }}>The 25-Rank System</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
             <div>

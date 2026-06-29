@@ -26,7 +26,7 @@ export default function Privacy() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
-          <section style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+          <section style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
             <h2 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0 }}>What Data We Collect</h2>
             <p style={{ color: c.cream, opacity: 0.85, lineHeight: 1.7, fontSize: isMobile ? '0.95rem' : '1rem' }}>
               We only store data necessary to run the server:
@@ -40,7 +40,7 @@ export default function Privacy() {
             </ul>
           </section>
 
-          <section style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+          <section style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
             <h2 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0 }}>How We Use Your Data</h2>
             <ul style={{ color: c.cream, opacity: 0.85, lineHeight: 1.8, fontSize: isMobile ? '0.95rem' : '1rem' }}>
               <li>To authenticate you via Discord OAuth2</li>
@@ -54,7 +54,7 @@ export default function Privacy() {
             </p>
           </section>
 
-          <section style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+          <section style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
             <h2 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0 }}>Data Storage & Security</h2>
             <ul style={{ color: c.cream, opacity: 0.85, lineHeight: 1.8, fontSize: isMobile ? '0.95rem' : '1rem' }}>
               <li><strong>Where:</strong> Hosted on Cloudflare (edge network, encrypted transit)</li>
@@ -65,7 +65,7 @@ export default function Privacy() {
             </ul>
           </section>
 
-          <section style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+          <section style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
             <h2 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0 }}>Public vs Private Data</h2>
             <p style={{ color: c.cream, opacity: 0.85, lineHeight: 1.7, fontSize: isMobile ? '0.95rem' : '1rem' }}>
               <strong>Public (visible on leaderboards):</strong> Minecraft username, rank, cosmetics owned, wealth (if you opt-in to public profile)
@@ -78,7 +78,7 @@ export default function Privacy() {
             </p>
           </section>
 
-          <section style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+          <section style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
             <h2 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0 }}>Your Rights</h2>
             <ul style={{ color: c.cream, opacity: 0.85, lineHeight: 1.8, fontSize: isMobile ? '0.95rem' : '1rem' }}>
               <li><strong>Access:</strong> View all your data in account settings</li>
@@ -88,7 +88,7 @@ export default function Privacy() {
             </ul>
           </section>
 
-          <section style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+          <section style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
             <h2 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0 }}>Third-Party Services</h2>
             <p style={{ color: c.cream, opacity: 0.85, lineHeight: 1.7, fontSize: isMobile ? '0.95rem' : '1rem' }}>
               Imperium uses:
@@ -100,7 +100,7 @@ export default function Privacy() {
             </ul>
           </section>
 
-          <section style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
+          <section style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem 1rem' : '2rem' }}>
             <h2 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0 }}>Data Breach Response</h2>
             <p style={{ color: c.cream, opacity: 0.85, lineHeight: 1.7, fontSize: isMobile ? '0.95rem' : '1rem' }}>
               In the unlikely event of a data breach, we will:

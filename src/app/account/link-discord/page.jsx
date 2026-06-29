@@ -56,31 +56,31 @@ export default function LinkDiscord() {
                 <p style={{ color: c.charcoal, fontSize: '0.9rem', margin: 0 }}>ID: {user.discordId}</p>
               </div>
             </div>
-            <button style={{ backgroundColor: theme.c.status.error, color: '#ffffff', padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem' }}>
+            <button style={{ backgroundColor: c.success, color: c.white, padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', minHeight: '44px' }}>
               Unlink Account
             </button>
           </div>
         ) : (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(212, 165, 79, 0.2)', borderRadius: theme.radius.lg, padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+          <div style={{ backgroundColor: c.white, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem' : '2rem', boxShadow: theme.shadows.md }}>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1rem' }}>Connect Discord</h2>
             <p style={{ color: c.charcoal, fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
               Linking your Discord account allows you to participate in community features and receive server notifications directly in Discord.
             </p>
             <button
               onClick={() => alert('Discord OAuth integration coming soon')}
-              style={{ backgroundColor: '#5865F2', color: '#ffffff', padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', transition: `all ${theme.transitions.normal}` }}
+              style={{ backgroundColor: '#5865F2', color: c.white, padding: '0.75rem 1.5rem', border: 'none', borderRadius: theme.radius.md, cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', transition: theme.transitions.normal, minHeight: '44px' }}
               onMouseEnter={(e) => e.target.style.backgroundColor = '#4752C4'}
               onMouseLeave={(e) => e.target.style.backgroundColor = '#5865F2'}
             >
               Connect Discord
             </button>
-            <div style={{ marginTop: '1.5rem', backgroundColor: 'rgba(212, 165, 79, 0.1)', border: '1px solid rgba(212, 165, 79, 0.2)', borderRadius: theme.radius.md, padding: '1rem' }}>
+            <div style={{ marginTop: '1.5rem', backgroundColor: `${c.border}20`, border: `1px solid ${c.border}`, borderRadius: theme.radius.md, padding: '1rem' }}>
               <p style={{ color: c.charcoal, fontSize: '0.9rem', margin: 0 }}>Discord integration is coming soon. This will allow you to verify your account and access exclusive community features.</p>
             </div>
           </div>
         )}
 
-        <div style={{ marginTop: '2rem', backgroundColor: 'rgba(212, 165, 79, 0.1)', border: '1px solid rgba(212, 165, 79, 0.2)', borderRadius: theme.radius.lg, padding: '1.5rem' }}>
+        <div style={{ marginTop: '2rem', backgroundColor: `${c.border}20`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1rem' : '1.5rem' }}>
           <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1rem' }}>Benefits</h3>
           <ul style={{ color: c.charcoal, fontSize: '0.9rem', paddingLeft: '1.5rem', margin: 0 }}>
             <li>Server status updates and announcements</li>
@@ -93,6 +93,7 @@ export default function LinkDiscord() {
     </div>
   );
 }
+
 
 
 

@@ -7,7 +7,7 @@ import { theme } from '@/utils/theme';
 const c = theme.colors;
 
 const NavBar = () => (
-  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: c.dark, borderBottom: `1px solid ${c.gold}33`, padding: '1rem 1.5rem' }}>
+  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: c.dark, borderBottom: `1px solid ${c.border}`, padding: '1rem 1.5rem' }}>
     <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
         <img src="/Logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
@@ -125,7 +125,7 @@ export default function RoadmapPage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1rem' : '1.75rem' }}>
           {phases.map((phase, idx) => (
-            <div key={idx} style={{ backgroundColor: c.background.secondary, border: `2px solid ${phase.color}33`, borderRadius: theme.radius.lg, overflow: 'hidden', transition: theme.transitions.normal }} onMouseEnter={e => { e.currentTarget.style.borderColor = phase.color; e.currentTarget.style.boxShadow = `0 15px 40px ${phase.color}15`; }} onMouseLeave={e => { e.currentTarget.style.borderColor = `${phase.color}33`; e.currentTarget.style.boxShadow = 'none'; }}>
+            <div key={idx} style={{ backgroundColor: c.background.secondary, border: `2px solid ${c.border}`, borderRadius: theme.radius.lg, overflow: 'hidden', transition: theme.transitions.normal }} onMouseEnter={e => { e.currentTarget.style.borderColor = phase.color; e.currentTarget.style.boxShadow = `0 15px 40px ${phase.color}15`; }} onMouseLeave={e => { e.currentTarget.style.borderColor = `${phase.color}33`; e.currentTarget.style.boxShadow = 'none'; }}>
               <button
                 onClick={() => setExpandedPhase(expandedPhase === idx ? -1 : idx)}
                 style={{

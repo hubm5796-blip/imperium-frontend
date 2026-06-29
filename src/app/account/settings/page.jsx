@@ -67,52 +67,61 @@ export default function AccountSettings() {
     }
   };
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   if (loading) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
   if (!user) return null;
 
   return (
     <div style={{ backgroundColor: c.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
-      <header style={{ backgroundColor: c.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
+      <header style={{ backgroundColor: c.white, borderBottom: `1px solid ${c.border}`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Link href="/" style={{ color: c.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
             <Link href="/player/dashboard" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Dashboard</Link>
-            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
+            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500, minHeight: '44px' }}>Logout</button>
           </div>
         </div>
       </header>
 
-      <main style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 700, fontFamily: 'Georgia, serif', color: c.darkCharcoal, marginBottom: '0.5rem', marginTop: 0 }}>Account Settings</h1>
+      <main style={{ maxWidth: '800px', margin: '0 auto', padding: isMobile ? '2rem 1rem' : '2rem 1.5rem' }}>
+        <h1 style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 700, fontFamily: 'Georgia, serif', color: c.darkCharcoal, marginBottom: '0.5rem', marginTop: 0 }}>Account Settings</h1>
         <p style={{ color: c.charcoal, fontSize: '1rem', marginBottom: '2rem' }}>Manage your account information and security settings.</p>
 
         {/* Account Info */}
-        <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+        <div style={{ backgroundColor: c.white, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem' : '2rem', marginBottom: '2rem', boxShadow: theme.shadows.md }}>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Account Information</h2>
           <div style={{ display: 'grid', gap: '1.5rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: c.charcoal, marginBottom: '0.5rem' }}>Username</label>
-              <p style={{ backgroundColor: 'rgba(212, 165, 79, 0.05)', border: `1px solid rgba(212, 165, 79, 0.1)`, borderRadius: '0.5rem', padding: '0.75rem 1rem', color: c.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.username}</p>
+              <p style={{ backgroundColor: `${c.border}14`, border: `1px solid ${c.borderLight}`, borderRadius: theme.radius.md, padding: '0.75rem 1rem', color: c.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.username}</p>
             </div>
             <div>
               <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: c.charcoal, marginBottom: '0.5rem' }}>Email</label>
-              <p style={{ backgroundColor: 'rgba(212, 165, 79, 0.05)', border: `1px solid rgba(212, 165, 79, 0.1)`, borderRadius: '0.5rem', padding: '0.75rem 1rem', color: c.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.email}</p>
+              <p style={{ backgroundColor: `${c.border}14`, border: `1px solid ${c.borderLight}`, borderRadius: theme.radius.md, padding: '0.75rem 1rem', color: c.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.email}</p>
             </div>
           </div>
         </div>
 
         {/* Change Password */}
-        <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+        <div style={{ backgroundColor: c.white, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem' : '2rem', marginBottom: '2rem', boxShadow: theme.shadows.md }}>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Change Password</h2>
 
           {message && (
-            <div style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', color: '#059669', padding: '0.75rem 1rem', borderRadius: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem' }}>
+            <div style={{ backgroundColor: `${c.border}20`, color: '#059669', padding: '0.75rem 1rem', borderRadius: theme.radius.md, marginBottom: '1rem', fontSize: '0.9rem' }}>
               {message}
             </div>
           )}
 
           {error && (
-            <div style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)', color: c.error, padding: '0.75rem 1rem', borderRadius: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem' }}>
+            <div style={{ backgroundColor: `${c.status.error}20`, color: c.status.error, padding: '0.75rem 1rem', borderRadius: theme.radius.md, marginBottom: '1rem', fontSize: '0.9rem' }}>
               {error}
             </div>
           )}
@@ -126,7 +135,7 @@ export default function AccountSettings() {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Enter current password"
-                  style={{ width: '100%', padding: '0.75rem 1rem', border: `1px solid rgba(212, 165, 79, 0.3)`, borderRadius: '0.5rem', fontSize: '0.95rem', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '0.75rem 1rem', border: `1px solid ${c.borderLight}`, borderRadius: theme.radius.md, fontSize: '0.95rem', boxSizing: 'border-box', minHeight: '44px' }}
                   required
                 />
               </div>
@@ -137,7 +146,7 @@ export default function AccountSettings() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password"
-                  style={{ width: '100%', padding: '0.75rem 1rem', border: `1px solid rgba(212, 165, 79, 0.3)`, borderRadius: '0.5rem', fontSize: '0.95rem', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '0.75rem 1rem', border: `1px solid ${c.borderLight}`, borderRadius: theme.radius.md, fontSize: '0.95rem', boxSizing: 'border-box', minHeight: '44px' }}
                   required
                 />
               </div>
@@ -148,7 +157,7 @@ export default function AccountSettings() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm new password"
-                  style={{ width: '100%', padding: '0.75rem 1rem', border: `1px solid rgba(212, 165, 79, 0.3)`, borderRadius: '0.5rem', fontSize: '0.95rem', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '0.75rem 1rem', border: `1px solid ${c.borderLight}`, borderRadius: theme.radius.md, fontSize: '0.95rem', boxSizing: 'border-box', minHeight: '44px' }}
                   required
                 />
               </div>
@@ -160,12 +169,13 @@ export default function AccountSettings() {
                   color: c.white,
                   padding: '0.75rem 1.5rem',
                   border: 'none',
-                  borderRadius: '0.5rem',
+                  borderRadius: theme.radius.md,
                   cursor: changingPassword ? 'not-allowed' : 'pointer',
                   fontWeight: 600,
                   fontSize: '0.95rem',
                   opacity: changingPassword ? 0.6 : 1,
-                  transition: 'all 200ms ease-out',
+                  transition: theme.transitions.normal,
+                  minHeight: '44px',
                 }}
                 onMouseEnter={(e) => !changingPassword && (e.target.style.backgroundColor = c.burgundy)}
                 onMouseLeave={(e) => !changingPassword && (e.target.style.backgroundColor = c.gold)}
@@ -177,7 +187,7 @@ export default function AccountSettings() {
         </div>
 
         {/* Linked Accounts */}
-        <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+        <div style={{ backgroundColor: c.white, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem' : '2rem', boxShadow: theme.shadows.md }}>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Connected Accounts</h2>
           <div style={{ display: 'grid', gap: '1rem' }}>
             <Link href="/account/link-minecraft" style={{
@@ -185,13 +195,14 @@ export default function AccountSettings() {
               justifyContent: 'space-between',
               alignItems: 'center',
               padding: '1rem',
-              border: `1px solid rgba(212, 165, 79, 0.2)`,
-              borderRadius: '0.5rem',
+              border: `1px solid ${c.border}`,
+              borderRadius: theme.radius.md,
               textDecoration: 'none',
               color: c.charcoal,
-              transition: 'all 200ms ease-out',
+              transition: theme.transitions.normal,
+              minHeight: '44px',
             }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(212, 165, 79, 0.05)'}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = `${c.border}14`}
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
             >
               <div>
@@ -231,6 +242,7 @@ export default function AccountSettings() {
     </div>
   );
 }
+
 
 
 
