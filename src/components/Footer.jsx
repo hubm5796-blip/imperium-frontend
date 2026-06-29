@@ -22,45 +22,45 @@ export default function Footer() {
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(210px, 1fr))', gap: isMobile ? '1.5rem' : '3rem', marginBottom: '3rem' }}>
           <div>
             <div style={{ fontWeight: 700, color: c.gold, marginBottom: '1.5rem', fontSize: '0.9rem' }}>Explore</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <Link href="/" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Home</Link>
-              <Link href="/features" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Features</Link>
-              <Link href="/progression" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Progression</Link>
-              <Link href="/economy" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Economy</Link>
-              <Link href="/leaderboards" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Leaderboards</Link>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 0, fontSize: '0.9rem' }}>
+              <Link href="/" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Home</Link>
+              <Link href="/features" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Features</Link>
+              <Link href="/progression" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Progression</Link>
+              <Link href="/economy" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Economy</Link>
+              <Link href="/leaderboards" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Leaderboards</Link>
             </div>
           </div>
           <div>
             <div style={{ fontWeight: 700, color: c.gold, marginBottom: '1.5rem', fontSize: '0.9rem' }}>Community</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <Link href="/faq" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>FAQ</Link>
-              <Link href="/news" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>News</Link>
-              <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Discord</a>
-              <a href="https://www.reddit.com/r/ImperiumMC/" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Reddit</a>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 0, fontSize: '0.9rem' }}>
+              <Link href="/faq" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>FAQ</Link>
+              <Link href="/news" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>News</Link>
+              <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Discord</a>
+              <a href="https://www.reddit.com/r/ImperiumMC/" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Reddit</a>
             </div>
           </div>
           <div>
             <div style={{ fontWeight: 700, color: c.gold, marginBottom: '1.25rem', fontSize: '0.95rem', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Account</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <Link href="/login" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Login</Link>
-              <Link href="/dashboard" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Dashboard</Link>
-              <Link href="/link-minecraft" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Link Minecraft</Link>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 0, fontSize: '0.9rem' }}>
+              <Link href="/login" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Login</Link>
+              <Link href="/dashboard" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Dashboard</Link>
+              <Link href="/link-minecraft" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Link Minecraft</Link>
             </div>
           </div>
           <div>
             <div style={{ fontWeight: 700, color: c.gold, marginBottom: '1.25rem', fontSize: '0.95rem', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Social</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <a href="https://x.com/PlayImperiumMC" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>X / Twitter</a>
-              <a href="https://www.youtube.com/@PlayImperiumMC" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>YouTube</a>
-              <a href="https://www.tiktok.com/@playimperium_mc" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>TikTok</a>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 0, fontSize: '0.9rem' }}>
+              <a href="https://x.com/PlayImperiumMC" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>X / Twitter</a>
+              <a href="https://www.youtube.com/@PlayImperiumMC" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>YouTube</a>
+              <a href="https://www.tiktok.com/@playimperium_mc" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>TikTok</a>
             </div>
           </div>
           <div>
             <div style={{ fontWeight: 700, color: c.gold, marginBottom: '1.25rem', fontSize: '0.95rem', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Legal</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-              <Link href="/legal/terms" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Terms</Link>
-              <Link href="/privacy" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Privacy</Link>
-              <Link href="/contact" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85 }}>Contact</Link>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 0, fontSize: '0.9rem' }}>
+              <Link href="/legal/terms" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Terms</Link>
+              <Link href="/privacy" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Privacy</Link>
+              <Link href="/contact" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Contact</Link>
             </div>
           </div>
         </div>

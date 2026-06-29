@@ -2,30 +2,11 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import NavBar from '@/components/NavBar';
+import Footer from '@/components/Footer';
 import { theme } from '@/utils/theme';
 
 const c = theme.colors;
-
-const NavBar = () => (
-  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: c.dark, borderBottom: `1px solid ${c.border}`, padding: '1rem 1.5rem' }}>
-    <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-        <img src="/Logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
-        <span style={{ fontSize: '1rem', fontWeight: 700, color: c.cream, letterSpacing: '0.5px' }} >Imperium MC</span>
-      </Link>
-      <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.875rem' }}>
-        <Link href="/features" style={{ color: c.cream, textDecoration: 'none' }}>Features</Link>
-        <Link href="/why" style={{ color: c.cream, textDecoration: 'none' }}>Why Imperium</Link>
-        <Link href="/roadmap" style={{ color: c.gold, textDecoration: 'none', fontWeight: 600 }}>Roadmap</Link>
-        <Link href="/faq" style={{ color: c.cream, textDecoration: 'none' }}>FAQ</Link>
-        <Link href="/community" style={{ color: c.cream, textDecoration: 'none' }}>Community</Link>
-        <a href="https://store.imperiummc.net/" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none' }}>Shop</a>
-        <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: c.gold, textDecoration: 'none', fontWeight: 600 }}>Discord</a>
-        <Link href="/login" style={{ color: c.gold, textDecoration: 'none', fontWeight: 600 }}>Sign In</Link>
-      </div>
-    </div>
-  </nav>
-);
 
 export default function RoadmapPage() {
   const [expandedPhase, setExpandedPhase] = useState(0);
@@ -234,11 +215,7 @@ export default function RoadmapPage() {
         </div>
       </main>
 
-      <footer style={{ backgroundColor: c.dark, borderTop: `1px solid ${c.border}`, padding: isMobile ? '1.5rem 1rem' : '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
-        <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>
-          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
