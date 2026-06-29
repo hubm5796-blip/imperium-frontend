@@ -53,18 +53,18 @@ export default function StaffDashboard() {
           <Link href="/" style={{ color: c.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
             <span style={{ fontSize: '0.9rem', color: c.charcoal, fontWeight: 600 }}>Staff • {user.username}</span>
-            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
+            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500, minHeight: '44px' }}>Logout</button>
           </div>
         </div>
       </header>
 
-      <main style={{ maxWidth: '1280px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 700, color: c.burgundy, fontFamily: 'Georgia, serif', marginTop: 0, marginBottom: '0.5rem' }}>Staff Panel</h1>
+      <main style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '2rem 1rem' : '2rem 1.5rem' }}>
+        <h1 style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 700, color: c.burgundy, fontFamily: 'Georgia, serif', marginTop: 0, marginBottom: '0.5rem' }}>Staff Panel</h1>
         <p style={{ color: c.charcoal, fontSize: '1rem', marginBottom: '2rem' }}>Server management and moderation tools.</p>
 
         {/* Stats Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-          <div style={{ backgroundColor: c.white, border: `1px solid rgba(139, 58, 80, 0.2)`, borderRadius: '1rem', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+          <div style={{ backgroundColor: c.white, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '1.5rem', boxShadow: theme.shadows.md, minHeight: '44px' }}>
             <p style={{ color: c.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.25rem' }}>Online Players</p>
             <p style={{ fontSize: '2.5rem', fontWeight: 700, color: c.burgundy, margin: 0 }}>0</p>
             <p style={{ color: c.charcoal, fontSize: '0.85rem', margin: '0.5rem 0 0 0' }}>Server offline</p>
