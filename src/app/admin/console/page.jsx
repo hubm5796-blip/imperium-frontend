@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import { RomeLayout } from '@/components/RomeLayout';
 import { RomeCard } from '@/components/RomeCard';
 import { RomeButton } from '@/components/RomeButton';
-import { colors, typography } from '@/theme/design-system';
+import { theme } from '@/utils/theme';
+
+const c = theme.colors;
 
 export default function AdminConsole() {
   const [stats, setStats] = useState(null);
@@ -32,7 +34,7 @@ export default function AdminConsole() {
   return (
     <RomeLayout user={null}>
       <div className="space-y-8">
-        <h1 className="text-4xl font-bold" style={{ color: colors.charcoal[900], fontFamily: typography.fontFamily.serif }}>
+        <h1 className="text-4xl font-bold" style={{ color: c.charcoal, fontFamily: theme.fonts.serif }}>
           Admin Console
         </h1>
 
@@ -57,8 +59,8 @@ export default function AdminConsole() {
               { label: 'Money Circulation', value: `M${(stats.total_money_circulation / 1000000).toFixed(1)}` }
             ].map(stat => (
               <RomeCard key={stat.label}>
-                <p style={{ color: colors.charcoal[600] }}>{stat.label}</p>
-                <p className="text-2xl font-bold" style={{ color: colors.gold[500] }}>{stat.value}</p>
+                <p style={{ color: c.text.secondary }}>{stat.label}</p>
+                <p className="text-2xl font-bold" style={{ color: c.gold }}>{stat.value}</p>
               </RomeCard>
             ))}
           </div>
@@ -66,10 +68,10 @@ export default function AdminConsole() {
 
         {activeTab === 'logs' && (
           <RomeCard>
-            <h2 className="font-bold mb-4" style={{ color: colors.charcoal[900] }}>Audit Log</h2>
+            <h2 className="font-bold mb-4" style={{ color: c.charcoal }}>Audit Log</h2>
             <div className="space-y-2 max-h-96 overflow-y-auto">
               {logs.slice(0, 20).map((log, i) => (
-                <div key={i} className="text-xs p-2 rounded" style={{ backgroundColor: 'rgba(0,0,0,0.02)', color: colors.charcoal[600] }}>
+                <div key={i} className="text-xs p-2 rounded" style={{ backgroundColor: 'rgba(0,0,0,0.02)', color: c.text.secondary }}>
                   <p className="font-mono">{log.action} by {log.actor_id}</p>
                   <p className="text-[10px]">{new Date(log.timestamp).toLocaleString()}</p>
                 </div>
@@ -81,5 +83,6 @@ export default function AdminConsole() {
     </RomeLayout>
   );
 }
+
 
 

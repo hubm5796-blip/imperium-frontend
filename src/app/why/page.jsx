@@ -1,27 +1,32 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
+import { theme } from '@/utils/theme';
 
-const colors = {
-  gold: '#d4a54f',
-  dark: '#0f0e0c',
-  cream: '#f5f1e8',
-  charcoal: '#1a1917',
-};
+const c = theme.colors;
 
 export default function WhyImperiumPage() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <main style={{ flex: 1, maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '4rem 1.5rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontWeight: 900, color: colors.gold, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
+          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontWeight: 900, color: c.gold, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
             Why Imperium?
           </h1>
-          <p style={{ fontSize: '1.1rem', color: colors.cream, opacity: 0.85, maxWidth: '700px', margin: '0 auto', lineHeight: 1.8 }}>
+          <p style={{ fontSize: '1.1rem', color: c.cream, opacity: 0.85, maxWidth: '700px', margin: '0 auto', lineHeight: 1.8 }}>
             Prison servers are dominated by grind-first, pay-to-win clones. Imperium is different: story-driven, economy-first, truly free.
           </p>
         </div>
@@ -46,29 +51,29 @@ export default function WhyImperiumPage() {
                 imperium: ['Skill-based tournaments', 'Focused rank system', 'Exponential progression', 'Infinite prestige']
               }
             ].map((comp, idx) => (
-              <div key={idx} style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
+              <div key={idx} style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
                   {comp.title}
                 </h3>
                 <div style={{ marginBottom: '2rem' }}>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: colors.cream, opacity: 0.7, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: c.cream, opacity: 0.7, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     They have
                   </div>
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                     {comp.issues.map((issue, i) => (
-                      <li key={i} style={{ color: colors.cream, opacity: 0.6, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                      <li key={i} style={{ color: c.cream, opacity: 0.6, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
                         ✗ {issue}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: colors.gold, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: c.gold, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     We have
                   </div>
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                     {comp.imperium.map((feat, i) => (
-                      <li key={i} style={{ color: colors.gold, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                      <li key={i} style={{ color: c.gold, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
                         ✓ {feat}
                       </li>
                     ))}
@@ -80,8 +85,8 @@ export default function WhyImperiumPage() {
         </section>
 
         {/* Core Pillars */}
-        <section style={{ marginBottom: '4rem', backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3rem' }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
+        <section style={{ marginBottom: '4rem', backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
             Our Core Pillars
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem' }}>
@@ -112,10 +117,10 @@ export default function WhyImperiumPage() {
               }
             ].map((pillar, idx) => (
               <div key={idx} style={{ textAlign: 'center' }}>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: colors.gold, marginTop: 0, marginBottom: '0.75rem', fontFamily: 'Georgia, serif' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: c.gold, marginTop: 0, marginBottom: '0.75rem', fontFamily: 'Georgia, serif' }}>
                   {pillar.title}
                 </h3>
-                <p style={{ color: colors.cream, opacity: 0.8, fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ color: c.cream, opacity: 0.8, fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
                   {pillar.desc}
                 </p>
               </div>
@@ -125,24 +130,24 @@ export default function WhyImperiumPage() {
 
         {/* Progression Philosophy */}
         <section style={{ marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
             Progression Philosophy
           </h2>
-          <div style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2.5rem' }}>
+          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2.5rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
               <div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: colors.gold, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: c.gold, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
                   Most Prison Servers
                 </div>
-                <p style={{ color: colors.cream, opacity: 0.7, fontSize: '0.9rem', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ color: c.cream, opacity: 0.7, fontSize: '0.9rem', lineHeight: 1.7, margin: 0 }}>
                   Race to max rank. Reset? You lose everything. Prestige once, then... what? Game ends. New players watch veterans dominate leaderboards forever.
                 </p>
               </div>
               <div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: colors.gold, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: c.gold, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
                   Imperium
                 </div>
-                <p style={{ color: colors.cream, opacity: 0.7, fontSize: '0.9rem', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ color: c.cream, opacity: 0.7, fontSize: '0.9rem', lineHeight: 1.7, margin: 0 }}>
                   Multiple playstyles succeed: pure grinders, story-focused, economy-focused, PvP-focused. Cosmetics accumulate, prestiges refresh gameplay. Veterans earn 1.5x in new eras. New players join at any time, compete on their own curve.
                 </p>
               </div>
@@ -151,11 +156,11 @@ export default function WhyImperiumPage() {
         </section>
 
         {/* Community */}
-        <section style={{ marginBottom: '4rem', backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3rem', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
+        <section style={{ marginBottom: '4rem', backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
             Community-Driven Design
           </h2>
-          <p style={{ color: colors.cream, opacity: 0.8, fontSize: '0.95rem', lineHeight: 1.8, maxWidth: '700px', margin: '0 auto 2rem' }}>
+          <p style={{ color: c.cream, opacity: 0.8, fontSize: '0.95rem', lineHeight: 1.8, maxWidth: '700px', margin: '0 auto 2rem' }}>
             Imperium isn't launched yet. Our community is actively voting on cosmetics, debating economy balance, and shaping story endings. Join Discord to help shape the game. Your voice matters before launch.
           </p>
           <a
@@ -164,17 +169,17 @@ export default function WhyImperiumPage() {
             rel="noopener noreferrer"
             style={{
               display: 'inline-block',
-              backgroundColor: colors.gold,
-              color: colors.charcoal,
+              backgroundColor: c.gold,
+              color: c.charcoal,
               padding: '1rem 2.5rem',
-              borderRadius: '6px',
+              borderRadius: theme.radius.md,
               textDecoration: 'none',
               fontWeight: 700,
-              transition: 'all 200ms',
+              transition: theme.transitions.fast,
             }}
             onMouseEnter={(e) => {
               e.target.style.transform = 'translateY(-4px)';
-              e.target.style.boxShadow = `0 12px 30px ${colors.gold}55`;
+              e.target.style.boxShadow = `0 12px 30px ${c.gold}55`;
             }}
             onMouseLeave={(e) => {
               e.target.style.transform = 'translateY(0)';
@@ -189,13 +194,13 @@ export default function WhyImperiumPage() {
         <section style={{ textAlign: 'center' }}>
           <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/roadmap" style={{
-              backgroundColor: colors.gold, color: colors.charcoal, padding: '1rem 2.5rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 700, transition: 'all 200ms', display: 'inline-block',
-            }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-4px)'; e.target.style.boxShadow = `0 12px 30px ${colors.gold}55`; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = 'none'; }}>
+              backgroundColor: c.gold, color: c.charcoal, padding: '1rem 2.5rem', borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, transition: theme.transitions.fast, display: 'inline-block',
+            }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-4px)'; e.target.style.boxShadow = `0 12px 30px ${c.gold}55`; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = 'none'; }}>
               View Roadmap
             </Link>
             <Link href="/faq" style={{
-              backgroundColor: 'transparent', color: colors.gold, padding: '1rem 2.5rem', border: `2px solid ${colors.gold}`, borderRadius: '6px', textDecoration: 'none', fontWeight: 700, transition: 'all 200ms', display: 'inline-block',
-            }} onMouseEnter={(e) => { e.target.style.backgroundColor = `${colors.gold}15`; e.target.style.transform = 'translateY(-4px)'; }} onMouseLeave={(e) => { e.target.style.backgroundColor = 'transparent'; e.target.style.transform = 'translateY(0)'; }}>
+              backgroundColor: 'transparent', color: c.gold, padding: '1rem 2.5rem', border: `2px solid ${c.gold}`, borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, transition: theme.transitions.fast, display: 'inline-block',
+            }} onMouseEnter={(e) => { e.target.style.backgroundColor = `${c.gold}15`; e.target.style.transform = 'translateY(-4px)'; }} onMouseLeave={(e) => { e.target.style.backgroundColor = 'transparent'; e.target.style.transform = 'translateY(0)'; }}>
               Read FAQ
             </Link>
           </div>
@@ -206,3 +211,5 @@ export default function WhyImperiumPage() {
     </div>
   );
 }
+
+

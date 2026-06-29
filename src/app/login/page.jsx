@@ -9,6 +9,14 @@ const c = theme.colors;
 
 export default function LoginPage() {
   const [authUrl, setAuthUrl] = useState('');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const url = new URL('https://discord.com/api/oauth2/authorize');
@@ -23,13 +31,13 @@ export default function LoginPage() {
     <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 1.5rem' }}>
+      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: isMobile ? '2rem 1rem' : '3rem 1.5rem' }}>
         <div style={{ width: '100%', maxWidth: '400px', textAlign: 'center' }}>
           <div style={{ marginBottom: '3rem' }}>
-            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: c.gold, marginBottom: '1rem', letterSpacing: '0.5px' }}>
+            <h1 style={{ fontSize: isMobile ? '2rem' : '2.5rem', fontWeight: 900, color: c.gold, marginBottom: '1rem', letterSpacing: '0.5px' }}>
               Enter Imperium
             </h1>
-            <p style={{ fontSize: '1rem', color: c.cream, opacity: 0.85, lineHeight: 1.6 }}>
+            <p style={{ fontSize: isMobile ? '0.95rem' : '1rem', color: c.cream, opacity: 0.85, lineHeight: 1.6 }}>
               Sign in with your Discord account. No passwords, no emails. Just you and your Minecraft empire.
             </p>
           </div>
@@ -38,15 +46,18 @@ export default function LoginPage() {
             <a
               href={authUrl}
               style={{
-                display: 'inline-block',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: '44px',
                 backgroundColor: '#5865F2',
                 color: 'white',
                 padding: '1rem 3rem',
-                borderRadius: '8px',
+                borderRadius: theme.radius.md,
                 textDecoration: 'none',
                 fontWeight: 700,
                 fontSize: '1rem',
-                transition: 'background-color 0.3s',
+                transition: theme.transitions.normal,
                 cursor: 'pointer',
               }}
               onMouseEnter={(e) => (e.target.style.backgroundColor = '#4752C4')}
@@ -56,7 +67,7 @@ export default function LoginPage() {
             </a>
           )}
 
-          <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid ' + c.gold + '33' }}>
+          <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: `1px solid ${c.border}` }}>
             <p style={{ fontSize: '0.9rem', color: c.cream, opacity: 0.7, marginBottom: '0.5rem' }}>
               Fresh player?
             </p>

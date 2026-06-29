@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { colors } from '@/lib/gamedata';
+import { theme } from '@/utils/theme';
+
+const c = theme.colors;
 
 export default function AccountSettings() {
   const router = useRouter();
@@ -65,43 +67,43 @@ export default function AccountSettings() {
     }
   };
 
-  if (loading) return <div style={{ backgroundColor: colors.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: colors.charcoal }}>Loading...</p></div>;
+  if (loading) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
   if (!user) return null;
 
   return (
-    <div style={{ backgroundColor: colors.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
-      <header style={{ backgroundColor: colors.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
+    <div style={{ backgroundColor: c.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
+      <header style={{ backgroundColor: c.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
+          <Link href="/" style={{ color: c.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-            <Link href="/player/dashboard" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Dashboard</Link>
-            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: colors.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
+            <Link href="/player/dashboard" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Dashboard</Link>
+            <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
           </div>
         </div>
       </header>
 
       <main style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 700, fontFamily: 'Georgia, serif', color: colors.darkCharcoal, marginBottom: '0.5rem', marginTop: 0 }}>Account Settings</h1>
-        <p style={{ color: colors.charcoal, fontSize: '1rem', marginBottom: '2rem' }}>Manage your account information and security settings.</p>
+        <h1 style={{ fontSize: '2rem', fontWeight: 700, fontFamily: 'Georgia, serif', color: c.darkCharcoal, marginBottom: '0.5rem', marginTop: 0 }}>Account Settings</h1>
+        <p style={{ color: c.charcoal, fontSize: '1rem', marginBottom: '2rem' }}>Manage your account information and security settings.</p>
 
         {/* Account Info */}
-        <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Account Information</h2>
+        <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Account Information</h2>
           <div style={{ display: 'grid', gap: '1.5rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: colors.charcoal, marginBottom: '0.5rem' }}>Username</label>
-              <p style={{ backgroundColor: 'rgba(212, 165, 79, 0.05)', border: `1px solid rgba(212, 165, 79, 0.1)`, borderRadius: '0.5rem', padding: '0.75rem 1rem', color: colors.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.username}</p>
+              <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: c.charcoal, marginBottom: '0.5rem' }}>Username</label>
+              <p style={{ backgroundColor: 'rgba(212, 165, 79, 0.05)', border: `1px solid rgba(212, 165, 79, 0.1)`, borderRadius: '0.5rem', padding: '0.75rem 1rem', color: c.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.username}</p>
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: colors.charcoal, marginBottom: '0.5rem' }}>Email</label>
-              <p style={{ backgroundColor: 'rgba(212, 165, 79, 0.05)', border: `1px solid rgba(212, 165, 79, 0.1)`, borderRadius: '0.5rem', padding: '0.75rem 1rem', color: colors.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.email}</p>
+              <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: c.charcoal, marginBottom: '0.5rem' }}>Email</label>
+              <p style={{ backgroundColor: 'rgba(212, 165, 79, 0.05)', border: `1px solid rgba(212, 165, 79, 0.1)`, borderRadius: '0.5rem', padding: '0.75rem 1rem', color: c.charcoal, margin: 0, fontSize: '0.95rem' }}>{user.email}</p>
             </div>
           </div>
         </div>
 
         {/* Change Password */}
-        <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Change Password</h2>
+        <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Change Password</h2>
 
           {message && (
             <div style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', color: '#059669', padding: '0.75rem 1rem', borderRadius: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem' }}>
@@ -110,7 +112,7 @@ export default function AccountSettings() {
           )}
 
           {error && (
-            <div style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)', color: colors.error, padding: '0.75rem 1rem', borderRadius: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem' }}>
+            <div style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)', color: c.error, padding: '0.75rem 1rem', borderRadius: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem' }}>
               {error}
             </div>
           )}
@@ -118,7 +120,7 @@ export default function AccountSettings() {
           <form onSubmit={handlePasswordChange}>
             <div style={{ display: 'grid', gap: '1.5rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: colors.charcoal, marginBottom: '0.5rem' }}>Current Password</label>
+                <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: c.charcoal, marginBottom: '0.5rem' }}>Current Password</label>
                 <input
                   type="password"
                   value={currentPassword}
@@ -129,7 +131,7 @@ export default function AccountSettings() {
                 />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: colors.charcoal, marginBottom: '0.5rem' }}>New Password</label>
+                <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: c.charcoal, marginBottom: '0.5rem' }}>New Password</label>
                 <input
                   type="password"
                   value={newPassword}
@@ -140,7 +142,7 @@ export default function AccountSettings() {
                 />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: colors.charcoal, marginBottom: '0.5rem' }}>Confirm Password</label>
+                <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: c.charcoal, marginBottom: '0.5rem' }}>Confirm Password</label>
                 <input
                   type="password"
                   value={confirmPassword}
@@ -154,8 +156,8 @@ export default function AccountSettings() {
                 type="submit"
                 disabled={changingPassword}
                 style={{
-                  backgroundColor: colors.gold,
-                  color: colors.white,
+                  backgroundColor: c.gold,
+                  color: c.white,
                   padding: '0.75rem 1.5rem',
                   border: 'none',
                   borderRadius: '0.5rem',
@@ -165,8 +167,8 @@ export default function AccountSettings() {
                   opacity: changingPassword ? 0.6 : 1,
                   transition: 'all 200ms ease-out',
                 }}
-                onMouseEnter={(e) => !changingPassword && (e.target.style.backgroundColor = colors.burgundy)}
-                onMouseLeave={(e) => !changingPassword && (e.target.style.backgroundColor = colors.gold)}
+                onMouseEnter={(e) => !changingPassword && (e.target.style.backgroundColor = c.burgundy)}
+                onMouseLeave={(e) => !changingPassword && (e.target.style.backgroundColor = c.gold)}
               >
                 {changingPassword ? 'Changing...' : 'Change Password'}
               </button>
@@ -175,8 +177,8 @@ export default function AccountSettings() {
         </div>
 
         {/* Linked Accounts */}
-        <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Connected Accounts</h2>
+        <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1.5rem' }}>Connected Accounts</h2>
           <div style={{ display: 'grid', gap: '1rem' }}>
             <Link href="/account/link-minecraft" style={{
               display: 'flex',
@@ -186,17 +188,17 @@ export default function AccountSettings() {
               border: `1px solid rgba(212, 165, 79, 0.2)`,
               borderRadius: '0.5rem',
               textDecoration: 'none',
-              color: colors.charcoal,
+              color: c.charcoal,
               transition: 'all 200ms ease-out',
             }}
               onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(212, 165, 79, 0.05)'}
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
             >
               <div>
-                <p style={{ fontSize: '0.95rem', fontWeight: 600, margin: 0, color: colors.charcoal }}>Minecraft Account</p>
-                <p style={{ fontSize: '0.8rem', color: colors.charcoal, margin: '0.25rem 0 0 0' }}>Link your Minecraft UUID</p>
+                <p style={{ fontSize: '0.95rem', fontWeight: 600, margin: 0, color: c.charcoal }}>Minecraft Account</p>
+                <p style={{ fontSize: '0.8rem', color: c.charcoal, margin: '0.25rem 0 0 0' }}>Link your Minecraft UUID</p>
               </div>
-              <div style={{ color: user.minecraftUUID ? '#10b981' : colors.gold, fontWeight: 600, fontSize: '0.9rem' }}>
+              <div style={{ color: user.minecraftUUID ? '#10b981' : c.gold, fontWeight: 600, fontSize: '0.9rem' }}>
                 {user.minecraftUUID ? '✓ Linked' : 'Link'}
               </div>
             </Link>
@@ -209,17 +211,17 @@ export default function AccountSettings() {
               border: `1px solid rgba(212, 165, 79, 0.2)`,
               borderRadius: '0.5rem',
               textDecoration: 'none',
-              color: colors.charcoal,
+              color: c.charcoal,
               transition: 'all 200ms ease-out',
             }}
               onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(212, 165, 79, 0.05)'}
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
             >
               <div>
-                <p style={{ fontSize: '0.95rem', fontWeight: 600, margin: 0, color: colors.charcoal }}>Discord Account</p>
-                <p style={{ fontSize: '0.8rem', color: colors.charcoal, margin: '0.25rem 0 0 0' }}>Connect Discord for in-game integration</p>
+                <p style={{ fontSize: '0.95rem', fontWeight: 600, margin: 0, color: c.charcoal }}>Discord Account</p>
+                <p style={{ fontSize: '0.8rem', color: c.charcoal, margin: '0.25rem 0 0 0' }}>Connect Discord for in-game integration</p>
               </div>
-              <div style={{ color: user.discordId ? '#10b981' : colors.gold, fontWeight: 600, fontSize: '0.9rem' }}>
+              <div style={{ color: user.discordId ? '#10b981' : c.gold, fontWeight: 600, fontSize: '0.9rem' }}>
                 {user.discordId ? '✓ Linked' : 'Link'}
               </div>
             </Link>
@@ -229,5 +231,6 @@ export default function AccountSettings() {
     </div>
   );
 }
+
 
 

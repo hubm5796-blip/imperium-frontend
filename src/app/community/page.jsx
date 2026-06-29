@@ -20,15 +20,15 @@ export default function CommunityPage() {
     <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
-      <main style={{ flex: 1, maxWidth: '1400px', margin: '0 auto', padding: '4rem 1.5rem', width: '100%' }}>
+      <main style={{ flex: 1, maxWidth: '1400px', margin: '0 auto', padding: isMobile ? '2rem 1rem' : '4rem 1.5rem', width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h1 style={{ fontSize: '3rem', fontWeight: 900, color: c.gold, marginBottom: '1rem' }}>The IMPERIUM Community</h1>
-          <p style={{ fontSize: '1.1rem', color: c.cream, opacity: 0.8, maxWidth: '700px', margin: '0 auto' }}>
+          <h1 style={{ fontSize: isMobile ? '2rem' : '3rem', fontWeight: 900, color: c.gold, marginBottom: '1rem' }}>The IMPERIUM Community</h1>
+          <p style={{ fontSize: isMobile ? '1rem' : '1.1rem', color: c.cream, opacity: 0.8, maxWidth: '700px', margin: '0 auto' }}>
             Join thousands of players building an empire together. IMPERIUM is more than a server-it's a thriving community of grinders, strategists, and role-players.
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: isMobile ? '1.5rem' : '2rem', marginBottom: '4rem' }}>
           <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2.5rem', textAlign: 'center' }}>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>Active Players</h3>
             <p style={{ color: c.cream, opacity: 0.8 }}>Join a thriving community of competitive and cooperative players. Gangs, parties, and economic rivalries shape the server economy daily.</p>
@@ -111,11 +111,11 @@ export default function CommunityPage() {
           </div>
         </div>
 
-        <div style={{ marginTop: '4rem', textAlign: 'center' }}>
-          <Link href="/login" style={{ backgroundColor: c.gold, color: c.charcoal, padding: '1rem 2.5rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 700, fontSize: '1rem', transition: theme.transitions.normal, display: 'inline-block', border: 'none', cursor: 'pointer', marginRight: '1rem' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = `0 15px 40px ${c.gold}44`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
+        <div style={{ marginTop: '4rem', textAlign: 'center', display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>
+          <Link href="/login" style={{ backgroundColor: c.gold, color: c.charcoal, padding: '1rem 2.5rem', borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '1rem', transition: theme.transitions.normal, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: 'none', cursor: 'pointer', minHeight: '44px', minWidth: isMobile ? '100%' : 'auto' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = `0 15px 40px ${c.gold}44`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
             Join the Community (Free)
           </Link>
-          <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: c.gold, padding: '1rem 2.5rem', border: `2px solid ${c.gold}`, borderRadius: '6px', textDecoration: 'none', fontWeight: 700, fontSize: '1rem', transition: theme.transitions.normal, display: 'inline-block', cursor: 'pointer' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${c.gold}15`; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; }}>
+          <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: c.gold, padding: '1rem 2.5rem', border: `2px solid ${c.gold}`, borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '1rem', transition: theme.transitions.normal, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', minHeight: '44px', minWidth: isMobile ? '100%' : 'auto' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${c.gold}15`; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; }}>
             Join Discord
           </a>
         </div>

@@ -1,26 +1,27 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { theme } from '@/utils/theme';
 
-const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '#1a1917' };
+const c = theme.colors;
 
 const NavBar = () => (
-  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: colors.dark, borderBottom: `1px solid ${colors.gold}33`, padding: '1rem 1.5rem' }}>
+  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: c.dark, borderBottom: `1px solid ${c.gold}33`, padding: '1rem 1.5rem' }}>
     <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
         <img src="/Logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
-        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }} >Imperium MC</span>
+        <span style={{ fontSize: '1rem', fontWeight: 700, color: c.cream, letterSpacing: '0.5px' }} >Imperium MC</span>
       </Link>
       <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.875rem' }}>
-        <Link href="/features" style={{ color: colors.cream, textDecoration: 'none' }}>Features</Link>
-        <Link href="/why" style={{ color: colors.cream, textDecoration: 'none' }}>Why Imperium</Link>
-        <Link href="/roadmap" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Roadmap</Link>
-        <Link href="/faq" style={{ color: colors.cream, textDecoration: 'none' }}>FAQ</Link>
-        <Link href="/community" style={{ color: colors.cream, textDecoration: 'none' }}>Community</Link>
-        <a href="https://store.imperiummc.net/" target="_blank" rel="noopener noreferrer" style={{ color: colors.cream, textDecoration: 'none' }}>Shop</a>
-        <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Discord</a>
-        <Link href="/login" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Sign In</Link>
+        <Link href="/features" style={{ color: c.cream, textDecoration: 'none' }}>Features</Link>
+        <Link href="/why" style={{ color: c.cream, textDecoration: 'none' }}>Why Imperium</Link>
+        <Link href="/roadmap" style={{ color: c.gold, textDecoration: 'none', fontWeight: 600 }}>Roadmap</Link>
+        <Link href="/faq" style={{ color: c.cream, textDecoration: 'none' }}>FAQ</Link>
+        <Link href="/community" style={{ color: c.cream, textDecoration: 'none' }}>Community</Link>
+        <a href="https://store.imperiummc.net/" target="_blank" rel="noopener noreferrer" style={{ color: c.cream, textDecoration: 'none' }}>Shop</a>
+        <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: c.gold, textDecoration: 'none', fontWeight: 600 }}>Discord</a>
+        <Link href="/login" style={{ color: c.gold, textDecoration: 'none', fontWeight: 600 }}>Sign In</Link>
       </div>
     </div>
   </nav>
@@ -28,6 +29,14 @@ const NavBar = () => (
 
 export default function RoadmapPage() {
   const [expandedPhase, setExpandedPhase] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const phases = [
     {
@@ -103,44 +112,44 @@ export default function RoadmapPage() {
   ];
 
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh' }}>
+    <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh' }}>
       <NavBar />
 
-      <main style={{ maxWidth: '1400px', margin: '0 auto', padding: '4rem 1.5rem' }}>
+      <main style={{ maxWidth: '1400px', margin: '0 auto', padding: isMobile ? '2rem 1rem' : '4rem 1.5rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', fontWeight: 900, color: colors.gold, marginBottom: '1.5rem', letterSpacing: '0.5px' }}>The Imperium Roadmap</h1>
-          <p style={{ fontSize: '1.1rem', color: colors.cream, opacity: 0.85, maxWidth: '700px', margin: '0 auto', lineHeight: 1.8 }}>
+          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', fontWeight: 900, color: c.gold, marginBottom: '1.5rem', letterSpacing: '0.5px' }}>The Imperium Roadmap</h1>
+          <p style={{ fontSize: '1.1rem', color: c.cream, opacity: 0.85, maxWidth: '700px', margin: '0 auto', lineHeight: 1.8 }}>
             From launch to 8 historical eras. Transparency, balance, and community feedback drive our development.
           </p>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1rem' : '1.75rem' }}>
           {phases.map((phase, idx) => (
-            <div key={idx} style={{ backgroundColor: colors.charcoal, border: `2px solid ${phase.color}33`, borderRadius: '16px', overflow: 'hidden', transition: 'all 300ms' }} onMouseEnter={e => { e.currentTarget.style.borderColor = phase.color; e.currentTarget.style.boxShadow = `0 15px 40px ${phase.color}15`; }} onMouseLeave={e => { e.currentTarget.style.borderColor = `${phase.color}33`; e.currentTarget.style.boxShadow = 'none'; }}>
+            <div key={idx} style={{ backgroundColor: c.background.secondary, border: `2px solid ${phase.color}33`, borderRadius: theme.radius.lg, overflow: 'hidden', transition: theme.transitions.normal }} onMouseEnter={e => { e.currentTarget.style.borderColor = phase.color; e.currentTarget.style.boxShadow = `0 15px 40px ${phase.color}15`; }} onMouseLeave={e => { e.currentTarget.style.borderColor = `${phase.color}33`; e.currentTarget.style.boxShadow = 'none'; }}>
               <button
                 onClick={() => setExpandedPhase(expandedPhase === idx ? -1 : idx)}
                 style={{
                   width: '100%',
-                  padding: '2.5rem',
-                  backgroundColor: colors.charcoal,
+                  padding: isMobile ? '1.5rem' : '2.5rem',
+                  backgroundColor: c.background.secondary,
                   border: 'none',
-                  color: colors.cream,
+                  color: c.cream,
                   cursor: 'pointer',
                   textAlign: 'left',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  transition: 'all 200ms'
+                  transition: theme.transitions.fast
                 }}
                 onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${phase.color}08`; }}
-                onMouseLeave={e => { e.currentTarget.style.backgroundColor = colors.charcoal; }}
+                onMouseLeave={e => { e.currentTarget.style.backgroundColor = c.background.secondary; }}
               >
                 <div>
                   <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: phase.color, margin: '0 0 0.75rem 0', letterSpacing: '0.2px' }}>
                     {phase.title}
                   </h3>
                   <div style={{ display: 'flex', gap: '2rem', fontSize: '0.9rem', flexWrap: 'wrap' }}>
-                    <span style={{ color: colors.cream, opacity: 0.7 }}>⏱ {phase.timeline}</span>
+                    <span style={{ color: c.cream, opacity: 0.7 }}>⏱ {phase.timeline}</span>
                     <span style={{ backgroundColor: `${phase.color}33`, color: phase.color, padding: '0.35rem 1rem', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.2px' }}>
                       {phase.status}
                     </span>
@@ -155,7 +164,7 @@ export default function RoadmapPage() {
                 <div style={{ padding: '0 2.5rem 2.5rem 2.5rem', borderTop: `1px solid ${phase.color}33` }}>
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                     {phase.items.map((item, itemIdx) => (
-                      <li key={itemIdx} style={{ display: 'flex', gap: '1.25rem', marginBottom: '1rem', color: colors.cream, fontSize: '0.95rem', lineHeight: 1.6 }}>
+                      <li key={itemIdx} style={{ display: 'flex', gap: '1.25rem', marginBottom: '1rem', color: c.cream, fontSize: '0.95rem', lineHeight: 1.6 }}>
                         <span style={{ color: phase.color, fontWeight: 700, minWidth: '1.5rem', marginTop: '0.1rem' }}>✓</span>
                         <span>{item}</span>
                       </li>
@@ -167,69 +176,70 @@ export default function RoadmapPage() {
           ))}
         </div>
 
-        <div style={{ backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3.5rem', marginTop: '4rem' }}>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.2rem)', fontWeight: 900, color: colors.gold, marginBottom: '3rem', textAlign: 'center', letterSpacing: '0.3px' }}>Why This Timeline?</h2>
+        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3.5rem', marginTop: '4rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.2rem)', fontWeight: 900, color: c.gold, marginBottom: '3rem', textAlign: 'center', letterSpacing: '0.3px' }}>Why This Timeline?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2.5rem', maxWidth: '1000px', margin: '0 auto' }}>
             <div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>First</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>First</div>
+              <p style={{ color: c.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
                 We launch core mechanics first: ranks, mining, economy, PvP. These are tested and balanced before adding story complexity.
               </p>
             </div>
             <div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Story Optional</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Story Optional</div>
+              <p style={{ color: c.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
                 Narrative launches Week 9, not Day 1. Grind-focused players aren't gated by story. Story players get bonuses without breaking economy.
               </p>
             </div>
             <div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Prestige Later</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Prestige Later</div>
+              <p style={{ color: c.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
                 Prestige system launches Week 13+. Gives max-rank players reason to stay, but doesn't pressure fresh players. Cosmetics carry over permanently.
               </p>
             </div>
             <div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Community-Driven</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Community-Driven</div>
+              <p style={{ color: c.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
                 Feedback shapes Season 1 content. Players decide what gets priority. Transparency always. No surprise pay-to-win additions.
               </p>
             </div>
             <div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Cosmetics Permanent</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Cosmetics Permanent</div>
+              <p style={{ color: c.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
                 Earn cosmetics in any era. They never disappear when you prestige. Prestige adds NEW cosmetics; old ones stay equipped.
               </p>
             </div>
             <div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Long-Term Scaling</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Long-Term Scaling</div>
+              <p style={{ color: c.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
                 8 eras represent 2000 years of Rome. Each prestige tier is a new historical epoch. Grind scales properly; economy stays healthy.
               </p>
             </div>
           </div>
         </div>
 
-        <div style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3.5rem', marginTop: '3rem', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginBottom: '1.5rem', letterSpacing: '0.3px' }}>Have Questions?</h2>
-          <p style={{ color: colors.cream, opacity: 0.8, marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto 2.5rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
+        <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3.5rem', marginTop: '3rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '1.5rem', letterSpacing: '0.3px' }}>Have Questions?</h2>
+          <p style={{ color: c.cream, opacity: 0.8, marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto 2.5rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
             Check the FAQ for launch date, progression timeline, economy details, and more.
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/faq" style={{ backgroundColor: colors.gold, color: colors.charcoal, padding: '1.25rem 3rem', borderRadius: '8px', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: 'all 300ms', display: 'inline-block', border: 'none', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 50px ${colors.gold}50`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
+            <Link href="/faq" style={{ backgroundColor: c.gold, color: c.charcoal, padding: '1.25rem 3rem', borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: theme.transitions.normal, display: 'inline-block', border: 'none', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 50px ${c.gold}50`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
               Read FAQ
             </Link>
-            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: colors.gold, padding: '1.25rem 3rem', border: `2.5px solid ${colors.gold}`, borderRadius: '8px', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: 'all 300ms', display: 'inline-block', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${colors.gold}15`; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.transform = 'none'; }}>
+            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: c.gold, padding: '1.25rem 3rem', border: `2.5px solid ${c.gold}`, borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: theme.transitions.normal, display: 'inline-block', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${c.gold}15`; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.transform = 'none'; }}>
               Join Discord
             </a>
           </div>
         </div>
       </main>
 
-      <footer style={{ backgroundColor: colors.dark, borderTop: `1px solid ${colors.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
-        <div style={{ fontSize: '0.875rem', color: colors.cream, opacity: 0.7 }}>
+      <footer style={{ backgroundColor: c.dark, borderTop: `1px solid ${c.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
+        <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>
           <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
         </div>
       </footer>
     </div>
   );
 }
+
