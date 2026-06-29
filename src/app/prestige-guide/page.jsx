@@ -7,7 +7,7 @@ import { theme } from '@/utils/theme';
 const c = theme.colors;
 
 const NavBar = () => (
-  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: c.dark, borderBottom: `1px solid ${c.gold}33`, padding: '1rem 1.5rem' }}>
+  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: c.dark, borderBottom: `1px solid ${c.border}`, padding: '1rem 1.5rem' }}>
     <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
         <img src="/logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
@@ -40,16 +40,16 @@ export default function PrestigeGuidePage() {
     <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh' }}>
       <NavBar />
 
-      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 1.5rem' }}>
+      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '2rem 1rem' : '4rem 1.5rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h1 style={{ fontSize: '3rem', fontWeight: 900, color: c.gold, marginBottom: '1rem' }}>The Prestige System</h1>
-          <p style={{ fontSize: '1.1rem', color: c.cream, opacity: 0.8, maxWidth: '700px', margin: '0 auto' }}>
+          <h1 style={{ fontSize: isMobile ? '1.75rem' : '3rem', fontWeight: 900, color: c.gold, marginBottom: '1rem' }}>The Prestige System</h1>
+          <p style={{ fontSize: isMobile ? '1rem' : '1.1rem', color: c.cream, opacity: 0.8, maxWidth: '700px', margin: '0 auto' }}>
             What happens when you reach Level 25. How prestige resets work. What you gain and keep.
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
+          <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
             
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>When Does It Launch?</h3>
             <p style={{ fontSize: '0.95rem', color: c.cream, opacity: 0.8, lineHeight: 1.6 }}>
@@ -57,7 +57,7 @@ export default function PrestigeGuidePage() {
             </p>
           </div>
 
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+          <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
             
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>What Is Prestige?</h3>
             <p style={{ fontSize: '0.95rem', color: c.cream, opacity: 0.8, lineHeight: 1.6 }}>
@@ -65,7 +65,7 @@ export default function PrestigeGuidePage() {
             </p>
           </div>
 
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+          <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
             
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>What Carries Over?</h3>
             <p style={{ fontSize: '0.95rem', color: c.cream, opacity: 0.8, lineHeight: 1.6 }}>
@@ -74,14 +74,14 @@ export default function PrestigeGuidePage() {
           </div>
 
           
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+          <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>What Do You Gain?</h3>
             <p style={{ fontSize: '0.95rem', color: c.cream, opacity: 0.8, lineHeight: 1.6 }}>
               1.5x earnings multiplier for all mining. Prestige-exclusive cosmetics. New story branches. Higher leaderboard tier. Status and bragging rights. Grind is harder but rewards are multiplied.
             </p>
           </div>
 
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+          <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
             
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>Historical Eras</h3>
             <p style={{ fontSize: '0.95rem', color: c.cream, opacity: 0.8, lineHeight: 1.6 }}>
@@ -89,7 +89,7 @@ export default function PrestigeGuidePage() {
             </p>
           </div>
 
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '2rem' }}>
+          <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
             
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>Prestige Scaling</h3>
             <p style={{ fontSize: '0.95rem', color: c.cream, opacity: 0.8, lineHeight: 1.6 }}>
@@ -98,7 +98,7 @@ export default function PrestigeGuidePage() {
           </div>
         </div>
 
-        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
+        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '2rem', textAlign: 'center' }}>Prestige Progression Chart</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
             {[
@@ -108,7 +108,7 @@ export default function PrestigeGuidePage() {
               { tier: 'Prestige 3 (P3)', ranks: 'I-XXV', multiplier: '2.5x', era: 'Medieval' },
               { tier: 'Prestige 4+ (P4-P7)', ranks: 'I-XXV', multiplier: '3.0x-4.0x', era: 'Ottoman+' },
             ].map((row, idx) => (
-              <div key={idx} style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.md, padding: '1.5rem' }}>
+              <div key={idx} style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.md, padding: '1.5rem' }}>
                 <div style={{ fontSize: '1.2rem', fontWeight: 700, color: c.gold, marginBottom: '0.5rem' }}>{row.tier}</div>
                 <div style={{ fontSize: '0.85rem', color: c.cream, opacity: 0.7, marginBottom: '0.5rem' }}>Ranks: {row.ranks}</div>
                 <div style={{ fontSize: '0.85rem', color: c.cream, opacity: 0.7, marginBottom: '0.5rem' }}>Multiplier: {row.multiplier}</div>
@@ -118,7 +118,7 @@ export default function PrestigeGuidePage() {
           </div>
         </div>
 
-        <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
+        <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '2rem', textAlign: 'center' }}>The Prestige Decision</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', maxWidth: '900px', margin: '0 auto' }}>
             <div>
@@ -163,7 +163,7 @@ export default function PrestigeGuidePage() {
           </p>
         </div>
 
-        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3rem', textAlign: 'center' }}>
+        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', textAlign: 'center' }}>
           <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: c.gold, marginBottom: '1rem' }}>More Questions?</h2>
           <p style={{ color: c.cream, opacity: 0.8, marginBottom: '2rem', fontSize: '0.95rem' }}>
             Check the FAQ or join Discord for detailed prestige strategy discussions.
@@ -177,7 +177,7 @@ export default function PrestigeGuidePage() {
         </div>
       </main>
 
-      <footer style={{ backgroundColor: c.dark, borderTop: `1px solid ${c.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
+      <footer style={{ backgroundColor: c.dark, borderTop: `1px solid ${c.border}`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
         <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>
           <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
         </div>

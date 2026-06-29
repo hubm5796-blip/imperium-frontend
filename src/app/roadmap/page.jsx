@@ -178,7 +178,7 @@ export default function RoadmapPage() {
 
         <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '2rem' : '3.5rem', marginTop: '4rem' }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.2rem)', fontWeight: 900, color: c.gold, marginBottom: '3rem', textAlign: 'center', letterSpacing: '0.3px' }}>Why This Timeline?</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2.5rem', maxWidth: '1000px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(250px, 1fr))', gap: isMobile ? '1.5rem' : '2.5rem', maxWidth: '1000px', margin: '0 auto' }}>
             <div>
               <div style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>First</div>
               <p style={{ color: c.cream, opacity: 0.75, lineHeight: 1.8, fontSize: '0.95rem' }}>
@@ -218,23 +218,23 @@ export default function RoadmapPage() {
           </div>
         </div>
 
-        <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3.5rem', marginTop: '3rem', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '1.5rem', letterSpacing: '0.3px' }}>Have Questions?</h2>
+        <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '2rem' : '3.5rem', marginTop: '3rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 900, color: c.gold, marginBottom: '1.5rem', letterSpacing: '0.3px' }}>Have Questions?</h2>
           <p style={{ color: c.cream, opacity: 0.8, marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto 2.5rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
             Check the FAQ for launch date, progression timeline, economy details, and more.
           </p>
-          <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/faq" style={{ backgroundColor: c.gold, color: c.charcoal, padding: '1.25rem 3rem', borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: theme.transitions.normal, display: 'inline-block', border: 'none', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 50px ${c.gold}50`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
+          <div style={{ display: 'flex', gap: isMobile ? '1rem' : '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/faq" style={{ backgroundColor: c.gold, color: c.background.secondary, padding: isMobile ? '1rem 2rem' : '1.25rem 3rem', borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: theme.transitions.normal, display: 'inline-block', border: 'none', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 50px ${c.gold}50`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
               Read FAQ
             </Link>
-            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: c.gold, padding: '1.25rem 3rem', border: `2.5px solid ${c.gold}`, borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: theme.transitions.normal, display: 'inline-block', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${c.gold}15`; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.transform = 'none'; }}>
+            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: c.gold, padding: isMobile ? '1rem 2rem' : '1.25rem 3rem', border: `2.5px solid ${c.gold}`, borderRadius: theme.radius.md, textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: theme.transitions.normal, display: 'inline-block', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${c.gold}15`; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.transform = 'none'; }}>
               Join Discord
             </a>
           </div>
         </div>
       </main>
 
-      <footer style={{ backgroundColor: c.dark, borderTop: `1px solid ${c.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
+      <footer style={{ backgroundColor: c.dark, borderTop: `1px solid ${c.border}`, padding: isMobile ? '1.5rem 1rem' : '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
         <div style={{ fontSize: '0.875rem', color: c.cream, opacity: 0.7 }}>
           <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
         </div>
