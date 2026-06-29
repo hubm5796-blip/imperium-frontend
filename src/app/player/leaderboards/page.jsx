@@ -25,16 +25,16 @@ export default function LeaderboardsPage() {
           <Link href="/" style={{ color: c.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
             <Link href="/account/settings" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Settings</Link>
-            <button onClick={async () => { try { await fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); } finally { router.push('/'); } }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
+            <button onClick={async () => { try { await fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); } catch (e) {} finally { router.push('/'); } }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
           </div>
         </div>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: '2rem', borderBottom: `1px solid rgba(212, 165, 79, 0.15)`, paddingBottom: '1rem' }}>
-          <Link href="/player/dashboard" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Overview</Link>
-          <Link href="/player/cosmetics" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Cosmetics</Link>
-          <Link href="/player/story" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Story</Link>
-          <Link href="/player/tournaments" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Tournaments</Link>
-          <Link href="/player/leaderboards" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderBottom: `2px solid ${c.gold}`, paddingBottom: '0.5rem' }}>Leaderboards</Link>
-          <Link href="/player/guild" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Guild</Link>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: isMobile ? '1rem' : '2rem', borderBottom: `1px solid rgba(212, 165, 79, 0.15)`, paddingBottom: '1rem', flexWrap: isMobile ? 'wrap' : 'nowrap', overflowX: isMobile ? 'auto' : 'visible' }}>
+          <Link href="/player/dashboard" style={{ color: c.charcoal, textDecoration: 'none', fontSize: isMobile ? '0.8rem' : '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Overview</Link>
+          <Link href="/player/cosmetics" style={{ color: c.charcoal, textDecoration: 'none', fontSize: isMobile ? '0.8rem' : '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Cosmetics</Link>
+          <Link href="/player/story" style={{ color: c.charcoal, textDecoration: 'none', fontSize: isMobile ? '0.8rem' : '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Story</Link>
+          <Link href="/player/tournaments" style={{ color: c.charcoal, textDecoration: 'none', fontSize: isMobile ? '0.8rem' : '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Tournaments</Link>
+          <Link href="/player/leaderboards" style={{ color: c.gold, textDecoration: 'none', fontSize: isMobile ? '0.8rem' : '0.9rem', fontWeight: 600, borderBottom: `2px solid ${c.gold}`, paddingBottom: '0.5rem', whiteSpace: 'nowrap' }}>Leaderboards</Link>
+          <Link href="/player/guild" style={{ color: c.charcoal, textDecoration: 'none', fontSize: isMobile ? '0.8rem' : '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Guild</Link>
         </div>
       </header>
 
@@ -80,13 +80,7 @@ export default function LeaderboardsPage() {
               <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: c.darkCharcoal, margin: 0 }}>Wealth Leaderboard</h2>
             </div>
             <div style={{ display: 'grid', gap: '0.75rem' }}>
-              {[1, 2, 3, 4, 5].map((pos) => (
-                <div key={pos} style={{ display: 'grid', gridTemplateColumns: '30px 1fr auto', gap: '0.75rem', alignItems: 'center', padding: '0.75rem', backgroundColor: 'rgba(212, 165, 79, 0.05)', borderRadius: '0.5rem' }}>
-                  <p style={{ fontSize: '0.9rem', fontWeight: 700, color: c.gold, margin: 0 }}>#{ pos}</p>
-                  <p style={{ fontSize: '0.9rem', color: c.charcoal, margin: 0 }}>Player {pos}</p>
-                  <p style={{ fontSize: '0.85rem', color: c.charcoal, opacity: 0.6, margin: 0 }}>{(1000000 * pos).toLocaleString()}D</p>
-                </div>
-              ))}
+              <p style={{ fontSize: '0.9rem', color: c.charcoal, opacity: 0.6, padding: '1rem', textAlign: 'center' }}>No data available yet</p>
             </div>
           </div>
 
@@ -96,13 +90,7 @@ export default function LeaderboardsPage() {
               <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: c.darkCharcoal, margin: 0 }}>Cosmetics Rarity</h2>
             </div>
             <div style={{ display: 'grid', gap: '0.75rem' }}>
-              {[1, 2, 3, 4, 5].map((pos) => (
-                <div key={pos} style={{ display: 'grid', gridTemplateColumns: '30px 1fr auto', gap: '0.75rem', alignItems: 'center', padding: '0.75rem', backgroundColor: 'rgba(212, 165, 79, 0.05)', borderRadius: '0.5rem' }}>
-                  <p style={{ fontSize: '0.9rem', fontWeight: 700, color: c.gold, margin: 0 }}>#{ pos}</p>
-                  <p style={{ fontSize: '0.9rem', color: c.charcoal, margin: 0 }}>Player {pos}</p>
-                  <p style={{ fontSize: '0.85rem', color: c.charcoal, opacity: 0.6, margin: 0 }}>{100 + pos * 50} points</p>
-                </div>
-              ))}
+              <p style={{ fontSize: '0.9rem', color: c.charcoal, opacity: 0.6, padding: '1rem', textAlign: 'center' }}>No data available yet</p>
             </div>
           </div>
         </div>
