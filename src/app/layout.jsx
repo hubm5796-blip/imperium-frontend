@@ -55,9 +55,6 @@ export const metadata = {
       'max-video-preview': -1,
     },
   },
-  verification: {
-    google: 'google-site-verification-code',
-  },
 };
 
 export const viewport = {
@@ -77,11 +74,7 @@ export default function RootLayout({ children }) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
 
-        <meta httpEquiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.socket.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" />
-        <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
-        <meta httpEquiv="X-Frame-Options" content="DENY" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        <meta name="description" content="Free Rome-themed OP prison server with grind-based progression, true economy, and zero pay-to-win. Story-driven Minecraft RPG. Coming 2026." />
         <meta name="theme-color" content="#d4a54f" />
         <link rel="dns-prefetch" href="https://cdn.socket.io" />
 

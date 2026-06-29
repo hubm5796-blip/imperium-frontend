@@ -46,11 +46,14 @@ export default function NavBar() {
               <Link href="/dashboard" style={{ color: c.gold, textDecoration: 'none', fontWeight: 600 }}>Dashboard</Link>
               <button
                 onClick={async () => {
-                  await fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST' });
-                  setUser(null);
-                  window.location.href = '/';
+                  try {
+                    await fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' });
+                  } finally {
+                    setUser(null);
+                    window.location.href = '/';
+                  }
                 }}
-                style={{ color: c.gold, textDecoration: 'none', fontWeight: 600, cursor: 'pointer', border: 'none', backgroundColor: 'transparent', fontSize: '0.875rem' }}
+                style={{ color: c.gold, textDecoration: 'none', fontWeight: 600, cursor: 'pointer', border: 'none', backgroundColor: 'transparent', fontSize: '0.875rem', minHeight: '44px' }}
               >
                 Logout
               </button>
