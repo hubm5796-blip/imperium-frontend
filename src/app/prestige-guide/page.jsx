@@ -81,7 +81,7 @@ export default function PrestigeGuidePage() {
 
         <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '2rem', textAlign: 'center' }}>Prestige Progression Chart</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
             {[
               { tier: '(P0)', ranks: 'I-XXV', multiplier: '1.0x', era: 'N/A' },
               { tier: 'Prestige 1 (P1)', ranks: 'I-XXV', multiplier: '1.5x', era: 'Republic' },
@@ -101,7 +101,7 @@ export default function PrestigeGuidePage() {
 
         <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '2rem', textAlign: 'center' }}>The Prestige Decision</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', maxWidth: '900px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '2rem', maxWidth: '900px', margin: '0 auto' }}>
             <div>
               <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#22c55e', marginBottom: '1rem' }}>Why Prestige?</h3>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>

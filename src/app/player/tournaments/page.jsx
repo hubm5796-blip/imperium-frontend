@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { theme } from '@/utils/theme';
@@ -8,6 +9,14 @@ const c = theme.colors;
 
 export default function TournamentsPage() {
   const router = useRouter();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <div style={{ backgroundColor: c.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
@@ -35,7 +44,7 @@ export default function TournamentsPage() {
           Compete in seasonal PvP tournaments, guild battles, and special events. Track your wins, climb the rankings, and earn exclusive rewards.
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
           <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', textAlign: 'center' }}>
             <p style={{ fontSize: '0.8rem', color: c.charcoal, opacity: 0.7, margin: '0 0 0.5rem 0' }}>Tournament Wins</p>
             <p style={{ fontSize: '2rem', fontWeight: 700, color: c.gold, margin: 0 }}>0</p>

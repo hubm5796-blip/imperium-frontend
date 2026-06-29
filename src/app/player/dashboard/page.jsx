@@ -111,7 +111,7 @@ export default function PlayerDashboard() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', gap: '1rem' }}>
             {[
               { label: 'Denarii', value: stats.denarii.toLocaleString(), color: c.gold },
               { label: 'Playtime', value: `${stats.playtime}h`, color: c.gold },
@@ -128,7 +128,7 @@ export default function PlayerDashboard() {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
           <Link href="/player/cosmetics" style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', transition: 'transform 200ms' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
             <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>✨</div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: c.darkCharcoal, margin: 0, marginBottom: '0.25rem' }}>Cosmetics</h3>

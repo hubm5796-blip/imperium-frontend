@@ -44,7 +44,7 @@ export default function StoryPage() {
             <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: c.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500, minHeight: '44px' }}>Logout</button>
           </div>
         </div>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: isMobile ? 'none' : 'flex', gap: '2rem', borderBottom: `1px solid ${c.borderLight}`, paddingBottom: '1rem', overflowX: 'auto' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: isMobile ? '1rem' : '2rem', borderBottom: `1px solid ${c.borderLight}`, paddingBottom: '1rem', overflowX: isMobile ? 'auto' : 'visible', flexWrap: isMobile ? 'nowrap' : 'wrap' }}>
           <Link href="/player/dashboard" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Overview</Link>
           <Link href="/player/cosmetics" style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Cosmetics</Link>
           <Link href="/player/story" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderBottom: `2px solid ${c.gold}`, paddingBottom: '0.5rem' }}>Story</Link>
