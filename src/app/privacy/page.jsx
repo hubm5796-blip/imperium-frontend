@@ -112,7 +112,15 @@ export default function PrivacyPage() {
               Questions?
             </h2>
             <p style={{ color: c.cream, opacity: 0.8, lineHeight: 1.8 }}>
-              Join our Discord server: <strong>discord.gg/9qdP3Uqx3q</strong>
+              Join our Discord server:{' '}
+              <a
+                href="https://discord.gg/9qdP3Uqx3q"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: c.gold, fontWeight: 700, textDecoration: 'none' }}
+              >
+                discord.gg/9qdP3Uqx3q
+              </a>
             </p>
             <p style={{ fontSize: '0.9rem', color: c.cream, opacity: 0.6, marginTop: '1rem' }}>
               Last updated: June 26, 2026
