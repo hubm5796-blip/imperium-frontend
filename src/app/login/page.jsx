@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
+import { theme } from '@/utils/theme';
 
-const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '#1a1917' };
+const c = theme.colors;
 
 export default function LoginPage() {
   const [authUrl, setAuthUrl] = useState('');
@@ -19,16 +20,16 @@ export default function LoginPage() {
   }, []);
 
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 1.5rem' }}>
         <div style={{ width: '100%', maxWidth: '400px', textAlign: 'center' }}>
           <div style={{ marginBottom: '3rem' }}>
-            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginBottom: '1rem', letterSpacing: '0.5px' }}>
+            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: c.gold, marginBottom: '1rem', letterSpacing: '0.5px' }}>
               Enter Imperium
             </h1>
-            <p style={{ fontSize: '1rem', color: colors.cream, opacity: 0.85, lineHeight: 1.6 }}>
+            <p style={{ fontSize: '1rem', color: c.cream, opacity: 0.85, lineHeight: 1.6 }}>
               Sign in with your Discord account. No passwords, no emails. Just you and your Minecraft empire.
             </p>
           </div>
@@ -55,11 +56,11 @@ export default function LoginPage() {
             </a>
           )}
 
-          <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid ' + colors.gold + '33' }}>
-            <p style={{ fontSize: '0.9rem', color: colors.cream, opacity: 0.7, marginBottom: '0.5rem' }}>
+          <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid ' + c.gold + '33' }}>
+            <p style={{ fontSize: '0.9rem', color: c.cream, opacity: 0.7, marginBottom: '0.5rem' }}>
               Fresh player?
             </p>
-            <p style={{ fontSize: '0.85rem', color: colors.cream, opacity: 0.6 }}>
+            <p style={{ fontSize: '0.85rem', color: c.cream, opacity: 0.6 }}>
               Just log in with Discord. We'll create your account automatically.
             </p>
           </div>
