@@ -1,5 +1,5 @@
 {
-  "name": "MVP Prison Panel",
+  "name": "ImperiumMC Panel",
   "short_name": "MVP Panel",
   "description": "Enterprise Minecraft Server Management Dashboard",
   "start_url": "/dashboard",
@@ -19,3 +19,4 @@
     }
   ]
 }
+

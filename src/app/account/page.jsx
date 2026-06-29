@@ -1,23 +1,13 @@
 'use client';
-import Link from 'next/link';
+import NavBar from '@/components/NavBar';
+import Footer from '@/components/Footer';
+
 const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '#1a1917', green: '#4EA8DE' };
 export default function Account() {
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh' }}>
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: colors.dark, borderBottom: `1px solid ${colors.gold}33`, padding: '1rem 1.5rem' }}>
-        <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', color: colors.cream }}>
-            <img src="/logo.png" alt="IMPERIUM" style={{ height: '40px', width: 'auto' }} />
-            <span style={{ fontSize: '1.125rem', fontWeight: 700, color: colors.gold, letterSpacing: '1px' }}>IMPERIUM</span>
-          </Link>
-          <div style={{ display: 'flex', gap: '2rem', fontSize: '0.875rem' }}>
-            <Link href="/dashboard" style={{ color: colors.cream, textDecoration: 'none' }}>Dashboard</Link>
-            <Link href="/leaderboards" style={{ color: colors.cream, textDecoration: 'none' }}>Leaderboards</Link>
-            <Link href="/cosmetics" style={{ color: colors.cream, textDecoration: 'none' }}>Cosmetics</Link>
-          </div>
-        </div>
-      </nav>
-      <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '3rem 1.5rem' }}>
+    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <NavBar />
+      <main style={{ flex: 1, maxWidth: '1000px', margin: '0 auto', padding: '3rem 1.5rem', width: '100%' }}>
         <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginBottom: '0.5rem' }}>Account Settings</h1>
         <p style={{ color: colors.cream, opacity: 0.7, marginBottom: '3rem' }}>Manage your profile and linked accounts</p>
         
@@ -79,6 +69,8 @@ export default function Account() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

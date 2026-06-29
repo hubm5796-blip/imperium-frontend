@@ -1,29 +1,9 @@
 'use client';
 
-import Link from 'next/link';
+import NavBar from '@/components/NavBar';
+import Footer from '@/components/Footer';
 
 const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '#1a1917' };
-
-const NavBar = () => (
-  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: colors.dark, borderBottom: `1px solid ${colors.gold}33`, padding: '1rem 1.5rem' }}>
-    <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-        <img src="/logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
-        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }} >Imperium MC</span>
-      </Link>
-      <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.875rem' }}>
-        <Link href="/features" style={{ color: colors.cream, textDecoration: 'none' }}>Features</Link>
-        <Link href="/why" style={{ color: colors.cream, textDecoration: 'none' }}>Why Imperium</Link>
-        <Link href="/roadmap" style={{ color: colors.cream, textDecoration: 'none' }}>Roadmap</Link>
-        <Link href="/faq" style={{ color: colors.cream, textDecoration: 'none' }}>FAQ</Link>
-        <Link href="/news" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>News</Link>
-        <a href="https://store.imperiummc.net/" target="_blank" rel="noopener noreferrer" style={{ color: colors.cream, textDecoration: 'none' }}>Shop</a>
-        <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Discord</a>
-        <Link href="/login" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Sign In</Link>
-      </div>
-    </div>
-  </nav>
-);
 
 export default function NewsPage() {
   const posts = [
@@ -48,10 +28,10 @@ export default function NewsPage() {
   ];
 
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh' }}>
+    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
-      <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '4rem 1.5rem' }}>
+      <main style={{ flex: 1, maxWidth: '1000px', margin: '0 auto', padding: '4rem 1.5rem', width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
           <h1 style={{ fontSize: '3rem', fontWeight: 900, color: colors.gold, marginBottom: '1rem' }}>News & Guides</h1>
           <p style={{ fontSize: '1rem', color: colors.cream, opacity: 0.8 }}>
@@ -92,13 +72,7 @@ export default function NewsPage() {
         </div>
       </main>
 
-      <footer style={{ backgroundColor: colors.dark, borderTop: `1px solid ${colors.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
-        <div style={{ fontSize: '0.875rem', color: colors.cream, opacity: 0.7 }}>
-          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
-
-

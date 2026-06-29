@@ -1,108 +1,208 @@
 'use client';
 
 import Link from 'next/link';
+import NavBar from '@/components/NavBar';
+import Footer from '@/components/Footer';
 
-const colors = { gold: '#d4a54f', dark: '#0f0e0c', cream: '#f5f1e8', charcoal: '#1a1917' };
+const colors = {
+  gold: '#d4a54f',
+  dark: '#0f0e0c',
+  cream: '#f5f1e8',
+  charcoal: '#1a1917',
+};
 
-const NavBar = () => (
-  <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: colors.dark, borderBottom: `1px solid ${colors.gold}33`, padding: '1rem 1.5rem' }}>
-    <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-        <img src="/logo.png" alt="Imperium MC" style={{ height: '40px', width: 'auto' }} />
-        <span style={{ fontSize: '1rem', fontWeight: 700, color: colors.cream, letterSpacing: '0.5px' }} >Imperium MC</span>
-      </Link>
-      <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.875rem' }}>
-        <Link href="/features" style={{ color: colors.cream, textDecoration: 'none' }}>Features</Link>
-        <Link href="/why" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Why Imperium</Link>
-        <Link href="/community" style={{ color: colors.cream, textDecoration: 'none' }}>Community</Link>
-        <a href="https://store.imperiummc.net/" target="_blank" rel="noopener noreferrer" style={{ color: colors.cream, textDecoration: 'none' }}>Shop</a>
-        <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Discord</a>
-        <Link href="/login" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>Sign In</Link>
-      </div>
-    </div>
-  </nav>
-);
-
-export default function WhyPage() {
-  const reasons = [
-    { title: 'Grind-Based Progression', desc: 'Hours matter, money doesn\'t. Progress through 25 ranks based on mining, fighting, and trading. Your time investment is the only currency that accelerates progress.' },
-    { title: 'Rome-Themed Prison Server', desc: 'Integrated theme, not cosmetic. Ranks are Roman titles. Mines and factions fit the world. Cosmetics and rewards reinforce Roman culture.' },
-    { title: 'Real Economy', desc: '25 public mines. Mine ore, set marketplace prices. Supply and demand drive wealth. Economic skill matters as much as grinding.' },
-    { title: 'Zero Pay-to-Win', desc: 'No cosmetic advantages. No pay-to-skip. Money cannot accelerate progression. Your wallet does not determine your rank or wealth.' },
-    { title: 'Competitive Depth', desc: 'Leaderboards track rank, wealth, mining rate, and PvP record. Multiple paths to success: pure grinding, strategic trading, arena domination, or hybrid approaches.' },
-    { title: 'Evolving Content', desc: 'Seasons add story, new ranks, prestige tiers, and historical eras. 8-week launch, then continuous updates. Not a static server.' },
-  ];
-
+export default function WhyImperiumPage() {
   return (
-    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh' }}>
+    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
-      <main style={{ maxWidth: '1400px', margin: '0 auto', padding: '4rem 1.5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', fontWeight: 900, color: colors.gold, marginBottom: '1.5rem', letterSpacing: '0.5px' }}>Why Imperium?</h1>
+      <main style={{ flex: 1, maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '4rem 1.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontWeight: 900, color: colors.gold, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
+            Why Imperium?
+          </h1>
           <p style={{ fontSize: '1.1rem', color: colors.cream, opacity: 0.85, maxWidth: '700px', margin: '0 auto', lineHeight: 1.8 }}>
-            Progression-based prison server with zero pay-to-win. True economy. Rome theme woven into gameplay. Grind matters. Decisions matter. Money doesn't.
+            Prison servers are dominated by grind-first, pay-to-win clones. Imperium is different: story-driven, economy-first, truly free.
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2.5rem', marginBottom: '5rem' }}>
-          {reasons.map((r, idx) => (
-            <div key={idx} style={{ backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '2.5rem', transition: 'all 300ms' }} onMouseEnter={e => { e.currentTarget.style.borderColor = colors.gold; e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 40px ${colors.gold}20`; }} onMouseLeave={e => { e.currentTarget.style.borderColor = `${colors.gold}33`; e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
-              <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginBottom: '1rem', letterSpacing: '0.2px' }}>{r.title}</h3>
-              <p style={{ fontSize: '0.95rem', color: colors.cream, opacity: 0.75, lineHeight: 1.8 }}>{r.desc}</p>
-            </div>
-          ))}
-        </div>
+        {/* vs Competition */}
+        <section style={{ marginBottom: '4rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+            {[
+              {
+                title: 'vs. TalonMC',
+                issues: ['Pure grind, no story', 'Cosmetic+ perks (P2W)', 'Static progression', 'Admin-controlled prices'],
+                imperium: ['Story layer with endings', '0% pay-to-win cosmetics', '8 prestige eras', 'Player-driven economy']
+              },
+              {
+                title: 'vs. Purple Prison',
+                issues: ['Grind-focused only', 'Cosmetics lost on prestige', 'Minimal worldbuilding', 'Limited replayability'],
+                imperium: ['Story + grind balance', 'Cosmetics stack forever', 'Roman history immersion', '10+ story branches']
+              },
+              {
+                title: 'vs. ManaCube',
+                issues: ['Pay-to-win minigames', 'Scattered progression', 'Shallow economy', 'No long-term goal'],
+                imperium: ['Skill-based tournaments', 'Focused rank system', 'Exponential progression', 'Infinite prestige']
+              }
+            ].map((comp, idx) => (
+              <div key={idx} style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
+                  {comp.title}
+                </h3>
+                <div style={{ marginBottom: '2rem' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: colors.cream, opacity: 0.7, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    They have
+                  </div>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                    {comp.issues.map((issue, i) => (
+                      <li key={i} style={{ color: colors.cream, opacity: 0.6, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                        ✗ {issue}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: colors.gold, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    We have
+                  </div>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                    {comp.imperium.map((feat, i) => (
+                      <li key={i} style={{ color: colors.gold, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                        ✓ {feat}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <div style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3.5rem', marginBottom: '3rem' }}>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.2rem)', fontWeight: 900, color: colors.gold, marginBottom: '3rem', textAlign: 'center', letterSpacing: '0.3px' }}>The Imperium Philosophy</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2.5rem' }}>
-            <div>
-              <div style={{ fontSize: '1.25rem', color: colors.gold, fontWeight: 700, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Respect Your Time</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.7, fontSize: '0.95rem' }}>Progression rewards hours played, not dollars spent. Grind is intentional and rewarding.</p>
-            </div>
-            <div>
-              <div style={{ fontSize: '1.25rem', color: colors.gold, fontWeight: 700, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Theme Matters</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.7, fontSize: '0.95rem' }}>Rome-themed from core mechanics to cosmetics. Everything connects to the world.</p>
-            </div>
-            <div>
-              <div style={{ fontSize: '1.25rem', color: colors.gold, fontWeight: 700, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Economy Is Real</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.7, fontSize: '0.95rem' }}>Player-set prices. Supply and demand matter. Economic decisions have consequences.</p>
-            </div>
-            <div>
-              <div style={{ fontSize: '1.25rem', color: colors.gold, fontWeight: 700, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Story Is Optional</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.7, fontSize: '0.95rem' }}>Narrative launches Season 1. Not required to progress. Those who engage earn 20% bonus.</p>
-            </div>
-            <div>
-              <div style={{ fontSize: '1.25rem', color: colors.gold, fontWeight: 700, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Prestige Planned</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.7, fontSize: '0.95rem' }}>Season 2+: Reset progression for 1.5x earnings. 8 historical eras total.</p>
-            </div>
-            <div>
-              <div style={{ fontSize: '1.25rem', color: colors.gold, fontWeight: 700, marginBottom: '0.75rem', letterSpacing: '0.2px' }}>Player-First</div>
-              <p style={{ color: colors.cream, opacity: 0.75, lineHeight: 1.7, fontSize: '0.95rem' }}>Community feedback drives roadmap. Balance patches before new content. Transparency always.</p>
+        {/* Core Pillars */}
+        <section style={{ marginBottom: '4rem', backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3rem' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
+            Our Core Pillars
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem' }}>
+            {[
+              {
+                title: 'True Economy',
+                desc: 'Players set prices. No admin manipulation. Grind = wealth, not money = power.'
+              },
+              {
+                title: 'Story Matters',
+                desc: '10+ branches, NPC deaths, multiple endings. Your choices reshape Rome forever.'
+              },
+              {
+                title: 'Cosmetics Forever',
+                desc: 'Earn once, keep always. Prestige cycles add new cosmetics, never remove old ones.'
+              },
+              {
+                title: 'Transparent Dev',
+                desc: 'No surprise updates. Community votes on balance. Founding members shape everything.'
+              },
+              {
+                title: 'Zero Pay-to-Win',
+                desc: 'Cosmetics earned through gameplay. Real money = nothing. Ever.'
+              },
+              {
+                title: 'Skill-Based PvP',
+                desc: 'Colosseum tournaments reward cosmetics + currency. Combat is fair, fights matter.'
+              }
+            ].map((pillar, idx) => (
+              <div key={idx} style={{ textAlign: 'center' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: colors.gold, marginTop: 0, marginBottom: '0.75rem', fontFamily: 'Georgia, serif' }}>
+                  {pillar.title}
+                </h3>
+                <p style={{ color: colors.cream, opacity: 0.8, fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
+                  {pillar.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Progression Philosophy */}
+        <section style={{ marginBottom: '4rem' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '2rem', fontFamily: 'Georgia, serif' }}>
+            Progression Philosophy
+          </h2>
+          <div style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
+              <div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: colors.gold, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
+                  Most Prison Servers
+                </div>
+                <p style={{ color: colors.cream, opacity: 0.7, fontSize: '0.9rem', lineHeight: 1.7, margin: 0 }}>
+                  Race to max rank. Reset? You lose everything. Prestige once, then... what? Game ends. New players watch veterans dominate leaderboards forever.
+                </p>
+              </div>
+              <div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: colors.gold, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
+                  Imperium
+                </div>
+                <p style={{ color: colors.cream, opacity: 0.7, fontSize: '0.9rem', lineHeight: 1.7, margin: 0 }}>
+                  Multiple playstyles succeed: pure grinders, story-focused, economy-focused, PvP-focused. Cosmetics accumulate, prestiges refresh gameplay. Veterans earn 1.5x in new eras. New players join at any time, compete on their own curve.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div style={{ marginTop: '4rem', textAlign: 'center' }}>
+        {/* Community */}
+        <section style={{ marginBottom: '4rem', backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '16px', padding: '3rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>
+            Community-Driven Design
+          </h2>
+          <p style={{ color: colors.cream, opacity: 0.8, fontSize: '0.95rem', lineHeight: 1.8, maxWidth: '700px', margin: '0 auto 2rem' }}>
+            Imperium isn't launched yet. Our community is actively voting on cosmetics, debating economy balance, and shaping story endings. Join Discord to help shape the game. Your voice matters before launch.
+          </p>
+          <a
+            href="https://discord.gg/9qdP3Uqx3q"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-block',
+              backgroundColor: colors.gold,
+              color: colors.charcoal,
+              padding: '1rem 2.5rem',
+              borderRadius: '6px',
+              textDecoration: 'none',
+              fontWeight: 700,
+              transition: 'all 200ms',
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = 'translateY(-4px)';
+              e.target.style.boxShadow = `0 12px 30px ${colors.gold}55`;
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.boxShadow = 'none';
+            }}
+          >
+            Become a Founder
+          </a>
+        </section>
+
+        {/* CTA */}
+        <section style={{ textAlign: 'center' }}>
           <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/roadmap" style={{ backgroundColor: colors.gold, color: colors.charcoal, padding: '1.25rem 3rem', borderRadius: '8px', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: 'all 300ms', display: 'inline-block', border: 'none', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 50px ${colors.gold}50`; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
-              View the Roadmap
+            <Link href="/roadmap" style={{
+              backgroundColor: colors.gold, color: colors.charcoal, padding: '1rem 2.5rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 700, transition: 'all 200ms', display: 'inline-block',
+            }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-4px)'; e.target.style.boxShadow = `0 12px 30px ${colors.gold}55`; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = 'none'; }}>
+              View Roadmap
             </Link>
-            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: 'transparent', color: colors.gold, padding: '1.25rem 3rem', border: `2.5px solid ${colors.gold}`, borderRadius: '8px', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', transition: 'all 300ms', display: 'inline-block', cursor: 'pointer', letterSpacing: '0.3px' }} onMouseEnter={e => { e.currentTarget.style.backgroundColor = `${colors.gold}15`; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.transform = 'none'; }}>
-              Join Discord
-            </a>
+            <Link href="/faq" style={{
+              backgroundColor: 'transparent', color: colors.gold, padding: '1rem 2.5rem', border: `2px solid ${colors.gold}`, borderRadius: '6px', textDecoration: 'none', fontWeight: 700, transition: 'all 200ms', display: 'inline-block',
+            }} onMouseEnter={(e) => { e.target.style.backgroundColor = `${colors.gold}15`; e.target.style.transform = 'translateY(-4px)'; }} onMouseLeave={(e) => { e.target.style.backgroundColor = 'transparent'; e.target.style.transform = 'translateY(0)'; }}>
+              Read FAQ
+            </Link>
           </div>
-        </div>
+        </section>
       </main>
 
-      <footer style={{ backgroundColor: colors.dark, borderTop: `1px solid ${colors.gold}33`, padding: '2rem 1.5rem', textAlign: 'center', marginTop: '4rem' }}>
-        <div style={{ fontSize: '0.875rem', color: colors.cream, opacity: 0.7 }}>
-          <p style={{ margin: '0 0 0.5rem 0' }}>© 2026 Imperium</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
-
-

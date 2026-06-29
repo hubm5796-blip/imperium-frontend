@@ -10,7 +10,7 @@ export default function Footer() {
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '3rem', marginBottom: '3rem' }}>
           <div>
-            <div style={{ fontWeight: 700, color: colors.gold, marginBottom: '1.25rem', fontSize: '0.95rem', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Navigation</div>
+            <div style={{ fontWeight: 700, color: colors.gold, marginBottom: '1.5rem', fontSize: '0.9rem' }}>Explore</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
               <Link href="/" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>Home</Link>
               <Link href="/features" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>Features</Link>
@@ -20,7 +20,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <div style={{ fontWeight: 700, color: colors.gold, marginBottom: '1.25rem', fontSize: '0.95rem', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Community</div>
+            <div style={{ fontWeight: 700, color: colors.gold, marginBottom: '1.5rem', fontSize: '0.9rem' }}>Community</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
               <Link href="/faq" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>FAQ</Link>
               <Link href="/news" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>News</Link>
@@ -49,13 +49,13 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
               <Link href="/legal/terms" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>Terms</Link>
               <Link href="/privacy" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>Privacy</Link>
-              <a href="mailto:support@imperiummc.net" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>Contact</a>
+              <Link href="/contact" style={{ color: colors.cream, textDecoration: 'none', opacity: 0.85 }}>Contact</Link>
             </div>
           </div>
         </div>
-        <div style={{ borderTop: `1px solid ${colors.gold}33`, paddingTop: '2.5rem', textAlign: 'center', fontSize: '0.875rem', color: colors.cream, opacity: 0.65 }}>
-          <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem' }}>© 2026 Imperium. All rights reserved.</p>
-          <p style={{ margin: 0, fontSize: '0.8rem', letterSpacing: '0.5px' }}>Grind-Based • Rome-Themed • Zero Pay-to-Win</p>
+        <div style={{ borderTop: `1px solid ${colors.gold}33`, paddingTop: '2.5rem', textAlign: 'center' }}>
+          <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: colors.cream, opacity: 0.75 }}>© 2026 Imperium. All rights reserved.</p>
+          <p style={{ margin: 0, fontSize: '0.8rem', letterSpacing: '0.5px', color: colors.cream, opacity: 0.65 }}>Grind-Based • Rome-Themed • Zero Pay-to-Win</p>
         </div>
       </div>
     </footer>

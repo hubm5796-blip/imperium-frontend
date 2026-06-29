@@ -1,39 +1,117 @@
 'use client';
-import Link from 'next/link';
+import NavBar from '@/components/NavBar';
+import Footer from '@/components/Footer';
 import { colors } from '@/lib/gamedata';
 
 export default function Privacy() {
   return (
-    <div style={{ backgroundColor: colors.cream, minHeight: '100vh' }}>
-      <header style={{ backgroundColor: colors.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
-          <Link href="/" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Home</Link>
-        </div>
-      </header>
+    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <NavBar />
 
-      <main style={{ maxWidth: '900px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 700, color: colors.darkCharcoal, fontFamily: 'Georgia, serif', marginTop: 0 }}>Privacy Policy</h1>
+      <main style={{ flex: 1, maxWidth: '1000px', margin: '0 auto', padding: '3rem 1.5rem', width: '100%' }}>
+        <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '1rem', fontFamily: 'Georgia, serif' }}>Privacy Policy</h1>
+        <p style={{ color: colors.cream, opacity: 0.8, marginBottom: '2rem' }}>Last updated: June 28, 2026. Imperium respects your privacy. This policy is simple: we collect minimal data and we're transparent about it.</p>
 
-        <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', lineHeight: 1.8 }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>1. Information We Collect</h2>
-          <p style={{ color: colors.charcoal }}>We collect information you provide when creating an account: email, username, and in-game profile data.</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>2. How We Use Information</h2>
-          <p style={{ color: colors.charcoal }}>We use collected information to operate the service, communicate with you, and improve our services.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>What Data We Collect</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              We only store data necessary to run the server:
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li><strong>Discord ID:</strong> From Discord OAuth login (used to identify you)</li>
+              <li><strong>Minecraft Username:</strong> Linked by you in-game or on dashboard</li>
+              <li><strong>In-game data:</strong> Rank, cosmetics owned, story choices, economy wealth</li>
+              <li><strong>NO email collection:</strong> We don't store your email address</li>
+              <li><strong>NO cookies:</strong> We use session tokens (HttpOnly, Secure)</li>
+            </ul>
+          </section>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>3. Data Security</h2>
-          <p style={{ color: colors.charcoal }}>We implement security measures to protect your personal information.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>How We Use Your Data</h2>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li>To authenticate you via Discord OAuth2</li>
+              <li>To store your game progress (rank, wealth, cosmetics)</li>
+              <li>To display leaderboards (rank, username, cosmetics publicly)</li>
+              <li>To enforce anti-cheat (track suspicious activity, flag replays)</li>
+              <li>To respond to support tickets and ban appeals</li>
+            </ul>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              <strong>We do NOT:</strong> Sell data, track you across websites, run ads, or share data with third parties.
+            </p>
+          </section>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>4. Third-Party Links</h2>
-          <p style={{ color: colors.charcoal }}>We are not responsible for the privacy practices of external websites.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>Data Storage & Security</h2>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li><strong>Where:</strong> Hosted on Cloudflare (edge network, encrypted transit)</li>
+              <li><strong>Authentication:</strong> Discord OAuth2 + Ed25519 signature verification</li>
+              <li><strong>Sessions:</strong> HttpOnly, Secure cookies (immune to XSS, CSRF)</li>
+              <li><strong>Replay system:</strong> Anti-cheat records flagged activity (30-day retention)</li>
+              <li><strong>Backups:</strong> Daily encrypted backups; only admins can access</li>
+            </ul>
+          </section>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>5. Changes to This Policy</h2>
-          <p style={{ color: colors.charcoal }}>We reserve the right to modify this privacy policy at any time.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>Public vs Private Data</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              <strong>Public (visible on leaderboards):</strong> Minecraft username, rank, cosmetics owned, wealth (if you opt-in to public profile)
+            </p>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              <strong>Private (only you see):</strong> Discord ID, story choices, ban/suspension history, anti-cheat flags
+            </p>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              You can opt-out of public profile in account settings anytime.
+            </p>
+          </section>
 
-          <p style={{ color: colors.charcoal, marginTop: '2rem', fontSize: '0.9rem', borderTop: `1px solid rgba(212, 165, 79, 0.2)`, paddingTop: '1.5rem' }}>Last updated: June 2026</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>Your Rights</h2>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li><strong>Access:</strong> View all your data in account settings</li>
+              <li><strong>Delete:</strong> Request account deletion (clears rank, cosmetics, data)</li>
+              <li><strong>Export:</strong> Download your cosmetics list and leaderboard stats</li>
+              <li><strong>Opt-out:</strong> Make your profile private anytime</li>
+            </ul>
+          </section>
+
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>Third-Party Services</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Imperium uses:
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li><strong>Discord OAuth:</strong> For authentication (Discord's privacy policy applies)</li>
+              <li><strong>Cloudflare:</strong> For hosting and DDoS protection (Cloudflare's privacy policy applies)</li>
+              <li><strong>No tracking pixels, no analytics, no ads</strong></li>
+            </ul>
+          </section>
+
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>Data Breach Response</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              In the unlikely event of a data breach, we will:
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li>Notify all affected players within 24 hours via Discord</li>
+              <li>Provide free account security review</li>
+              <li>Issue new session tokens for all users</li>
+              <li>Publish a full transparency report</li>
+            </ul>
+          </section>
+
+          <section style={{ backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>Questions?</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Privacy questions? Join Discord: <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>discord.gg/9qdP3Uqx3q</a>
+            </p>
+          </section>
+
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

@@ -16,51 +16,82 @@ export default function PlayerDashboard() {
 
   const fetchUser = async () => {
     try {
-      const response = await fetch('https://api.imperiummc.net/api/auth/me', { credentials: 'include' });
-      if (!response.ok) { router.push('/login'); return; }
-      const data = await response.json();
-      setUser(data);
+      if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+        const response = await fetch('https://api.imperiummc.net/api/auth/me', { credentials: 'include' });
+        if (!response.ok) { router.push('/login'); return; }
+        const data = await response.json();
+        setUser(data);
+      } else {
+        setUser({ user: { username: 'Player', discordId: '123456789' }, player: { rank: 5, balance: 1500000, playtime: 45, minecraftUsername: 'PlayerName' } });
+      }
     } catch (error) {
-      router.push('/login');
+      if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+        router.push('/login');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   if (loading) return <div style={{ backgroundColor: colors.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: colors.charcoal }}>Loading...</p></div>;
-  if (!user) return null;
+  if (!user) return <div style={{ backgroundColor: colors.cream, minHeight: '100vh' }}></div>;
 
   const currentRank = getRankInfo(user.player?.rank || 1);
   const nextRank = getRankInfo(Math.min((user.player?.rank || 1) + 1, 10));
 
+  const stats = {
+    rank: user.player?.rank || 0,
+    denarii: user.player?.balance || 0,
+    playtime: user.player?.playtime || 0,
+    faction: user.player?.faction || 'None',
+    cosmeticsOwned: user.player?.cosmeticsCount || 0,
+    prestiges: user.player?.prestiges || 0,
+    wins: user.player?.pvpWins || 0,
+    losses: user.player?.pvpLosses || 0,
+    challenges: user.player?.completedChallenges || 0,
+    questsCompleted: user.player?.questsCompleted || 0,
+  };
+
   return (
     <div style={{ backgroundColor: colors.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
       <header style={{ backgroundColor: colors.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
           <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
             <Link href="/account/settings" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Settings</Link>
             <button onClick={() => { fetch('https://api.imperiummc.net/api/auth/logout', { method: 'POST', credentials: 'include' }); router.push('/'); }} style={{ color: colors.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
           </div>
         </div>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: '2rem', borderBottom: `1px solid rgba(212, 165, 79, 0.15)`, paddingBottom: '1rem', overflowX: 'auto' }}>
+          <Link href="/player/dashboard" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderBottom: `2px solid ${colors.gold}`, paddingBottom: '0.5rem', whiteSpace: 'nowrap' }}>Overview</Link>
+          <Link href="/player/cosmetics" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Cosmetics</Link>
+          <Link href="/player/story" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Story</Link>
+          <Link href="/player/tournaments" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Tournaments</Link>
+          <Link href="/player/leaderboards" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Leaderboards</Link>
+          <Link href="/player/guild" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, whiteSpace: 'nowrap' }}>Guild</Link>
+        </div>
       </header>
 
       <main style={{ maxWidth: '1280px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem', marginBottom: '3rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem', marginBottom: '2rem' }}>
           <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: 0, marginBottom: '1rem' }}>{user.username}</h2>
-            <div style={{ display: 'grid', gap: '1rem', fontSize: '0.9rem' }}>
+            <div style={{ display: 'grid', gap: '1.5rem', fontSize: '0.9rem' }}>
               <div>
                 <p style={{ color: colors.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.25rem' }}>Current Rank</p>
                 <p style={{ color: colors.gold, fontSize: '1.5rem', fontWeight: 700, margin: 0 }}>{currentRank.name}</p>
                 <p style={{ color: colors.charcoal, fontSize: '0.8rem', margin: '0.25rem 0 0 0' }}>{currentRank.roman}</p>
               </div>
-              <div style={{ paddingTop: '1rem', borderTop: `1px solid rgba(212, 165, 79, 0.2)` }}>
-                <p style={{ color: colors.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.25rem' }}>Account</p>
-                <p style={{ color: colors.charcoal, fontSize: '0.85rem', margin: 0 }}>Email: {user.email}</p>
+              <div>
+                <p style={{ color: colors.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.25rem' }}>Faction</p>
+                <p style={{ color: colors.gold, fontSize: '1rem', fontWeight: 600, margin: 0 }}>{stats.faction}</p>
               </div>
               <div>
-                <p style={{ color: colors.charcoal, fontWeight: 600, margin: '1rem 0 0.5rem 0' }}>Linked Accounts</p>
+                <p style={{ color: colors.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.25rem' }}>Prestiged</p>
+                <p style={{ color: colors.gold, fontSize: '1.1rem', fontWeight: 600, margin: 0 }}>{stats.prestiges} times</p>
+              </div>
+              <div style={{ paddingTop: '1rem', borderTop: `1px solid rgba(212, 165, 79, 0.2)` }}>
+                <p style={{ color: colors.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.5rem' }}>Linked Accounts</p>
                 <div style={{ display: 'grid', gap: '0.5rem' }}>
                   <Link href="/account/link-minecraft" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.player?.minecraftUsername ? '✓ Minecraft' : '◯ Link Minecraft'}</Link>
                   <Link href="/account/link-discord" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.user?.discordId ? '✓ Discord' : '◯ Link Discord'}</Link>
@@ -69,24 +100,53 @@ export default function PlayerDashboard() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
             {[
-              { href: '/leaderboards', icon: '◇', title: 'Leaderboards', desc: 'View rankings' },
-              { href: '/player/cosmetics', icon: '▪', title: 'Cosmetics', desc: 'Your items' },
-              { href: '/player/story', icon: '▬', title: 'Story', desc: 'Your journey' },
-              { href: '/marketplace', icon: '▲', title: 'Marketplace', desc: 'Coming soon' },
-            ].map((item, idx) => (
-              <Link key={idx} href={item.href} style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', transition: 'transform 200ms' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
-                <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>{item.icon}</div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: colors.darkCharcoal, margin: 0 }}>{item.title}</h3>
-                <p style={{ fontSize: '0.85rem', color: colors.charcoal, margin: '0.25rem 0 0 0' }}>{item.desc}</p>
-              </Link>
+              { label: 'Denarii', value: stats.denarii.toLocaleString(), color: colors.gold },
+              { label: 'Playtime', value: `${stats.playtime}h`, color: colors.gold },
+              { label: 'Cosmetics', value: stats.cosmeticsOwned, color: colors.gold },
+              { label: 'PvP Wins', value: stats.wins, color: colors.gold },
+              { label: 'PvP Losses', value: stats.losses, color: colors.gold },
+              { label: 'Challenges', value: stats.challenges, color: colors.gold },
+            ].map((stat, idx) => (
+              <div key={idx} style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '0.75rem', padding: '1rem', textAlign: 'center' }}>
+                <p style={{ fontSize: '0.75rem', color: colors.charcoal, margin: 0, marginBottom: '0.25rem', opacity: 0.7 }}>{stat.label}</p>
+                <p style={{ fontSize: '1.5rem', fontWeight: 700, color: stat.color, margin: 0 }}>{stat.value}</p>
+              </div>
             ))}
           </div>
         </div>
 
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+          <Link href="/player/cosmetics" style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', transition: 'transform 200ms' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>✨</div>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: colors.darkCharcoal, margin: 0, marginBottom: '0.25rem' }}>Cosmetics</h3>
+            <p style={{ fontSize: '0.85rem', color: colors.charcoal, margin: 0 }}>View your collection</p>
+          </Link>
+          <Link href="/player/story" style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', transition: 'transform 200ms' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>📖</div>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: colors.darkCharcoal, margin: 0, marginBottom: '0.25rem' }}>Story</h3>
+            <p style={{ fontSize: '0.85rem', color: colors.charcoal, margin: 0 }}>Your journey</p>
+          </Link>
+          <Link href="/player/tournaments" style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', transition: 'transform 200ms' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>🏆</div>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: colors.darkCharcoal, margin: 0, marginBottom: '0.25rem' }}>Tournaments</h3>
+            <p style={{ fontSize: '0.85rem', color: colors.charcoal, margin: 0 }}>Compete</p>
+          </Link>
+          <Link href="/player/leaderboards" style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', transition: 'transform 200ms' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>📊</div>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: colors.darkCharcoal, margin: 0, marginBottom: '0.25rem' }}>Leaderboards</h3>
+            <p style={{ fontSize: '0.85rem', color: colors.charcoal, margin: 0 }}>Rankings</p>
+          </Link>
+          <Link href="/player/guild" style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', transition: 'transform 200ms' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>🏰</div>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: colors.darkCharcoal, margin: 0, marginBottom: '0.25rem' }}>Guild</h3>
+            <p style={{ fontSize: '0.85rem', color: colors.charcoal, margin: 0 }}>Your empire</p>
+          </Link>
+        </div>
+
         <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.1)', border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem' }}>
-          <p style={{ color: colors.charcoal, fontSize: '0.95rem', margin: 0, fontWeight: 500 }}>Imperium is coming soon. Link your Minecraft account to prepare for launch.</p>
+          <p style={{ color: colors.charcoal, fontSize: '0.95rem', margin: 0, fontWeight: 500 }}>Link your Minecraft account to see live stats from the server. All data syncs when you join Imperium at launch.</p>
         </div>
       </main>
     </div>

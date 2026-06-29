@@ -1,39 +1,126 @@
 'use client';
 import Link from 'next/link';
+import NavBar from '@/components/NavBar';
+import Footer from '@/components/Footer';
 import { colors } from '@/lib/gamedata';
 
 export default function Terms() {
   return (
-    <div style={{ backgroundColor: colors.cream, minHeight: '100vh' }}>
-      <header style={{ backgroundColor: colors.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
-          <Link href="/" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Home</Link>
-        </div>
-      </header>
+    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <NavBar />
 
-      <main style={{ maxWidth: '900px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 700, color: colors.darkCharcoal, fontFamily: 'Georgia, serif', marginTop: 0 }}>Terms of Service</h1>
+      <main style={{ flex: 1, maxWidth: '1000px', margin: '0 auto', padding: '3rem 1.5rem', width: '100%' }}>
+        <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '1rem', fontFamily: 'Georgia, serif' }}>Terms of Service</h1>
+        <p style={{ color: colors.cream, opacity: 0.8, marginBottom: '2rem' }}>Last updated: June 28, 2026. These terms apply to Imperium (imperiummc.net) and the Imperium Minecraft server.</p>
 
-        <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', lineHeight: 1.8 }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>1. Agreement to Terms</h2>
-          <p style={{ color: colors.charcoal }}>By accessing and playing Imperium, you accept and agree to be bound by the terms and provision of this agreement.</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>2. User Accounts</h2>
-          <p style={{ color: colors.charcoal }}>You are responsible for maintaining the confidentiality of your account information and password.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>1. Account Ownership & Linking</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Your Imperium account is linked to your Discord account via OAuth2. You own your account, but you are responsible for maintaining access to both your Discord and linked Minecraft account. If you lose access to Discord, you can unlink and relink accounts in-game.
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li>Do not share your Discord login credentials</li>
+              <li>Enable two-factor authentication on Discord for account security</li>
+              <li>Account recovery requires identity verification</li>
+            </ul>
+          </section>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>3. User Conduct</h2>
-          <p style={{ color: colors.charcoal }}>You agree not to engage in any conduct that restricts or inhibits anyone's use or enjoyment of Imperium.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>2. Cosmetics & Progression Permanence</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              <strong>Cosmetics earned in Imperium are permanently yours.</strong> When you prestige (reset rank), all cosmetics you own stay equipped and remain accessible. Cosmetics accumulate across all 8 historical eras (P0-P7). This is a core mechanic and will not change.
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li>Cosmetics cannot be traded, sold, or transferred to other accounts</li>
+              <li>Cosmetics carry forward through prestige resets forever</li>
+              <li>Cosmetics earned in one era remain in subsequent eras</li>
+            </ul>
+          </section>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>4. Termination</h2>
-          <p style={{ color: colors.charcoal }}>We may terminate your account at any time in our sole discretion.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>3. Economy & Player-Driven Marketplace</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Imperium's economy is player-driven. Prices are set by players, not admins. We do not control or fix marketplace prices. Supply and demand determine value.
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li><strong>Zero pay-to-win:</strong> Real money purchases cosmetics only, never gameplay advantages</li>
+              <li>Mining payouts scale with rank; private mines earn the same rate as public mines</li>
+              <li>Economic inflation is monitored; major changes are voted on by Discord community</li>
+              <li>We reserve the right to adjust economy variables to maintain server health</li>
+            </ul>
+          </section>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: colors.darkCharcoal, marginTop: '1.5rem' }}>5. Disclaimer</h2>
-          <p style={{ color: colors.charcoal }}>Imperium is provided on an "as is" basis without warranties of any kind.</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>4. Story Choices & Consequences</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Your story choices (at ranks 5, 10, 15, 20, 25) are permanent and account-linked. Choosing the Imperial faction locks the Republican faction for that prestige cycle. Choosing Republican locks Imperial. These choices affect cosmetics, story endings, and NPC availability.
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li>Story is optional; pure grinders can ignore narrative entirely</li>
+              <li>Story players earn +20% bonus money</li>
+              <li>Choices cannot be reversed within a prestige cycle</li>
+            </ul>
+          </section>
 
-          <p style={{ color: colors.charcoal, marginTop: '2rem', fontSize: '0.9rem', borderTop: `1px solid rgba(212, 165, 79, 0.2)`, paddingTop: '1.5rem' }}>Last updated: June 2026</p>
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>5. Anti-Cheat & Bans</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Imperium uses a three-layer anti-cheat system: signature verification, prevention rules, and ML-based anomaly detection. Ban appeals are reviewed by staff within 72 hours.
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li><strong>Temporary ban:</strong> 24-72 hours for suspicious activity (false positives reviewed)</li>
+              <li><strong>Permanent ban:</strong> Confirmed cheating via exploit, modified client, or griefing</li>
+              <li>Replay system records all flagged activity for appeals review</li>
+              <li>Ban appeals: contact staff in Discord with evidence</li>
+            </ul>
+          </section>
+
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>6. User-Generated Content & Behavior</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              By playing Imperium, you agree that:
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li>No hate speech, slurs, or harassment directed at other players</li>
+              <li>No exploiting game mechanics (economy duping, out-of-map glitches)</li>
+              <li>No spamming, advertising, or recruiting for other servers in chat</li>
+              <li>We reserve the right to mute, kick, or ban for violations</li>
+            </ul>
+          </section>
+
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>7. Availability & Server Changes</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Imperium is provided on an "as is" basis. We do not guarantee 100% uptime. Maintenance windows are announced on Discord. We reserve the right to:
+            </p>
+            <ul style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.8 }}>
+              <li>Add, remove, or modify features based on community feedback</li>
+              <li>Roll back servers in case of data corruption (rare)</li>
+              <li>Adjust economy balancing to maintain server health</li>
+              <li>Close the server at any time</li>
+            </ul>
+          </section>
+
+          <section style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>8. Limitation of Liability</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              We are not liable for lost time, lost progress due to server crashes, or economic loss from player trading. Imperium is a game; play at your own risk.
+            </p>
+          </section>
+
+          <section style={{ backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: colors.gold, marginTop: 0 }}>Questions?</h2>
+            <p style={{ color: colors.cream, opacity: 0.85, lineHeight: 1.7 }}>
+              Join our Discord community. Staff respond to questions within 24 hours: <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ color: colors.gold, textDecoration: 'none', fontWeight: 600 }}>discord.gg/9qdP3Uqx3q</a>
+            </p>
+          </section>
+
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

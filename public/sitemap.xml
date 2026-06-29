@@ -1,93 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Main Pages -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://imperium.mc/</loc>
+    <loc>https://imperiummc.net</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://imperium.mc/features</loc>
+    <loc>https://imperiummc.net/roadmap</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://imperium.mc/progression</loc>
-    <priority>0.9</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://imperium.mc/economy</loc>
-    <priority>0.9</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://imperium.mc/leaderboards</loc>
-    <priority>0.8</priority>
+    <loc>https://imperiummc.net/leaderboards</loc>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>daily</changefreq>
-  </url>
-  <url>
-    <loc>https://imperium.mc/faq</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
-  <!-- Information Pages -->
   <url>
-    <loc>https://imperium.mc/privacy</loc>
+    <loc>https://imperiummc.net/dashboard</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>hourly</changefreq>
     <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://imperium.mc/legal/terms</loc>
-    <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://imperium.mc/roadmap</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-
-  <!-- Content Pages -->
-  <url>
-    <loc>https://imperium.mc/blog</loc>
-    <priority>0.7</priority>
+    <loc>https://imperiummc.net/features</loc>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://imperium.mc/news</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://imperiummc.net/progression</loc>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://imperium.mc/community</loc>
+    <loc>https://imperiummc.net/economy</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-
-  <!-- Features Deep Dive -->
-  <url>
-    <loc>https://imperium.mc/prestige-guide</loc>
-    <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://imperium.mc/cosmetics</loc>
-    <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
+    <loc>https://imperiummc.net/login</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://imperium.mc/marketplace</loc>
-    <priority>0.7</priority>
+    <loc>https://imperiummc.net/llms.txt</loc>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://imperium.mc/why</loc>
-    <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-
-  <!-- Auth Pages (don't index for privacy) -->
-  <!-- login, register, dashboard, account pages excluded from sitemap -->
 </urlset>

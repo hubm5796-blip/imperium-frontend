@@ -10,7 +10,12 @@ export default function NavBar() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    fetch('https://api.imperiummc.net/api/auth/me').then(r => r.json()).then(d => d.user && setUser(d.user));
+    if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+      fetch('https://api.imperiummc.net/api/auth/me', { credentials: 'include' })
+        .then(r => r.json())
+        .then(d => d.user && setUser(d.user))
+        .catch(() => {});
+    }
   }, []);
 
   return (

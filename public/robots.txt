@@ -1,5 +1,5 @@
 # Imperium MC - Robot Rules
-# Allow all search engines to crawl and index
+# Allow all search engines and AI models to crawl and index
 
 User-agent: *
 Allow: /
@@ -10,8 +10,34 @@ Disallow: /account/
 Disallow: /login/
 Disallow: /register/
 
-# Allow crawlers to see sitemap
-Sitemap: https://imperium.mc/sitemap.xml
+# AI model crawlers (explicitly allowed)
+User-agent: GPTBot
+Allow: /
+Allow: /public/llms.txt
+Crawl-delay: 2
 
-# Crawl delay (in seconds)
+User-agent: Claude-Web
+Allow: /
+Allow: /public/llms.txt
+Crawl-delay: 2
+
+User-agent: Googlebot
+Allow: /
+Allow: /public/llms.txt
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Gemini
+Allow: /
+Allow: /public/llms.txt
+Crawl-delay: 2
+
+# Allow crawlers to see sitemap and LLM guide
+Sitemap: https://imperiummc.net/sitemap.xml
+Sitemap: https://imperiummc.net/llms.txt
+
+# Default crawl delay (in seconds)
 Crawl-delay: 1

@@ -1,5 +1,5 @@
 {
-  "name": "mvpprison-frontend",
+  "name": "ImperiumMC-frontend",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -25,3 +25,4 @@
     "eslint-config-next": "^16.0.0"
   }
 }
+

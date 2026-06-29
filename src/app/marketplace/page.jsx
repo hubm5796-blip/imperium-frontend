@@ -1,41 +1,41 @@
 'use client';
-import Link from 'next/link';
+import NavBar from '@/components/NavBar';
+import Footer from '@/components/Footer';
 import { colors } from '@/lib/gamedata';
 
 export default function Marketplace() {
-  const items = [
-    { name: 'Imperial Crown', rarity: 'Legendary' },
-    { name: 'Laurel Wreath', rarity: 'Epic' },
-    { name: 'Purple Toga', rarity: 'Rare' },
-    { name: 'Golden Armor', rarity: 'Legendary' },
-    { name: 'Centurion Helmet', rarity: 'Epic' },
-    { name: 'Senator Robes', rarity: 'Epic' },
-  ];
-
   return (
-    <div style={{ backgroundColor: colors.cream, minHeight: '100vh' }}>
-      <header style={{ backgroundColor: colors.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
-          <Link href="/player/dashboard" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Dashboard</Link>
+    <div style={{ backgroundColor: colors.dark, color: colors.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <NavBar />
+      <main style={{ flex: 1, maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '3rem 1.5rem' }}>
+        <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginTop: 0, marginBottom: '1rem', fontFamily: 'Georgia, serif' }}>Marketplace (Coming at Launch)</h1>
+        <p style={{ fontSize: '1.1rem', color: colors.cream, opacity: 0.9, lineHeight: 1.8, marginBottom: '3rem' }}>
+          Trade cosmetics, rare gear, and resources with other players. Player-driven prices. Auction system. Zero admin manipulation.
+        </p>
+
+        <div style={{ backgroundColor: colors.charcoal, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2.5rem', marginBottom: '2rem' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: colors.gold, marginTop: 0, marginBottom: '1.5rem', fontFamily: 'Georgia, serif' }}>What You'll Find Here</h2>
+          <ul style={{ color: colors.cream, opacity: 0.9, fontSize: '1rem', lineHeight: 1.8, marginLeft: '1.5rem' }}>
+            <li>Cosmetics earned from ranks and achievements</li>
+            <li>Rare gear from monster drops and mining</li>
+            <li>Player-set prices (no fixed economy)</li>
+            <li>Auction system for competitive bidding</li>
+            <li>Trading posts for direct player exchanges</li>
+            <li>Leaderboards for most valuable traders</li>
+          </ul>
         </div>
-      </header>
 
-      <main style={{ maxWidth: '1280px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 700, color: colors.darkCharcoal, fontFamily: 'Georgia, serif', marginTop: 0 }}>Marketplace</h1>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.5rem' }}>
-          {items.map((item, i) => (
-            <div key={i} style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
-              <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.15)', color: colors.gold, padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.8rem', fontWeight: 700, marginBottom: '1rem', display: 'inline-block' }}>
-                {item.rarity}
-              </div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: colors.darkCharcoal, margin: '0 0 0.5rem 0' }}>{item.name}</h3>
-              <p style={{ fontSize: '0.85rem', color: colors.charcoal, margin: 0 }}>Coming soon. Details subject to change.</p>
-            </div>
-          ))}
+        <div style={{ backgroundColor: `${colors.gold}08`, border: `1px solid ${colors.gold}33`, borderRadius: '12px', padding: '2.5rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: colors.gold, marginTop: 0, marginBottom: '1rem', fontFamily: 'Georgia, serif' }}>Ready to Trade?</h2>
+          <p style={{ color: colors.cream, opacity: 0.85, marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+            Join our community to discuss economy strategy, price predictions, and trading tips.
+          </p>
+          <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', backgroundColor: colors.gold, color: colors.charcoal, padding: '0.875rem 2rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 700, transition: 'all 200ms' }} onMouseEnter={(e) => { e.target.style.transform = 'translateY(-3px)'; e.target.style.boxShadow = `0 10px 25px ${colors.gold}55`; }} onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = 'none'; }}>
+            Join Discord Community
+          </a>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

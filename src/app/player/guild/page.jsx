@@ -1,0 +1,106 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { colors } from '@/lib/gamedata';
+
+export default function GuildPage() {
+  const router = useRouter();
+
+  return (
+    <div style={{ backgroundColor: colors.cream, minHeight: '100vh', paddingBottom: '4rem' }}>
+      <header style={{ backgroundColor: colors.white, borderBottom: `1px solid rgba(212, 165, 79, 0.2)`, padding: '1.5rem', position: 'sticky', top: 0, zIndex: 30 }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <Link href="/" style={{ color: colors.darkCharcoal, textDecoration: 'none', fontSize: '1.5rem', fontWeight: 700, fontFamily: 'Georgia, serif' }}>Imperium</Link>
+          <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+            <Link href="/account/settings" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Settings</Link>
+            <button onClick={() => { router.push('/'); }} style={{ color: colors.charcoal, background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}>Logout</button>
+          </div>
+        </div>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: '2rem', borderBottom: `1px solid rgba(212, 165, 79, 0.15)`, paddingBottom: '1rem' }}>
+          <Link href="/player/dashboard" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Overview</Link>
+          <Link href="/player/cosmetics" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Cosmetics</Link>
+          <Link href="/player/story" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Story</Link>
+          <Link href="/player/tournaments" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Tournaments</Link>
+          <Link href="/player/leaderboards" style={{ color: colors.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, opacity: 0.7 }}>Leaderboards</Link>
+          <Link href="/player/guild" style={{ color: colors.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderBottom: `2px solid ${colors.gold}`, paddingBottom: '0.5rem' }}>Guild</Link>
+        </div>
+      </header>
+
+      <main style={{ maxWidth: '1280px', margin: '0 auto', padding: '2rem 1.5rem' }}>
+        <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: colors.gold, marginBottom: '1rem', fontFamily: 'Georgia, serif' }}>Guild</h1>
+        <p style={{ fontSize: '1.1rem', color: colors.charcoal, opacity: 0.75, marginBottom: '2rem' }}>
+          Build your empire with fellow players. Create or join a guild, pool resources, compete in guild wars, and unlock guild-wide perks.
+        </p>
+
+        <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.darkCharcoal, margin: '0 0 1.5rem 0' }}>Guild Status</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem' }}>
+            <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '0.75rem', padding: '1rem', textAlign: 'center' }}>
+              <p style={{ fontSize: '0.75rem', color: colors.charcoal, opacity: 0.7, margin: '0 0 0.5rem 0' }}>Guild Name</p>
+              <p style={{ fontSize: '1rem', fontWeight: 600, color: colors.charcoal, margin: 0 }}>Not in a guild</p>
+            </div>
+            <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '0.75rem', padding: '1rem', textAlign: 'center' }}>
+              <p style={{ fontSize: '0.75rem', color: colors.charcoal, opacity: 0.7, margin: '0 0 0.5rem 0' }}>Your Role</p>
+              <p style={{ fontSize: '1rem', fontWeight: 600, color: colors.charcoal, margin: 0 }}>—</p>
+            </div>
+            <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '0.75rem', padding: '1rem', textAlign: 'center' }}>
+              <p style={{ fontSize: '0.75rem', color: colors.charcoal, opacity: 0.7, margin: '0 0 0.5rem 0' }}>Guild Level</p>
+              <p style={{ fontSize: '1rem', fontWeight: 600, color: colors.charcoal, margin: 0 }}>—</p>
+            </div>
+            <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '0.75rem', padding: '1rem', textAlign: 'center' }}>
+              <p style={{ fontSize: '0.75rem', color: colors.charcoal, opacity: 0.7, margin: '0 0 0.5rem 0' }}>Members</p>
+              <p style={{ fontSize: '1rem', fontWeight: 600, color: colors.charcoal, margin: 0 }}>0</p>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+          <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '1.5rem' }}>💎</div>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: colors.darkCharcoal, margin: 0 }}>Guild Treasury</h3>
+            </div>
+            <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', borderRadius: '0.75rem', padding: '1.5rem', textAlign: 'center' }}>
+              <p style={{ fontSize: '0.8rem', color: colors.charcoal, opacity: 0.7, margin: '0 0 0.5rem 0' }}>Total Balance</p>
+              <p style={{ fontSize: '1.5rem', fontWeight: 700, color: colors.gold, margin: 0 }}>0D</p>
+            </div>
+          </div>
+
+          <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '1.5rem' }}>⚔️</div>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: colors.darkCharcoal, margin: 0 }}>Guild Wars</h3>
+            </div>
+            <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', borderRadius: '0.75rem', padding: '1.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
+                <div style={{ textAlign: 'center' }}>
+                  <p style={{ fontSize: '0.8rem', color: colors.charcoal, opacity: 0.7, margin: 0 }}>Wins</p>
+                  <p style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, margin: 0 }}>0</p>
+                </div>
+                <div style={{ textAlign: 'center' }}>
+                  <p style={{ fontSize: '0.8rem', color: colors.charcoal, opacity: 0.7, margin: 0 }}>Losses</p>
+                  <p style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.gold, margin: 0 }}>0</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ backgroundColor: colors.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '1.5rem' }}>⭐</div>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: colors.darkCharcoal, margin: 0 }}>Guild Perks</h3>
+            </div>
+            <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.08)', borderRadius: '0.75rem', padding: '1.5rem', textAlign: 'center' }}>
+              <p style={{ fontSize: '0.9rem', color: colors.charcoal, margin: 0 }}>0/10 Perks Unlocked</p>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ backgroundColor: 'rgba(212, 165, 79, 0.1)', border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '1.5rem', textAlign: 'center' }}>
+          <p style={{ color: colors.charcoal, fontSize: '0.95rem', margin: 0, fontWeight: 500 }}>Create or join a guild when the server launches to build your empire and compete in guild wars!</p>
+        </div>
+      </main>
+    </div>
+  );
+}
