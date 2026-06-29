@@ -176,7 +176,7 @@ export default function RoadmapPage() {
           ))}
         </div>
 
-        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: '3.5rem', marginTop: '4rem' }}>
+        <div style={{ backgroundColor: `${c.gold}08`, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: isMobile ? '2rem' : '3.5rem', marginTop: '4rem' }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.2rem)', fontWeight: 900, color: c.gold, marginBottom: '3rem', textAlign: 'center', letterSpacing: '0.3px' }}>Why This Timeline?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2.5rem', maxWidth: '1000px', margin: '0 auto' }}>
             <div>

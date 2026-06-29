@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { theme } from '@/utils/theme'; from '@/lib/gamedata';
+import { theme } from '@/utils/theme';
+
+const c = theme.colors;
 
 export default function TournamentsPage() {
   const router = useRouter();
