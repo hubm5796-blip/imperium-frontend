@@ -1,27 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ERAS } from '@/lib/gamedata';
 import { theme } from '@/utils/theme';
+import { useAuth } from '@/context/AuthContext';
 
 const c = theme.colors;
 
 export default function StoryPage() {
-  const router = useRouter();
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { user, loading, authError, logout } = useAuth();
   const [isMobile, setIsMobile] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
-  const [authError, setAuthError] = useState(false);
-
-  useEffect(() => {
-    fetch('https://api.imperiummc.net/api/auth/user', { credentials: 'include' })
-      .then(r => !r.ok ? Promise.reject() : r.json())
-      .then(d => { setUser(d); setLoading(false); })
-      .catch(() => { setAuthError(true); setLoading(false); });
-  }, []);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);

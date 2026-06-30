@@ -1,5 +1,6 @@
 import './globals.css';
 import Script from 'next/script';
+import { Providers } from './Providers';
 
 export const metadata = {
   title: 'Imperium - Rome-Themed OP Prison Server | Coming 2026',
@@ -141,7 +142,9 @@ export default function RootLayout({ children }) {
         `}</style>
       </head>
       <body suppressHydrationWarning>
-        {children}
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );
