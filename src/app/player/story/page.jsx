@@ -14,13 +14,13 @@ export default function StoryPage() {
   const [loading, setLoading] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const [authError, setAuthError] = useState(false);
 
   useEffect(() => {
     fetch('https://api.imperiummc.net/api/auth/user', { credentials: 'include' })
       .then(r => !r.ok ? Promise.reject() : r.json())
-      .then(setUser)
-      .catch(() => router.push('/login'))
-      .finally(() => setLoading(false));
+      .then(d => { setUser(d); setLoading(false); })
+      .catch(() => { setAuthError(true); setLoading(false); });
   }, []);
 
   useEffect(() => {
@@ -29,6 +29,15 @@ export default function StoryPage() {
     handleResize();
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  if (authError) return (
+    <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem' }}>
+      <p style={{ color: c.charcoal, fontSize: '1.1rem', fontWeight: 600 }}>You need to authenticate first</p>
+      <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{ backgroundColor: c.gold, color: c.charcoal, padding: '0.75rem 1.5rem', borderRadius: '0.5rem', textDecoration: 'none', fontWeight: 600, minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        Join Discord to Log In
+      </a>
+    </div>
+  );
 
   if (loading || !user) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
 
