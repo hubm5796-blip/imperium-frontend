@@ -30,25 +30,29 @@ export default function PlayerDashboard() {
     try {
       if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
         const response = await fetch('https://api.imperiummc.net/api/auth/me', { credentials: 'include' });
-        if (!response.ok) { router.push('/login'); return; }
+        if (!response.ok) {
+          setLoading(false);
+          router.push('/login');
+          return;
+        }
         const data = await response.json();
         const userData = data.user || data;
         const playerData = data.player || {};
         setUser({ ...userData, ...playerData });
+        setLoading(false);
       } else {
         setUser({ username: 'Player', discordId: '123456789', rank: 5, balance: 1500000, playtime: 45, minecraftUsername: 'PlayerName' });
+        setLoading(false);
       }
     } catch (error) {
+      setLoading(false);
       if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
         router.push('/login');
       }
-    } finally {
-      setLoading(false);
     }
   };
 
-  if (loading) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
-  if (!user) return <div style={{ backgroundColor: c.cream, minHeight: '100vh' }}></div>;
+  if (loading || !user) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
 
   const currentRank = getRankInfo(user.rank || 1);
   const nextRank = getRankInfo(Math.min((user.rank || 1) + 1, 10));

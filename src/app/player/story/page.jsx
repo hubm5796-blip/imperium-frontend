@@ -30,8 +30,7 @@ export default function StoryPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  if (loading) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
-  if (!user) return null;
+  if (loading || !user) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
 
   const currentEra = Math.floor(user.rank / 3) % ERAS.length;
 
