@@ -32,9 +32,11 @@ export default function PlayerDashboard() {
         const response = await fetch('https://api.imperiummc.net/api/auth/me', { credentials: 'include' });
         if (!response.ok) { router.push('/login'); return; }
         const data = await response.json();
-        setUser(data);
+        const userData = data.user || data;
+        const playerData = data.player || {};
+        setUser({ ...userData, ...playerData });
       } else {
-        setUser({ user: { username: 'Player', discordId: '123456789' }, player: { rank: 5, balance: 1500000, playtime: 45, minecraftUsername: 'PlayerName' } });
+        setUser({ username: 'Player', discordId: '123456789', rank: 5, balance: 1500000, playtime: 45, minecraftUsername: 'PlayerName' });
       }
     } catch (error) {
       if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
@@ -48,20 +50,20 @@ export default function PlayerDashboard() {
   if (loading) return <div style={{ backgroundColor: c.cream, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ color: c.charcoal }}>Loading...</p></div>;
   if (!user) return <div style={{ backgroundColor: c.cream, minHeight: '100vh' }}></div>;
 
-  const currentRank = getRankInfo(user.player?.rank || 1);
-  const nextRank = getRankInfo(Math.min((user.player?.rank || 1) + 1, 10));
+  const currentRank = getRankInfo(user.rank || 1);
+  const nextRank = getRankInfo(Math.min((user.rank || 1) + 1, 10));
 
   const stats = {
-    rank: user.player?.rank || 0,
-    denarii: user.player?.balance || 0,
-    playtime: user.player?.playtime || 0,
-    faction: user.player?.faction || 'None',
-    cosmeticsOwned: user.player?.cosmeticsCount || 0,
-    prestiges: user.player?.prestiges || 0,
-    wins: user.player?.pvpWins || 0,
-    losses: user.player?.pvpLosses || 0,
-    challenges: user.player?.completedChallenges || 0,
-    questsCompleted: user.player?.questsCompleted || 0,
+    rank: user.rank || 0,
+    denarii: user.balance || 0,
+    playtime: user.playtime || 0,
+    faction: user.faction || 'None',
+    cosmeticsOwned: user.cosmeticsCount || 0,
+    prestiges: user.prestiges || 0,
+    wins: user.pvpWins || 0,
+    losses: user.pvpLosses || 0,
+    challenges: user.completedChallenges || 0,
+    questsCompleted: user.questsCompleted || 0,
   };
 
   return (
@@ -75,10 +77,10 @@ export default function PlayerDashboard() {
           </div>
         </div>
         {isMobile ? (
-          <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: `1px solid rgba(212, 165, 79, 0.15)`, paddingBottom: '1rem' }}>
-            <button onClick={() => setNavOpen(!navOpen)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.5rem', color: c.charcoal, minHeight: '44px', minWidth: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>☰</button>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', position: 'relative', borderBottom: `1px solid rgba(212, 165, 79, 0.15)`, paddingBottom: '1rem' }}>
+            <button onClick={() => setNavOpen(!navOpen)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.5rem', color: c.charcoal, minHeight: '44px', minWidth: '44px', padding: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>☰</button>
             {navOpen && (
-              <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, backgroundColor: c.white, borderBottom: `1px solid rgba(212, 165, 79, 0.15)`, zIndex: 40, display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '1rem' }}>
+              <div style={{ position: 'absolute', top: '44px', left: '0.5rem', right: '0.5rem', backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.15)`, borderRadius: '0.5rem', zIndex: 50, display: 'flex', flexDirection: 'column', gap: '0', padding: '0.5rem' }}>
                 <Link href="/player/dashboard" onClick={() => setNavOpen(false)} style={{ color: c.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, padding: '0.75rem', minHeight: '44px', display: 'flex', alignItems: 'center' }}>Overview</Link>
                 <Link href="/player/cosmetics" onClick={() => setNavOpen(false)} style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, padding: '0.75rem', minHeight: '44px', display: 'flex', alignItems: 'center' }}>Cosmetics</Link>
                 <Link href="/player/story" onClick={() => setNavOpen(false)} style={{ color: c.charcoal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, padding: '0.75rem', minHeight: '44px', display: 'flex', alignItems: 'center' }}>Story</Link>
@@ -103,7 +105,7 @@ export default function PlayerDashboard() {
       <main style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '1.5rem 1rem' : '2rem 1.5rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 2fr', gap: isMobile ? '1.5rem' : '2rem', marginBottom: '2rem' }}>
           <div style={{ backgroundColor: c.white, border: `1px solid rgba(212, 165, 79, 0.2)`, borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1rem' }}>{user.user?.username || 'Player'}</h2>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: c.darkCharcoal, marginTop: 0, marginBottom: '1rem' }}>{user.username || 'Player'}</h2>
             <div style={{ display: 'grid', gap: '1.5rem', fontSize: '0.9rem' }}>
               <div>
                 <p style={{ color: c.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.25rem' }}>Current Rank</p>
@@ -121,8 +123,8 @@ export default function PlayerDashboard() {
               <div style={{ paddingTop: '1rem', borderTop: `1px solid rgba(212, 165, 79, 0.2)` }}>
                 <p style={{ color: c.charcoal, fontWeight: 600, margin: 0, marginBottom: '0.5rem' }}>Linked Accounts</p>
                 <div style={{ display: 'grid', gap: '0.5rem' }}>
-                  <Link href="/account/link-minecraft" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.player?.minecraftUsername ? '✓ Minecraft' : '◯ Link Minecraft'}</Link>
-                  <Link href="/account/link-discord" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.user?.discordId ? '✓ Discord' : '◯ Link Discord'}</Link>
+                  <Link href="/account/link-minecraft" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.minecraftUsername ? '✓ Minecraft' : '◯ Link Minecraft'}</Link>
+                  <Link href="/account/link-discord" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, display: 'block' }}>{user.discordId ? '✓ Discord' : '◯ Link Discord'}</Link>
                 </div>
               </div>
             </div>
