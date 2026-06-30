@@ -9,7 +9,6 @@ import { theme } from '@/utils/theme';
 const c = theme.colors;
 
 export default function HomePage() {
-  const [discordMessages, setDiscordMessages] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -17,16 +16,6 @@ export default function HomePage() {
     window.addEventListener('resize', handleResize);
     handleResize();
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  useEffect(() => {
-    setDiscordMessages([
-      { author: 'Player1', message: 'Just hit rank XXV! Prestige incoming 🚀', timestamp: '2h ago' },
-      { author: 'Founder2', message: 'Voting on cosmetics now - which faction armor? 👇', timestamp: '4h ago' },
-      { author: 'StrategyGamer', message: 'Economy deep dive: exponential grind is actually fair...', timestamp: '6h ago' },
-      { author: 'Storyteller', message: 'What if the Republican ending locks Imperial cosmetics?', timestamp: '8h ago' },
-      { author: 'NewMember', message: 'Just joined. This game looks insane 👀', timestamp: '1d ago' },
-    ]);
   }, []);
 
   return (
@@ -120,28 +109,6 @@ export default function HomePage() {
           </p>
         </section>
 
-        {/* DISCORD COMMUNITY */}
-        <section style={{ marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: isMobile ? '1.2rem' : '1.5rem', fontWeight: 700, color: c.gold, marginBottom: '1.5rem', marginTop: 0, fontFamily: 'Georgia, serif' }}>Founding Community</h2>
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: isMobile ? '1.5rem' : '2rem', boxShadow: theme.shadows.md }}>
-            {discordMessages.map((msg, idx) => (
-              <div key={idx} style={{ borderBottom: idx < discordMessages.length - 1 ? `1px solid ${c.gold}15` : 'none', paddingBottom: '1rem', marginBottom: '1rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center' }}>
-                  <span style={{ fontWeight: 600, color: c.gold, fontSize: isMobile ? '0.85rem' : '0.9rem' }}>{msg.author}</span>
-                  <span style={{ fontSize: '0.75rem', color: c.cream, opacity: 0.6 }}>{msg.timestamp}</span>
-                </div>
-                <p style={{ color: c.cream, opacity: 0.9, margin: 0, fontSize: '0.95rem', lineHeight: 1.5 }}>{msg.message}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
-            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" style={{
-              display: 'inline-block', color: c.gold, textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem', padding: '0.75rem 1.5rem', border: `1px solid ${c.gold}33`, borderRadius: theme.radius.md, transition: theme.transitions.fast, minHeight: '44px', alignItems: 'center', justifyContent: 'center',
-            }} onMouseEnter={(e) => { e.target.style.borderColor = c.gold; e.target.style.backgroundColor = `${c.gold}08`; }} onMouseLeave={(e) => { e.target.style.borderColor = `${c.gold}33`; e.target.style.backgroundColor = 'transparent'; }}>
-              Join Discord →
-            </a>
-          </div>
-        </section>
 
         {/* STORY TEASE */}
         <section style={{ marginBottom: '4rem', backgroundColor: c.charcoal, border: `1px solid ${c.gold}33`, borderRadius: theme.radius.lg, padding: isMobile ? '2rem' : '2.5rem', boxShadow: theme.shadows.md }}>
