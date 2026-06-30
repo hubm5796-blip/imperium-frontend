@@ -25,7 +25,7 @@ export default function NewsPage() {
 
       <main style={{ flex: 1, maxWidth: '1000px', margin: '0 auto', padding: isMobile ? '2rem 1rem' : '4rem 1.5rem', width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h1 style={{ fontSize: '3rem', fontWeight: 900, color: c.gold, marginBottom: '1rem' }}>News & Guides</h1>
+          <h1 style={{ fontSize: isMobile ? '1.75rem' : '3rem', fontWeight: 900, color: c.gold, marginBottom: '1rem' }}>News & Guides</h1>
           <p style={{ fontSize: '1rem', color: c.cream, opacity: 0.8 }}>
             Launch guides, economy breakdowns, and server updates.
           </p>

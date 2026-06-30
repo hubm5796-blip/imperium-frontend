@@ -29,7 +29,7 @@ export default function PrestigeGuidePage() {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(240px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
           <div style={{ backgroundColor: c.background.secondary, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2rem' }}>
             
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: c.gold, marginBottom: '0.75rem' }}>When Does It Launch?</h3>
@@ -101,7 +101,7 @@ export default function PrestigeGuidePage() {
 
         <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '3rem', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, color: c.gold, marginBottom: '2rem', textAlign: 'center' }}>The Prestige Decision</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', maxWidth: '900px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '2rem', maxWidth: '900px', margin: '0 auto' }}>
             <div>
               <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#22c55e', marginBottom: '1rem' }}>Why Prestige?</h3>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
