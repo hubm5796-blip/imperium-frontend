@@ -1,9 +1,5 @@
 name = "imperiummc"
 pages_build_output_dir = ".next/static"
 
-[build]
-command = "npm install && npm run build"
-cwd = "./"
-
 [env.production]
 name = "imperiummc-prod"
