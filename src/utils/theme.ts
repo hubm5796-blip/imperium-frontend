@@ -1,3 +1,10 @@
+// Imperium Rome-themed design tokens (TypeScript port of theme.js).
+// Color palette: gold / dark / charcoal / cream with Roman accents.
+
+export interface ColorSet {
+  [key: string]: string;
+}
+
 export const theme = {
   colors: {
     gold: '#d4a54f',
@@ -65,9 +72,13 @@ export const theme = {
     normal: '200ms ease-in-out',
     slow: '300ms ease-in-out',
   },
-};
+} as const;
 
-export const getResponsiveValue = (mobile, tablet, desktop) => {
+export const getResponsiveValue = <T>(
+  mobile: T,
+  tablet: T,
+  desktop: T
+): T => {
   if (typeof window === 'undefined') return desktop;
   const width = window.innerWidth;
   if (width < theme.breakpoints.tablet) return mobile;
@@ -125,4 +136,4 @@ export const styles = {
     border: `1px solid ${theme.colors.gold}`,
     boxShadow: `0 0 0 3px rgba(212, 175, 55, 0.1)`,
   },
-};
+} as const;

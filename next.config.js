@@ -1,6 +1,8 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Cloudflare Pages compatibility - standalone output bundle
+  output: 'standalone',
 
   async headers() {
     return [
@@ -37,8 +39,9 @@ const nextConfig = {
             value: 'camera=(), microphone=(), geolocation=()'
           },
           {
+            // Allow the backend API + Discord CDN + self
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' https:; connect-src 'self' https://discord.com https://cdn.socket.io; frame-ancestors 'none';"
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' https:; connect-src 'self' https://api.imperiummc.net https://discord.com https://cdn.discordapp.com; frame-ancestors 'none';"
           }
         ],
       },
@@ -47,4 +50,3 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-
