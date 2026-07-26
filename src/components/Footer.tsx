@@ -44,7 +44,7 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0, fontSize: '0.9rem' }}>
               <Link href="/login" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Login</Link>
               <Link href="/dashboard" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Dashboard</Link>
-              <Link href="/link-minecraft" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Link Minecraft</Link>
+              <Link href="/dashboard/link" style={{ color: c.cream, textDecoration: 'none', opacity: 0.85, display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0' }}>Link Minecraft</Link>
             </div>
           </div>
           <div>
