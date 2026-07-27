@@ -2,8 +2,11 @@
 // All authenticated requests send credentials (cookies) so the backend
 // session is forwarded transparently.
 
+// When deployed on Cloudflare Pages, the API runs as Pages Functions
+// at the same origin (/api/*). In development, use the backend URL.
 export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'https://api.imperiummc.net';
+  process.env.NEXT_PUBLIC_API_URL ||
+  (typeof window !== 'undefined' ? '' : 'http://localhost:3001');
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://imperiummc.net';
