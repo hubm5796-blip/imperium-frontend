@@ -15,20 +15,19 @@ export default function LinkPage() {
 
 function LinkAccountForm() {
   const { user, isLinked, refreshUser } = useAuth();
-  const [code, setCode] = useState('');
-  const [status, setStatus] = useState<'idle' | 'checking' | 'success' | 'error'>('idle');
+  const [checking, setChecking] = useState(false);
 
   const handleCheck = async () => {
-    setStatus('checking');
+    setChecking(true);
     await refreshUser();
-    setStatus('idle');
+    setChecking(false);
   };
 
   return (
     <div className="link-page">
       <header className="page-header">
         <h1>Link your Minecraft account</h1>
-        <p>Connect your in-game character to Discord: <strong>{user?.discord?.username}</strong></p>
+        <p>Connected Discord: <strong>{user?.discord?.username}</strong></p>
       </header>
 
       {isLinked ? (
@@ -39,46 +38,39 @@ function LinkAccountForm() {
           <Link href="/dashboard" className="btn-gold">Back to dashboard</Link>
         </div>
       ) : (
-        <>
-          <div className="card instructions">
-            <h2>Link your account</h2>
-            <div className="steps">
-              <div className="step-item">
-                <div className="step-number">1</div>
-                <div className="step-content">
-                  <h3>Get a code in-game</h3>
-                  <p>Join ImperiumMC and type in chat:</p>
-                  <div className="cmd-box"><code>/discord link</code></div>
-                  <p>You'll get a 6-character code. Copy it.</p>
-                </div>
+        <div className="card instructions">
+          <h2>How to link</h2>
+          <div className="steps">
+            <div className="step-item">
+              <div className="step-number">1</div>
+              <div className="step-content">
+                <h3>Get a code in Minecraft</h3>
+                <p>Join ImperiumMC and type in chat:</p>
+                <div className="cmd-box"><code>/discord link</code></div>
+                <p>You'll get a 6-character code (click to copy in-game).</p>
               </div>
-              <div className="step-item">
-                <div className="step-number">2</div>
-                <div className="step-content">
-                  <h3>Enter the code in game</h3>
-                  <p>Type this in game chat with your code:</p>
-                  <div className="cmd-box"><code>/imc-link YOURCODE</code></div>
-                  <p>Example: <code style={{color:'#d4af37'}}>/imc-link AB3KX9</code></p>
-                </div>
+            </div>
+            <div className="step-item">
+              <div className="step-number">2</div>
+              <div className="step-content">
+                <h3>Use the code in Discord</h3>
+                <p>Go to our Discord server and type:</p>
+                <div className="cmd-box"><code>/link YOURCODE</code></div>
+                <p>Example: <code style={{color:'#d4af37'}}>/link AB3KX9</code></p>
               </div>
-              <div className="step-item">
-                <div className="step-number">3</div>
-                <div className="step-content">
-                  <h3>Done!</h3>
-                  <p>Click below to refresh and see your linked stats.</p>
-                  <button onClick={handleCheck} disabled={status === 'checking'} className="btn-gold">
-                    {status === 'checking' ? 'Checking...' : 'Check link status'}
-                  </button>
-                </div>
+            </div>
+            <div className="step-item">
+              <div className="step-number">3</div>
+              <div className="step-content">
+                <h3>Done!</h3>
+                <p>Come back here and click below to see your stats.</p>
+                <button onClick={handleCheck} disabled={checking} className="btn-gold">
+                  {checking ? 'Checking...' : 'Check link status'}
+                </button>
               </div>
             </div>
           </div>
-
-          <div className="card security-note">
-            <h3>🔒 Security</h3>
-            <p>This process ensures nobody can link to your Discord without having access to your Minecraft account. The code is single-use and expires in 10 minutes.</p>
-          </div>
-        </>
+        </div>
       )}
 
       <style jsx>{`
@@ -132,10 +124,6 @@ function LinkAccountForm() {
           cursor: pointer;
         }
         .btn-gold:disabled { opacity: 0.6; cursor: wait; }
-
-        .security-note { font-size: 0.88rem; }
-        .security-note h3 { color: #10b981; margin-bottom: 0.5rem; }
-        .security-note p { color: #888; line-height: 1.6; }
 
         .linked-card {
           border-color: rgba(16,185,129,0.4);
