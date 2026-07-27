@@ -91,9 +91,9 @@ export const metadata: Metadata = {
     images: { url: '/banner.png', alt: 'Imperium MC' },
   },
   icons: {
-    icon: [{ url: '/logo.svg', type: 'image/svg+xml' }],
-    apple: '/logo.svg',
-    shortcut: '/logo.svg',
+    icon: [{ url: '/Logo.png', type: 'image/png' }],
+    apple: '/Logo.png',
+    shortcut: '/Logo.png',
   },
 };
 

@@ -1,0 +1,379 @@
+# ImperiumMC Cosmetics Configuration
+# Keys per cosmetic:
+#   type: TRAIL | HAT | KILL_EFFECT | MINE_EFFECT | FIREWORK | PRESTIGE_TITLE
+#   display_name: Player-facing name
+#   description: Short description shown in GUI
+#   material: Bukkit Material name used as GUI icon
+#   required_prestige: Prestige level required to unlock
+#   required_kills: PvP kills required to unlock
+#   particle: Bukkit Particle name (used for TRAIL and KILL_EFFECT)
+
+cosmetics:
+
+  # ─── TRAILS ─────────────────────────────────────────────────────────────────
+  flame_trail:
+    type: TRAIL
+    display_name: "Vulcan's Wake"
+    description: "Blazing fire follows your every step!"
+    material: BLAZE_POWDER
+    required_prestige: 0
+    required_kills: 0
+    particle: FLAME
+
+  heart_trail:
+    type: TRAIL
+    display_name: "Venus' Wake"
+    description: "Love is in the air wherever you go."
+    material: PINK_DYE
+    required_prestige: 0
+    required_kills: 0
+    particle: HEART
+
+  snow_trail:
+    type: TRAIL
+    display_name: "Boreas' Wake"
+    description: "A frosty winter path sparkles behind you."
+    material: SNOWBALL
+    required_prestige: 1
+    required_kills: 0
+    particle: SNOWFLAKE
+
+  enchant_trail:
+    type: TRAIL
+    display_name: "Minerva's Wake"
+    description: "Magical enchantment glyphs swirl around you."
+    material: ENCHANTED_BOOK
+    required_prestige: 0
+    required_kills: 0
+    particle: ENCHANT
+
+  dragon_trail:
+    type: TRAIL
+    display_name: "Draco's Wake"
+    description: "The breath of the Ender Dragon follows you."
+    material: DRAGON_BREATH
+    required_prestige: 3
+    required_kills: 0
+    particle: DRAGON_BREATH
+
+  rainbow_trail:
+    type: TRAIL
+    display_name: "Iris' Wake"
+    description: "A colorful rainbow streams behind you!"
+    material: YELLOW_DYE
+    required_prestige: 2
+    required_kills: 0
+    particle: HAPPY_VILLAGER
+
+  cloud_trail:
+    type: TRAIL
+    display_name: "Caelum's Wake"
+    description: "Wispy clouds billow in your wake."
+    material: WHITE_DYE
+    required_prestige: 1
+    required_kills: 0
+    particle: CLOUD
+
+  void_trail:
+    type: TRAIL
+    display_name: "Pluto's Wake"
+    description: "Dark portal energy surrounds your steps."
+    material: OBSIDIAN
+    required_prestige: 5
+    required_kills: 0
+    particle: PORTAL
+
+  note_trail:
+    type: TRAIL
+    display_name: "Apollo's Wake"
+    description: "Musical notes dance through the air."
+    material: NOTE_BLOCK
+    required_prestige: 0
+    required_kills: 0
+    particle: NOTE
+
+  crit_trail:
+    type: TRAIL
+    display_name: "Mars' Wake"
+    description: "Critical hit sparks erupt with every step."
+    material: IRON_SWORD
+    required_prestige: 0
+    required_kills: 50
+    particle: CRIT
+
+  totem_trail:
+    type: TRAIL
+    display_name: "Manes' Wake"
+    description: "Undying totem energy cascades around you."
+    material: TOTEM_OF_UNDYING
+    required_prestige: 10
+    required_kills: 0
+    particle: TOTEM_OF_UNDYING
+
+  witch_trail:
+    type: TRAIL
+    display_name: "Circe's Wake"
+    description: "Bubbling potion particles trail behind."
+    material: BREWING_STAND
+    required_prestige: 0
+    required_kills: 25
+    particle: WITCH
+
+  soul_trail:
+    type: TRAIL
+    display_name: "Orcus' Wake"
+    description: "Souls of the fallen rise in your wake."
+    material: SOUL_SAND
+    required_prestige: 4
+    required_kills: 0
+    particle: SOUL_FIRE_FLAME
+
+  lava_trail:
+    type: TRAIL
+    display_name: "Aetna's Wake"
+    description: "Dripping magma drops sizzle behind you."
+    material: LAVA_BUCKET
+    required_prestige: 6
+    required_kills: 0
+    particle: DRIPPING_LAVA
+
+  electric_trail:
+    type: TRAIL
+    display_name: "Jupiter's Wake"
+    description: "High-voltage sparks crackle at your heels."
+    material: END_ROD
+    required_prestige: 7
+    required_kills: 0
+    particle: ELECTRIC_SPARK
+
+  # ─── DONOR-EXCLUSIVE TRAILS ─────────────────────────────────────────────────
+  # Gated by donor tier (DonorRankService), not prestige/kills — required_prestige/kills stay 0
+  # here since DonorRankService.applyTier() unlocks+equips these directly server-side, bypassing
+  # the normal prerequisite check, the moment a player reaches the matching tier.
+  donor_patrician_trail:
+    type: TRAIL
+    display_name: "Patrician Trail"
+    description: "Marks you as a Patrician of ImperiumMC."
+    material: EMERALD
+    required_prestige: 0
+    required_kills: 0
+    particle: HAPPY_VILLAGER
+
+  donor_senator_trail:
+    type: TRAIL
+    display_name: "Consul Trail" # cosmetic id kept stable ("donor_senator_trail") — only display text renamed; "Senator" is reserved for a future voted governance role, not this donor tier
+    description: "Marks you as a Consul of ImperiumMC."
+    material: END_ROD
+    required_prestige: 0
+    required_kills: 0
+    particle: END_ROD
+
+  donor_emperor_trail:
+    type: TRAIL
+    display_name: "Imperator Trail" # cosmetic id kept stable — display text renamed to match the donor tier name
+    description: "Marks you as the Imperator of ImperiumMC."
+    material: NETHER_STAR
+    required_prestige: 0
+    required_kills: 0
+    particle: TOTEM_OF_UNDYING
+
+  # ─── HATS ───────────────────────────────────────────────────────────────────
+  santa_hat:
+    type: HAT
+    display_name: "Saturnalia Cap"
+    description: "Jolly holiday headwear. Ho ho ho!"
+    material: RED_DYE
+    required_prestige: 0
+    required_kills: 0
+    particle: SNOWFLAKE
+
+  crown_hat:
+    type: HAT
+    display_name: "Golden Laurel Wreath"
+    description: "Only true royalty wears this shimmering crown."
+    material: GOLD_INGOT
+    required_prestige: 5
+    required_kills: 0
+    particle: CRIT
+
+  pumpkin_hat:
+    type: HAT
+    display_name: "Larva Mask"
+    description: "Spooky seasonal headwear for the brave."
+    material: JACK_O_LANTERN
+    required_prestige: 0
+    required_kills: 0
+    particle: FLAME
+
+  angel_halo:
+    type: HAT
+    display_name: "Corona Divina"
+    description: "Shine like the heavens above."
+    material: GOLDEN_APPLE
+    required_prestige: 8
+    required_kills: 0
+    particle: HAPPY_VILLAGER
+
+  devil_horns:
+    type: HAT
+    display_name: "Furor's Horns"
+    description: "Embrace your dark, fiery side."
+    material: BLAZE_ROD
+    required_prestige: 0
+    required_kills: 100
+    particle: FLAME
+
+  ice_crown:
+    type: HAT
+    display_name: "Boreas' Crown"
+    description: "A crystalline crown of eternal winter."
+    material: PACKED_ICE
+    required_prestige: 7
+    required_kills: 0
+    particle: SNOWFLAKE
+
+  wizard_hat:
+    type: HAT
+    display_name: "Magus' Cap"
+    description: "Arcane power emanates from this ancient hat."
+    material: AMETHYST_SHARD
+    required_prestige: 3
+    required_kills: 0
+    particle: ENCHANT
+
+  # ─── KILL EFFECTS ───────────────────────────────────────────────────────────
+  explosion_kill:
+    type: KILL_EFFECT
+    display_name: "Ballista's Strike"
+    description: "Enemies explode in a burst of particles!"
+    material: GUNPOWDER
+    required_prestige: 0
+    required_kills: 0
+    particle: EXPLOSION
+
+  lightning_kill:
+    type: KILL_EFFECT
+    display_name: "Fulmen's Strike"
+    description: "Lightning crackles at your kill location."
+    material: END_ROD
+    required_prestige: 0
+    required_kills: 25
+    particle: ELECTRIC_SPARK
+
+  confetti_kill:
+    type: KILL_EFFECT
+    display_name: "Saturnalia Burst"
+    description: "Celebrate each victory with flying confetti!"
+    material: PINK_DYE
+    required_prestige: 0
+    required_kills: 0
+    particle: TOTEM_OF_UNDYING
+
+  flame_kill:
+    type: KILL_EFFECT
+    display_name: "Pyre of Mars"
+    description: "Enemies burst into flame upon defeat!"
+    material: FIRE_CHARGE
+    required_prestige: 2
+    required_kills: 0
+    particle: FLAME
+
+  void_kill:
+    type: KILL_EFFECT
+    display_name: "Pluto's Annihilation"
+    description: "Vanquish foes into the void itself."
+    material: OBSIDIAN
+    required_prestige: 6
+    required_kills: 200
+    particle: PORTAL
+
+  rainbow_kill:
+    type: KILL_EFFECT
+    display_name: "Iris' Burst"
+    description: "A rainbow explosion marks each glorious victory."
+    material: YELLOW_DYE
+    required_prestige: 4
+    required_kills: 50
+    particle: HAPPY_VILLAGER
+
+  soul_kill:
+    type: KILL_EFFECT
+    display_name: "Charon's Release"
+    description: "Release the souls of your defeated foes."
+    material: SOUL_SAND
+    required_prestige: 5
+    required_kills: 100
+    particle: SOUL_FIRE_FLAME
+
+  # ─── MINE EFFECTS ───────────────────────────────────────────────────────────
+  sparkle_mine:
+    type: MINE_EFFECT
+    display_name: "Gemma's Sparkle"
+    description: "Sparkling particles erupt from each block broken."
+    material: GLOWSTONE_DUST
+    required_prestige: 0
+    required_kills: 0
+    particle: END_ROD
+
+  blizzard_mine:
+    type: MINE_EFFECT
+    display_name: "Aquilo's Blizzard"
+    description: "A snowstorm erupts with each swing!"
+    material: SNOWBALL
+    required_prestige: 3
+    required_kills: 0
+    particle: SNOWFLAKE
+
+  glow_mine:
+    type: MINE_EFFECT
+    display_name: "Lumen's Glow"
+    description: "Glowing magical energy surrounds every mined block."
+    material: GLOW_INK_SAC
+    required_prestige: 1
+    required_kills: 0
+    particle: GLOW
+
+  soul_mine:
+    type: MINE_EFFECT
+    display_name: "Dis' Delve"
+    description: "Ethereal souls rise from each block you mine."
+    material: SOUL_SAND
+    required_prestige: 0
+    required_kills: 0
+    particle: SOUL_FIRE_FLAME
+
+  drip_mine:
+    type: MINE_EFFECT
+    display_name: "Midas' Drip"
+    description: "Golden droplets cascade from each broken block."
+    material: GOLD_NUGGET
+    required_prestige: 0
+    required_kills: 0
+    particle: DRIPPING_HONEY
+
+  smoke_mine:
+    type: MINE_EFFECT
+    display_name: "Vulcan's Signal"
+    description: "Mystical smoke rises with every successful break."
+    material: CHARCOAL
+    required_prestige: 0
+    required_kills: 0
+    particle: CAMPFIRE_SIGNAL_SMOKE
+
+  lava_mine:
+    type: MINE_EFFECT
+    display_name: "Vulcan's Drip"
+    description: "Magma droplets rain from your shattered blocks!"
+    material: MAGMA_CREAM
+    required_prestige: 4
+    required_kills: 0
+    particle: DRIPPING_LAVA
+
+  electric_mine:
+    type: MINE_EFFECT
+    display_name: "Discordia's Spark"
+    description: "Electric sparks fly with every block you break!"
+    material: REDSTONE
+    required_prestige: 6
+    required_kills: 0
+    particle: ELECTRIC_SPARK

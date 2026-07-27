@@ -193,11 +193,11 @@ export default function HomePage() {
             <div className="ladder">
               {showcase.map((r) => (
                 <div key={r.id} className="ladder-row">
-                  <span className="ladder-roman" style={{ color: r.tier.color }}>
+                  <span className="ladder-roman" style={{ color: r.color }}>
                     {r.roman}
                   </span>
-                  <span className="ladder-title">{r.title}</span>
-                  <span className="ladder-tier">{r.tier.name}</span>
+                  <span className="ladder-title">Rank {r.roman}</span>
+                  <span className="ladder-tier">×{r.multiplier.toFixed(1)} multiplier</span>
                 </div>
               ))}
             </div>

@@ -186,7 +186,7 @@ export default function ProgressionPage() {
             style={{ borderColor: PROGRESSION[0].color }}
           >
             <span className="tier-dot" style={{ background: PROGRESSION[0].color }} />
-            Start · {PROGRESSION[0].title}
+            Start · Rank {PROGRESSION[0].roman}
           </div>
           <div
             className="tier-chip"
@@ -200,7 +200,7 @@ export default function ProgressionPage() {
             style={{ borderColor: PROGRESSION[RANK_COUNT - 1].color }}
           >
             <span className="tier-dot" style={{ background: PROGRESSION[RANK_COUNT - 1].color }} />
-            Endgame · {PROGRESSION[RANK_COUNT - 1].title}
+            Endgame · Rank {PROGRESSION[RANK_COUNT - 1].roman}
           </div>
         </section>
       </Reveal>
@@ -213,9 +213,8 @@ export default function ProgressionPage() {
               <thead>
                 <tr>
                   <th>Rank</th>
-                  <th>Title</th>
-                  <th>Mining Focus</th>
-                  <th style={{ textAlign: 'right' }}>Est. Grind</th>
+                  <th>Unlock Cost</th>
+                  <th style={{ textAlign: 'right' }}>Multiplier</th>
                 </tr>
               </thead>
               <tbody>
@@ -229,14 +228,15 @@ export default function ProgressionPage() {
                           style={{ borderColor: r.color, color: r.color }}
                         >
                           <span className="rank-badge-dot" style={{ background: r.color }} />
-                          {r.title}
+                          Rank {r.roman}
                         </span>
                       </span>
                     </td>
-                    <td className="rank-title">{r.title}</td>
-                    <td className="rank-focus">{r.focus}</td>
+                    <td className="rank-focus">
+                      {r.cost > 0 ? `${r.cost.toLocaleString('en-US')} Denarius` : 'Starting rank'}
+                    </td>
                     <td style={{ textAlign: 'right' }} className="rank-hours">
-                      {r.hours > 0 ? `${r.hours}h` : 'Start'}
+                      ×{r.multiplier.toFixed(1)}
                     </td>
                   </tr>
                 ))}

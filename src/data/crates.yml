@@ -1,0 +1,261 @@
+# ImperiumMC Crate Configuration
+# Tiers: common, uncommon, rare, epic, legendary, mythic, godly
+# Animation styles: SPIN, ROTATE, MATRIX
+# Reward commands: use {player} placeholder
+# broadcast-rare: announces rare wins server-wide
+
+crates:
+  basic:
+    name: "<gray>Plebeian's Chest"
+    tier: common
+    icon: CHEST
+    custom-model-data: 0
+    animation: SPIN
+    broadcast-rare: false
+    rewards:
+      money_5k:
+        display: "$5,000 Cash"
+        material: GOLD_NUGGET
+        weight: 50.0
+        money: 5000
+      money_10k:
+        display: "$10,000 Cash"
+        material: GOLD_INGOT
+        weight: 30.0
+        money: 10000
+      tokens_200:
+        display: "200 Auctoritas"
+        material: EMERALD
+        weight: 30.0
+        tokens: 200
+      rankup:
+        display: "Free Rankup"
+        material: PAPER
+        weight: 10.0
+        commands:
+          - "rank rankup {player}"
+
+  uncommon:
+    name: "<green>Legionary's Chest"
+    tier: uncommon
+    icon: BARREL
+    custom-model-data: 0
+    animation: SPIN
+    broadcast-rare: false
+    rewards:
+      money_25k:
+        display: "$25,000 Cash"
+        material: GOLD_INGOT
+        weight: 40.0
+        money: 25000
+      tokens_500:
+        display: "500 Auctoritas"
+        material: EMERALD
+        weight: 35.0
+        tokens: 500
+      beacons_5:
+        display: "5 Civitas"
+        material: BEACON
+        weight: 25.0
+        beacons: 5
+
+  rare:
+    name: "<aqua>Centurion's Coffer"
+    tier: rare
+    icon: ENDER_CHEST
+    custom-model-data: 0
+    animation: ROTATE
+    broadcast-rare: true
+    rewards:
+      money_100k:
+        display: "$100,000 Cash"
+        material: GOLD_BLOCK
+        weight: 35.0
+        money: 100000
+      tokens_2000:
+        display: "2,000 Auctoritas"
+        material: EMERALD_BLOCK
+        weight: 30.0
+        tokens: 2000
+      beacons_20:
+        display: "20 Civitas"
+        material: BEACON
+        weight: 25.0
+        beacons: 20
+      prestige_token:
+        display: "Prestige Token"
+        material: NETHER_STAR
+        weight: 10.0
+        commands:
+          - "prestige free {player}"
+
+  epic:
+    name: "<light_purple>Praetorian's Vault"
+    tier: epic
+    icon: PURPLE_SHULKER_BOX
+    custom-model-data: 0
+    animation: ROTATE
+    broadcast-rare: true
+    rewards:
+      money_500k:
+        display: "$500,000 Cash"
+        material: GOLD_BLOCK
+        weight: 30.0
+        money: 500000
+      tokens_5000:
+        display: "5,000 Auctoritas"
+        material: DIAMOND
+        weight: 25.0
+        tokens: 5000
+      beacons_50:
+        display: "50 Civitas"
+        material: BEACON
+        weight: 25.0
+        beacons: 50
+      gc_10:
+        display: "10 Aureus"
+        material: PAPER
+        weight: 15.0
+        gift-cards: 10
+      rank_max:
+        display: "Rank to Max"
+        material: NETHER_STAR
+        weight: 5.0
+        commands:
+          - "rank max {player}"
+
+  legendary:
+    name: "<gold>Senator's Reliquary"
+    tier: legendary
+    icon: GOLD_BLOCK
+    custom-model-data: 0
+    animation: MATRIX
+    broadcast-rare: true
+    rewards:
+      money_2m:
+        display: "$2,000,000 Cash"
+        material: NETHERITE_INGOT
+        weight: 25.0
+        money: 2000000
+      tokens_20k:
+        display: "20,000 Auctoritas"
+        material: DIAMOND_BLOCK
+        weight: 20.0
+        tokens: 20000
+      beacons_200:
+        display: "200 Civitas"
+        material: BEACON
+        weight: 20.0
+        beacons: 200
+      gc_50:
+        display: "50 Aureus"
+        material: PAPER
+        weight: 20.0
+        gift-cards: 50
+      godly_key:
+        display: "Godly Crate Key"
+        material: TRIPWIRE_HOOK
+        weight: 5.0
+        commands:
+          - "crate key {player} godly 1"
+      prestige_x5:
+        display: "Prestige x5"
+        material: NETHER_STAR
+        weight: 10.0
+        commands:
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+
+  mythic:
+    name: "<red>Caesar's Imperial Chest"
+    tier: mythic
+    icon: NETHER_STAR
+    custom-model-data: 0
+    animation: MATRIX
+    broadcast-rare: true
+    rewards:
+      money_10m:
+        display: "$10,000,000 Cash"
+        material: NETHERITE_BLOCK
+        weight: 25.0
+        money: 10000000
+      tokens_100k:
+        display: "100,000 Auctoritas"
+        material: DIAMOND_BLOCK
+        weight: 20.0
+        tokens: 100000
+      beacons_1000:
+        display: "1,000 Civitas"
+        material: BEACON
+        weight: 20.0
+        beacons: 1000
+      gc_200:
+        display: "200 Aureus"
+        material: PAPER
+        weight: 20.0
+        gift-cards: 200
+      godly_keys_3:
+        display: "Godly Key x3"
+        material: TRIPWIRE_HOOK
+        weight: 15.0
+        commands:
+          - "crate key {player} godly 3"
+
+  godly:
+    name: "<white><bold>✦ Divine Chest of the Pantheon ✦</bold>"
+    tier: godly
+    icon: BEACON
+    custom-model-data: 0
+    animation: MATRIX
+    broadcast-rare: true
+    rewards:
+      money_50m:
+        display: "$50,000,000 Cash"
+        material: NETHERITE_BLOCK
+        weight: 20.0
+        money: 50000000
+      tokens_500k:
+        display: "500,000 Auctoritas"
+        material: DIAMOND_BLOCK
+        weight: 18.0
+        tokens: 500000
+      beacons_5000:
+        display: "5,000 Civitas"
+        material: BEACON
+        weight: 18.0
+        beacons: 5000
+      gc_500:
+        display: "500 Aureus"
+        material: PAPER
+        weight: 18.0
+        gift-cards: 500
+      prestige_x10:
+        display: "Prestige x10"
+        material: NETHER_STAR
+        weight: 15.0
+        commands:
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+          - "prestige free {player}"
+      mythic_keys_3:
+        display: "Mythic Key x3"
+        material: TRIPWIRE_HOOK
+        weight: 6.0
+        commands:
+          - "crate key {player} mythic 3"
+      op_rank:
+        display: "OP Rank"
+        material: BEDROCK
+        weight: 5.0
+        commands:
+          - "lp user {player} parent set op"

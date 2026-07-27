@@ -2,34 +2,38 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import RomanPage from '@/components/RomanPage';
 import Reveal from '@/components/Reveal';
-import { COSMETICS } from '@/lib/gamedata';
+import { COSMETICS, COSMETIC_RARITIES, materialGlyph } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
   title: 'Cosmetics',
   description:
-    'The Imperium cosmetics showcase: crowns, laurels, cloaks, auras, and particle packs themed to every Roman era. Earned through play, never pay-to-win.',
+    'The Imperium cosmetics showcase: trails, hats, kill effects and mine effects themed to the Roman pantheon. Earned through play, never pay-to-win.',
   alternates: { canonical: '/cosmetics' },
 };
 
 export default function CosmeticsPage() {
+  const featured = COSMETICS.slice(0, 12);
   return (
     <RomanPage
       eyebrow="Cosmetics"
       title="Dress like an"
       titleAccent="Emperor"
-      lead="A showcase of the visual flair coming to Imperium — all earned through play and prestige, never sold for power."
+      lead="A showcase of the visual flair coming to Imperium — trails, hats, kill effects and mine effects themed to the Roman pantheon. All earned through play and prestige, never sold for power."
     >
       <Reveal>
         <div className="cos-grid">
-          {COSMETICS.map((name) => (
-            <article key={name} className="card card-hover cos-card">
-              <div className="cos-icon" aria-hidden>
-                👑
-              </div>
-              <h3 className="cos-name">{name}</h3>
-              <span className="chip">Earnable</span>
-            </article>
-          ))}
+          {featured.map((c) => {
+            const rarity = COSMETIC_RARITIES[c.rarity];
+            return (
+              <article key={c.id} className="card card-hover cos-card" style={{ borderColor: `${rarity.color}55` }}>
+                <div className="cos-icon" style={{ background: `${rarity.color}1a` }} aria-hidden>
+                  {materialGlyph(c.material)}
+                </div>
+                <h3 className="cos-name">{c.name}</h3>
+                <span className="chip" style={{ color: rarity.color }}>{rarity.label}</span>
+              </article>
+            );
+          })}
         </div>
       </Reveal>
       <Reveal>

@@ -10,10 +10,15 @@ import { discordAvatarUrl } from '@/lib/api';
 
 const NAV_ITEMS: { href: string; label: string; icon: string }[] = [
   { href: '/dashboard', label: 'Overview', icon: '⌂' },
-  { href: '/dashboard/profile', label: 'Profile', icon: '⚔' },
-  { href: '/dashboard/balances', label: 'Balances', icon: '🪙' },
-  { href: '/dashboard/stats', label: 'Stats', icon: '♗' },
+  { href: '/dashboard/cosmetics', label: 'Cosmetics', icon: '✨' },
+  { href: '/dashboard/crates', label: 'Crates', icon: '🎁' },
+  { href: '/dashboard/tags', label: 'Tags', icon: '🏷' },
+  { href: '/dashboard/legion', label: 'Legion', icon: '🛡' },
+  { href: '/dashboard/leaderboards', label: 'Leaderboards', icon: '🏆' },
+  { href: '/dashboard/balances', label: 'Balances', icon: '💰' },
+  { href: '/dashboard/stats', label: 'Stats', icon: '📊' },
   { href: '/dashboard/link', label: 'Link Account', icon: '⛓' },
+  { href: '/dashboard/settings', label: 'Settings', icon: '⚙' },
 ];
 
 interface DashboardShellProps {

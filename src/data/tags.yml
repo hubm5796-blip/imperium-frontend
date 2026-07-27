@@ -1,0 +1,581 @@
+tags:
+  # Common tier
+  prisoner:
+    display: "<gray>[Prisoner]</gray>"
+    name: "Prisoner"
+    permission: "imperiummc.tag.prisoner"
+    rarity: COMMON
+    order: 1
+
+  miner:
+    display: "<white>[Fossor]</white>"
+    name: "Fossor"
+    permission: "imperiummc.tag.miner"
+    rarity: COMMON
+    order: 2
+
+  grinder:
+    display: "<aqua>[Operarius]</aqua>"
+    name: "Operarius"
+    permission: "imperiummc.tag.grinder"
+    rarity: COMMON
+    order: 3
+
+  hustle:
+    display: "<yellow>[Industria]</yellow>"
+    name: "Industria"
+    permission: "imperiummc.tag.hustle"
+    rarity: COMMON
+    order: 4
+
+  rookie:
+    display: "<green>[Tiro]</green>"
+    name: "Tiro"
+    permission: "imperiummc.tag.rookie"
+    rarity: COMMON
+    order: 5
+
+  # Uncommon tier
+  iron_fist:
+    display: "<gray>[</gray><white>Manus Ferrea</white><gray>]</gray>"
+    name: "Manus Ferrea"
+    permission: "imperiummc.tag.iron_fist"
+    rarity: UNCOMMON
+    order: 10
+
+  gold_rush:
+    display: "<gold>[Aurarius]</gold>"
+    name: "Aurarius"
+    permission: "imperiummc.tag.gold_rush"
+    rarity: UNCOMMON
+    order: 11
+
+  diamond_cutter:
+    display: "<aqua>[Gemmarius]</aqua>"
+    name: "Gemmarius"
+    permission: "imperiummc.tag.diamond_cutter"
+    rarity: UNCOMMON
+    order: 12
+
+  night_owl:
+    display: "<dark_blue>[Noctua]</dark_blue>"
+    name: "Noctua"
+    permission: "imperiummc.tag.night_owl"
+    rarity: UNCOMMON
+    order: 13
+
+  speedrunner:
+    display: "<yellow>[⚡ Cursor]</yellow>"
+    name: "Cursor"
+    permission: "imperiummc.tag.speedrunner"
+    rarity: UNCOMMON
+    order: 14
+
+  enforcer:
+    display: "<red>[Lictor]</red>"
+    name: "Lictor"
+    permission: "imperiummc.tag.enforcer"
+    rarity: UNCOMMON
+    order: 15
+
+  crafter:
+    display: "<green>[Faber]</green>"
+    name: "Faber"
+    permission: "imperiummc.tag.crafter"
+    rarity: UNCOMMON
+    order: 16
+
+  # Rare tier
+  champion:
+    display: "<gradient:#FF6B00:#FFD700>[Victor Maximus]</gradient>"
+    name: "Victor Maximus"
+    permission: "imperiummc.tag.champion"
+    rarity: RARE
+    order: 20
+
+  warlord:
+    display: "<gradient:#8B0000:#FF4500>[Dux Bellorum]</gradient>"
+    name: "Dux Bellorum"
+    permission: "imperiummc.tag.warlord"
+    rarity: RARE
+    order: 21
+
+  phantom:
+    display: "<dark_purple>[</dark_purple><light_purple>Umbra</light_purple><dark_purple>]</dark_purple>"
+    name: "Umbra"
+    permission: "imperiummc.tag.phantom"
+    rarity: RARE
+    order: 22
+
+  inferno:
+    display: "<gradient:#FF4500:#FF0000>[🔥 Vulcanus]</gradient>"
+    name: "Vulcanus"
+    permission: "imperiummc.tag.inferno"
+    rarity: RARE
+    order: 23
+
+  glacier:
+    display: "<gradient:#87CEEB:#FFFFFF>[❄ Glacies]</gradient>"
+    name: "Glacies"
+    permission: "imperiummc.tag.glacier"
+    rarity: RARE
+    order: 24
+
+  titan:
+    display: "<gradient:#808080:#C0C0C0>[Titan]</gradient>"
+    name: "Titan"
+    permission: "imperiummc.tag.titan"
+    rarity: RARE
+    order: 25
+
+  assassin:
+    display: "<dark_gray>[</dark_gray><red>Sicarius</red><dark_gray>]</dark_gray>"
+    name: "Sicarius"
+    permission: "imperiummc.tag.assassin"
+    rarity: RARE
+    order: 26
+
+  outlaw:
+    display: "<gradient:#8B4513:#D2691E>[Proscriptus]</gradient>"
+    name: "Proscriptus"
+    permission: "imperiummc.tag.outlaw"
+    rarity: RARE
+    order: 27
+
+  # Epic tier
+  legend:
+    display: "<gradient:#FFD700:#FF8C00><bold>[Legendarius]</bold></gradient>"
+    name: "Legendarius"
+    permission: "imperiummc.tag.legend"
+    rarity: EPIC
+    order: 30
+
+  overlord:
+    display: "<gradient:#4B0082:#8B008B><bold>[Imperator]</bold></gradient>"
+    name: "Imperator"
+    permission: "imperiummc.tag.overlord"
+    rarity: EPIC
+    order: 31
+
+  demigod:
+    display: "<gradient:#FF1493:#FF69B4><bold>[Semideus]</bold></gradient>"
+    name: "Semideus"
+    permission: "imperiummc.tag.demigod"
+    rarity: EPIC
+    order: 32
+
+  sorcerer:
+    display: "<gradient:#9400D3:#DA70D6><bold>[Magus]</bold></gradient>"
+    name: "Magus"
+    permission: "imperiummc.tag.sorcerer"
+    rarity: EPIC
+    order: 33
+
+  warmaster:
+    display: "<gradient:#B22222:#DC143C><bold>[Magister Belli]</bold></gradient>"
+    name: "Magister Belli"
+    permission: "imperiummc.tag.warmaster"
+    rarity: EPIC
+    order: 34
+
+  tempest:
+    display: "<gradient:#4169E1:#00BFFF><bold>[⚡ Tempestas]</bold></gradient>"
+    name: "Tempestas"
+    permission: "imperiummc.tag.tempest"
+    rarity: EPIC
+    order: 35
+
+  colossus:
+    display: "<gradient:#808000:#DAA520><bold>[Colossus]</bold></gradient>"
+    name: "Colossus"
+    permission: "imperiummc.tag.colossus"
+    rarity: EPIC
+    order: 36
+
+  # Legendary tier
+  kingpin:
+    display: "<gradient:#FFD700:#FF4500><bold>👑 [Princeps]</bold></gradient>"
+    name: "Princeps"
+    permission: "imperiummc.tag.kingpin"
+    rarity: LEGENDARY
+    order: 40
+
+  godlike:
+    display: "<gradient:#FFD700:#FFFFFF><bold>✦ [Divinus] ✦</bold></gradient>"
+    name: "Divinus"
+    permission: "imperiummc.tag.godlike"
+    rarity: LEGENDARY
+    order: 41
+
+  immortal:
+    display: "<gradient:#00FFFF:#0080FF><bold>☆ [Immortalis] ☆</bold></gradient>"
+    name: "Immortalis"
+    permission: "imperiummc.tag.immortal"
+    rarity: LEGENDARY
+    order: 42
+
+  shadow_king:
+    display: "<gradient:#1C1C1C:#8B0000><bold>🌑 [Rex Umbrarum]</bold></gradient>"
+    name: "Rex Umbrarum"
+    permission: "imperiummc.tag.shadow_king"
+    rarity: LEGENDARY
+    order: 43
+
+  eternal:
+    display: "<gradient:#C0C0C0:#FFFFFF><bold>⭐ [Aeternus] ⭐</bold></gradient>"
+    name: "Aeternus"
+    permission: "imperiummc.tag.eternal"
+    rarity: LEGENDARY
+    order: 44
+
+  # Prestige tags (require prestige milestones)
+  prestige_1:
+    display: "<light_purple>[P1]</light_purple>"
+    name: "Prestige I"
+    permission: "imperiummc.tag.prestige_1"
+    rarity: PRESTIGE
+    order: 50
+
+  prestige_3:
+    display: "<gradient:#DA70D6:#9400D3>[P3]</gradient>"
+    name: "Prestige III"
+    permission: "imperiummc.tag.prestige_3"
+    rarity: PRESTIGE
+    order: 51
+
+  prestige_5:
+    display: "<gradient:#FF69B4:#FF1493><bold>[P5]</bold></gradient>"
+    name: "Prestige V"
+    permission: "imperiummc.tag.prestige_5"
+    rarity: PRESTIGE
+    order: 52
+
+  prestige_10:
+    display: "<gradient:#FFD700:#FF6347><bold>★ [P10] ★</bold></gradient>"
+    name: "Prestige X"
+    permission: "imperiummc.tag.prestige_10"
+    rarity: PRESTIGE
+    order: 53
+
+  prestige_15:
+    display: "<gradient:#FFD700:#FFFFFF><bold>✦ [P15] ✦</bold></gradient>"
+    name: "Prestige XV"
+    permission: "imperiummc.tag.prestige_15"
+    rarity: PRESTIGE
+    order: 54
+
+  # Donor/VIP tags
+  vip:
+    display: "<gradient:#00FF7F:#32CD32><bold>[Patronus]</bold></gradient>"
+    name: "Patronus"
+    permission: "imperiummc.tag.vip"
+    rarity: DONOR
+    order: 60
+
+  vip_plus:
+    display: "<gradient:#00FF7F:#FFD700><bold>[Patronus Maximus]</bold></gradient>"
+    name: "Patronus Maximus"
+    permission: "imperiummc.tag.vip_plus"
+    rarity: DONOR
+    order: 61
+
+  mvp:
+    display: "<gradient:#1E90FF:#00CED1><bold>[Victor]</bold></gradient>"
+    name: "Victor"
+    permission: "imperiummc.tag.mvp"
+    rarity: DONOR
+    order: 62
+
+  mvp_plus:
+    display: "<gradient:#1E90FF:#FFD700><bold>[Victor Maximus]</bold></gradient>"
+    name: "Victor Maximus"
+    permission: "imperiummc.tag.mvp_plus"
+    rarity: DONOR
+    order: 63
+
+  elite:
+    display: "<gradient:#FF4500:#FFD700><bold>[Praetorianus]</bold></gradient>"
+    name: "Praetorianus"
+    permission: "imperiummc.tag.elite"
+    rarity: DONOR
+    order: 64
+
+  # Staff tags
+  helper:
+    display: "<aqua>[Adiutor]</aqua>"
+    name: "Adiutor"
+    permission: "imperiummc.tag.helper"
+    rarity: STAFF
+    order: 70
+
+  mod:
+    display: "<green>[Mod]</green>"
+    name: "Moderator"
+    permission: "imperiummc.tag.mod"
+    rarity: STAFF
+    order: 71
+
+  admin:
+    display: "<red>[Admin]</red>"
+    name: "Admin"
+    permission: "imperiummc.tag.admin"
+    rarity: STAFF
+    order: 72
+
+  owner:
+    display: "<gradient:#FF0000:#FFD700><bold>[Dominus]</bold></gradient>"
+    name: "Dominus"
+    permission: "imperiummc.tag.owner"
+    rarity: STAFF
+    order: 73
+
+  # Seasonal/Event tags
+  halloween:
+    display: "<gradient:#FF6600:#1C1C1C>[🎃 Lemuria]</gradient>"
+    name: "Lemuria"
+    permission: "imperiummc.tag.halloween"
+    rarity: SEASONAL
+    order: 80
+
+  christmas:
+    display: "<gradient:#FF0000:#00AA00>[🎄 Saturnalia]</gradient>"
+    name: "Saturnalia"
+    permission: "imperiummc.tag.christmas"
+    rarity: SEASONAL
+    order: 81
+
+  new_year:
+    display: "<gradient:#FFD700:#FFFFFF>[🎆 Kalendae]</gradient>"
+    name: "Kalendae"
+    permission: "imperiummc.tag.new_year"
+    rarity: SEASONAL
+    order: 82
+
+  anniversary:
+    display: "<gradient:#FF69B4:#FF1493>[🎉 Dies Natalis]</gradient>"
+    name: "Dies Natalis"
+    permission: "imperiummc.tag.anniversary"
+    rarity: SEASONAL
+    order: 83
+
+  # Legion tags
+  legion_leader:
+    display: "<gradient:#FFD700:#FF6347>[Legion Leader]</gradient>"
+    name: "Legion Leader"
+    permission: "imperiummc.tag.legion_leader"
+    rarity: LEGION
+    order: 90
+
+  legion_officer:
+    display: "<gradient:#C0C0C0:#808080>[Officer]</gradient>"
+    name: "Officer"
+    permission: "imperiummc.tag.legion_officer"
+    rarity: LEGION
+    order: 91
+
+  # Achievement tags
+  top_miner:
+    display: "<gradient:#FFD700:#FFA500>[⛏ Fossor Maximus]</gradient>"
+    name: "Fossor Maximus"
+    permission: "imperiummc.tag.top_miner"
+    rarity: ACHIEVEMENT
+    order: 100
+
+  rich:
+    display: "<gradient:#FFD700:#DAA520>[💰 Dives]</gradient>"
+    name: "Dives"
+    permission: "imperiummc.tag.rich"
+    rarity: ACHIEVEMENT
+    order: 101
+
+  speedster:
+    display: "<gradient:#FFFF00:#FF8C00>[⚡ Velox]</gradient>"
+    name: "Velox"
+    permission: "imperiummc.tag.speedster"
+    rarity: ACHIEVEMENT
+    order: 102
+
+  veteran:
+    display: "<gradient:#A0522D:#DEB887>[Veteran]</gradient>"
+    name: "Veteran"
+    permission: "imperiummc.tag.veteran"
+    rarity: ACHIEVEMENT
+    order: 103
+
+  billion_club:
+    display: "<gradient:#FFD700:#DAA520>[💰 Croesus]</gradient>"
+    name: "Croesus"
+    permission: "imperiummc.tag.billion_club"
+    rarity: ACHIEVEMENT
+    order: 104
+
+  enchant_master:
+    display: "<gradient:#8B00FF:#DA70D6>[✦ Magus Maximus]</gradient>"
+    name: "Magus Maximus"
+    permission: "imperiummc.tag.enchant_master"
+    rarity: ACHIEVEMENT
+    order: 105
+
+  prestige_20:
+    display: "<gradient:#FF4500:#FFD700><bold>🌟 [P20] 🌟</bold></gradient>"
+    name: "Prestige XX"
+    permission: "imperiummc.tag.prestige_20"
+    rarity: PRESTIGE
+    order: 55
+
+  prestige_25:
+    display: "<gradient:#FFFFFF:#FFD700><bold>✦✦ [P25] ✦✦</bold></gradient>"
+    name: "Prestige XXV"
+    permission: "imperiummc.tag.prestige_25"
+    rarity: PRESTIGE
+    order: 56
+
+  # Additional Common tags
+  digger:
+    display: "<gray>[Digger]</gray>"
+    name: "Digger"
+    permission: "imperiummc.tag.digger"
+    rarity: COMMON
+    order: 6
+
+  newcomer:
+    display: "<white>[Newcomer]</white>"
+    name: "Newcomer"
+    permission: "imperiummc.tag.newcomer"
+    rarity: COMMON
+    order: 7
+
+  # Additional Uncommon tags
+  sharpshooter:
+    display: "<yellow>[🎯 Sagittarius]</yellow>"
+    name: "Sagittarius"
+    permission: "imperiummc.tag.sharpshooter"
+    rarity: UNCOMMON
+    order: 17
+
+  beast:
+    display: "<red>[Bestia]</red>"
+    name: "Bestia"
+    permission: "imperiummc.tag.beast"
+    rarity: UNCOMMON
+    order: 18
+
+  # Additional Rare tags
+  thunderstruck:
+    display: "<gradient:#FFFF00:#FFA500>[⚡ Fulminatus]</gradient>"
+    name: "Fulminatus"
+    permission: "imperiummc.tag.thunderstruck"
+    rarity: RARE
+    order: 28
+
+  spectre:
+    display: "<gradient:#E0E0E0:#808080>[Lemures]</gradient>"
+    name: "Lemures"
+    permission: "imperiummc.tag.spectre"
+    rarity: RARE
+    order: 29
+
+  berserker:
+    display: "<gradient:#FF0000:#8B0000>[Furens]</gradient>"
+    name: "Furens"
+    permission: "imperiummc.tag.berserker"
+    rarity: RARE
+    order: 30
+
+  # Additional Epic tags
+  archmage:
+    display: "<gradient:#6A0DAD:#BF5FFF><bold>[Archimagus]</bold></gradient>"
+    name: "Archimagus"
+    permission: "imperiummc.tag.archmage"
+    rarity: EPIC
+    order: 37
+
+  battlelord:
+    display: "<gradient:#8B0000:#FF6347><bold>[Dux Proelii]</bold></gradient>"
+    name: "Dux Proelii"
+    permission: "imperiummc.tag.battlelord"
+    rarity: EPIC
+    order: 38
+
+  # Additional Legendary tags
+  celestial:
+    display: "<gradient:#E0E0FF:#9999FF><bold>✦ [Caelestis] ✦</bold></gradient>"
+    name: "Caelestis"
+    permission: "imperiummc.tag.celestial"
+    rarity: LEGENDARY
+    order: 45
+
+  nexus:
+    display: "<gradient:#00FFFF:#7B00FF><bold>⬡ [Convergentia]</bold></gradient>"
+    name: "Convergentia"
+    permission: "imperiummc.tag.nexus"
+    rarity: LEGENDARY
+    order: 46
+
+  # Additional Donor tags
+  titan_donor:
+    display: "<gradient:#FF8C00:#FF4500><bold>[Titan Patronus]</bold></gradient>"
+    name: "Titan Patronus"
+    permission: "imperiummc.tag.titan_donor"
+    rarity: DONOR
+    order: 65
+
+  # Additional Staff tags
+  developer:
+    display: "<gradient:#00FF7F:#00BFFF><bold>[Artifex]</bold></gradient>"
+    name: "Artifex"
+    permission: "imperiummc.tag.developer"
+    rarity: STAFF
+    order: 74
+
+  # Additional Seasonal tags
+  summer:
+    display: "<gradient:#FFA500:#FFD700>[☀ Aestas]</gradient>"
+    name: "Aestas"
+    permission: "imperiummc.tag.summer"
+    rarity: SEASONAL
+    order: 84
+
+  valentine:
+    display: "<gradient:#FF69B4:#FF1493>[💗 Lupercalia]</gradient>"
+    name: "Lupercalia"
+    permission: "imperiummc.tag.valentine"
+    rarity: SEASONAL
+    order: 85
+
+  # Additional Legion tags
+  legion_elite:
+    display: "<gradient:#FFD700:#FF6347><bold>[Legion Elite]</bold></gradient>"
+    name: "Legion Elite"
+    permission: "imperiummc.tag.legion_elite"
+    rarity: LEGION
+    order: 92
+
+  # Additional Achievement tags
+  combo_king:
+    display: "<gradient:#FF4500:#FFD700>[🔥 Rex Ictuum]</gradient>"
+    name: "Rex Ictuum"
+    permission: "imperiummc.tag.combo_king"
+    rarity: ACHIEVEMENT
+    order: 106
+
+  bomb_expert:
+    display: "<gradient:#FF4500:#8B0000>[💣 Vulcani Peritus]</gradient>"
+    name: "Vulcani Peritus"
+    permission: "imperiummc.tag.bomb_expert"
+    rarity: ACHIEVEMENT
+    order: 107
+
+  pet_master:
+    display: "<gradient:#FFD700:#00FF7F>[🐾 Bestiarius]</gradient>"
+    name: "Bestiarius"
+    permission: "imperiummc.tag.pet_master"
+    rarity: ACHIEVEMENT
+    order: 108
+
+  fashion_icon:
+    display: "<gradient:#FF69B4:#FFD700>[✨ Elegantiae Princeps]</gradient>"
+    name: "Elegantiae Princeps"
+    permission: "imperiummc.tag.fashion_icon"
+    rarity: ACHIEVEMENT
+    order: 109
