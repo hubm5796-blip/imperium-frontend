@@ -1,65 +1,57 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
+import { Cinzel, Inter } from 'next/font/google';
 import { Providers } from './Providers';
 import { SITE_URL } from '@/lib/api';
 
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  variable: '--font-cinzel',
+  display: 'swap',
+  preload: true,
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-inter',
+  display: 'swap',
+  preload: true,
+});
+
 const siteUrl = SITE_URL || 'https://imperiummc.net';
 const description =
-  'Play Imperium, a free Rome-themed OP prison server with grind-based progression, true player economy, skill-based PvP, and zero pay-to-win. Story-driven MMORPG Minecraft gameplay with 25 levels, historical eras, and persistent cosmetics. Coming late 2026.';
+  'Imperium is a free Rome-themed OP prison Minecraft server with grind-based progression, a true player economy, skill-based PvP, and zero pay-to-win. Climb 25 ranks from Plebeian to Emperor. Coming 2026.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Imperium - Rome-Themed OP Prison Server | Coming 2026',
+    default: 'Imperium — Rome-Themed OP Prison Minecraft Server | Coming 2026',
     template: '%s | Imperium MC',
   },
   description,
-  keywords:
-    'best OP prison server, Rome-themed Minecraft server, RPG prison server, MMORPG Minecraft, story-driven prison, free prison server, grind-based progression, no P2W prison, custom enchantments, Minecraft economy, player-driven marketplace, skill-based PvP, Minecraft leaderboards, OP prison 2026, Minecraft 1.20, multiplayer Minecraft, Minecraft RPG, prison break game',
-  authors: [{ name: 'IMPERIUM MC' }],
-  creator: 'IMPERIUM MC',
-  publisher: 'IMPERIUM MC',
-  manifest: '/manifest.json',
   applicationName: 'Imperium MC',
-  icons: {
-    icon: '/Logo.png',
-    apple: '/Logo.png',
-    shortcut: '/Logo.png',
-  },
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteUrl,
-    siteName: 'Imperium MC',
-    title: 'Imperium - Rome-Themed OP Prison Server | Free Minecraft 1.20',
-    description:
-      'A Rome-themed OP prison server where grind matters more than money. Free-to-play with true economy, skill-based PvP, persistent cosmetics, and branching story campaigns. Build your empire. Coming 2026.',
-    images: [
-      {
-        url: '/banner.png',
-        width: 1200,
-        height: 630,
-        alt: 'IMPERIUM MC - Rome-Themed Prison Server',
-        type: 'image/png',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Imperium | Rome-Themed OP Prison Server',
-    description:
-      'Rome-themed OP prison with RPG story. Grind your way from Slave to Emperor. No P2W. Coming 2026. Free Minecraft server.',
-    creator: '@imperiummc',
-    site: '@imperiummc',
-    images: {
-      url: '/banner.png',
-      alt: 'IMPERIUM MC',
-    },
-  },
+  keywords: [
+    'Rome Minecraft server',
+    'OP prison server',
+    'Rome-themed Minecraft',
+    'RPG prison server',
+    'MMORPG Minecraft',
+    'no pay-to-win prison',
+    'grind-based progression',
+    'custom enchantments',
+    'Minecraft economy',
+    'skill-based PvP',
+    'Minecraft 1.20 prison',
+    'free Minecraft server',
+  ],
+  authors: [{ name: 'Imperium MC' }],
+  creator: 'Imperium MC',
+  publisher: 'Imperium MC',
+  manifest: '/manifest.json',
+  alternates: { canonical: '/' },
+  category: 'games',
   robots: {
     index: true,
     follow: true,
@@ -71,13 +63,48 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  category: 'games',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: siteUrl,
+    siteName: 'Imperium MC',
+    title: 'Imperium — Rome-Themed OP Prison Server | Free Minecraft 1.20',
+    description:
+      'Climb from Plebeian to Emperor in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, persistent cosmetics. Coming 2026.',
+    images: [
+      {
+        url: '/banner.png',
+        width: 1200,
+        height: 630,
+        alt: 'Imperium MC — Rome-Themed OP Prison Server',
+        type: 'image/png',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Imperium | Rome-Themed OP Prison Server',
+    description:
+      'Rome-themed OP prison where grind beats money. Rise from Slave to Emperor. No P2W. Coming 2026.',
+    creator: '@imperiummc',
+    site: '@imperiummc',
+    images: { url: '/banner.png', alt: 'Imperium MC' },
+  },
+  icons: {
+    icon: [
+      { url: '/Logo.png', type: 'image/png' },
+      { url: '/logo.webp', type: 'image/webp' },
+    ],
+    apple: '/Logo.png',
+    shortcut: '/Logo.png',
+  },
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#d4a54f',
+  themeColor: '#d4af37',
+  colorScheme: 'dark',
 };
 
 const jsonLd = {
@@ -85,76 +112,29 @@ const jsonLd = {
   '@type': 'VideoGame',
   name: 'Imperium MC',
   alternateName: 'Imperium',
-  description:
-    'Rome-themed OP prison server with grind-based progression, true player economy, story-driven gameplay, and persistent cosmetics. Play for free with zero pay-to-win mechanics.',
+  description,
   url: siteUrl,
   image: `${siteUrl}/banner.png`,
   applicationCategory: 'GameApplication',
+  operatingSystem: 'Minecraft Java Edition 1.20+',
   genre: ['MMORPG', 'Simulation', 'Strategy'],
-  isAccessibleForFree: true,
+  gamePlatform: 'PC',
   inLanguage: 'en-US',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+  isAccessibleForFree: true,
   playMode: 'MultiPlayer',
-  platformRequirement: 'Minecraft Java Edition 1.20+',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '50',
-  },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
+  publisher: { '@type': 'Organization', name: 'Imperium MC', url: siteUrl },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta charSet="utf-8" />
-        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="referrer" content="strict-origin-when-cross-origin" />
-        <meta name="theme-color" content="#d4a54f" />
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdn.discordapp.com" />
-        <link rel="preload" href="/Logo.png" as="image" />
-
-        <Script
-          id="schema-org-videogame"
+    <html lang="en" className={`${cinzel.variable} ${inter.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <Providers>{children}</Providers>
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-
-        <style>{`
-          * {
-            font-family: 'Times New Roman', Times, serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-          }
-          html, body {
-            margin: 0;
-            padding: 0;
-          }
-          body {
-            font-family: 'Times New Roman', Times, serif;
-            background-color: #0f0e0c;
-            color: #f5f1e8;
-          }
-          @media (prefers-reduced-motion: reduce) {
-            * {
-              animation: none !important;
-              transition: none !important;
-            }
-          }
-        `}</style>
-      </head>
-      <body suppressHydrationWarning>
-        <Providers>{children}</Providers>
       </body>
     </html>
   );

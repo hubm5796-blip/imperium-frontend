@@ -2,75 +2,157 @@
 
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import AsyncCard from '@/components/dashboard/AsyncCard';
-import { theme } from '@/utils/theme';
-import { apiFetch, formatAmount } from '@/lib/api';
+import { apiFetch } from '@/lib/api';
 import type { PlayerProfile } from '@/lib/types';
 import { toRoman, ERAS } from '@/lib/gamedata';
-
-const c = theme.colors;
 
 export default function ProfilePage() {
   return (
     <DashboardShell>
-      <div>
-        <header style={{ marginBottom: '1.5rem' }}>
-          <h1 style={{ fontSize: 'clamp(1.6rem, 4vw, 2rem)', fontWeight: 900, color: c.gold, marginBottom: '0.25rem' }}>
-            Player Profile
-          </h1>
-          <p style={{ color: c.cream, opacity: 0.7, fontSize: '0.9rem' }}>Your full Imperium identity and standing.</p>
+      <div className="profile">
+        <header className="page-header">
+          <h1>Profile</h1>
+          <p>The full record of your citizen of Rome.</p>
         </header>
 
-        <AsyncCard load={() => apiFetch<PlayerProfile>('/api/player/profile')}>
-          {(data) => {
-            const p = data as PlayerProfile;
+        <AsyncCard load={() => apiFetch<PlayerProfile>('/api/player/profile')} deps={[]}>
+          {(raw) => {
+            const p = raw as PlayerProfile;
+            const era = ERAS[p.prestige] ?? ERAS[0];
             return (
-            <div>
-              {/* Hero row */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`https://mc-heads.net/avatar/${p.uuid}/${p.username}/96`}
-                  alt={p.username}
-                  style={{ width: '72px', height: '72px', borderRadius: theme.radius.md }}
-                />
-                <div>
-                  <div style={{ fontSize: '1.6rem', fontWeight: 800, color: c.cream }}>{p.username}</div>
-                  <div style={{ fontFamily: theme.fonts.mono, fontSize: '0.8rem', color: c.cream, opacity: 0.6, wordBreak: 'break-all' }}>{p.uuid}</div>
-                </div>
-                <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.75rem', color: c.gold, textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.85 }}>Rank</div>
-                  <div style={{ fontSize: '2.5rem', fontWeight: 900, color: c.gold, fontFamily: theme.fonts.serif, lineHeight: 1 }}>
-                    {toRoman(p.rank)}
+              <>
+                <div className="card hero-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://mc-heads.net/avatar/${p.uuid}/${96}`}
+                    alt={p.username}
+                    className="hero-avatar"
+                  />
+                  <div className="hero-info">
+                    <h2 className="hero-name">{p.username}</h2>
+                    <div className="hero-badges">
+                      <span className="chip">Rank {toRoman(p.rank)}</span>
+                      <span className="chip">Prestige {p.prestige}</span>
+                      {p.faction ? <span className="chip">{p.faction}</span> : null}
+                    </div>
+                    <p className="hero-uuid">{p.uuid}</p>
                   </div>
                 </div>
-              </div>
 
-              {/* Attribute grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
-                <Field label="Rank (numeric)" value={`${p.rank} / 25`} />
-                <Field label="Rank (Roman)" value={toRoman(p.rank)} accent={c.gold} />
-                <Field label="Prestige" value={formatAmount(p.prestige)} />
-                <Field label="Faction" value={p.faction ?? 'Unaligned'} />
-                <Field label="Joined" value={p.joinedAt ? new Date(p.joinedAt).toLocaleDateString() : '—'} />
-                <Field
-                  label="Era"
-                  value={ERAS[Math.min(p.prestige, ERAS.length - 1)]?.name ?? 'Early Republic'}
-                />
-              </div>
-            </div>
+                <div className="fields">
+                  <Field label="Prestige tier" value={`${p.prestige}`} />
+                  <Field label="Current era" value={`${era.name} (${era.year})`} />
+                  <Field label="Faction" value={p.faction || 'Unaligned'} />
+                  <Field
+                    label="Joined"
+                    value={p.joinedAt ? new Date(p.joinedAt).toLocaleDateString() : '—'}
+                  />
+                  <Field label="Rank numeral" value={toRoman(p.rank)} />
+                  <Field label="Rank id" value={`${p.rank} / 25`} />
+                </div>
+              </>
             );
           }}
         </AsyncCard>
+
+        <p className="placeholder">
+          Detailed progression history, faction reputation, and era unlocks arrive with the full
+          dashboard.
+        </p>
       </div>
+      <style jsx>{`
+        .page-header {
+          margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+          font-size: clamp(1.6rem, 4vw, 2rem);
+          font-weight: 900;
+        }
+        .page-header p {
+          color: var(--text-muted);
+          font-size: 0.9rem;
+          margin-top: 0.25rem;
+        }
+        .hero-card {
+          display: flex;
+          align-items: center;
+          gap: 1.5rem;
+          padding: 1.75rem;
+          margin-bottom: 1.5rem;
+        }
+        .hero-avatar {
+          width: 96px;
+          height: 96px;
+          border-radius: var(--radius-md);
+          border: 2px solid var(--border-strong);
+          flex-shrink: 0;
+        }
+        .hero-name {
+          font-size: 1.6rem;
+          font-weight: 900;
+          margin-bottom: 0.5rem;
+        }
+        .hero-badges {
+          display: flex;
+          gap: 0.5rem;
+          flex-wrap: wrap;
+          margin-bottom: 0.6rem;
+        }
+        .hero-uuid {
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          color: var(--text-dim);
+          word-break: break-all;
+        }
+        .fields {
+          display: grid;
+          gap: 1rem;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        }
+        .placeholder {
+          margin-top: 1.5rem;
+          color: var(--text-dim);
+          font-size: 0.85rem;
+        }
+        @media (max-width: 480px) {
+          .hero-card {
+            flex-direction: column;
+            text-align: center;
+          }
+          .hero-badges {
+            justify-content: center;
+          }
+        }
+      `}</style>
     </DashboardShell>
   );
 }
 
-function Field({ label, value, accent }: { label: string; value: string; accent?: string }) {
+function Field({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{ backgroundColor: c.darkCharcoal, borderRadius: theme.radius.md, padding: '1rem', border: `1px solid ${c.border}` }}>
-      <div style={{ fontSize: '0.7rem', color: c.gold, textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.85, marginBottom: '0.4rem' }}>{label}</div>
-      <div style={{ fontSize: '1.1rem', fontWeight: 700, color: accent ?? c.cream }}>{value}</div>
+    <div className="card field">
+      <div className="field-label">{label}</div>
+      <div className="field-value">{value}</div>
+      <style jsx>{`
+        .field {
+          padding: 1.25rem;
+        }
+        .field-label {
+          font-family: var(--font-display);
+          font-size: 0.72rem;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--imperium-gold);
+          opacity: 0.85;
+          margin-bottom: 0.4rem;
+        }
+        .field-value {
+          font-size: 1.05rem;
+          font-weight: 600;
+          color: var(--text);
+          word-break: break-word;
+        }
+      `}</style>
     </div>
   );
 }

@@ -1,9 +1,6 @@
 'use client';
 
-import { CSSProperties, ReactNode, useEffect, useState } from 'react';
-import { theme } from '@/utils/theme';
-
-const c = theme.colors;
+import { ReactNode, useEffect, useState } from 'react';
 
 interface AsyncCardProps {
   /** Async function that loads the data. */
@@ -12,6 +9,8 @@ interface AsyncCardProps {
   children: (data: unknown) => ReactNode;
   /** Optional refresh key - reloads when it changes. */
   deps?: unknown[];
+  /** Hide the surrounding card chrome and just manage state. */
+  bare?: boolean;
 }
 
 type State =
@@ -20,11 +19,10 @@ type State =
   | { status: 'success'; data: unknown };
 
 /**
- * Loads async data with loading + error states rendered in a themed card.
- * The `load`/`children` props are typed loosely (unknown) on purpose so the
- * component stays simple; call sites cast to their concrete payload type.
+ * Loads async data with loading + error states. Typing is intentionally
+ * loose (unknown); call sites cast to their concrete payload type.
  */
-export default function AsyncCard({ load, children, deps = [] }: AsyncCardProps) {
+export default function AsyncCard({ load, children, deps = [], bare = false }: AsyncCardProps) {
   const [state, setState] = useState<State>({ status: 'loading' });
 
   useEffect(() => {
@@ -48,39 +46,64 @@ export default function AsyncCard({ load, children, deps = [] }: AsyncCardProps)
 
   if (state.status === 'loading') {
     return (
-      <div style={cardStyle}>
-        <div style={{ ...skeleton, height: '1.25rem', width: '40%', marginBottom: '1.5rem' }} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1rem' }}>
+      <div className="async-card">
+        <div className="skeleton" style={{ height: '1.25rem', width: '40%', marginBottom: '1.5rem' }} />
+        <div className="async-grid">
           {[0, 1, 2].map((i) => (
-            <div key={i} style={{ ...skeleton, height: '5rem' }} />
+            <div key={i} className="skeleton" style={{ height: '5.5rem' }} />
           ))}
         </div>
+        <style jsx>{`
+          .async-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+          }
+          .async-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+          }
+        `}</style>
       </div>
     );
   }
 
   if (state.status === 'error') {
     return (
-      <div style={{ ...cardStyle, borderColor: c.status.error + '55', textAlign: 'center' }}>
-        <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }} aria-hidden>⚠</div>
-        <h3 style={{ color: c.gold, marginBottom: '0.5rem' }}>Could not load data</h3>
-        <p style={{ color: c.cream, opacity: 0.8, fontSize: '0.9rem' }}>{state.message}</p>
+      <div className="async-error">
+        <div className="async-error-icon" aria-hidden>
+          ⚠
+        </div>
+        <h3>Could not load data</h3>
+        <p>{state.message}</p>
+        <style jsx>{`
+          .async-error {
+            background: var(--bg-card);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-align: center;
+          }
+          .async-error-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+          }
+          h3 {
+            color: var(--imperium-gold);
+            margin-bottom: 0.5rem;
+          }
+          p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+          }
+        `}</style>
       </div>
     );
   }
 
-  return <div style={cardStyle}>{children(state.data)}</div>;
+  if (bare) return <>{children(state.data)}</>;
+  return <div>{children(state.data)}</div>;
 }
-
-const cardStyle: CSSProperties = {
-  backgroundColor: c.charcoal,
-  border: '1px solid ' + c.border,
-  borderRadius: theme.radius.lg,
-  padding: '1.75rem',
-};
-
-const skeleton: CSSProperties = {
-  backgroundColor: c.darkCharcoal,
-  borderRadius: theme.radius.md,
-  opacity: 0.6,
-};

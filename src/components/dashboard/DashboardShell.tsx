@@ -5,11 +5,8 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
-import { theme } from '@/utils/theme';
 import { useAuth } from '@/context/AuthContext';
 import { discordAvatarUrl } from '@/lib/api';
-
-const c = theme.colors;
 
 const NAV_ITEMS: { href: string; label: string; icon: string }[] = [
   { href: '/dashboard', label: 'Overview', icon: '⌂' },
@@ -25,25 +22,11 @@ interface DashboardShellProps {
   allowUnlinked?: boolean;
 }
 
-/**
- * Shared dashboard chrome: auth gate, sidebar nav, and content area.
- * - Loading -> skeleton
- * - Unauthenticated -> redirect to /login
- * - Linked -> render children
- * - Unlinked -> show a link prompt unless allowUnlinked is set
- */
 export default function DashboardShell({ children, allowUnlinked = false }: DashboardShellProps) {
   const { user, loading, isLinked } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < theme.breakpoints.tablet);
-    window.addEventListener('resize', handleResize);
-    handleResize();
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const [drawer, setDrawer] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -51,18 +34,39 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
     }
   }, [loading, user, router]);
 
+  // Close the mobile drawer whenever the route changes.
+  useEffect(() => {
+    setDrawer(false);
+  }, [pathname]);
+
   if (loading || !user) {
     return (
-      <div style={{ backgroundColor: c.dark, minHeight: '100vh' }}>
+      <div className="shell-loading">
         <NavBar />
-        <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '4rem 1.5rem' }}>
-          <div style={{ height: '2.5rem', width: '18rem', borderRadius: theme.radius.md, backgroundColor: c.charcoal, marginBottom: '1.5rem', opacity: 0.5 }} />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
+        <div className="loading-inner">
+          <div className="skeleton" style={{ height: '2.5rem', width: '18rem', marginBottom: '1.5rem' }} />
+          <div className="loading-grid">
             {[0, 1, 2].map((i) => (
-              <div key={i} style={{ height: '8rem', borderRadius: theme.radius.lg, backgroundColor: c.charcoal, opacity: 0.4 }} />
+              <div key={i} className="skeleton" style={{ height: '8rem' }} />
             ))}
           </div>
         </div>
+        <style jsx>{`
+          .shell-loading {
+            min-height: 100vh;
+            background: var(--bg);
+          }
+          .loading-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+          }
+          .loading-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          }
+        `}</style>
       </div>
     );
   }
@@ -72,50 +76,51 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
   const showUnlinkedPrompt = !isLinked && !allowUnlinked;
 
   return (
-    <div style={{ backgroundColor: c.dark, color: c.cream, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="shell">
       <NavBar />
-      <div style={{ flex: 1, maxWidth: '1400px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: '2rem', padding: isMobile ? '2rem 1rem' : '3rem 1.5rem' }}>
+      <div className="shell-body">
         {/* Sidebar */}
-        <aside style={{ width: isMobile ? '100%' : '240px', flexShrink: 0 }}>
-          <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '1.5rem', marginBottom: '1.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <aside className="sidebar">
+          <div className="identity card">
+            <div className="identity-row">
               {avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={avatarUrl} alt={discord.username} style={{ width: '44px', height: '44px', borderRadius: '50%' }} />
+                <img src={avatarUrl} alt={discord.username} className="identity-avatar" />
               ) : (
-                <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: c.gold, color: c.charcoal, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>
+                <div className="identity-avatar identity-avatar-fallback">
                   {discord.username.charAt(0).toUpperCase()}
                 </div>
               )}
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 700, color: c.cream, fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{discord.username}</div>
-                <div style={{ fontSize: '0.75rem', color: isLinked ? c.status.success : c.status.warning }}>{isLinked ? '● Linked' : '○ Not linked'}</div>
+              <div className="identity-meta">
+                <div className="identity-name">{discord.username}</div>
+                <div className={`identity-status ${isLinked ? 'ok' : 'warn'}`}>
+                  {isLinked ? '● Linked' : '○ Not linked'}
+                </div>
               </div>
             </div>
           </div>
 
-          <nav style={{ display: 'flex', flexDirection: isMobile ? 'row' : 'column', gap: '0.25rem', flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
+          <button
+            className="drawer-toggle"
+            aria-expanded={drawer}
+            aria-label="Toggle navigation"
+            onClick={() => setDrawer((v) => !v)}
+          >
+            Navigation {drawer ? '▲' : '▼'}
+          </button>
+
+          <nav className={`sidebar-nav ${drawer ? 'open' : ''}`} aria-label="Dashboard">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.6rem',
-                    padding: '0.7rem 1rem',
-                    borderRadius: theme.radius.md,
-                    textDecoration: 'none',
-                    color: active ? c.gold : c.cream,
-                    backgroundColor: active ? `${c.gold}1a` : 'transparent',
-                    fontWeight: active ? 600 : 400,
-                    fontSize: '0.9rem',
-                    border: `1px solid ${active ? c.border : 'transparent'}`,
-                  }}
+                  className={`sidebar-link ${active ? 'active' : ''}`}
                 >
-                  <span aria-hidden style={{ width: '1.2em', textAlign: 'center' }}>{item.icon}</span>
+                  <span className="sidebar-icon" aria-hidden>
+                    {item.icon}
+                  </span>
                   {item.label}
                 </Link>
               );
@@ -124,44 +129,195 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
         </aside>
 
         {/* Content */}
-        <main style={{ flex: 1, minWidth: 0 }}>
+        <main className="content">
           {showUnlinkedPrompt ? <UnlinkedPrompt username={discord.username} /> : children}
         </main>
       </div>
       <Footer />
+
+      <style jsx>{`
+        .shell {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          background: var(--bg);
+          color: var(--text);
+        }
+        .shell-body {
+          flex: 1;
+          width: 100%;
+          max-width: 1240px;
+          margin: 0 auto;
+          display: flex;
+          gap: 2rem;
+          padding: clamp(2rem, 4vw, 3rem) 1.5rem;
+        }
+        .sidebar {
+          width: 240px;
+          flex-shrink: 0;
+        }
+        .identity {
+          padding: 1.4rem;
+          margin-bottom: 1.25rem;
+        }
+        .identity-row {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+        }
+        .identity-avatar {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 1px solid var(--border-strong);
+        }
+        .identity-avatar-fallback {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
+          color: #1a1208;
+          font-weight: 800;
+          font-family: var(--font-display);
+        }
+        .identity-meta {
+          min-width: 0;
+        }
+        .identity-name {
+          font-weight: 700;
+          color: var(--text);
+          font-size: 0.95rem;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .identity-status {
+          font-size: 0.75rem;
+          margin-top: 2px;
+        }
+        .identity-status.ok {
+          color: var(--imperium-gold);
+        }
+        .identity-status.warn {
+          color: #f59e0b;
+        }
+        .drawer-toggle {
+          display: none;
+          width: 100%;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-md);
+          color: var(--imperium-gold);
+          padding: 0.7rem 1rem;
+          font-family: var(--font-display);
+          font-size: 0.85rem;
+          cursor: pointer;
+          margin-bottom: 1rem;
+        }
+        .sidebar-nav {
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+        }
+        .sidebar-link {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          padding: 0.7rem 1rem;
+          border-radius: var(--radius-md);
+          text-decoration: none;
+          color: var(--text);
+          font-size: 0.9rem;
+          border: 1px solid transparent;
+          transition: var(--transition);
+        }
+        .sidebar-link:hover {
+          background: rgba(212, 175, 55, 0.08);
+          color: var(--imperium-gold);
+        }
+        .sidebar-link.active {
+          background: rgba(212, 175, 55, 0.12);
+          color: var(--imperium-gold);
+          font-weight: 600;
+          border-color: var(--border);
+        }
+        .sidebar-icon {
+          width: 1.2em;
+          text-align: center;
+        }
+        .content {
+          flex: 1;
+          min-width: 0;
+        }
+        @media (max-width: 880px) {
+          .shell-body {
+            flex-direction: column;
+          }
+          .sidebar {
+            width: 100%;
+          }
+          .drawer-toggle {
+            display: block;
+          }
+          .sidebar-nav {
+            display: none;
+          }
+          .sidebar-nav.open {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+          }
+          .sidebar-nav.open .sidebar-link {
+            flex: 1 1 auto;
+            justify-content: center;
+          }
+        }
+      `}</style>
     </div>
   );
 }
 
 function UnlinkedPrompt({ username }: { username: string }) {
   return (
-    <div style={{ backgroundColor: c.charcoal, border: `1px solid ${c.border}`, borderRadius: theme.radius.lg, padding: '2.5rem', textAlign: 'center' }}>
-      <div style={{ fontSize: '3rem', marginBottom: '1rem' }} aria-hidden>⛓</div>
-      <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: c.gold, marginBottom: '0.75rem' }}>
-        Link your Minecraft account
-      </h1>
-      <p style={{ color: c.cream, opacity: 0.85, maxWidth: '480px', margin: '0 auto 1.5rem', lineHeight: 1.7 }}>
-        Welcome, <strong>{username}</strong>. Your Discord is connected, but we still need your Minecraft
-        account to pull your rank, balances, and stats.
+    <div className="prompt card">
+      <div className="prompt-icon" aria-hidden>
+        ⛓
+      </div>
+      <h1 className="prompt-title">Link your Minecraft account</h1>
+      <p className="prompt-text">
+        Welcome, <strong>{username}</strong>. Your Discord is connected, but we still need your
+        Minecraft account to pull your rank, balances, and stats.
       </p>
-      <Link
-        href="/dashboard/link"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: c.gold,
-          color: c.charcoal,
-          padding: '0.85rem 2rem',
-          borderRadius: theme.radius.md,
-          textDecoration: 'none',
-          fontWeight: 700,
-          fontSize: '1rem',
-          minHeight: '44px',
-        }}
-      >
+      <Link href="/dashboard/link" className="btn btn-gold">
         Link your account
       </Link>
+      <style jsx>{`
+        .prompt {
+          padding: 2.5rem;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .prompt-icon {
+          font-size: 3rem;
+          margin-bottom: 1rem;
+          color: var(--imperium-gold);
+        }
+        .prompt-title {
+          font-size: 1.8rem;
+          font-weight: 900;
+          margin-bottom: 0.75rem;
+        }
+        .prompt-text {
+          color: var(--text-muted);
+          max-width: 480px;
+          margin: 0 auto 1.5rem;
+          line-height: 1.7;
+        }
+      `}</style>
     </div>
   );
 }

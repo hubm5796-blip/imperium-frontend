@@ -3,13 +3,10 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
-import { theme } from '@/utils/theme';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch, formatAmount, discordAvatarUrl } from '@/lib/api';
 import type { PlayerProfile, PlayerBalances, PlayerStats } from '@/lib/types';
 import { CURRENCIES, toRoman } from '@/lib/gamedata';
-
-const c = theme.colors;
 
 export default function DashboardPage() {
   return (
@@ -55,84 +52,90 @@ function DashboardOverview() {
   const mc = user?.minecraft;
 
   return (
-    <div>
-      <header style={{ marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: 'clamp(1.75rem, 5vw, 2.5rem)', fontWeight: 900, color: c.gold, marginBottom: '0.25rem' }}>
-          Ave, {mc?.username ?? discord?.username}
-        </h1>
-        <p style={{ color: c.cream, opacity: 0.75, fontSize: '0.95rem' }}>Your Imperium account overview</p>
+    <div className="overview">
+      <header className="page-header">
+        <h1>Ave, {mc?.username ?? discord?.username}</h1>
+        <p>Your Imperium account at a glance.</p>
       </header>
 
       {error ? (
         <ErrorCard />
       ) : (
         <>
-          {/* Rank + identity card */}
-          <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-            <div style={cardStyle}>
+          {/* Identity row */}
+          <section className="identity-grid">
+            <div className="card identity-card rank-card">
               <SectionLabel>Rank</SectionLabel>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem' }}>
-                <span style={{ fontSize: '2.5rem', fontWeight: 900, color: c.gold, fontFamily: theme.fonts.serif }}>
-                  {profile ? toRoman(profile.rank) : '—'}
-                </span>
+              <div className="rank-row">
+                <span className="rank-numeral">{profile ? toRoman(profile.rank) : '—'}</span>
                 {profile?.prestige ? (
-                  <span style={{ fontSize: '0.85rem', color: c.cream, opacity: 0.7 }}>Prestige {profile.prestige}</span>
+                  <span className="rank-prestige">Prestige {profile.prestige}</span>
                 ) : null}
               </div>
-              <p style={{ fontSize: '0.8rem', color: c.cream, opacity: 0.6, marginTop: '0.5rem' }}>
-                {profile?.faction ? `Faction: ${profile.faction}` : 'Grind onward to ascend'}
-              </p>
+              <p className="rank-sub">{profile?.faction ? `Faction · ${profile.faction}` : 'Grind onward to ascend'}</p>
             </div>
 
-            <div style={cardStyle}>
+            <div className="card identity-card">
               <SectionLabel>Minecraft</SectionLabel>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                {avatarUrl ? (
+              <div className="mc-row">
+                {mc ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`https://mc-heads.net/avatar/${mc?.uuid ?? mc?.username}/64`} alt={mc?.username} style={{ width: '40px', height: '40px', borderRadius: theme.radius.sm }} />
-                ) : null}
-                <span style={{ fontSize: '1.2rem', fontWeight: 700, color: c.cream }}>{mc?.username ?? '—'}</span>
+                  <img
+                    src={`https://mc-heads.net/avatar/${mc.uuid ?? mc.username}/64`}
+                    alt={mc.username}
+                    className="mc-avatar"
+                  />
+                ) : (
+                  <div className="mc-avatar mc-avatar-fallback" aria-hidden>
+                    {avatarUrl ? '' : '⛓'}
+                  </div>
+                )}
+                <span className="mc-name">{mc?.username ?? 'Not linked'}</span>
               </div>
-              <p style={{ fontSize: '0.75rem', color: c.cream, opacity: 0.55, marginTop: '0.5rem', fontFamily: theme.fonts.mono, wordBreak: 'break-all' }}>
-                {mc?.uuid}
-              </p>
+              <p className="mc-uuid">{mc?.uuid}</p>
             </div>
 
-            <div style={cardStyle}>
+            <div className="card identity-card">
               <SectionLabel>Playtime</SectionLabel>
-              <div style={{ fontSize: '2rem', fontWeight: 900, color: c.cream, fontFamily: theme.fonts.mono }}>
+              <div className="playtime-value">
                 {stats ? `${formatAmount(stats.playtimeHours)}h` : '—'}
               </div>
-              <p style={{ fontSize: '0.8rem', color: c.cream, opacity: 0.6, marginTop: '0.5rem' }}>Time in the empire</p>
+              <p className="rank-sub">Time in the empire</p>
             </div>
           </section>
 
-          {/* Balance summary */}
-          <section style={{ marginBottom: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '1rem' }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, margin: 0 }}>Balances</h2>
-              <Link href="/dashboard/balances" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600 }}>View all →</Link>
+          {/* Balances */}
+          <section className="block">
+            <div className="block-head">
+              <h2>Balances</h2>
+              <Link href="/dashboard/balances" className="block-link">
+                View all →
+              </Link>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+            <div className="balances-grid">
               {CURRENCIES.map((cur) => (
-                <div key={cur.key} style={{ ...cardStyle, borderTop: `2px solid ${cur.accent}` }}>
-                  <div style={{ fontSize: '1.4rem' }} aria-hidden>{cur.icon}</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: c.cream, fontFamily: theme.fonts.mono, marginTop: '0.25rem' }}>
+                <div key={cur.key} className="card balance-card" style={{ borderTopColor: cur.accent }}>
+                  <div className="balance-icon" aria-hidden>
+                    {cur.icon}
+                  </div>
+                  <div className="balance-value">
                     {balances ? formatAmount(balances[cur.key]) : '—'}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: c.cream, opacity: 0.7 }}>{cur.name}</div>
+                  <div className="balance-name">{cur.name}</div>
                 </div>
               ))}
             </div>
           </section>
 
           {/* Quick stats */}
-          <section>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '1rem' }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: c.gold, margin: 0 }}>Quick stats</h2>
-              <Link href="/dashboard/stats" style={{ color: c.gold, textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600 }}>Details →</Link>
+          <section className="block">
+            <div className="block-head">
+              <h2>Quick stats</h2>
+              <Link href="/dashboard/stats" className="block-link">
+                Details →
+              </Link>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1rem' }}>
+            <div className="stats-grid">
               <StatTile label="Blocks mined" value={stats ? formatAmount(stats.blocksMined) : '—'} />
               <StatTile label="Kills" value={stats ? formatAmount(stats.kills) : '—'} />
               <StatTile label="Deaths" value={stats ? formatAmount(stats.deaths) : '—'} />
@@ -150,38 +153,211 @@ function DashboardOverview() {
           </section>
         </>
       )}
+
+      <style jsx>{`
+        .page-header {
+          margin-bottom: 1.75rem;
+        }
+        .page-header h1 {
+          font-size: clamp(1.6rem, 4vw, 2.25rem);
+          font-weight: 900;
+        }
+        .page-header p {
+          color: var(--text-muted);
+          font-size: 0.95rem;
+          margin-top: 0.25rem;
+        }
+        .identity-grid {
+          display: grid;
+          gap: 1.25rem;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+          margin-bottom: 2rem;
+        }
+        .identity-card {
+          padding: 1.5rem;
+        }
+        .rank-card {
+          border-top: 2px solid var(--imperium-gold);
+        }
+        .rank-row {
+          display: flex;
+          align-items: baseline;
+          gap: 0.6rem;
+          margin-top: 0.25rem;
+        }
+        .rank-numeral {
+          font-family: var(--font-display);
+          font-size: 2.5rem;
+          font-weight: 900;
+          color: var(--imperium-gold);
+          line-height: 1;
+        }
+        .rank-prestige {
+          font-size: 0.85rem;
+          color: var(--text-muted);
+        }
+        .rank-sub {
+          font-size: 0.82rem;
+          color: var(--text-muted);
+          margin-top: 0.6rem;
+        }
+        .mc-row {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          margin-top: 0.25rem;
+        }
+        .mc-avatar {
+          width: 44px;
+          height: 44px;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--border);
+        }
+        .mc-avatar-fallback {
+          display: grid;
+          place-items: center;
+          color: var(--text-dim);
+        }
+        .mc-name {
+          font-size: 1.15rem;
+          font-weight: 700;
+          color: var(--text);
+        }
+        .mc-uuid {
+          font-size: 0.72rem;
+          color: var(--text-dim);
+          margin-top: 0.6rem;
+          font-family: var(--font-mono);
+          word-break: break-all;
+        }
+        .playtime-value {
+          font-size: 2rem;
+          font-weight: 900;
+          font-family: var(--font-mono);
+          color: var(--text);
+          margin-top: 0.25rem;
+        }
+        .block {
+          margin-bottom: 2rem;
+        }
+        .block-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          margin-bottom: 1rem;
+        }
+        .block-head h2 {
+          font-size: 1.25rem;
+          font-weight: 700;
+        }
+        .block-link {
+          color: var(--imperium-gold);
+          font-size: 0.85rem;
+          font-weight: 600;
+          transition: var(--transition);
+        }
+        .block-link:hover {
+          color: var(--imperium-gold-light);
+        }
+        .balances-grid {
+          display: grid;
+          gap: 1rem;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+        }
+        .balance-card {
+          border-top: 2px solid var(--imperium-gold);
+          padding: 1.35rem;
+        }
+        .balance-icon {
+          font-size: 1.4rem;
+          margin-bottom: 0.35rem;
+        }
+        .balance-value {
+          font-size: 1.2rem;
+          font-weight: 800;
+          font-family: var(--font-mono);
+          color: var(--text);
+        }
+        .balance-name {
+          font-size: 0.78rem;
+          color: var(--text-muted);
+        }
+        .stats-grid {
+          display: grid;
+          gap: 1rem;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+        }
+        :global(.stat-tile) {
+          padding: 1.35rem;
+        }
+        :global(.stat-value) {
+          font-size: 1.6rem;
+          font-weight: 800;
+          font-family: var(--font-mono);
+          color: var(--text);
+          margin-top: 0.25rem;
+        }
+      `}</style>
+    </div>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="section-label">
+      {children}
+      <style jsx>{`
+        .section-label {
+          font-family: var(--font-display);
+          font-size: 0.72rem;
+          font-weight: 600;
+          color: var(--imperium-gold);
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          opacity: 0.9;
+          margin-bottom: 0.4rem;
+        }
+      `}</style>
     </div>
   );
 }
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div style={cardStyle}>
+    <div className="card stat-tile">
       <SectionLabel>{label}</SectionLabel>
-      <div style={{ fontSize: '1.6rem', fontWeight: 800, color: c.cream, fontFamily: theme.fonts.mono }}>{value}</div>
+      <div className="stat-value">{value}</div>
     </div>
   );
-}
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontSize: '0.75rem', fontWeight: 600, color: c.gold, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', opacity: 0.85 }}>{children}</div>;
 }
 
 function ErrorCard() {
   return (
-    <div style={{ ...cardStyle, borderColor: `${c.status.error}55`, textAlign: 'center' }}>
-      <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }} aria-hidden>⚠</div>
-      <h3 style={{ color: c.gold, marginBottom: '0.5rem' }}>Could not load your data</h3>
-      <p style={{ color: c.cream, opacity: 0.8, fontSize: '0.9rem' }}>
-        We couldn&apos;t reach the game server. Please try again shortly.
-      </p>
+    <div className="card error-card">
+      <div className="error-icon" aria-hidden>
+        ⚠
+      </div>
+      <h3>Could not load your data</h3>
+      <p>The game server isn&apos;t reachable yet. Check back once the realm has launched.</p>
+      <style jsx>{`
+        .error-card {
+          border-color: rgba(239, 68, 68, 0.4);
+          text-align: center;
+          padding: 2.5rem;
+        }
+        .error-icon {
+          font-size: 2rem;
+          margin-bottom: 0.5rem;
+        }
+        h3 {
+          color: var(--imperium-gold);
+          margin-bottom: 0.5rem;
+        }
+        p {
+          color: var(--text-muted);
+          font-size: 0.9rem;
+        }
+      `}</style>
     </div>
   );
 }
-
-const cardStyle: React.CSSProperties = {
-  backgroundColor: c.charcoal,
-  border: `1px solid ${c.border}`,
-  borderRadius: theme.radius.lg,
-  padding: '1.5rem',
-};

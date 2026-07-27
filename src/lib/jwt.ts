@@ -1,0 +1,107 @@
+// Edge-compatible JWT (HS256) using the Web Crypto API only.
+// No Node.js APIs, no external dependencies. Works on Cloudflare Pages.
+
+const JWT_SECRET =
+  process.env.JWT_SECRET || 'ImperiumMC_SuperSecret_JWT_2026_a8f3k9m2n7p4q1w6';
+
+/** Base64URL-encode without padding. */
+function base64url(input: string | ArrayBuffer): string {
+  let str: string;
+  if (typeof input === 'string') {
+    str = btoa(input);
+  } else {
+    const bytes = new Uint8Array(input);
+    str = btoa(String.fromCharCode(...bytes));
+  }
+  return str.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/** Decode a base64url string to a UTF-8 string. */
+function base64urlDecode(str: string): string {
+  const padded = str.replace(/-/g, '+').replace(/_/g, '/');
+  const eq = padded.length % 4 ? '='.repeat(4 - (padded.length % 4)) : '';
+  return atob(padded + eq);
+}
+
+const encoder = new TextEncoder();
+
+async function getKey(): Promise<CryptoKey> {
+  return crypto.subtle.importKey(
+    'raw',
+    encoder.encode(JWT_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign', 'verify']
+  );
+}
+
+export interface SessionPayload {
+  discordId: string;
+  discordUsername: string;
+  /** Discord avatar hash (not a URL) — render via discordAvatarUrl() */
+  discordAvatar: string | null;
+}
+
+/** Sign a session payload into an HS256 JWT valid for `ttlSeconds`. */
+export async function signJWT(
+  payload: SessionPayload,
+  ttlSeconds = 60 * 60 * 24 * 7
+): Promise<string> {
+  const header = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const now = Math.floor(Date.now() / 1000);
+  const body = base64url(
+    JSON.stringify({ ...payload, iat: now, exp: now + ttlSeconds })
+  );
+  const data = `${header}.${body}`;
+  const key = await getKey();
+  const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(data));
+  return `${data}.${base64url(sig)}`;
+}
+
+/** Verify a JWT and return its payload, or null if invalid/expired. */
+export async function verifyJWT(
+  token: string
+): Promise<(SessionPayload & { iat: number; exp: number }) | null> {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    const [header, body, sig] = parts;
+    const data = `${header}.${body}`;
+    const key = await getKey();
+    const sigBytes = Uint8Array.from(base64urlDecode(sig), (c) =>
+      c.charCodeAt(0)
+    );
+    const valid = await crypto.subtle.verify(
+      'HMAC',
+      key,
+      sigBytes,
+      encoder.encode(data)
+    );
+    if (!valid) return null;
+    const payload = JSON.parse(base64urlDecode(body)) as SessionPayload & {
+      iat: number;
+      exp: number;
+    };
+    if (typeof payload.exp === 'number' && payload.exp < Math.floor(Date.now() / 1000)) {
+      return null;
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+/** Parse a Cookie header into a plain object. */
+export function parseCookies(cookieHeader: string): Record<string, string> {
+  const cookies: Record<string, string> = {};
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (k) cookies[k] = decodeURIComponent(v);
+  }
+  return cookies;
+}
+
+export const AUTH_COOKIE = 'auth_token';

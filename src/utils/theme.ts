@@ -7,27 +7,31 @@ export interface ColorSet {
 
 export const theme = {
   colors: {
-    gold: '#d4a54f',
+    gold: '#d4af37',
     goldLight: '#e8c563',
     goldDark: '#b8923d',
-    dark: '#0f0e0c',
+    dark: '#0a0a0a',
+    onyx: '#121212',
     charcoal: '#1a1917',
-    darkCharcoal: '#0a0908',
+    darkCharcoal: '#0a0a0a',
     cream: '#f5f1e8',
+    marble: '#f5f1e8',
     white: '#f5f1e8',
-    burgundy: '#8b3a50',
+    blood: '#8b0000',
+    bloodLight: '#a52a2a',
+    burgundy: '#8b0000',
     teal: '#4ecdc4',
     text: {
       primary: '#f5f1e8',
       secondary: '#a89968',
       muted: '#6b6b5f',
     },
-    border: '#d4a54f33',
-    borderLight: '#d4a54f66',
+    border: 'rgba(212, 175, 55, 0.18)',
+    borderLight: 'rgba(212, 175, 55, 0.4)',
     background: {
-      primary: '#0f0e0c',
+      primary: '#0a0a0a',
       secondary: '#1a1917',
-      tertiary: '#0a0908',
+      tertiary: '#0a0a0a',
     },
     status: {
       success: '#10b981',
@@ -37,9 +41,10 @@ export const theme = {
     },
   },
   fonts: {
-    serif: "'Times New Roman', Times, serif",
-    sans: "'Arial', sans-serif",
-    mono: "'JetBrains Mono', monospace",
+    display: "'Cinzel', 'Times New Roman', serif",
+    serif: "'Cinzel', 'Times New Roman', serif",
+    sans: "'Inter', system-ui, sans-serif",
+    mono: "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
   },
   spacing: {
     xs: '0.25rem',

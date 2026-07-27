@@ -33,8 +33,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const fetchUser = useCallback(async () => {
     try {
       const data = await apiFetch<AuthMeResponse>('/api/auth/me');
-      setUser({ discord: data.discord, minecraft: data.minecraft ?? null });
-      setAuthError(false);
+      // The backend returns { discord: null } when unauthenticated; treat
+      // a missing discord profile as "logged out" rather than a half-user.
+      if (!data || !data.discord) {
+        setUser(null);
+        setAuthError(false);
+      } else {
+        setUser({ discord: data.discord, minecraft: data.minecraft ?? null });
+        setAuthError(false);
+      }
     } catch {
       setUser(null);
       setAuthError(true);

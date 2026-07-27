@@ -1,13 +1,13 @@
 // Game data helpers (TypeScript port of gamedata.js).
 
 export const colors = {
-  gold: '#d4a54f',
-  dark: '#0f0e0c',
+  gold: '#d4af37',
+  dark: '#0a0a0a',
   cream: '#f5f1e8',
   charcoal: '#1a1917',
-  darkCharcoal: '#0a0908',
+  darkCharcoal: '#0a0a0a',
   white: '#ffffff',
-  burgundy: '#8b3a3a',
+  burgundy: '#8b0000',
 } as const;
 
 export interface RankInfo {
@@ -15,12 +15,6 @@ export interface RankInfo {
   roman: string;
   color: string;
 }
-
-export const RANKS: RankInfo[] = Array.from({ length: 25 }, (_, i) => ({
-  id: i + 1,
-  roman: String.fromCharCode(73 + Math.floor(i / 5)) + (i % 5 === 0 ? '' : 'V'.repeat(i % 5)),
-  color: ['#888888', '#d4a54f', '#00bfff', '#ff6b9d', '#ffff00'][Math.floor(i / 5)],
-}));
 
 const ROMAN_MAP: { value: number; numeral: string }[] = [
   { value: 10, numeral: 'X' },
@@ -43,11 +37,80 @@ export function toRoman(numeral: number): string {
   return roman;
 }
 
+// Tier colors cycle through the Imperium palette across the five tiers of five.
+const TIER_COLORS = ['#9a9a9a', '#d4af37', '#e8c563', '#a52a2a', '#f5f1e8'];
+export const RANKS: RankInfo[] = Array.from({ length: 25 }, (_, i) => ({
+  id: i + 1,
+  roman: toRoman(i + 1),
+  color: TIER_COLORS[Math.floor(i / 5)],
+}));
+
 export function getRankInfo(rankId: number): RankInfo {
   const idx = Math.min(rankId - 1, 24);
   const numeral = idx + 1;
-  return { id: rankId, roman: toRoman(numeral), color: RANKS[idx]?.color ?? '#d4a54f' };
+  return { id: rankId, roman: toRoman(numeral), color: RANKS[idx]?.color ?? '#d4af37' };
 }
+
+export interface RankTier {
+  name: string;
+  color: string;
+}
+
+/** The five progression tiers; each tier spans 5 ranks. */
+export const RANK_TIERS: RankTier[] = [
+  { name: 'Plebeian', color: '#9a9a9a' },
+  { name: 'Equestrian', color: '#d4af37' },
+  { name: 'Patrician', color: '#e8c563' },
+  { name: 'Senator', color: '#a52a2a' },
+  { name: 'Imperial', color: '#f5f1e8' },
+];
+
+/** A title for every rank 1..25, ascending from slave to emperor. */
+export const RANK_TITLES: string[] = [
+  'Slave',
+  'Servus',
+  'Captivus',
+  'Colonus',
+  'Plebeian',
+  'Aedile',
+  'Tribune',
+  'Quaestor',
+  'Aedile Major',
+  'Equestrian',
+  'Praetor',
+  'Propraetor',
+  'Legate',
+  'Consul',
+  'Patrician',
+  'Censor',
+  'Pontifex',
+  'Proconsul',
+  'Senator',
+  'Nobilis',
+  'Imperator',
+  'Caesar',
+  'Augustus',
+  'Divi Filius',
+  'Emperor',
+];
+
+export interface ProgressionRank {
+  id: number;
+  roman: string;
+  title: string;
+  tier: RankTier;
+  /** approximate grind hours to reach this rank */
+  hours: number;
+}
+
+/** Full 25-rank progression ladder, Plebeian tier to Emperor. */
+export const PROGRESSION: ProgressionRank[] = RANK_TITLES.map((title, i) => ({
+  id: i + 1,
+  roman: toRoman(i + 1),
+  title,
+  tier: RANK_TIERS[Math.floor(i / 5)],
+  hours: Math.round((i + 1) ** 1.6 * 2),
+}));
 
 export const COSMETICS: string[] = [
   'Golden Crown',
@@ -116,7 +179,7 @@ export const CURRENCIES: CurrencyMeta[] = [
     icon: '⛁',
     name: 'Auctoritas',
     description: 'Influence and authority. Wielded by senators and generals.',
-    accent: '#8b3a50',
+    accent: '#8b0000',
   },
   {
     key: 'civitas',
