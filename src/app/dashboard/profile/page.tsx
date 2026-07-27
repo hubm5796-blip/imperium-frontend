@@ -48,7 +48,7 @@ export default function ProfilePage() {
                     value={p.joinedAt ? new Date(p.joinedAt).toLocaleDateString() : '—'}
                   />
                   <Field label="Rank numeral" value={toRoman(p.rank)} />
-                  <Field label="Rank id" value={`${p.rank} / 25`} />
+                  <Field label="Rank id" value={`${p.rank} / 10`} />
                 </div>
               </>
             );

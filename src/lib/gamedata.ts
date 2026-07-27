@@ -24,7 +24,7 @@ const ROMAN_MAP: { value: number; numeral: string }[] = [
   { value: 1, numeral: 'I' },
 ];
 
-/** Convert an integer (1..25+) to its Roman numeral representation. */
+/** Convert an integer (1..10+) to its Roman numeral representation. */
 export function toRoman(numeral: number): string {
   let roman = '';
   let num = numeral;
@@ -37,80 +37,66 @@ export function toRoman(numeral: number): string {
   return roman;
 }
 
-// Tier colors cycle through the Imperium palette across the five tiers of five.
-const TIER_COLORS = ['#9a9a9a', '#d4af37', '#e8c563', '#a52a2a', '#f5f1e8'];
-export const RANKS: RankInfo[] = Array.from({ length: 25 }, (_, i) => ({
-  id: i + 1,
-  roman: toRoman(i + 1),
-  color: TIER_COLORS[Math.floor(i / 5)],
-}));
-
-export function getRankInfo(rankId: number): RankInfo {
-  const idx = Math.min(rankId - 1, 24);
-  const numeral = idx + 1;
-  return { id: rankId, roman: toRoman(numeral), color: RANKS[idx]?.color ?? '#d4af37' };
-}
-
 export interface RankTier {
   name: string;
   color: string;
 }
 
-/** The five progression tiers; each tier spans 5 ranks. */
-export const RANK_TIERS: RankTier[] = [
-  { name: 'Plebeian', color: '#9a9a9a' },
-  { name: 'Equestrian', color: '#d4af37' },
-  { name: 'Patrician', color: '#e8c563' },
-  { name: 'Senator', color: '#a52a2a' },
-  { name: 'Imperial', color: '#f5f1e8' },
-];
-
-/** A title for every rank 1..25, ascending from slave to emperor. */
-export const RANK_TITLES: string[] = [
-  'Slave',
-  'Servus',
-  'Captivus',
-  'Colonus',
-  'Plebeian',
-  'Aedile',
-  'Tribune',
-  'Quaestor',
-  'Aedile Major',
-  'Equestrian',
-  'Praetor',
-  'Propraetor',
-  'Legate',
-  'Consul',
-  'Patrician',
-  'Censor',
-  'Pontifex',
-  'Proconsul',
-  'Senator',
-  'Nobilis',
-  'Imperator',
-  'Caesar',
-  'Augustus',
-  'Divi Filius',
-  'Emperor',
-];
-
 export interface ProgressionRank {
   id: number;
   roman: string;
+  /** Social class for this rank, e.g. "Legionary". */
   title: string;
-  tier: RankTier;
-  /** approximate grind hours to reach this rank */
+  /** Badge / accent color for this rank. */
+  color: string;
+  /** Mining focus that defines the grind for this rank, e.g. "Iron / Gold". */
+  focus: string;
+  /** Approximate grind hours to reach this rank. */
   hours: number;
+  /** Compatibility alias: { name: title, color }. */
+  tier: RankTier;
 }
 
-/** Full 25-rank progression ladder, Plebeian tier to Emperor. */
-export const PROGRESSION: ProgressionRank[] = RANK_TITLES.map((title, i) => ({
-  id: i + 1,
-  roman: toRoman(i + 1),
-  title,
-  tier: RANK_TIERS[Math.floor(i / 5)],
-  hours: Math.round((i + 1) ** 1.6 * 2),
+/**
+ * The Imperium launch ladder: exactly 10 ranks (I–X), ascending from
+ * Plebeian to Imperator. Each rank has its own badge color (themed to the
+ * Minecraft material that defines its grind) and a mining focus.
+ */
+export const PROGRESSION: ProgressionRank[] = [
+  { id: 1, roman: 'I', title: 'Plebeian', color: '#9aa0a6', focus: 'Stone / Cobblestone', hours: 0 },
+  { id: 2, roman: 'II', title: 'Citizen', color: '#cfcfcf', focus: 'Coal / Iron', hours: 3 },
+  { id: 3, roman: 'III', title: 'Legionary', color: '#d7a878', focus: 'Iron / Gold', hours: 7 },
+  { id: 4, roman: 'IV', title: 'Centurion', color: '#e8c563', focus: 'Gold / Redstone', hours: 13 },
+  { id: 5, roman: 'V', title: 'Tribune', color: '#e0533a', focus: 'Redstone / Lapis', hours: 20 },
+  { id: 6, roman: 'VI', title: 'Praetor', color: '#3f74c4', focus: 'Lapis / Emerald', hours: 30 },
+  { id: 7, roman: 'VII', title: 'Consul', color: '#17b978', focus: 'Emerald / Diamond', hours: 42 },
+  { id: 8, roman: 'VIII', title: 'Proconsul', color: '#4adede', focus: 'Diamond / Netherite', hours: 56 },
+  { id: 9, roman: 'IX', title: 'Senator', color: '#8a6a4a', focus: 'Netherite / Ancient Debris', hours: 72 },
+  { id: 10, roman: 'X', title: 'Imperator', color: '#f5e1a4', focus: 'All blocks (end game)', hours: 90 },
+].map((r) => ({
+  ...r,
+  tier: { name: r.title, color: r.color },
 }));
+
+/** Convenience flat list of { id, roman, color } used by quick lookups. */
+export const RANKS: RankInfo[] = PROGRESSION.map((r) => ({
+  id: r.id,
+  roman: r.roman,
+  color: r.color,
+}));
+
+/** Total number of launch ranks. */
+export const RANK_COUNT = PROGRESSION.length;
+
+/** The distinct social classes — one per rank — for legends/chips. */
+export const RANK_TIERS: RankTier[] = PROGRESSION.map((r) => r.tier);
+
+/** Resolve a rank id (1-based) to its info, clamped to the launch ladder. */
+export function getRankInfo(rankId: number): RankInfo {
+  const idx = Math.min(Math.max(rankId - 1, 0), RANKS.length - 1);
+  const rank = RANKS[idx];
+  return { id: rank.id, roman: rank.roman, color: rank.color };
+}
 
 export const COSMETICS: string[] = [
   'Golden Crown',

@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
-import { PROGRESSION, RANK_TIERS, ERAS } from '@/lib/gamedata';
+import { PROGRESSION, ERAS, RANK_COUNT } from '@/lib/gamedata';
 import Styles from '@/components/Styles';
 
 export const metadata: Metadata = {
   title: 'Progression — Ranks, Tiers & Prestige',
   description:
-    'The full Imperium progression ladder: 25 ranks across five tiers from Plebeian to Emperor, plus a prestige system spanning eight historical eras. Zero pay-to-win.',
+    'The full Imperium progression ladder: ten ranks from Plebeian to Imperator, each themed to a mining tier, plus a prestige system spanning eight historical eras. Zero pay-to-win.',
   alternates: { canonical: '/progression' },
 };
 
@@ -61,16 +61,39 @@ export default function ProgressionPage() {
         .rank-roman {
           font-family: var(--font-display);
           font-weight: 800;
-          font-size: 1.1rem;
+          font-size: 1.15rem;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+        .rank-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.3rem 0.8rem;
+          border-radius: 999px;
+          border: 1px solid;
+          font-family: var(--font-body);
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.03em;
+          text-transform: uppercase;
+          white-space: nowrap;
+          line-height: 1.4;
+        }
+        .rank-badge-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          flex-shrink: 0;
         }
         .rank-title {
           font-weight: 600;
         }
-        .rank-tier {
+        .rank-focus {
           color: var(--text-muted);
-          font-size: 0.82rem;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
+          font-size: 0.85rem;
+          font-family: var(--font-mono);
         }
         .rank-hours {
           font-family: var(--font-mono);
@@ -144,26 +167,41 @@ export default function ProgressionPage() {
         </Reveal>
         <Reveal delay={100}>
           <h1 className="page-title">
-            Climb from <span className="text-gradient-gold">Slave to Emperor</span>
+            Climb from <span className="text-gradient-gold">Plebeian to Imperator</span>
           </h1>
         </Reveal>
         <Reveal delay={200}>
           <p className="page-lead">
-            Five tiers. Twenty-five ranks. Then prestige into eight eras of history. Every step is
-            earned — never bought.
+            Ten ranks, from Plebeian to Imperator — each themed to a mining tier, from stone to
+            netherite. Then prestige into eight eras of history. Every step is earned — never bought.
           </p>
         </Reveal>
       </section>
 
-      {/* Tier legend */}
+      {/* Endpoints legend */}
       <Reveal>
         <section className="tiers">
-          {RANK_TIERS.map((tier) => (
-            <div key={tier.name} className="tier-chip" style={{ borderColor: tier.color }}>
-              <span className="tier-dot" style={{ background: tier.color }} />
-              {tier.name}
-            </div>
-          ))}
+          <div
+            className="tier-chip"
+            style={{ borderColor: PROGRESSION[0].color }}
+          >
+            <span className="tier-dot" style={{ background: PROGRESSION[0].color }} />
+            Start · {PROGRESSION[0].title}
+          </div>
+          <div
+            className="tier-chip"
+            style={{ borderColor: PROGRESSION[0].color }}
+          >
+            <span className="tier-dot" style={{ background: '#9aa0a6' }} />
+            {RANK_COUNT} Ranks (I–X)
+          </div>
+          <div
+            className="tier-chip"
+            style={{ borderColor: PROGRESSION[RANK_COUNT - 1].color }}
+          >
+            <span className="tier-dot" style={{ background: PROGRESSION[RANK_COUNT - 1].color }} />
+            Endgame · {PROGRESSION[RANK_COUNT - 1].title}
+          </div>
         </section>
       </Reveal>
 
@@ -176,7 +214,7 @@ export default function ProgressionPage() {
                 <tr>
                   <th>Rank</th>
                   <th>Title</th>
-                  <th>Tier</th>
+                  <th>Mining Focus</th>
                   <th style={{ textAlign: 'right' }}>Est. Grind</th>
                 </tr>
               </thead>
@@ -184,14 +222,21 @@ export default function ProgressionPage() {
                 {PROGRESSION.map((r) => (
                   <tr key={r.id}>
                     <td>
-                      <span className="rank-roman" style={{ color: r.tier.color }}>
-                        {r.roman}
+                      <span className="rank-roman">
+                        <span style={{ color: r.color }}>{r.roman}</span>
+                        <span
+                          className="rank-badge"
+                          style={{ borderColor: r.color, color: r.color }}
+                        >
+                          <span className="rank-badge-dot" style={{ background: r.color }} />
+                          {r.title}
+                        </span>
                       </span>
                     </td>
                     <td className="rank-title">{r.title}</td>
-                    <td className="rank-tier">{r.tier.name}</td>
+                    <td className="rank-focus">{r.focus}</td>
                     <td style={{ textAlign: 'right' }} className="rank-hours">
-                      {r.hours}h
+                      {r.hours > 0 ? `${r.hours}h` : 'Start'}
                     </td>
                   </tr>
                 ))}

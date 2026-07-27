@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <div className="footer-brand-row">
-              <Image src="/logo.webp" alt="Imperium MC" width={40} height={40} className="brand-logo" />
+              <Image src="/logo.svg" alt="Imperium MC" width={40} height={40} className="brand-logo" />
               <span className="footer-brand-name">IMPERIUM</span>
             </div>
             <p className="footer-tagline">

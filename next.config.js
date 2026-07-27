@@ -18,6 +18,12 @@ const nextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   compress: true,
+  images: {
+    // The Imperium logo is a hand-authored static asset, so SVG is safe here.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'attachment',
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  },
 
   async headers() {
     return [

@@ -15,8 +15,8 @@ const FEATURES = [
   {
     icon: '⚒',
     title: 'Grind-Based Progression',
-    desc: 'Climb 25 ranks from Slave to Emperor through dedication alone. No rank sales, no XP boosts — just you and the grind.',
-    points: ['25 hand-tuned ranks', 'No pay-to-advance', 'Meaningful milestones'],
+    desc: 'Climb ten ranks from Plebeian to Imperator through dedication alone. No rank sales, no XP boosts — just you and the grind.',
+    points: ['10 hand-tuned ranks', 'No pay-to-advance', 'Meaningful milestones'],
   },
   {
     icon: '⚖',

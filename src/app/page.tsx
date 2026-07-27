@@ -9,7 +9,7 @@ import { PROGRESSION } from '@/lib/gamedata';
 export const metadata: Metadata = {
   title: 'Imperium — Rome-Themed OP Prison Minecraft Server',
   description:
-    'Climb 25 ranks from Plebeian to Emperor in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, skill-based PvP, and zero pay-to-win. Coming 2026.',
+    'Climb ten ranks from Plebeian to Imperator in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, skill-based PvP, and zero pay-to-win. Coming 2026.',
   alternates: { canonical: '/' },
 };
 
@@ -17,7 +17,7 @@ const FEATURES = [
   {
     icon: '⚒',
     title: 'Grind-Based Progression',
-    desc: 'No shortcuts. Climb 25 ranks from Slave to Emperor through sheer effort and dedication.',
+    desc: 'No shortcuts. Climb ten ranks from Plebeian to Imperator through sheer effort and dedication.',
   },
   {
     icon: '⚖',
@@ -47,7 +47,7 @@ const FEATURES = [
 ];
 
 const PILLARS = [
-  { stat: '25', label: 'Ranks to climb' },
+  { stat: '10', label: 'Ranks to climb' },
   { stat: '8', label: 'Historical eras' },
   { stat: '4', label: 'Story factions' },
   { stat: '0%', label: 'Pay-to-win' },
@@ -92,7 +92,7 @@ const CSS = `
 `;
 
 export default function HomePage() {
-  const showcase = PROGRESSION.filter((r) => [1, 5, 10, 15, 20, 25].includes(r.id));
+  const showcase = PROGRESSION.filter((r) => [1, 3, 5, 7, 9, 10].includes(r.id));
 
   return (
     <SiteLayout>
@@ -113,9 +113,9 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={200}>
             <p className="hero-sub">
-              Rise from a nameless slave to a divine Emperor in a Rome-themed Minecraft prison where
-              grit outshines gold. A true economy, branching stories, and cosmetics that endure
-              across the ages.
+              Rise from a nameless Plebeian to a legendary Imperator in a Rome-themed Minecraft
+              prison where grit outshines gold. A true economy, branching stories, and cosmetics
+              that endure across the ages.
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -183,9 +183,10 @@ export default function HomePage() {
         <div className="container-px">
           <Reveal className="section-head">
             <span className="eyebrow">The Climb</span>
-            <h2 className="section-title">Plebeian to Emperor</h2>
+            <h2 className="section-title">Plebeian to Imperator</h2>
             <p className="section-lead">
-              Five tiers. Twenty-five ranks. One unforgettable ascent through Roman history.
+              Ten ranks. One unforgettable ascent through Roman history — each tier a new material
+              to master.
             </p>
           </Reveal>
           <Reveal>
@@ -204,7 +205,7 @@ export default function HomePage() {
           <Reveal delay={150}>
             <div className="ladder-cta">
               <Link href="/progression" className="btn btn-outline">
-                View all 25 ranks
+                View all 10 ranks
               </Link>
             </div>
           </Reveal>

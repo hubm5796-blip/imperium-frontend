@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/api';
 
 const siteUrl = SITE_URL || 'https://imperiummc.net';
 
-const DISALLOW = ['/dashboard/', '/login', '/api/'];
+const DISALLOW = ['/dashboard/', '/account/', '/login', '/api/'];
 
 export default function robots(): MetadataRoute.Robots {
   return {

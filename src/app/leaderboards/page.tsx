@@ -18,14 +18,14 @@ interface Row {
 }
 
 const TOP_RANKS: Row[] = [
-  { rank: 1, name: 'Maximus_Aurelius', value: 'Emperor XXV', sub: 'Prestige 3 · Late Empire' },
-  { rank: 2, name: 'Octavia_Gracchi', value: 'Augustus XXIV', sub: 'Prestige 2 · Imperial Era' },
-  { rank: 3, name: 'Cassius_Legio', value: 'Caesar XXIII', sub: 'Prestige 2 · Late Republic' },
-  { rank: 4, name: 'Livia_Praetoria', value: 'Augustus XXIV', sub: 'Prestige 1 · Middle Republic' },
-  { rank: 5, name: 'Brutus_Antony', value: 'Caesar XXIII', sub: 'Prestige 1 · Early Republic' },
-  { rank: 6, name: 'Aurelia_Vesta', value: 'Imperator XXII', sub: 'Prestige 1 · Imperial Era' },
-  { rank: 7, name: 'Tiberius_Decius', value: 'Caesar XXIII', sub: 'Prestige 1 · Late Republic' },
-  { rank: 8, name: 'Cornelia_Pax', value: 'Imperator XXII', sub: 'Prestige 1 · Renaissance' },
+  { rank: 1, name: 'Maximus_Aurelius', value: 'Imperator X', sub: 'Prestige 3 · Late Empire' },
+  { rank: 2, name: 'Octavia_Gracchi', value: 'Senator IX', sub: 'Prestige 2 · Imperial Era' },
+  { rank: 3, name: 'Cassius_Legio', value: 'Proconsul VIII', sub: 'Prestige 2 · Late Republic' },
+  { rank: 4, name: 'Livia_Praetoria', value: 'Senator IX', sub: 'Prestige 1 · Middle Republic' },
+  { rank: 5, name: 'Brutus_Antony', value: 'Proconsul VIII', sub: 'Prestige 1 · Early Republic' },
+  { rank: 6, name: 'Aurelia_Vesta', value: 'Consul VII', sub: 'Prestige 1 · Imperial Era' },
+  { rank: 7, name: 'Tiberius_Decius', value: 'Proconsul VIII', sub: 'Prestige 1 · Late Republic' },
+  { rank: 8, name: 'Cornelia_Pax', value: 'Consul VII', sub: 'Prestige 1 · Renaissance' },
 ];
 
 const TOP_WEALTH: Row[] = [

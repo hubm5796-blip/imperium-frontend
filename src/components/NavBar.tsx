@@ -30,7 +30,7 @@ export default function NavBar() {
       <div className="navbar-inner">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
           <Image
-            src="/logo.webp"
+            src="/logo.svg"
             alt="Imperium MC"
             width={38}
             height={38}
