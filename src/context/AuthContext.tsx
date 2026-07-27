@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { apiFetch, discordLoginUrl } from '@/lib/api';
+import { apiFetch, BACKEND_URL } from '@/lib/api';
 import type { AuthMeResponse, User } from '@/lib/types';
 
 interface AuthContextValue {
@@ -33,15 +33,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const fetchUser = useCallback(async () => {
     try {
       const data = await apiFetch<AuthMeResponse>('/api/auth/me');
-      // The backend returns { discord: null } when unauthenticated; treat
-      // a missing discord profile as "logged out" rather than a half-user.
       if (!data || !data.discord) {
         setUser(null);
         setAuthError(false);
-      } else {
-        setUser({ discord: data.discord, minecraft: data.minecraft ?? null });
-        setAuthError(false);
+        return;
       }
+
+      // Check if this Discord user is linked to a Minecraft account
+      // by querying the backend (which has SQLite/PostgreSQL access).
+      let minecraft: { uuid: string; linked: boolean } | null = null;
+      try {
+        const linkResp = await fetch(`${BACKEND_URL}/api/player/profile?discord_id=${data.discord.id}`, {
+          credentials: 'include',
+        });
+        if (linkResp.ok) {
+          const profile = await linkResp.json();
+          if (profile.uuid) {
+            minecraft = { uuid: profile.uuid, linked: true };
+          }
+        }
+      } catch {
+        // Backend may be unreachable in some environments — that's OK,
+        // the user is still logged in to Discord, just not linked.
+      }
+
+      setUser({ discord: data.discord, minecraft });
+      setAuthError(false);
     } catch {
       setUser(null);
       setAuthError(true);
@@ -68,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginWithDiscord = useCallback(() => {
     if (typeof window !== 'undefined') {
-      window.location.href = discordLoginUrl();
+      window.location.href = '/api/auth/discord';
     }
   }, []);
 

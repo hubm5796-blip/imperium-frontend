@@ -8,6 +8,10 @@ export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   (typeof window !== 'undefined' ? '' : 'http://localhost:3001');
 
+// Backend URL for data queries (player profile, balances, etc.)
+// This hits the Node backend which has direct SQLite/PostgreSQL access.
+export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://imperiummc.net';
 
