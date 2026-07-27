@@ -10,9 +10,8 @@ export interface DiscordProfile {
 
 export interface MinecraftLink {
   uuid: string;
-  username: string;
-  /** always true when the minecraft object is present */
-  linked: true;
+  username?: string;
+  linked: boolean;
 }
 
 /** Shape returned by GET /api/auth/me */
