@@ -1,8 +1,11 @@
 // Edge-compatible JWT (HS256) using the Web Crypto API only.
 // No Node.js APIs, no external dependencies. Works on Cloudflare Pages.
 
-const JWT_SECRET =
-  process.env.JWT_SECRET || 'ImperiumMC_SuperSecret_JWT_2026_a8f3k9m2n7p4q1w6';
+// SECURITY (MASTER-PLAN-V2/01-AUDITS/03 §3): the JWT secret MUST NOT have a
+// hardcoded fallback — the previous `|| 'ImperiumMC_SuperSecret_...'` committed a
+// live secret to source, allowing anyone to forge session JWTs. Removed; signJWT
+// throws if JWT_SECRET is unset (rotate the leaked secret and set it in the env).
+const JWT_SECRET = process.env.JWT_SECRET;
 
 /** Base64URL-encode without padding. */
 function base64url(input: string | ArrayBuffer): string {
@@ -26,6 +29,9 @@ function base64urlDecode(str: string): string {
 const encoder = new TextEncoder();
 
 async function getKey(): Promise<CryptoKey> {
+  if (!JWT_SECRET) {
+    throw new Error('JWT_SECRET environment variable is not set — cannot sign/verify sessions.');
+  }
   return crypto.subtle.importKey(
     'raw',
     encoder.encode(JWT_SECRET),

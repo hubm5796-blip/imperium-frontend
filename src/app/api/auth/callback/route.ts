@@ -3,8 +3,12 @@ import { signJWT, AUTH_COOKIE } from '@/lib/jwt';
 export const runtime = 'edge';
 export const dynamic = 'force-dynamic';
 
-const CLIENT_ID = '1520285608906330293';
-const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET || '2gNWbRl_gH9n-EMWU_ojRVOpOPdVTLNU';
+const CLIENT_ID = process.env.NEXT_PUBLIC_DISCORD_CLIENT_ID || '1520285608906330293';
+// SECURITY (MASTER-PLAN-V2/01-AUDITS/03 §3): the Discord client secret MUST NOT have
+// a hardcoded fallback — the previous `|| '2gNWbRl_...'` committed a live secret to
+// source. Removed; the route fails loudly if DISCORD_CLIENT_SECRET is unset (rotate
+// the leaked secret in the Discord developer portal).
+const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET;
 const REDIRECT_URI =
   process.env.DISCORD_REDIRECT_URI || 'https://imperiummc.net/api/auth/callback';
 
@@ -15,6 +19,12 @@ export async function GET(request: Request) {
 
   if (!code) {
     loginUrl.searchParams.set('error', 'missing_code');
+    return Response.redirect(loginUrl, 302);
+  }
+
+  if (!CLIENT_SECRET) {
+    console.error('[auth/callback] DISCORD_CLIENT_SECRET is not set — OAuth cannot complete.');
+    loginUrl.searchParams.set('error', 'server_config');
     return Response.redirect(loginUrl, 302);
   }
 
