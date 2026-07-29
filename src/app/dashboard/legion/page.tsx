@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import { Icon } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { formatAmount } from '@/lib/api';
 
@@ -62,7 +63,7 @@ function LegionView() {
           <p>Join or found a legion to share Civitas, climb ranks, and earn weekly payouts.</p>
         </header>
         <div className="card prompt">
-          <div className="prompt-glyph" aria-hidden>🛡</div>
+          <div className="prompt-glyph" aria-hidden><Icon name="shield" size={36} /></div>
           <h2>You are not in a legion</h2>
           <p>
             Legions are player-run groups that pool Civitas into a shared bank, compete on the

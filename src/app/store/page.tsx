@@ -14,25 +14,25 @@ const STORE_URL = 'https://store.imperiummc.net/';
 
 const PREVIEW = [
   {
-    icon: '👑',
+    icon: 'crown',
     name: 'Imperial Cosmetics',
     desc: 'Crowns, cloaks, laurels, and auras themed to every era. Pure visual flair — no stats.',
     tag: 'Cosmetic',
   },
   {
-    icon: '🎨',
+    icon: 'palette',
     name: 'Particle Packs',
     desc: 'Stand out in the arena with custom trails, auras, and victory effects.',
     tag: 'Cosmetic',
   },
   {
-    icon: '🗺',
+    icon: 'map',
     name: 'Cell Themes',
     desc: 'Customize your prison cell with Roman, Medieval, and Renaissance decor.',
     tag: 'Cosmetic',
   },
   {
-    icon: '⚡',
+    icon: 'zap',
     name: 'Convenience',
     desc: 'Quality-of-life perks like extra vault slots and /hat access. No gameplay power.',
     tag: 'QoL',

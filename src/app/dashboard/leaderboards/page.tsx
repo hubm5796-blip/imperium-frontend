@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import { Icon, CurrencyGlyph, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { formatAmount } from '@/lib/api';
 
@@ -14,11 +15,11 @@ interface LeaderRow {
   display: string;
 }
 
-const CATEGORIES: { key: Category; label: string; icon: string; valueHeader: string }[] = [
-  { key: 'denarius', label: 'Denarius', icon: '💰', valueHeader: 'Balance' },
-  { key: 'blocks', label: 'Blocks Mined', icon: '⛏', valueHeader: 'Blocks' },
-  { key: 'prestige', label: 'Prestige', icon: '⭐', valueHeader: 'Prestige' },
-  { key: 'playtime', label: 'Playtime', icon: '⌛', valueHeader: 'Hours' },
+const CATEGORIES: { key: Category; label: string; icon: IconName; currency?: 'denarius'; valueHeader: string }[] = [
+  { key: 'denarius', label: 'Denarius', icon: 'coins', currency: 'denarius', valueHeader: 'Balance' },
+  { key: 'blocks', label: 'Blocks Mined', icon: 'pickaxe', valueHeader: 'Blocks' },
+  { key: 'prestige', label: 'Prestige', icon: 'star', valueHeader: 'Prestige' },
+  { key: 'playtime', label: 'Playtime', icon: 'clock', valueHeader: 'Hours' },
 ];
 
 // Generate deterministic demo leaderboards so the page is populated.
@@ -104,7 +105,9 @@ function Leaderboards() {
               setPage(0);
             }}
           >
-            <span aria-hidden>{c.icon}</span>
+            <span aria-hidden className="tab-icon">
+              {c.currency ? <CurrencyGlyph currency={c.currency} size={15} /> : <Icon name={c.icon} size={15} />}
+            </span>
             {c.label}
           </button>
         ))}
@@ -141,9 +144,7 @@ function Leaderboards() {
                 <tr key={row.rank} className={isMe ? 'is-me' : ''}>
                   <td className={`rank-cell ${row.rank <= 3 ? `podium-${row.rank}` : ''}`}>
                     {row.rank <= 3 ? (
-                      <span className="medal">
-                        {row.rank === 1 ? '🥇' : row.rank === 2 ? '🥈' : '🥉'} {row.rank}
-                      </span>
+                      <span className="medal">{row.rank}</span>
                     ) : (
                       row.rank
                     )}

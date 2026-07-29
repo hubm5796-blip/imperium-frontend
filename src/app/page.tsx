@@ -4,6 +4,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import LiveStats from '@/components/LiveStats';
+import { Icon, type IconName } from '@/components/ui';
 import { PROGRESSION } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
@@ -13,34 +14,34 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const FEATURES = [
+const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
-    icon: '⚒',
+    icon: 'hammer',
     title: 'Grind-Based Progression',
     desc: 'No shortcuts. Climb ten ranks from Plebeian to Imperator through sheer effort and dedication.',
   },
   {
-    icon: '⚖',
+    icon: 'scale',
     title: 'True Player Economy',
     desc: 'You set the prices. A living, player-driven marketplace where wealth comes from work, not wallets.',
   },
   {
-    icon: '⚔',
+    icon: 'swords',
     title: 'Skill-Based PvP',
     desc: 'Prove yourself in the arena. Combat where your reflexes and strategy decide who stands victorious.',
   },
   {
-    icon: '📜',
+    icon: 'scroll',
     title: 'Branching Story',
     desc: 'Four factions. Your choices reshape Rome with multiple endings, cosmetics, and consequences.',
   },
   {
-    icon: '👑',
+    icon: 'crown',
     title: 'Prestige System',
     desc: 'Reach Emperor, then reset to ascend through eight historical eras. Cosmetics carry over forever.',
   },
   {
-    icon: '✦',
+    icon: 'sparkles',
     title: 'Zero Pay-to-Win',
     desc: 'Store cosmetics and quality-of-life only. Grind is king — money never buys power.',
   },
@@ -70,7 +71,7 @@ const CSS = `
 .section-lead{color:var(--text-muted);font-size:1.05rem;}
 .feature-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));}
 .feature-card{height:100%;}
-.feature-icon{font-size:2rem;margin-bottom:1rem;width:56px;height:56px;display:grid;place-items:center;border-radius:var(--radius-md);background:rgba(212,175,55,.1);border:1px solid var(--border);}
+.feature-icon{font-size:2rem;margin-bottom:1rem;width:56px;height:56px;display:grid;place-items:center;border-radius:var(--radius-md);background:rgba(212,175,55,.1);border:1px solid var(--border);color:var(--imperium-gold);}
 .feature-title{font-size:1.2rem;margin-bottom:.6rem;}
 .feature-desc{color:var(--text-muted);font-size:.92rem;line-height:1.7;}
 .ladder{max-width:720px;margin:0 auto 2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;backdrop-filter:blur(14px);}
@@ -167,7 +168,7 @@ export default function HomePage() {
               <Reveal key={f.title} delay={i * 70}>
                 <article className="card card-hover feature-card">
                   <div className="feature-icon" aria-hidden>
-                    {f.icon}
+                    <Icon name={f.icon} size={26} />
                   </div>
                   <h3 className="feature-title">{f.title}</h3>
                   <p className="feature-desc">{f.desc}</p>

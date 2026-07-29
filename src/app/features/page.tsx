@@ -13,49 +13,49 @@ export const metadata: Metadata = {
 
 const FEATURES = [
   {
-    icon: '⚒',
+    icon: 'hammer',
     title: 'Grind-Based Progression',
     desc: 'Climb ten ranks from Plebeian to Imperator through dedication alone. No rank sales, no XP boosts — just you and the grind.',
     points: ['10 hand-tuned ranks', 'No pay-to-advance', 'Meaningful milestones'],
   },
   {
-    icon: '⚖',
+    icon: 'scale',
     title: 'True Player Economy',
     desc: 'A living marketplace where players set every price. Trade, haggle, and build merchant empires with the four Imperial currencies.',
     points: ['Player-run marketplace', 'Four currencies', 'Dynamic pricing'],
   },
   {
-    icon: '⚔',
+    icon: 'swords',
     title: 'Skill-Based PvP',
     desc: 'Enter the arena and let your reflexes rule. Balanced combat with leaderboards tracking the empire\'s greatest gladiators.',
     points: ['Balanced 1v1 & FFA', 'Kill/death tracking', 'Seasonal rewards'],
   },
   {
-    icon: '📜',
+    icon: 'scroll',
     title: 'Branching Story',
     desc: 'Choose between four factions. Your decisions lock and unlock content, rewrite the fate of Rome, and unlock unique cosmetics.',
     points: ['Four rival factions', 'Multiple endings', 'Choice-driven content'],
   },
   {
-    icon: '👑',
+    icon: 'crown',
     title: 'Prestige & Eras',
     desc: 'Reach Emperor, then prestige to journey through eight historical eras — from the Early Republic to the Renaissance.',
     points: ['Eight historical eras', 'Permanent prestige', 'New challenges per era'],
   },
   {
-    icon: '✦',
+    icon: 'sparkles',
     title: 'Persistent Cosmetics',
     desc: 'Earn cosmetics through achievement and prestige. They carry across eras forever — a trophy case of your entire journey.',
     points: ['Earn, don\'t buy', 'Cross-era permanence', 'Rare prestige skins'],
   },
   {
-    icon: '🛡',
+    icon: 'shield',
     title: 'Custom Enchantments',
     desc: 'Hundreds of bespoke enchantments themed to Roman lore, from Mars\' Fury to Vulcan\'s Forge, each with real gameplay impact.',
     points: ['Roman-themed enchants', 'Deep build variety', 'No P2W enchants'],
   },
   {
-    icon: '🏛',
+    icon: 'landmark',
     title: 'Active Community',
     desc: 'A community that shapes development — vote on cosmetics, debate balance, and influence the story before launch.',
     points: ['Player-driven design', 'Regular events', 'Transparent roadmap'],

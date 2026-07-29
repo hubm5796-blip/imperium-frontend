@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useEffect, useState } from 'react';
+import { Icon } from '@/components/ui';
 
 interface AsyncCardProps {
   /** Async function that loads the data. */
@@ -75,7 +76,7 @@ export default function AsyncCard({ load, children, deps = [], bare = false }: A
     return (
       <div className="async-error">
         <div className="async-error-icon" aria-hidden>
-          ⚠
+          <Icon name="alert" size={28} />
         </div>
         <h3>Could not load data</h3>
         <p>{state.message}</p>

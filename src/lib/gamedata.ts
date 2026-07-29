@@ -645,42 +645,51 @@ export const COSMETIC_RANKS: string[] = (['COMMON', 'RARE', 'EPIC', 'LEGENDARY',
 // Currencies — the four Imperium currencies.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** The four currency keys. Shared by gamedata, the CurrencyGlyph SVG, and the chip. */
+export type CurrencyKey = 'aureus' | 'denarius' | 'auctoritas' | 'civitas';
+
 /** Metadata for the four Imperium currencies, used by balance cards. */
 export interface CurrencyMeta {
-  key: 'aureus' | 'denarius' | 'auctoritas' | 'civitas';
+  key: CurrencyKey;
+  /**
+   * Render with the shared <CurrencyGlyph/> SVG (design system §2/§5) instead of
+   * emoji. Kept as a string for back-compat with code that reads `icon`, but new
+   * UI should prefer the vector glyph via the `key`.
+   */
   icon: string;
   name: string;
   description: string;
+  /** Locked accent color per the design-system currency palette (01-DESIGN-SYSTEM §2). */
   accent: string;
 }
 
 export const CURRENCIES: CurrencyMeta[] = [
   {
     key: 'denarius',
-    icon: '💰',
+    icon: '◈',
     name: 'Denarius',
     description: 'Standard currency of daily trade across the empire.',
-    accent: '#e8c563',
+    accent: '#d4af37',
   },
   {
     key: 'auctoritas',
     icon: '⛁',
     name: 'Auctoritas',
     description: 'Influence and authority. Spend it on cosmetics and unlocks.',
-    accent: '#8b0000',
+    accent: '#c9a227',
   },
   {
     key: 'civitas',
     icon: '⎈',
     name: 'Civitas',
     description: 'Civic contribution. Funds your legion and weekly payouts.',
-    accent: '#4ecdc4',
+    accent: '#3e7cb1',
   },
   {
     key: 'aureus',
-    icon: '🪙',
+    icon: '✦',
     name: 'Aureus',
     description: 'Prestige gold coin. Used to buy crate keys and rare items.',
-    accent: '#d4a54f',
+    accent: '#e8c563',
   },
 ];

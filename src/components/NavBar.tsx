@@ -6,15 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { discordAvatarUrl } from '@/lib/api';
-
-const NAV: { href: string; label: string }[] = [
-  { href: '/features', label: 'Features' },
-  { href: '/progression', label: 'Progression' },
-  { href: '/economy', label: 'Economy' },
-  { href: '/leaderboards', label: 'Leaderboards' },
-];
-
-const DISCORD_URL = 'https://discord.gg/9qdP3Uqx3q';
+import { DISCORD_URL, NAV_ITEMS } from '@/lib/site';
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
@@ -58,7 +50,7 @@ export default function NavBar() {
 
         {/* Center: primary nav */}
         <nav className="nav-links" aria-label="Primary">
-          {NAV.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -121,7 +113,7 @@ export default function NavBar() {
 
       {/* Mobile drawer */}
       <div id="nav-mobile" className={`nav-mobile ${open ? 'open' : ''}`}>
-        {NAV.map((item) => (
+        {NAV_ITEMS.map((item) => (
           <Link
             key={item.href}
             href={item.href}
@@ -200,8 +192,9 @@ export default function NavBar() {
         }
         .brand-logo {
           border-radius: 8px;
-          height: 40px !important;
-          width: auto !important;
+          height: 40px;
+          width: 40px;
+          object-fit: cover;
           transition: transform 280ms var(--ease);
         }
         .brand:hover .brand-logo {
@@ -397,11 +390,10 @@ export default function NavBar() {
         }
 
         @media (max-width: 980px) {
-          .nav-links {
-            display: none;
-          }
-        }
-        @media (max-width: 760px) {
+          /* Collapse center nav, right actions, and reveal the mobile toggle
+             together so there's no 760–980px "gap" where nav vanishes but the
+             desktop action row lingers looking sparse. */
+          .nav-links,
           .nav-actions {
             display: none;
           }

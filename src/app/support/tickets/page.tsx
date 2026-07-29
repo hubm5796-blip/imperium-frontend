@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { type IconName } from '@/components/ui';
 import Link from 'next/link';
 import RomanPage, { RomanFeatureGrid } from '@/components/RomanPage';
 
@@ -9,11 +10,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/support/tickets' },
 };
 
-const TOPICS = [
-  { icon: '🔗', title: 'Account & Linking', desc: 'Trouble linking Discord or Minecraft, or login issues.' },
-  { icon: '💳', title: 'Store & Payments', desc: 'Questions about cosmetics, charges, or store purchases.' },
-  { icon: '⚔', title: 'In-Game Issues', desc: 'Report bugs, exploits, or rule-breaking behavior.' },
-  { icon: '❓', title: 'General Questions', desc: 'Anything else — progression, the economy, or how the server works.' },
+const TOPICS: { icon: IconName; title: string; desc: string }[] = [
+  { icon: 'link', title: 'Account & Linking', desc: 'Trouble linking Discord or Minecraft, or login issues.' },
+  { icon: 'credit-card', title: 'Store & Payments', desc: 'Questions about cosmetics, charges, or store purchases.' },
+  { icon: 'swords', title: 'In-Game Issues', desc: 'Report bugs, exploits, or rule-breaking behavior.' },
+  { icon: 'help', title: 'General Questions', desc: 'Anything else — progression, the economy, or how the server works.' },
 ];
 
 export default function SupportTicketsPage() {

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
+import { Icon, type IconName } from '@/components/ui';
 
 /**
  * Standard themed chrome for a restored public page: NavBar + Footer via
@@ -136,7 +137,7 @@ export default function RomanPage({
 export function RomanFeatureGrid({
   items,
 }: {
-  items: { icon: string; title: string; desc: string }[];
+  items: { icon: IconName; title: string; desc: string }[];
 }) {
   return (
     <>
@@ -162,6 +163,7 @@ export function RomanFeatureGrid({
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid var(--border);
             margin-bottom: 1rem;
+            color: var(--imperium-gold);
           }
           .rfg-title {
             font-size: 1.15rem;
@@ -179,7 +181,7 @@ export function RomanFeatureGrid({
           {items.map((item) => (
             <article key={item.title} className="card card-hover rfg-card">
               <div className="rfg-icon" aria-hidden>
-                {item.icon}
+                <Icon name={item.icon} size={26} />
               </div>
               <h3 className="rfg-title">{item.title}</h3>
               <p className="rfg-desc">{item.desc}</p>

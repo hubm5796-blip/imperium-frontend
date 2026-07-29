@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { type IconName } from '@/components/ui';
 import RomanPage, { RomanFeatureGrid } from '@/components/RomanPage';
 
 export const metadata: Metadata = {
@@ -8,24 +9,24 @@ export const metadata: Metadata = {
   alternates: { canonical: '/community' },
 };
 
-const PILLARS = [
+const PILLARS: { icon: IconName; title: string; desc: string }[] = [
   {
-    icon: '🏛',
+    icon: 'landmark',
     title: 'Player-Driven Design',
     desc: 'Vote on cosmetics, debate balance, and influence the story before and after launch.',
   },
   {
-    icon: '⚔',
+    icon: 'swords',
     title: 'Events & Tournaments',
     desc: 'Regular arena nights, building contests, and seasonal community events with rewards.',
   },
   {
-    icon: '📜',
+    icon: 'scroll',
     title: 'Transparent Roadmap',
     desc: 'A public development roadmap so you always know what is being forged next.',
   },
   {
-    icon: '🤝',
+    icon: 'handshake',
     title: 'Helpful Veterans',
     desc: 'A welcoming legion of players happy to guide newcomers from Plebeian to Imperator.',
   },

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { type IconName } from '@/components/ui';
 import RomanPage, { RomanFeatureGrid } from '@/components/RomanPage';
 
 export const metadata: Metadata = {
@@ -8,19 +9,19 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
 };
 
-const CHANNELS = [
+const CHANNELS: { icon: IconName; title: string; desc: string }[] = [
   {
-    icon: '💬',
+    icon: 'message',
     title: 'Discord (Fastest)',
     desc: 'The quickest way to reach the team and community. Open a ticket for account or support issues.',
   },
   {
-    icon: '✉',
+    icon: 'mail',
     title: 'Email',
     desc: 'For partnerships, press, and business inquiries — full details arrive with the launch.',
   },
   {
-    icon: '🏷',
+    icon: 'tag',
     title: 'Support Tickets',
     desc: 'Logged-in players can open a support ticket for account, payment, or in-game issues.',
   },

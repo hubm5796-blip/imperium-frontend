@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import RomanPage from '@/components/RomanPage';
+import { Icon } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Link Minecraft',
@@ -19,7 +20,7 @@ export default function LinkMinecraftPage() {
     >
       <section className="card link-card">
         <div className="link-icon" aria-hidden>
-          ⛓
+          <Icon name="link" size={32} />
         </div>
         <h2>Connect Minecraft</h2>
         <p>

@@ -5,20 +5,21 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
+import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { discordAvatarUrl } from '@/lib/api';
 
-const NAV_ITEMS: { href: string; label: string; icon: string }[] = [
-  { href: '/dashboard', label: 'Overview', icon: '⌂' },
-  { href: '/dashboard/cosmetics', label: 'Cosmetics', icon: '✨' },
-  { href: '/dashboard/crates', label: 'Crates', icon: '🎁' },
-  { href: '/dashboard/tags', label: 'Tags', icon: '🏷' },
-  { href: '/dashboard/legion', label: 'Legion', icon: '🛡' },
-  { href: '/dashboard/leaderboards', label: 'Leaderboards', icon: '🏆' },
-  { href: '/dashboard/balances', label: 'Balances', icon: '💰' },
-  { href: '/dashboard/stats', label: 'Stats', icon: '📊' },
-  { href: '/dashboard/link', label: 'Link Account', icon: '⛓' },
-  { href: '/dashboard/settings', label: 'Settings', icon: '⚙' },
+const NAV_ITEMS: { href: string; label: string; icon: IconName }[] = [
+  { href: '/dashboard', label: 'Overview', icon: 'landmark' },
+  { href: '/dashboard/cosmetics', label: 'Cosmetics', icon: 'sparkles' },
+  { href: '/dashboard/crates', label: 'Crates', icon: 'gift' },
+  { href: '/dashboard/tags', label: 'Tags', icon: 'tag' },
+  { href: '/dashboard/legion', label: 'Legion', icon: 'shield' },
+  { href: '/dashboard/leaderboards', label: 'Leaderboards', icon: 'trophy' },
+  { href: '/dashboard/balances', label: 'Balances', icon: 'coins' },
+  { href: '/dashboard/stats', label: 'Stats', icon: 'trending-up' },
+  { href: '/dashboard/link', label: 'Link Account', icon: 'link' },
+  { href: '/dashboard/settings', label: 'Settings', icon: 'help' },
 ];
 
 interface DashboardShellProps {
@@ -112,6 +113,7 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
             onClick={() => setDrawer((v) => !v)}
           >
             Navigation {drawer ? '▲' : '▼'}
+            {/* arrows are fine as text glyphs in a compact toggle */}
           </button>
 
           <nav className={`sidebar-nav ${drawer ? 'open' : ''}`} aria-label="Dashboard">
@@ -124,7 +126,7 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
                   className={`sidebar-link ${active ? 'active' : ''}`}
                 >
                   <span className="sidebar-icon" aria-hidden>
-                    {item.icon}
+                    <Icon name={item.icon} size={18} />
                   </span>
                   {item.label}
                 </Link>
@@ -248,8 +250,15 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
           border-color: var(--border);
         }
         .sidebar-icon {
-          width: 1.2em;
-          text-align: center;
+          width: 20px;
+          height: 20px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--imperium-gold);
+        }
+        .sidebar-link.active .sidebar-icon {
+          color: var(--imperium-gold-light);
         }
         .content {
           flex: 1;
@@ -288,7 +297,7 @@ function UnlinkedPrompt({ username }: { username: string }) {
   return (
     <div className="prompt card">
       <div className="prompt-icon" aria-hidden>
-        ⛓
+        <Icon name="link" size={40} />
       </div>
       <h1 className="prompt-title">Link your Minecraft account</h1>
       <p className="prompt-text">

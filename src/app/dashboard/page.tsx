@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch, formatAmount, discordAvatarUrl } from '@/lib/api';
 import type { PlayerProfile, PlayerBalances, PlayerStats } from '@/lib/types';
@@ -130,7 +131,7 @@ function DashboardOverview() {
                   />
                 ) : (
                   <div className="mc-avatar mc-avatar-fallback" aria-hidden>
-                    ⛓
+                    <Icon name="link" size={24} />
                   </div>
                 )}
                 <div className="mc-meta">
@@ -191,13 +192,13 @@ function DashboardOverview() {
               </Link>
             </div>
             <div className="stats-grid">
-              <StatTile label="Blocks mined" value={stats ? formatAmount(stats.blocksMined) : '—'} icon="⛏" />
-              <StatTile label="Playtime" value={stats ? `${formatAmount(stats.playtimeHours)}h` : '—'} icon="⌛" />
-              <StatTile label="PVP KDR" value={stats ? kdr : '—'} icon="⚔" accent="var(--imperium-gold)" />
+              <StatTile label="Blocks mined" value={stats ? formatAmount(stats.blocksMined) : '—'} icon="pickaxe" />
+              <StatTile label="Playtime" value={stats ? `${formatAmount(stats.playtimeHours)}h` : '—'} icon="clock" />
+              <StatTile label="PVP KDR" value={stats ? kdr : '—'} icon="swords" accent="var(--imperium-gold)" />
               <StatTile
                 label="Kills / Deaths"
                 value={stats ? `${formatAmount(stats.kills)} / ${formatAmount(stats.deaths)}` : '—'}
-                icon="💀"
+                icon="skull"
               />
             </div>
           </section>
@@ -208,12 +209,12 @@ function DashboardOverview() {
               <h2>Quick links</h2>
             </div>
             <div className="links-grid">
-              <QuickLink href="/dashboard/cosmetics" icon="✨" label="Cosmetics" desc="Equip trails, hats & effects" />
-              <QuickLink href="/dashboard/crates" icon="🎁" label="Crates" desc="Open chests for rewards" />
-              <QuickLink href="/dashboard/tags" icon="🏷" label="Tags" desc="Customize your chat tag" />
-              <QuickLink href="/dashboard/legion" icon="🛡" label="Legion" desc="Your legion & payouts" />
-              <QuickLink href="/dashboard/leaderboards" icon="🏆" label="Leaderboards" desc="See where you rank" />
-              <QuickLink href="/dashboard/settings" icon="⚙" label="Settings" desc="Account preferences" />
+              <QuickLink href="/dashboard/cosmetics" icon="sparkles" label="Cosmetics" desc="Equip trails, hats & effects" />
+              <QuickLink href="/dashboard/crates" icon="gift" label="Crates" desc="Open chests for rewards" />
+              <QuickLink href="/dashboard/tags" icon="tag" label="Tags" desc="Customize your chat tag" />
+              <QuickLink href="/dashboard/legion" icon="shield" label="Legion" desc="Your legion & payouts" />
+              <QuickLink href="/dashboard/leaderboards" icon="trophy" label="Leaderboards" desc="See where you rank" />
+              <QuickLink href="/dashboard/settings" icon="settings" label="Settings" desc="Account preferences" />
             </div>
           </section>
         </>
@@ -530,13 +531,13 @@ function StatTile({
 }: {
   label: string;
   value: string;
-  icon: string;
+  icon: IconName;
   accent?: string;
 }) {
   return (
     <div className="card stat-tile">
       <div className="stat-icon" aria-hidden>
-        {icon}
+        <Icon name={icon} size={20} />
       </div>
       <SectionLabel>{label}</SectionLabel>
       <div className="stat-value" style={accent ? { color: accent } : undefined}>
@@ -547,8 +548,8 @@ function StatTile({
           padding: 1.35rem;
         }
         .stat-icon {
-          font-size: 1.2rem;
           margin-bottom: 0.4rem;
+          color: var(--imperium-gold);
         }
         .stat-value {
           font-size: 1.5rem;
@@ -562,12 +563,12 @@ function StatTile({
   );
 }
 
-function QuickLink({ href, icon, label, desc }: { href: string; icon: string; label: string; desc: string }) {
+function QuickLink({ href, icon, label, desc }: { href: string; icon: IconName; label: string; desc: string }) {
   return (
     <Link href={href} className="card card-hover quick-link">
       <div className="ql-top">
         <span className="ql-icon" aria-hidden>
-          {icon}
+          <Icon name={icon} size={18} />
         </span>
         <span className="ql-label">{label}</span>
       </div>
@@ -580,7 +581,7 @@ function ErrorCard() {
   return (
     <div className="card error-card">
       <div className="error-icon" aria-hidden>
-        ⚠
+        <Icon name="alert" size={32} />
       </div>
       <h3>Could not load your data</h3>
       <p>The game server isn&apos;t reachable yet. Check back once the realm has launched.</p>

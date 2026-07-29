@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import { CurrencyGlyph } from '@/components/ui';
 import {
   COSMETICS,
   COSMETIC_TYPE_LABELS,
@@ -149,7 +150,7 @@ function CosmeticsHub() {
                   </button>
                 ) : (
                   <div className="cost">
-                    <span className="cost-icon">⛁</span>
+                    <span className="cost-icon"><CurrencyGlyph currency="auctoritas" size={14} /></span>
                     <span className="cost-value">{c.cost.toLocaleString('en-US')}</span>
                   </div>
                 )}
@@ -184,7 +185,7 @@ function CosmeticsHub() {
                 </div>
                 <div className="market-foot">
                   <div className="market-price">
-                    <span className="cost-icon">💰</span>
+                    <span className="cost-icon"><CurrencyGlyph currency="denarius" size={14} /></span>
                     <span>{m.price.toLocaleString('en-US')}</span>
                   </div>
                   <button className="btn btn-sm btn-outline">Buy</button>
@@ -380,6 +381,9 @@ function CosmeticsHub() {
         }
         .cost-icon {
           font-size: 1rem;
+          display: inline-flex;
+          align-items: center;
+          color: var(--imperium-gold);
         }
         .cost-value {
           font-size: 1rem;

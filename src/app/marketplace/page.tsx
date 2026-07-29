@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { type IconName } from '@/components/ui';
 import RomanPage, { RomanFeatureGrid } from '@/components/RomanPage';
 
 export const metadata: Metadata = {
@@ -8,24 +9,24 @@ export const metadata: Metadata = {
   alternates: { canonical: '/marketplace' },
 };
 
-const FEATURES = [
+const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
-    icon: '🏪',
+    icon: 'store',
     title: 'Player-Run Stalls',
     desc: 'Set up your own stall and sell what you mine, craft, and loot. Every price is decided by you — not the server.',
   },
   {
-    icon: '📈',
+    icon: 'trending-up',
     title: 'Dynamic Pricing',
     desc: 'Supply and demand drive a living economy. Watch prices rise and fall as the empire mines and trades.',
   },
   {
-    icon: '🪙',
+    icon: 'coins',
     title: 'Four Currencies',
     desc: 'Trade in Denarius, wield Auctoritas, earn Civitas, and bank Aureus — each earned through different effort.',
   },
   {
-    icon: '🛡',
+    icon: 'shield',
     title: 'No Pay-to-Win',
     desc: 'Nothing in the store grants purchasing power. Wealth flows from work, never from wallets.',
   },

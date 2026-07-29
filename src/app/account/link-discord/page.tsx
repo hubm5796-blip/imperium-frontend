@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import RomanPage from '@/components/RomanPage';
+import { Icon } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Link Discord',
@@ -19,7 +20,7 @@ export default function LinkDiscordPage() {
     >
       <section className="card link-card">
         <div className="link-icon" aria-hidden>
-          💬
+          <Icon name="message" size={32} />
         </div>
         <h2>Connect Discord</h2>
         <p>

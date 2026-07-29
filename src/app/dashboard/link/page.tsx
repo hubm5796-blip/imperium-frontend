@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import { Icon } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 
 export default function LinkPage() {
@@ -32,7 +33,7 @@ function LinkAccountForm() {
 
       {isLinked ? (
         <div className="card linked-card">
-          <div className="linked-icon">✓</div>
+          <div className="linked-icon"><Icon name="check" size={32} /></div>
           <h2>Account linked!</h2>
           <p>Your Minecraft account is connected.</p>
           <Link href="/dashboard" className="btn-gold">Back to dashboard</Link>

@@ -2,6 +2,7 @@
 
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import AsyncCard from '@/components/dashboard/AsyncCard';
+import { Icon, type IconName } from '@/components/ui';
 import { apiFetch, formatAmount } from '@/lib/api';
 import type { PlayerStats } from '@/lib/types';
 import { toRoman } from '@/lib/gamedata';
@@ -38,12 +39,12 @@ const RANK_HISTORY: { from: number; to: number; when: string }[] = [
   { from: 3, to: 4, when: '14d ago' },
 ];
 
-const ACHIEVEMENTS: { id: string; name: string; desc: string; progress: number; total: number; icon: string }[] = [
-  { id: 'a1', name: 'Master Miner', desc: 'Mine 100M blocks', progress: 184000000, total: 100000000, icon: '⛏' },
-  { id: 'a2', name: 'PvP Legend', desc: 'Reach 10,000 kills', progress: 4820, total: 10000, icon: '⚔' },
-  { id: 'a3', name: 'Wealthy Roman', desc: 'Earn 1B Denarius', progress: 48200000, total: 1000000000, icon: '💰' },
-  { id: 'a4', name: 'Veteran', desc: 'Play 5,000 hours', progress: 4200, total: 5000, icon: '⌛' },
-  { id: 'a5', name: 'Prestige Master', desc: 'Reach prestige 25', progress: 12, total: 25, icon: '⭐' },
+const ACHIEVEMENTS: { id: string; name: string; desc: string; progress: number; total: number; icon: IconName }[] = [
+  { id: 'a1', name: 'Master Miner', desc: 'Mine 100M blocks', progress: 184000000, total: 100000000, icon: 'pickaxe' },
+  { id: 'a2', name: 'PvP Legend', desc: 'Reach 10,000 kills', progress: 4820, total: 10000, icon: 'swords' },
+  { id: 'a3', name: 'Wealthy Roman', desc: 'Earn 1B Denarius', progress: 48200000, total: 1000000000, icon: 'coins' },
+  { id: 'a4', name: 'Veteran', desc: 'Play 5,000 hours', progress: 4200, total: 5000, icon: 'clock' },
+  { id: 'a5', name: 'Prestige Master', desc: 'Reach prestige 25', progress: 12, total: 25, icon: 'star' },
 ];
 
 export default function StatsPage() {
@@ -63,23 +64,23 @@ export default function StatsPage() {
                 {/* Mining + playtime */}
                 <Section title="Mining & Activity">
                   <div className="grid">
-                    <Tile icon="⛏" label="Blocks mined (total)" value={formatAmount(s.blocksMined)} accent="var(--imperium-gold)" />
-                    <Tile icon="⛏" label="Blocks mined (session)" value={formatAmount(SESSION_BLOCKS)} />
-                    <Tile icon="⌛" label="Playtime" value={formatPlaytime(s.playtimeHours)} accent="var(--imperium-gold)" />
-                    <Tile icon="🪙" label="Session Denarius" value={formatAmount(SESSION_BLOCKS * 6)} />
+                    <Tile icon="pickaxe" label="Blocks mined (total)" value={formatAmount(s.blocksMined)} accent="var(--imperium-gold)" />
+                    <Tile icon="pickaxe" label="Blocks mined (session)" value={formatAmount(SESSION_BLOCKS)} />
+                    <Tile icon="clock" label="Playtime" value={formatPlaytime(s.playtimeHours)} accent="var(--imperium-gold)" />
+                    <Tile icon="coins" label="Session Denarius" value={formatAmount(SESSION_BLOCKS * 6)} />
                   </div>
                 </Section>
 
                 {/* PVP */}
                 <Section title="PvP Combat">
                   <div className="grid">
-                    <Tile icon="⚔" label="Kills (total)" value={formatAmount(s.kills)} accent="var(--imperium-blood-light)" />
-                    <Tile icon="💀" label="Deaths (total)" value={formatAmount(s.deaths)} />
-                    <Tile icon="⚖" label="K/D Ratio" value={computeKdr(s)} accent="var(--imperium-gold)" />
-                    <Tile icon="🎯" label="Kills (session)" value={formatAmount(SESSION_KILLS)} />
-                    <Tile icon="☠" label="Deaths (session)" value={formatAmount(SESSION_DEATHS)} />
+                    <Tile icon="swords" label="Kills (total)" value={formatAmount(s.kills)} accent="var(--imperium-blood-light)" />
+                    <Tile icon="skull" label="Deaths (total)" value={formatAmount(s.deaths)} />
+                    <Tile icon="scale" label="K/D Ratio" value={computeKdr(s)} accent="var(--imperium-gold)" />
+                    <Tile icon="trophy" label="Kills (session)" value={formatAmount(SESSION_KILLS)} />
+                    <Tile icon="skull" label="Deaths (session)" value={formatAmount(SESSION_DEATHS)} />
                     <Tile
-                      icon="🏆"
+                      icon="trophy"
                       label="Session KDR"
                       value={(SESSION_KILLS / Math.max(1, SESSION_DEATHS)).toFixed(2)}
                       accent="var(--imperium-gold)"
@@ -88,10 +89,10 @@ export default function StatsPage() {
                   {typeof s.mobsKilled === 'number' || typeof s.fishCaught === 'number' ? (
                     <div className="grid" style={{ marginTop: '1rem' }}>
                       {typeof s.mobsKilled === 'number' && (
-                        <Tile icon="🗡" label="Mobs killed" value={formatAmount(s.mobsKilled)} />
+                        <Tile icon="crosshair" label="Mobs killed" value={formatAmount(s.mobsKilled)} />
                       )}
                       {typeof s.fishCaught === 'number' && (
-                        <Tile icon="🎣" label="Fish caught" value={formatAmount(s.fishCaught)} />
+                        <Tile icon="fish" label="Fish caught" value={formatAmount(s.fishCaught)} />
                       )}
                     </div>
                   ) : null}
@@ -123,7 +124,7 @@ export default function StatsPage() {
                       return (
                         <div key={a.id} className={`card achv ${done ? 'done' : ''}`}>
                           <div className="achv-top">
-                            <span className="achv-icon" aria-hidden>{a.icon}</span>
+                            <span className="achv-icon" aria-hidden><Icon name={a.icon} size={18} /></span>
                             <div className="achv-meta">
                               <div className="achv-name">{a.name}</div>
                               <div className="achv-desc">{a.desc}</div>
@@ -329,7 +330,7 @@ function Tile({
   value,
   accent,
 }: {
-  icon: string;
+  icon: IconName;
   label: string;
   value: string;
   accent?: string;
@@ -337,7 +338,7 @@ function Tile({
   return (
     <article className="card card-hover tile">
       <div className="tile-icon" aria-hidden>
-        {icon}
+        <Icon name={icon} size={20} />
       </div>
       <div className="tile-label">{label}</div>
       <div className="tile-value" style={accent ? { color: accent } : undefined}>

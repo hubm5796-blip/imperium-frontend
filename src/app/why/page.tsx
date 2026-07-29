@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { type IconName } from '@/components/ui';
 import RomanPage, { RomanFeatureGrid } from '@/components/RomanPage';
 
 export const metadata: Metadata = {
@@ -8,34 +9,34 @@ export const metadata: Metadata = {
   alternates: { canonical: '/why' },
 };
 
-const REASONS = [
+const REASONS: { icon: IconName; title: string; desc: string }[] = [
   {
-    icon: '⚒',
+    icon: 'hammer',
     title: 'Grind Beats Gold',
     desc: 'Money never buys power. Your effort is the only currency that raises your rank — the way prison servers should be.',
   },
   {
-    icon: '🏛',
+    icon: 'landmark',
     title: 'A Theme Done Right',
     desc: 'Climb ten ranks from Plebeian to Imperator, then prestige through eight eras of Roman history. Lore woven through every system.',
   },
   {
-    icon: '⚖',
+    icon: 'scale',
     title: 'A Real Economy',
     desc: 'Four currencies, a player-run marketplace, and prices set entirely by supply and demand. Build a merchant empire.',
   },
   {
-    icon: '⚔',
+    icon: 'swords',
     title: 'Skill-Based PvP',
     desc: 'Balanced arena combat where reflexes and strategy — not your wallet — decide who stands victorious.',
   },
   {
-    icon: '📜',
+    icon: 'scroll',
     title: 'Choices That Matter',
     desc: 'Four rival factions, branching stories, and multiple endings that lock and unlock content based on your decisions.',
   },
   {
-    icon: '✦',
+    icon: 'sparkles',
     title: 'Cosmetics That Endure',
     desc: 'Earn cosmetics through achievement and prestige. They carry across eras forever — a trophy case of your journey.',
   },

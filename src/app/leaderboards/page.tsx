@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
+import { Icon } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Leaderboards',
@@ -266,7 +267,7 @@ export default function LeaderboardsPage() {
             <Reveal key={p.name} delay={i * 100}>
               <div className={`podium-card ${place === 1 ? 'first' : ''}`}>
                 <div className="podium-place" aria-hidden>
-                  {place === 1 ? '👑' : place === 2 ? '🥈' : '🥉'}
+                  {place === 1 ? <Icon name="crown" size={22} /> : place}
                 </div>
                 <div className="podium-avatar" aria-hidden>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
