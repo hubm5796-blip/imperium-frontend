@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import { Icon } from '@/components/ui';
+import Reveal from '@/components/Reveal';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch, discordAvatarUrl } from '@/lib/api';
 
@@ -12,6 +14,12 @@ interface NotificationPrefs {
   news: boolean;
 }
 
+interface AccessibilityPrefs {
+  colorblind: boolean;
+  reducedMotion: boolean;
+  largeChat: boolean;
+}
+
 const DEFAULT_PREFS: NotificationPrefs = {
   rankUps: true,
   payouts: true,
@@ -19,11 +27,72 @@ const DEFAULT_PREFS: NotificationPrefs = {
   news: true,
 };
 
+const DEFAULT_A11Y: AccessibilityPrefs = {
+  colorblind: false,
+  reducedMotion: false,
+  largeChat: false,
+};
+
 const PREF_META: { key: keyof NotificationPrefs; label: string; desc: string }[] = [
   { key: 'rankUps', label: 'Rank-ups', desc: 'Notify me when I rank up.' },
   { key: 'payouts', label: 'Legion payouts', desc: 'Notify me about weekly legion payouts.' },
   { key: 'crateDrops', label: 'Rare crate drops', desc: 'Notify me when I win a rare reward.' },
   { key: 'news', label: 'Server news', desc: 'Major announcements and events.' },
+];
+
+const A11Y_META: { key: keyof AccessibilityPrefs; label: string; desc: string }[] = [
+  { key: 'colorblind', label: 'Colorblind mode', desc: 'Adjusts rarity and tier colors for better contrast.' },
+  { key: 'reducedMotion', label: 'Reduced motion', desc: 'Minimizes animations across the dashboard.' },
+  { key: 'largeChat', label: 'Large chat text', desc: 'Increases in-game chat font size.' },
+];
+
+// 45 supported languages (display name + ISO code).
+const LANGUAGES: { code: string; name: string }[] = [
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Español' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'fr', name: 'Français' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'pt', name: 'Português' },
+  { code: 'pt-br', name: 'Português (Brasil)' },
+  { code: 'ru', name: 'Русский' },
+  { code: 'pl', name: 'Polski' },
+  { code: 'nl', name: 'Nederlands' },
+  { code: 'sv', name: 'Svenska' },
+  { code: 'no', name: 'Norsk' },
+  { code: 'da', name: 'Dansk' },
+  { code: 'fi', name: 'Suomi' },
+  { code: 'cs', name: 'Čeština' },
+  { code: 'sk', name: 'Slovenčina' },
+  { code: 'hu', name: 'Magyar' },
+  { code: 'ro', name: 'Română' },
+  { code: 'bg', name: 'Български' },
+  { code: 'el', name: 'Ελληνικά' },
+  { code: 'tr', name: 'Türkçe' },
+  { code: 'uk', name: 'Українська' },
+  { code: 'sr', name: 'Српски' },
+  { code: 'hr', name: 'Hrvatski' },
+  { code: 'sl', name: 'Slovenščina' },
+  { code: 'lt', name: 'Lietuvių' },
+  { code: 'lv', name: 'Latviešu' },
+  { code: 'et', name: 'Eesti' },
+  { code: 'ar', name: 'العربية' },
+  { code: 'he', name: 'עברית' },
+  { code: 'fa', name: 'فارسی' },
+  { code: 'ja', name: '日本語' },
+  { code: 'ko', name: '한국어' },
+  { code: 'zh', name: '中文 (简体)' },
+  { code: 'zh-tw', name: '中文 (繁體)' },
+  { code: 'th', name: 'ไทย' },
+  { code: 'vi', name: 'Tiếng Việt' },
+  { code: 'id', name: 'Bahasa Indonesia' },
+  { code: 'ms', name: 'Bahasa Melayu' },
+  { code: 'tl', name: 'Filipino' },
+  { code: 'hi', name: 'हिन्दी' },
+  { code: 'bn', name: 'বাংলা' },
+  { code: 'ur', name: 'اردو' },
+  { code: 'sw', name: 'Kiswahili' },
+  { code: 'af', name: 'Afrikaans' },
 ];
 
 export default function SettingsPage() {
@@ -37,9 +106,12 @@ export default function SettingsPage() {
 function SettingsView() {
   const { user, isLinked, logout } = useAuth();
   const discord = user?.discord;
+  const mc = user?.minecraft;
   const avatarUrl = discord ? discordAvatarUrl(discord.id, discord.avatar) : null;
 
   const [prefs, setPrefs] = useState<NotificationPrefs>(DEFAULT_PREFS);
+  const [a11y, setA11y] = useState<AccessibilityPrefs>(DEFAULT_A11Y);
+  const [language, setLanguage] = useState('en');
   const [saved, setSaved] = useState(false);
   const [unlinkStatus, setUnlinkStatus] = useState<'idle' | 'working' | 'done' | 'error'>('idle');
   const [unlinkMsg, setUnlinkMsg] = useState('');
@@ -48,14 +120,17 @@ function SettingsView() {
     setPrefs((prev) => ({ ...prev, [key]: !prev[key] }));
     setSaved(false);
   }
+  function toggleA11y(key: keyof AccessibilityPrefs) {
+    setA11y((prev) => ({ ...prev, [key]: !prev[key] }));
+    setSaved(false);
+  }
 
   async function handleSave() {
     setSaved(true);
-    // Persist to backend once the preferences API is live.
     try {
       await apiFetch('/api/player/preferences', {
         method: 'POST',
-        body: JSON.stringify(prefs),
+        body: JSON.stringify({ notifications: prefs, accessibility: a11y, language }),
       });
     } catch {
       // Preferences endpoint may not exist yet; keep the optimistic UI.
@@ -78,41 +153,122 @@ function SettingsView() {
 
   return (
     <div className="settings">
-      <header className="page-header">
-        <h1>Settings</h1>
-        <p>Manage your Discord connection and notification preferences.</p>
-      </header>
+      <Styles />
 
-      {/* Discord account */}
-      <section className="block">
-        <h2 className="block-title">Discord Account</h2>
-        <div className="card account-card">
-          <div className="account-left">
-            {avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={avatarUrl} alt={discord?.username} className="account-avatar" />
-            ) : (
-              <div className="account-avatar fallback">
-                {discord?.username.charAt(0).toUpperCase()}
-              </div>
-            )}
-            <div className="account-meta">
-              <div className="account-name">{discord?.username ?? 'Unknown'}</div>
-              <div className="account-status">
-                <span className={`status-pill ${isLinked ? 'linked' : 'unlinked'}`}>
-                  {isLinked ? '● Minecraft linked' : '○ Minecraft not linked'}
-                </span>
-              </div>
-              <div className="account-id">Discord ID: {discord?.id ?? '—'}</div>
-            </div>
+      <header className="page-header">
+        <div className="page-header-top">
+          <div>
+            <span className="eyebrow">Praefectura</span>
+            <h1>
+              Account <span className="text-gradient-gold">Settings</span>
+            </h1>
+            <p>Manage your preferences, accessibility, and account data.</p>
           </div>
         </div>
+      </header>
+
+      {/* Account info */}
+      <section className="block">
+        <div className="block-head">
+          <h2>Account</h2>
+        </div>
+        <Reveal className="card account-card">
+          <div className="account-grid">
+            <div className="account-left">
+              {avatarUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={avatarUrl} alt={discord?.username} className="account-avatar" />
+              ) : (
+                <div className="account-avatar fallback">
+                  {discord?.username.charAt(0).toUpperCase()}
+                </div>
+              )}
+              <div className="account-meta">
+                <div className="account-name">{discord?.username ?? 'Unknown'}</div>
+                <div className="account-status">
+                  <span className={`status-pill ${isLinked ? 'linked' : 'unlinked'}`}>
+                    {isLinked ? 'Minecraft linked' : 'Minecraft not linked'}
+                  </span>
+                </div>
+                <div className="account-id">Discord ID: {discord?.id ?? '—'}</div>
+              </div>
+            </div>
+            <div className="account-rows">
+              <div className="info-row">
+                <span className="info-label"><Icon name="link" size={14} /> Minecraft UUID</span>
+                <span className="info-value mono">{mc?.uuid ?? 'Not linked'}</span>
+              </div>
+              <div className="info-row">
+                <span className="info-label"><Icon name="clock" size={14} /> Joined</span>
+                <span className="info-value">Launch day, MMXXV</span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Language */}
+      <section className="block">
+        <div className="block-head">
+          <h2>Language</h2>
+        </div>
+        <Reveal className="card lang-card">
+          <div className="lang-row">
+            <div className="lang-info">
+              <div className="lang-label">Preferred language</div>
+              <div className="lang-desc">Choose the language for the dashboard and in-game chat.</div>
+            </div>
+            <select
+              className="input select"
+              value={language}
+              onChange={(e) => {
+                setLanguage(e.target.value);
+                setSaved(false);
+              }}
+            >
+              {LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="lang-count">{LANGUAGES.length} languages available</div>
+        </Reveal>
+      </section>
+
+      {/* Accessibility */}
+      <section className="block">
+        <div className="block-head">
+          <h2>Accessibility</h2>
+        </div>
+        <Reveal className="card pref-card">
+          {A11Y_META.map((p) => (
+            <label key={p.key} className="pref-row">
+              <div className="pref-info">
+                <div className="pref-label">{p.label}</div>
+                <div className="pref-desc">{p.desc}</div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={a11y[p.key]}
+                className={`switch ${a11y[p.key] ? 'on' : ''}`}
+                onClick={() => toggleA11y(p.key)}
+              >
+                <span className="switch-knob" />
+              </button>
+            </label>
+          ))}
+        </Reveal>
       </section>
 
       {/* Notifications */}
       <section className="block">
-        <h2 className="block-title">Notifications</h2>
-        <div className="card pref-card">
+        <div className="block-head">
+          <h2>Notifications</h2>
+        </div>
+        <Reveal className="card pref-card">
           {PREF_META.map((p) => (
             <label key={p.key} className="pref-row">
               <div className="pref-info">
@@ -131,18 +287,53 @@ function SettingsView() {
             </label>
           ))}
           <div className="pref-foot">
-            {saved && <span className="saved-note">✓ Saved</span>}
+            {saved && (
+              <span className="saved-note">
+                <Icon name="check" size={14} /> Saved
+              </span>
+            )}
             <button className="btn btn-gold" onClick={handleSave}>
               Save preferences
             </button>
           </div>
+        </Reveal>
+      </section>
+
+      {/* Privacy */}
+      <section className="block">
+        <div className="block-head">
+          <h2>Privacy &amp; Data</h2>
+        </div>
+        <div className="privacy-grid">
+          <Reveal className="card privacy-card">
+            <div className="privacy-icon" aria-hidden><Icon name="scroll" size={20} /></div>
+            <div className="privacy-body">
+              <div className="privacy-label">Export your data</div>
+              <p className="privacy-desc">
+                Download a copy of your account data, stats, and transaction history.
+              </p>
+            </div>
+            <button className="btn btn-outline btn-sm">Request export</button>
+          </Reveal>
+          <Reveal className="card privacy-card" delay={80}>
+            <div className="privacy-icon danger" aria-hidden><Icon name="alert" size={20} /></div>
+            <div className="privacy-body">
+              <div className="privacy-label danger">Delete your data</div>
+              <p className="privacy-desc">
+                Permanently erase your account and all associated data. This cannot be undone.
+              </p>
+            </div>
+            <button className="btn btn-blood btn-sm">Request deletion</button>
+          </Reveal>
         </div>
       </section>
 
       {/* Danger zone */}
       <section className="block">
-        <h2 className="block-title danger">Danger Zone</h2>
-        <div className="card danger-card">
+        <div className="block-head">
+          <h2 className="danger-title">Danger Zone</h2>
+        </div>
+        <Reveal className="card danger-card">
           <div className="danger-info">
             <div className="danger-label">Unlink Minecraft account</div>
             <p className="danger-desc">
@@ -159,8 +350,8 @@ function SettingsView() {
           >
             {unlinkStatus === 'working' ? 'Unlinking…' : 'Unlink account'}
           </button>
-        </div>
-        <div className="card danger-card">
+        </Reveal>
+        <Reveal className="card danger-card" delay={80}>
           <div className="danger-info">
             <div className="danger-label">Log out</div>
             <p className="danger-desc">End your session on this device.</p>
@@ -168,212 +359,292 @@ function SettingsView() {
           <button className="btn btn-outline" onClick={() => void logout()}>
             Log out
           </button>
-        </div>
+        </Reveal>
       </section>
-
-      <style jsx>{`
-        .page-header {
-          margin-bottom: 1.5rem;
-        }
-        .page-header h1 {
-          font-size: clamp(1.6rem, 4vw, 2rem);
-          font-weight: 900;
-        }
-        .page-header p {
-          color: var(--text-muted);
-          font-size: 0.9rem;
-          margin-top: 0.25rem;
-        }
-
-        .block {
-          margin-bottom: 2rem;
-        }
-        .block-title {
-          font-size: 1.2rem;
-          font-weight: 800;
-          margin-bottom: 1rem;
-        }
-        .block-title.danger {
-          color: var(--imperium-blood-light);
-        }
-
-        .account-card {
-          padding: 1.5rem;
-        }
-        .account-left {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-        }
-        .account-avatar {
-          width: 64px;
-          height: 64px;
-          border-radius: 50%;
-          border: 2px solid var(--border-strong);
-          flex-shrink: 0;
-        }
-        .account-avatar.fallback {
-          display: grid;
-          place-items: center;
-          background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
-          color: #1a1208;
-          font-weight: 800;
-          font-size: 1.5rem;
-          font-family: var(--font-display);
-        }
-        .account-name {
-          font-size: 1.2rem;
-          font-weight: 700;
-          color: var(--text);
-        }
-        .status-pill {
-          display: inline-block;
-          margin-top: 0.3rem;
-          padding: 0.2rem 0.65rem;
-          border-radius: 999px;
-          font-size: 0.76rem;
-          font-weight: 600;
-        }
-        .status-pill.linked {
-          background: rgba(16, 185, 129, 0.12);
-          color: #6ee7b7;
-          border: 1px solid rgba(16, 185, 129, 0.4);
-        }
-        .status-pill.unlinked {
-          background: rgba(245, 158, 11, 0.12);
-          color: #fbbf24;
-          border: 1px solid rgba(245, 158, 11, 0.4);
-        }
-        .account-id {
-          font-size: 0.76rem;
-          color: var(--text-dim);
-          font-family: var(--font-mono);
-          margin-top: 0.4rem;
-        }
-
-        .pref-card {
-          padding: 0.5rem 1.25rem;
-        }
-        .pref-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
-          padding: 1rem 0;
-          border-bottom: 1px solid rgba(212, 175, 55, 0.08);
-          cursor: pointer;
-        }
-        .pref-row:last-of-type {
-          border-bottom: none;
-        }
-        .pref-label {
-          font-weight: 600;
-          color: var(--text);
-          font-size: 0.95rem;
-        }
-        .pref-desc {
-          font-size: 0.82rem;
-          color: var(--text-muted);
-          margin-top: 0.15rem;
-        }
-        .switch {
-          width: 48px;
-          height: 26px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.1);
-          border: 1px solid var(--border);
-          position: relative;
-          cursor: pointer;
-          flex-shrink: 0;
-          transition: background 200ms var(--ease);
-          padding: 0;
-        }
-        .switch.on {
-          background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
-          border-color: var(--imperium-gold);
-        }
-        .switch-knob {
-          position: absolute;
-          top: 2px;
-          left: 2px;
-          width: 20px;
-          height: 20px;
-          border-radius: 50%;
-          background: #fff;
-          transition: transform 220ms var(--ease);
-        }
-        .switch.on .switch-knob {
-          transform: translateX(22px);
-        }
-        .pref-foot {
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          gap: 1rem;
-          padding: 1rem 0 1.25rem;
-        }
-        .saved-note {
-          font-size: 0.85rem;
-          color: #6ee7b7;
-          font-weight: 600;
-        }
-
-        .danger-card {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1.25rem;
-          padding: 1.4rem 1.5rem;
-          margin-bottom: 1rem;
-          border-color: rgba(239, 68, 68, 0.2);
-        }
-        .danger-card:last-child {
-          margin-bottom: 0;
-          border-color: var(--border);
-        }
-        .danger-label {
-          font-weight: 700;
-          color: var(--text);
-          font-size: 0.98rem;
-        }
-        .danger-desc {
-          font-size: 0.84rem;
-          color: var(--text-muted);
-          margin-top: 0.3rem;
-          max-width: 520px;
-          line-height: 1.6;
-        }
-        .alert {
-          margin-top: 0.6rem;
-          padding: 0.6rem 0.85rem;
-          border-radius: var(--radius-md);
-          font-size: 0.84rem;
-          display: inline-block;
-        }
-        .alert.success {
-          background: rgba(16, 185, 129, 0.1);
-          border: 1px solid rgba(16, 185, 129, 0.4);
-          color: #6ee7b7;
-        }
-        .alert.error {
-          background: rgba(239, 68, 68, 0.1);
-          border: 1px solid rgba(239, 68, 68, 0.4);
-          color: #fca5a5;
-        }
-        .danger-card .btn {
-          flex-shrink: 0;
-        }
-
-        @media (max-width: 600px) {
-          .danger-card {
-            flex-direction: column;
-            align-items: flex-start;
-          }
-          .danger-card .btn {
-            width: 100%;
-          }
-        }
-      `}</style>
     </div>
   );
 }
+
+function Styles() {
+  return <style dangerouslySetInnerHTML={{ __html: SETTINGS_CSS }} />;
+}
+
+const SETTINGS_CSS = `
+/* ===================== PAGE HEADER ===================== */
+.settings .page-header { margin-bottom: 2rem; }
+.settings .page-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 900;
+  margin: 0.35rem 0 0.25rem;
+  line-height: 1.1;
+}
+.settings .page-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* ===================== BLOCK ===================== */
+.settings .block { margin-bottom: 2.25rem; }
+.block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+.block-head h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+.danger-title { color: var(--imperium-blood-light); }
+
+/* ===================== ACCOUNT ===================== */
+.account-card { padding: 1.5rem; border-top: 2px solid var(--imperium-gold); }
+.account-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+.account-left { display: flex; align-items: center; gap: 1rem; }
+.account-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+}
+.account-avatar.fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
+  color: #1a1208;
+  font-weight: 800;
+  font-size: 1.5rem;
+  font-family: var(--font-display);
+}
+.account-meta { min-width: 0; }
+.account-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.status-pill.linked {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+.status-pill.unlinked {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.status-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.account-id {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  margin-top: 0.4rem;
+}
+.account-rows { display: flex; flex-direction: column; gap: 0.75rem; }
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+}
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.info-value { font-size: 0.88rem; color: var(--text); }
+.info-value.mono { font-family: var(--font-mono); word-break: break-all; }
+
+/* ===================== LANGUAGE ===================== */
+.lang-card { padding: 1.4rem 1.5rem; }
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.lang-info { min-width: 0; }
+.lang-label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.lang-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.15rem; }
+.select { width: auto; min-width: 200px; padding: 0.55rem 0.9rem; min-height: 44px; }
+.lang-count {
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ===================== PREF CARDS (a11y + notifications) ===================== */
+.pref-card { padding: 0.5rem 1.25rem; }
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  cursor: pointer;
+}
+.pref-row:last-of-type { border-bottom: none; }
+.pref-label { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+.pref-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.15rem; }
+.switch {
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 200ms var(--ease);
+  padding: 0;
+}
+.switch.on {
+  background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
+  border-color: var(--imperium-gold);
+}
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 220ms var(--ease);
+}
+.switch.on .switch-knob { transform: translateX(22px); }
+.pref-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem 0 1.25rem;
+}
+.saved-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+/* ===================== PRIVACY ===================== */
+.privacy-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.privacy-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem;
+}
+.privacy-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--border);
+  color: var(--imperium-gold);
+}
+.privacy-icon.danger {
+  background: rgba(139, 0, 0, 0.14);
+  border-color: rgba(139, 0, 0, 0.4);
+  color: var(--imperium-blood-light);
+}
+.privacy-body { flex: 1; min-width: 0; }
+.privacy-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.98rem;
+}
+.privacy-label.danger { color: var(--imperium-blood-light); }
+.privacy-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.5; }
+
+/* ===================== DANGER ZONE ===================== */
+.danger-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1rem;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+.danger-card:last-child { margin-bottom: 0; border-color: var(--border); }
+.danger-label { font-weight: 700; color: var(--text); font-size: 0.98rem; }
+.danger-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  max-width: 520px;
+  line-height: 1.6;
+}
+.alert {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+}
+.alert.success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+.alert.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+.danger-card .btn { flex-shrink: 0; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 720px) {
+  .account-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .danger-card { flex-direction: column; align-items: flex-start; }
+  .danger-card .btn { width: 100%; }
+  .privacy-card { flex-direction: column; align-items: flex-start; }
+}
+`;
