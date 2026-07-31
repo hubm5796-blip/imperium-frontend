@@ -139,8 +139,7 @@ function buildBoard(category: Category, period: TimePeriod): Player[] {
       if (category === 'parkour') return a.value - b.value; // lowest time wins
       return b.value - a.value;
     })
-    .map((p, idx) => ({ ...p, display: fmtDisplay(category, p.value) }))
-    .map((p, idx) => ({ ...p, rank: idx === 0 ? p.rank : p.rank })); // keep their ladder rank
+    .map((p) => ({ ...p, display: fmtDisplay(category, p.value) }));
 }
 
 function fmtDisplay(category: Category, value: number): string {

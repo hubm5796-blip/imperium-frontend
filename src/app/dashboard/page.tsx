@@ -5,7 +5,7 @@ import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
-import { apiFetch, formatAmount, discordAvatarUrl } from '@/lib/api';
+import { apiFetch, formatAmount } from '@/lib/api';
 import type { PlayerProfile, PlayerBalances, PlayerStats } from '@/lib/types';
 import { CURRENCIES, toRoman, PROGRESSION } from '@/lib/gamedata';
 
