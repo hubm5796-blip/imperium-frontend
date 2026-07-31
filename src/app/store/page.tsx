@@ -2,159 +2,465 @@ import type { Metadata } from 'next';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
+import { CRATES, CRATE_TIERS, materialGlyph } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
-  title: 'Store',
+  title: 'Store — Cosmetics & Convenience Only',
   description:
-    'The Imperium store sells cosmetics and convenience only — never ranks, boosters, or pay-to-win advantages. Grind is the only path to power.',
+    'The Imperium store sells cosmetics and convenience only — never ranks, boosters, or pay-to-win advantages. Preview the seven donor tiers, crate keys, and the Aureus prestige coin. Grind is the only path to power.',
   alternates: { canonical: '/store' },
 };
 
-const STORE_URL = 'https://store.imperiummc.net/';
+const DISCORD_URL = 'https://discord.gg/9qdP3Uqx3q';
 
-const PREVIEW = [
+// ── Seven cosmetic donor tiers (store-only, zero gameplay power) ──────────────
+const PERKS_AVAILABLE = [
+  'Forum Tag',
+  'Join Messages',
+  'Particle Trail',
+  'Hat Access',
+  '/hat Command',
+  'Extra Vault Slots',
+  'Monthly Aureus',
+  'Exclusive Aura',
+  'Discord Role',
+  'Cosmetic Crate Key',
+  'Custom Chat Color',
+  'Pickaxe Skin Slot',
+  'Cell Theme',
+  'Priority Queue',
+];
+
+type Rank = {
+  name: string;
+  latin: string;
+  color: string;
+  icon: string;
+  tagline: string;
+  perks: string[];
+  featured?: boolean;
+};
+
+const RANKS: Rank[] = [
   {
-    icon: 'crown',
-    name: 'Imperial Cosmetics',
-    desc: 'Crowns, cloaks, laurels, and auras themed to every era. Pure visual flair — no stats.',
-    tag: 'Cosmetic',
+    name: 'Citizen',
+    latin: 'Civis',
+    color: '#9aa0a6',
+    icon: '🪙',
+    tagline: 'Support the realm and wear the mark of a free citizen.',
+    perks: ['Forum Tag', 'Join Messages', 'Discord Role'],
   },
   {
-    icon: 'palette',
-    name: 'Particle Packs',
-    desc: 'Stand out in the arena with custom trails, auras, and victory effects.',
-    tag: 'Cosmetic',
+    name: 'Patron',
+    latin: 'Patronus',
+    color: '#55ef9f',
+    icon: '🌿',
+    tagline: 'A patron of the arts — and a leaf of laurel to prove it.',
+    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command'],
   },
   {
-    icon: 'map',
-    name: 'Cell Themes',
-    desc: 'Customize your prison cell with Roman, Medieval, and Renaissance decor.',
-    tag: 'Cosmetic',
+    name: 'Victor',
+    latin: 'Victor',
+    color: '#4adede',
+    icon: '🔱',
+    tagline: 'For the triumphant — stand out in every crowd.',
+    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color'],
   },
   {
-    icon: 'zap',
-    name: 'Convenience',
-    desc: 'Quality-of-life perks like extra vault slots and /hat access. No gameplay power.',
-    tag: 'QoL',
+    name: 'Praetorian',
+    latin: 'Praetorianus',
+    color: '#b06bd6',
+    icon: '🛡️',
+    tagline: 'The emperor\u2019s guard. A distinctive aura and priority entry.',
+    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue'],
+    featured: true,
   },
+  {
+    name: 'Consul',
+    latin: 'Consul',
+    color: '#f5a623',
+    icon: '🏛️',
+    tagline: 'Lead the senate of supporters with monthly prestige coin.',
+    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue', 'Monthly Aureus', 'Pickaxe Skin Slot'],
+  },
+  {
+    name: 'Titan',
+    latin: 'Titan Patronus',
+    color: '#ff4d4d',
+    icon: '🔥',
+    tagline: 'A colossus among patrons. The full cosmetic vault opens.',
+    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue', 'Monthly Aureus', 'Pickaxe Skin Slot', 'Cell Theme', 'Cosmetic Crate Key'],
+  },
+  {
+    name: 'Imperator',
+    latin: 'Imperator',
+    color: '#f5e1a4',
+    icon: '👑',
+    tagline: 'The summit of support. Every cosmetic perk, crowned in gold.',
+    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue', 'Monthly Aureus', 'Pickaxe Skin Slot', 'Cell Theme', 'Cosmetic Crate Key'],
+  },
+];
+
+// ── Aureus explanation ───────────────────────────────────────────────────────
+const AUREUS_FACTS: { label: string; value: string }[] = [
+  { label: 'Currency', value: 'Prestige Gold Coin' },
+  { label: 'Earned By', value: 'Milestones & achievements' },
+  { label: 'Spent On', value: 'Crate keys & rare items' },
+  { label: 'Purchasable', value: 'Never for cash' },
 ];
 
 export default function StorePage() {
   return (
     <SiteLayout>
-      <Styles css={`
+      <Styles
+        css={`
+          .page-head {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 3rem;
+          }
+          .page-title {
+            font-size: clamp(2.25rem, 6vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+          }
+          .page-lead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+          }
+          .section {
+            max-width: 1080px;
+            margin: 0 auto 4.5rem;
+          }
+          /* Promise banner */
+          .promise {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 4.5rem;
+            padding: clamp(2rem, 5vw, 3rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+          }
+          .promise-mark {
+            font-size: 2.4rem;
+            color: var(--imperium-gold);
+            line-height: 1;
+          }
+          .promise h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 900;
+          }
+          .promise p {
+            color: var(--text-muted);
+            line-height: 1.75;
+            max-width: 560px;
+          }
+          .promise-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+          }
+          .block-head {
+            display: block;
+            text-align: center;
+            margin-bottom: 2.5rem;
+          }
+          .block-title {
+            font-size: clamp(1.75rem, 4vw, 2.4rem);
+            font-weight: 900;
+            margin-bottom: 0.6rem;
+          }
+          .block-sub {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.7;
+          }
+          /* Rank comparison table */
+          .rank-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+          }
+          .rank-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 760px;
+          }
+          .rank-table thead th {
+            font-family: var(--font-display);
+            padding: 1.25rem 0.85rem;
+            text-align: center;
+            vertical-align: bottom;
+            border-bottom: 1px solid var(--border-strong);
+            background: rgba(212, 175, 55, 0.04);
+          }
+          .rank-table thead th.col-perk {
+            text-align: left;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--imperium-gold);
+          }
+          .rank-th {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+          }
+          .rank-th-icon { font-size: 1.6rem; line-height: 1; }
+          .rank-th-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--rank-color);
+          }
+          .rank-th-latin {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+          }
+          .rank-th-featured {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--imperium-gold-dark);
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.1rem 0.5rem;
+            margin-top: 0.2rem;
+          }
+          .rank-table tbody td {
+            padding: 0.7rem 0.85rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+            text-align: center;
+            font-size: 0.95rem;
+          }
+          .rank-table tbody td.col-perk {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.88rem;
+          }
+          .rank-table tbody tr:hover td {
+            background: rgba(212, 175, 55, 0.04);
+          }
+          .rank-table tbody td.col-featured {
+            background: rgba(212, 175, 55, 0.05);
+          }
+          .check { color: var(--imperium-gold); font-weight: 700; }
+          .dash { color: var(--text-dim); }
+          .rank-cards {
+            display: grid;
+            gap: 1.1rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            margin-top: 2rem;
+          }
+          .rank-card {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            border-top: 3px solid var(--rank-color);
+          }
+          .rank-card-top {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+          }
+          .rank-card-icon {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: var(--radius-md);
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+          }
+          .rank-card-name {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--rank-color);
+          }
+          .rank-card-latin {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+          }
+          .rank-card-tag {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+          }
+          .rank-card-perks {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-top: 0.25rem;
+          }
+          .rank-card-perks li {
+            position: relative;
+            padding-left: 1.4rem;
+            font-size: 0.85rem;
+            color: var(--text);
+          }
+          .rank-card-perks li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--rank-color);
+            font-size: 0.65rem;
+            top: 0.25rem;
+          }
+          /* Crates */
+          .crate-grid {
+            display: grid;
+            gap: 1.1rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+          }
+          .crate {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.6rem;
+            padding: 1.5rem;
+            border-top: 3px solid var(--crate-color);
+          }
+          .crate-icon {
+            font-size: 2.4rem;
+            width: 64px;
+            height: 64px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--crate-color) 14%, transparent);
+            border: 1px solid color-mix(in srgb, var(--crate-color) 40%, transparent);
+          }
+          .crate-tier {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--crate-color);
+          }
+          .crate-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--imperium-gold);
+          }
+          .crate-key {
+            margin-top: auto;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--imperium-marble);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(212, 175, 55, 0.06);
+          }
+          /* Aureus */
+          .aureus-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+          }
+          @media (max-width: 820px) {
+            .aureus-grid { grid-template-columns: 1fr; }
+          }
+          .aureus-hero {
+            text-align: center;
+            padding: 2.5rem 1.75rem;
+          }
+          .aureus-glyph {
+            font-size: 4rem;
+            color: var(--imperium-gold);
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+          }
+          .aureus-name {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--imperium-gold);
+            margin-top: 0.75rem;
+          }
+          .aureus-tag {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: 0.5rem;
+            line-height: 1.65;
+          }
+          .aureus-facts {
+            display: grid;
+            gap: 0.75rem;
+          }
+          .aureus-fact {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.85rem 1.1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+          }
+          .aureus-fact:last-child { border-bottom: none; }
+          .aureus-fact-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+          }
+          .aureus-fact-value {
+            font-family: var(--font-mono);
+            color: var(--imperium-gold-light);
+            font-size: 0.92rem;
+            text-align: right;
+          }
+          /* CTA */
+          .cta {
+            text-align: center;
+            padding: clamp(2rem, 5vw, 3.25rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+          }
+          .cta h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 900;
+          }
+          .cta p {
+            color: var(--text-muted);
+            max-width: 460px;
+          }
+          .cta-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 0.75rem;
+          }
+        `}
+      />
 
-        .page-head {
-          text-align: center;
-          max-width: 720px;
-          margin: 0 auto 3rem;
-        }
-        .page-title {
-          font-size: clamp(2.25rem, 6vw, 3.5rem);
-          font-weight: 900;
-          margin-bottom: 1rem;
-        }
-        .page-lead {
-          font-size: 1.1rem;
-          color: var(--text-muted);
-          line-height: 1.75;
-        }
-        .promise {
-          text-align: center;
-          max-width: 640px;
-          margin: 0 auto 4rem;
-          padding: 1rem 0.5rem 2rem;
-        }
-        .promise-mark {
-          font-size: 2rem;
-          color: var(--imperium-gold);
-        }
-        .promise h2 {
-          font-size: clamp(1.4rem, 3vw, 1.8rem);
-          font-weight: 900;
-          margin: 0.5rem 0;
-        }
-        .promise p {
-          color: var(--text-muted);
-          line-height: 1.7;
-        }
-        .block-head {
-          display: block;
-          text-align: center;
-          margin-bottom: 2.5rem;
-        }
-        .block-title {
-          font-size: clamp(1.75rem, 4vw, 2.25rem);
-          font-weight: 900;
-        }
-        .preview {
-          margin-bottom: 3.5rem;
-        }
-        .preview-grid {
-          display: grid;
-          gap: 1.25rem;
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-        }
-        .item {
-          display: flex;
-          flex-direction: column;
-          height: 100%;
-        }
-        .item-icon {
-          font-size: 1.8rem;
-          width: 56px;
-          height: 56px;
-          display: grid;
-          place-items: center;
-          border-radius: var(--radius-md);
-          background: rgba(212, 175, 55, 0.1);
-          border: 1px solid var(--border);
-          margin-bottom: 1rem;
-        }
-        .item-tag {
-          align-self: flex-start;
-          font-size: 0.7rem;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--imperium-gold);
-          border: 1px solid var(--border);
-          padding: 0.2rem 0.6rem;
-          border-radius: 999px;
-          margin-bottom: 0.75rem;
-        }
-        .item-name {
-          font-size: 1.15rem;
-          margin-bottom: 0.5rem;
-        }
-        .item-desc {
-          color: var(--text-muted);
-          font-size: 0.9rem;
-          line-height: 1.65;
-        }
-        .cta {
-          text-align: center;
-          padding: clamp(2rem, 5vw, 3.25rem);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 0.6rem;
-        }
-        .cta h2 {
-          font-size: clamp(1.5rem, 3vw, 2rem);
-          font-weight: 900;
-        }
-        .cta p {
-          color: var(--text-muted);
-        }
-        .cta-actions {
-          display: flex;
-          gap: 1rem;
-          flex-wrap: wrap;
-          justify-content: center;
-          margin-top: 0.75rem;
-        }
-      
-`} />
       {/* Header */}
       <section className="page-head">
         <Reveal>
@@ -167,45 +473,189 @@ export default function StorePage() {
         </Reveal>
         <Reveal delay={200}>
           <p className="page-lead">
-            Every purchase supports development — and never buys power. Ranks, boosters, and
-            advantages will never be sold here.
+            Every purchase supports development — and never buys power. Ranks, boosters, and gameplay
+            advantages will never be sold here. The seven tiers below are visual flair and quality of
+            life, nothing more.
           </p>
         </Reveal>
       </section>
 
       {/* Promise banner */}
       <Reveal>
-        <section className="promise">
+        <section className="card promise">
           <div className="promise-mark" aria-hidden>
             ✦
           </div>
           <h2>Our no-pay-to-win guarantee</h2>
           <p>
             The store is reserved for cosmetics and quality-of-life perks. Progression speed and
-            gameplay power are earned through play, full stop.
+            gameplay power are earned through play, full stop — by design and by Mojang EULA policy.
           </p>
+          <span className="promise-pill">
+            <span className="pill pill-gold">EULA Compliant</span>
+            <span className="pill pill-dim">No P2W · Ever</span>
+          </span>
         </section>
       </Reveal>
 
-      {/* Preview grid */}
-      <section className="preview">
+      {/* Rank comparison */}
+      <section className="section">
         <Reveal className="block-head">
-          <span className="eyebrow">What you&apos;ll find</span>
-          <h2 className="block-title">A taste of the vault</h2>
+          <span className="eyebrow">Supporter Tiers</span>
+          <h2 className="block-title">Seven tiers of patronage</h2>
+          <p className="block-sub">
+            Each tier is a cosmetic badge of honor — never a source of strength. Compare perks below,
+            from the humble Citizen to the gilded Imperator.
+          </p>
         </Reveal>
-        <div className="preview-grid">
-          {PREVIEW.map((item, i) => (
-            <Reveal key={item.name} delay={i * 80}>
-              <article className="card card-hover item">
-                <div className="item-icon" aria-hidden>
-                  {item.icon}
+
+        {/* Comparison table */}
+        <Reveal>
+          <div className="rank-table-wrap">
+            <table className="rank-table">
+              <thead>
+                <tr>
+                  <th className="col-perk">Perk</th>
+                  {RANKS.map((r) => (
+                    <th
+                      key={r.name}
+                      style={{ ['--rank-color' as string]: r.color }}
+                      className={r.featured ? 'col-featured' : ''}
+                    >
+                      <div className="rank-th">
+                        <span className="rank-th-icon" aria-hidden>
+                          {r.icon}
+                        </span>
+                        <span className="rank-th-name">{r.name}</span>
+                        <span className="rank-th-latin">{r.latin}</span>
+                        {r.featured ? <span className="rank-th-featured">Most Loved</span> : null}
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PERKS_AVAILABLE.map((perk) => (
+                  <tr key={perk}>
+                    <td className="col-perk">{perk}</td>
+                    {RANKS.map((r) => {
+                      const has = r.perks.includes(perk);
+                      const isFeatured = r.featured;
+                      return (
+                        <td key={r.name} className={isFeatured ? 'col-featured' : ''}>
+                          {has ? (
+                            <span className="check" aria-label={`Included in ${r.name}`}>
+                              ✓
+                            </span>
+                          ) : (
+                            <span className="dash" aria-label={`Not included in ${r.name}`}>
+                              —
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        {/* Rank cards */}
+        <div className="rank-cards">
+          {RANKS.map((r, i) => (
+            <Reveal key={r.name} delay={(i % 3) * 70}>
+              <article
+                className="card card-hover rank-card"
+                style={{ ['--rank-color' as string]: r.color }}
+              >
+                <div className="rank-card-top">
+                  <span className="rank-card-icon" aria-hidden>
+                    {r.icon}
+                  </span>
+                  <div>
+                    <div className="rank-card-name">{r.name}</div>
+                    <div className="rank-card-latin">{r.latin}</div>
+                  </div>
                 </div>
-                <span className="item-tag">{item.tag}</span>
-                <h3 className="item-name">{item.name}</h3>
-                <p className="item-desc">{item.desc}</p>
+                <p className="rank-card-tag">{r.tagline}</p>
+                <ul className="rank-card-perks">
+                  {r.perks.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
               </article>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* Crate keys */}
+      <section className="section">
+        <Reveal className="block-head">
+          <span className="eyebrow">Crates</span>
+          <h2 className="block-title">Keys to the reliquary</h2>
+          <p className="block-sub">
+            Seven tiers of chest, each opened with Aureus keys earned in-game. The rewards inside are
+            currencies and items — never pay-to-win power, and never sold for cash.
+          </p>
+        </Reveal>
+        <div className="crate-grid">
+          {CRATES.map((crate, i) => {
+            const tier = CRATE_TIERS[crate.tier];
+            return (
+              <Reveal key={crate.id} delay={(i % 4) * 70}>
+                <article
+                  className="card card-hover crate"
+                  style={{ ['--crate-color' as string]: tier.color }}
+                >
+                  <span className="crate-icon" aria-hidden>
+                    {materialGlyph(crate.icon)}
+                  </span>
+                  <span className="crate-tier">{tier.label}</span>
+                  <span className="crate-name">{crate.name}</span>
+                  <span className="crate-key">{crate.keyCost} Aureus / key</span>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Aureus */}
+      <section className="section">
+        <Reveal className="block-head">
+          <span className="eyebrow">The Prestige Coin</span>
+          <h2 className="block-title">What is Aureus?</h2>
+          <p className="block-sub">
+            Aureus is the prestige gold coin of the empire — earned only through milestones and
+            achievements, and spent on crate keys and rare cosmetics. It can never be bought with cash.
+          </p>
+        </Reveal>
+        <div className="aureus-grid">
+          <Reveal>
+            <div className="card aureus-hero">
+              <div className="aureus-glyph" aria-hidden>
+                ✦
+              </div>
+              <div className="aureus-name">Aureus</div>
+              <p className="aureus-tag">
+                The coin of accomplishment. Every Aureus in your vault is proof of a milestone reached
+                — a permanent record of effort, not expenditure.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="card">
+              {AUREUS_FACTS.map((f) => (
+                <div key={f.label} className="aureus-fact">
+                  <span className="aureus-fact-label">{f.label}</span>
+                  <span className="aureus-fact-value">{f.value}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -213,24 +663,25 @@ export default function StorePage() {
       <Reveal>
         <section className="card cta">
           <h2>The full store is coming soon</h2>
-          <p>The vault opens alongside the server launch. Get notified in our Discord.</p>
+          <p>
+            The vault opens alongside the server launch. Get notified the moment it goes live — and
+            help shape what ends up inside — in our Discord.
+          </p>
           <div className="cta-actions">
-            <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
-              Visit the Store
-            </a>
             <a
-              href="https://discord.gg/9qdP3Uqx3q"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline"
+              className="btn btn-gold"
             >
-              Get Notified
+              Join the Discord
             </a>
+            <span className="btn btn-outline" aria-disabled="true">
+              Store coming soon
+            </span>
           </div>
         </section>
       </Reveal>
-
-      
     </SiteLayout>
   );
 }
