@@ -55,6 +55,16 @@ export default function NavBar() {
     };
   }, [open]);
 
+  // Close the mobile drawer on Escape (keyboard accessibility).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   // Server status pill — polls /api/server/status.
   useEffect(() => {
     let cancelled = false;
@@ -134,6 +144,7 @@ export default function NavBar() {
         {/* Right: server status + actions */}
         <div className="nav-actions">
           <button
+            type="button"
             className={`status-pill ${online ? 'on' : 'off'} ${status ? '' : 'loading'}`}
             onClick={copyIp}
             title={online ? `Copy IP: ${SERVER_IP}` : 'Server status'}
@@ -169,7 +180,7 @@ export default function NavBar() {
               Dashboard
             </Link>
           ) : (
-            <button onClick={loginWithDiscord} className="btn btn-outline btn-sm">
+            <button type="button" onClick={loginWithDiscord} className="btn btn-outline btn-sm">
               Login
             </button>
           )}
@@ -187,6 +198,7 @@ export default function NavBar() {
 
         {/* Mobile toggle */}
         <button
+          type="button"
           className="nav-toggle"
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -210,6 +222,7 @@ export default function NavBar() {
             <span className="text-gradient-gold">IMPERIUM MC</span>
           </span>
           <button
+            type="button"
             className="nav-mobile-close"
             aria-label="Close menu"
             onClick={() => setOpen(false)}
@@ -232,9 +245,11 @@ export default function NavBar() {
         </nav>
 
         <button
+          type="button"
           className={`status-pill mobile ${online ? 'on' : 'off'}`}
           onClick={copyIp}
           title={online ? `Copy IP: ${SERVER_IP}` : 'Server status'}
+          aria-label={online ? `Server online, ${status?.playerCount} of ${status?.maxPlayers} players — copy IP ${SERVER_IP}` : 'Server status — launching soon'}
         >
           <span className="status-dot" aria-hidden />
           <span className="status-meta">
@@ -266,12 +281,12 @@ export default function NavBar() {
               <Link href="/dashboard" className="btn btn-outline w-full">
                 Dashboard
               </Link>
-              <button onClick={() => void logout()} className="btn btn-ghost w-full">
+              <button type="button" onClick={() => void logout()} className="btn btn-ghost w-full">
                 Logout
               </button>
             </>
           ) : (
-            <button onClick={loginWithDiscord} className="btn btn-outline w-full">
+            <button type="button" onClick={loginWithDiscord} className="btn btn-outline w-full">
               Login with Discord
             </button>
           )}
@@ -580,10 +595,11 @@ export default function NavBar() {
           background: transparent;
           border: 1px solid var(--border);
           border-radius: 50%;
-          width: 34px;
-          height: 34px;
+          /* 44px touch target (WCAG 2.5.5) */
+          width: 44px;
+          height: 44px;
           color: var(--imperium-gold);
-          font-size: 1.4rem;
+          font-size: 1.5rem;
           line-height: 1;
           cursor: pointer;
           transition: var(--transition);
@@ -656,6 +672,11 @@ export default function NavBar() {
           .navbar-inner { padding: 0.55rem 1rem; }
           .brand-wordmark { font-size: 1rem; }
           .brand-seal { width: 38px; height: 38px; }
+        }
+        /* Touch devices: ensure all compact controls meet the 44px minimum */
+        @media (pointer: coarse) {
+          .btn-sm { min-height: 44px; }
+          .nav-mobile-link { min-height: 44px; }
         }
       `}</style>
     </header>

@@ -55,7 +55,13 @@ export default function LiveStats() {
           {online ? `${status?.playerCount} / ${status?.maxPlayers} patricians` : 'Coming late 2026'}
         </span>
       </div>
-      <button className="live-ip" onClick={copyIp} title="Copy server IP">
+      <button
+        type="button"
+        className="live-ip"
+        onClick={copyIp}
+        title="Copy server IP"
+        aria-label={`Copy server IP ${SERVER_IP}`}
+      >
         <span className="live-ip-label">IP</span>
         <span className="live-ip-value">{SERVER_IP}</span>
         <span className="live-ip-action">{copied ? 'Copied!' : 'Copy'}</span>

@@ -379,8 +379,9 @@ export default function Footer() {
         .footer-social {
           display: grid;
           place-items: center;
-          width: 40px;
-          height: 40px;
+          /* 44px touch target (WCAG 2.5.5) */
+          width: 44px;
+          height: 44px;
           border-radius: 50%;
           border: 1px solid var(--border);
           background: rgba(10, 10, 10, 0.5);
@@ -508,8 +509,9 @@ export default function Footer() {
           .footer-newsletter {
             flex-direction: column;
             align-items: stretch;
+            padding: 1.4rem 1.25rem;
           }
-          .footer-newsletter-form { max-width: none; }
+          .footer-newsletter-form { max-width: none; min-width: 0; }
         }
         @media (max-width: 560px) {
           .footer-grid {
@@ -518,6 +520,10 @@ export default function Footer() {
           .footer-bottom {
             flex-direction: column;
             align-items: flex-start;
+          }
+          /* Newsletter input + button stack on the narrowest phones */
+          .footer-newsletter-form {
+            flex-direction: column;
           }
         }
       `}</style>

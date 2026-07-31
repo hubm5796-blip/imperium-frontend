@@ -114,6 +114,14 @@ export default function StatBar({ stats }: { stats: StatItem[] }) {
           text-transform: uppercase;
           color: var(--text-muted);
         }
+        /* Counters stack into a clean 2-up then 1-up grid on small phones */
+        @media (max-width: 480px) {
+          .statbar { grid-template-columns: repeat(2, 1fr); }
+          .statbar-tile { padding: 1.25rem 0.75rem; }
+        }
+        @media (max-width: 360px) {
+          .statbar { grid-template-columns: 1fr; }
+        }
       `}</style>
     </div>
   );
