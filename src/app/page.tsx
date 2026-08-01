@@ -82,15 +82,8 @@ const HOME_TIERS = DONOR_TIERS.filter((t) =>
   (HOME_TIER_IDS as readonly string[]).includes(t.id)
 );
 
-/* Progression journey beats — accurate to the 10-rank launch ladder.
-   Ranks I–X have no thematic names, so these are milestones plus the
-   post-launch roadmap (no fabricated stage names). */
-const JOURNEY: { stage: string; note: string; rank: string }[] = [
-  { stage: 'Rank I', rank: 'I', note: 'Begin the climb — mine your first Denarius.' },
-  { stage: 'Rank V', rank: 'V', note: 'Mid-tier mines, better ores, and higher multipliers.' },
-  { stage: 'Rank X', rank: 'X', note: 'The launch cap — all 10 ranks conquered.' },
-  { stage: 'Post-Launch', rank: '\u221E', note: '100 ranks planned after launch, plus 8 prestige eras.' },
-];
+/* Progression journey section removed — the rank ladder below covers
+   progression more concisely. The /progression page has the full detail. */
 
 const CSS = `
 /* ───────────── Full-bleed helper ─────────────
@@ -699,35 +692,6 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ───────────── PROGRESSION TIMELINE ───────────── */}
-      <section className="bleed section" style={{ background: 'rgba(10,10,10,0.4)' }}>
-        <div className="bleed-inner">
-          <Reveal className="section-head">
-            <span className="eyebrow">The Journey</span>
-            <h2 className="section-title">From Rank I to Rank X</h2>
-            <p className="section-lead">
-              One unforgettable ascent through Roman history &mdash; each milestone a new world to
-              master.
-            </p>
-          </Reveal>
-          <Reveal>
-            <div className="timeline">
-              <div className="timeline-track" aria-hidden />
-              <div className="timeline-fill" style={{ height: '100%' }} aria-hidden />
-              {JOURNEY.map((j) => (
-                <div className="timeline-item" key={j.stage}>
-                  <div className="timeline-node" aria-hidden>{j.rank}</div>
-                  <div className="timeline-body">
-                    <div className="timeline-stage">{j.stage}</div>
-                    <div className="timeline-note">{j.note}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
         </div>
       </section>
 
