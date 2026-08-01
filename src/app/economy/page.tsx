@@ -85,7 +85,7 @@ const CURRENCIES: CurrencyEntry[] = [
     source: 'Store & milestones',
     sink: 'Crate keys, exclusives',
     blurb:
-      'The premium gold coin of the realm. Aureus is the one currency tied to the store, spent on crate keys and era-locked exclusives — but it never buys power, only cosmetics and keys.',
+      'The premium gold coin of the realm. Aureus is the one currency tied to the store, spent on crate keys and premium exclusives — but it never buys power, only cosmetics and keys.',
     points: [
       'Acquired from the store, milestone achievements, and seasonal events',
       'Spent on crate keys across all seven tiers and exclusive premium items',
@@ -146,7 +146,7 @@ const SYSTEMS: {
     desc: 'Binding agreements between citizens. Take on a contract to deliver goods, clear a dungeon, or hunt a rival — and be paid handsomely for seeing it through.',
     points: [
       'Daily and weekly contracts pay Denarius and Auctoritas on completion',
-      'Prestige contracts unlock at higher eras with far richer rewards',
+      'Prestige contracts unlock at higher ranks with far richer rewards',
       'Failure forfeits your deposit — the Treasury keeps the stake',
     ],
     accent: '#e8c563',
@@ -191,12 +191,12 @@ const TAXES: { name: string; rate: string; desc: string }[] = [
 
 /* ── Sink catalog (98 across 10 categories — highlights) ──────────────────── */
 const SINK_CATEGORIES: { icon: IconName; name: string; count: number; examples: string }[] = [
-  { icon: 'crown', name: 'Rank-Ups', count: 10, examples: 'Ten tier costs from Plebeian to Imperator' },
+  { icon: 'crown', name: 'Rank-Ups', count: 10, examples: 'Ten rank-up costs (I–X), each raising your multiplier' },
   { icon: 'landmark', name: 'Banking', count: 12, examples: 'Loan repayments, vault fees, interest sinks' },
   { icon: 'store', name: 'Vendors', count: 14, examples: 'NPC shop stock, reagents, repair bills' },
   { icon: 'sparkles', name: 'Enchanting', count: 16, examples: 'Fusing, socketing, re-rolling, disenchant fees' },
   { icon: 'gift', name: 'Cosmetics', count: 11, examples: 'Trails, hats, kill & mine effect unlocks' },
-  { icon: 'star', name: 'Crate Keys', count: 7, examples: 'Seven tier keys, from Plebeian to Divine' },
+  { icon: 'star', name: 'Crate Keys', count: 7, examples: 'Seven tier keys, from Common to Godly' },
   { icon: 'swords', name: 'PvP & Arena', count: 9, examples: 'Arena entry fees, ELO resets, bounties' },
   { icon: 'map', name: 'Dungeons', count: 8, examples: 'Key costs, revives, fast-travel tolls' },
   { icon: 'users', name: 'Legions', count: 6, examples: 'Founding dues, war declarations, upgrades' },

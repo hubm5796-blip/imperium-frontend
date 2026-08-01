@@ -7,7 +7,7 @@ import Styles from '@/components/Styles';
 export const metadata: Metadata = {
   title: 'FAQ — Questions from the Forum',
   description:
-    'Comprehensive Imperium FAQ: how to join, supported versions (1.8–26.2) and all Bedrock devices, ranks, enchants, prestige, the four currencies, legions, marriage, and the no-pay-to-win store.',
+    'Comprehensive Imperium FAQ: how to join, supported versions (1.8–26.2) and all Bedrock devices, ranks, enchants, prestige, the four currencies, and the no-pay-to-win store.',
   alternates: { canonical: '/faq' },
 };
 
@@ -21,7 +21,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'What is Imperium?',
-        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, prestige eras, and persistent cosmetics — with zero pay-to-win, forever.',
+        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, 25 prestige titles, and persistent cosmetics — with zero pay-to-win, forever.',
       },
       {
         q: 'How do I join the server?',
@@ -52,7 +52,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'How do ranks work?',
-        a: 'There are ten ranks (I–X), from Plebeian to Imperator. Each rank is themed to a mining tier, from stone up to netherite, and unlocks a higher global currency multiplier. You climb by paying the Denarius unlock cost — earned entirely in-game, never bought with real money.',
+        a: 'There are ten ranks at launch (I–X), with plans to expand to 100 over time. Each rank increases your currency multiplier and gates new content. You climb by paying the Denarius unlock cost — earned entirely in-game, never bought with real money.',
       },
       {
         q: 'What are enchants?',
@@ -60,7 +60,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'How do I prestige?',
-        a: 'Once you reach Emperor (Rank X), you can prestige to restart the climb through a new historical era. There are eight eras, from the Early Republic to the Renaissance. Prestige grants permanent rewards and your cosmetics carry forward forever as a trophy case of your journey.',
+        a: 'Once you reach the top rank, you can prestige to restart the climb. There are 25 prestiges, each granting a permanent Roman title from the Cursus Honorum — from Primus Inter Pares (Prestige 1) to Summus Deus (Prestige 25). Your cosmetics and titles carry forward forever.',
       },
       {
         q: 'Any mining tips for a new citizen?',
@@ -184,7 +184,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Do cosmetics carry over after prestige?',
-        a: 'Yes. Every cosmetic you earn or unlock is permanent and carries across all eight prestige eras forever. Your collection is a running trophy case of every empire you have built.',
+        a: 'Yes. Every cosmetic you earn or unlock is permanent and carries across all 25 prestiges forever. Your collection is a running trophy case of every climb you have completed.',
       },
     ],
   },

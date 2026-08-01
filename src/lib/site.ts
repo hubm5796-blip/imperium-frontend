@@ -16,18 +16,31 @@ export const BRAND_WORDMARK = 'IMPERIUM MC';
 export const BRAND_TAGLINE = 'Roma Aeterna';
 
 /**
- * Primary nav items — every public top-level page. Data-driven so the navbar
- * and footer stay in sync instead of being two hardcoded islands.
+ * Nav items — split into primary (always visible) and secondary (grouped under
+ * a "More" dropdown in the desktop navbar). Data-driven so the navbar and
+ * footer stay in sync instead of being two hardcoded islands.
  */
-export const NAV_ITEMS: { href: string; label: string }[] = [
+
+/** Primary nav — the most important links shown directly in the top bar. */
+export const NAV_PRIMARY: { href: string; label: string }[] = [
   { href: '/', label: 'Home' },
   { href: '/features', label: 'Features' },
   { href: '/store', label: 'Store' },
   { href: '/progression', label: 'Progression' },
   { href: '/leaderboards', label: 'Leaderboards' },
+];
+
+/** Secondary nav — grouped under the "More" dropdown to declutter the bar. */
+export const NAV_SECONDARY: { href: string; label: string }[] = [
   { href: '/economy', label: 'Economy' },
   { href: '/community', label: 'Community' },
   { href: '/blog', label: 'Blog' },
   { href: '/faq', label: 'FAQ' },
   { href: '/support', label: 'Support' },
+];
+
+/** Full set — kept for backward compat (Footer "Quick Links", mobile drawer). */
+export const NAV_ITEMS: { href: string; label: string }[] = [
+  ...NAV_PRIMARY,
+  ...NAV_SECONDARY,
 ];

@@ -2,104 +2,111 @@ import type { Metadata } from 'next';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
-import { CRATES, CRATE_TIERS, materialGlyph } from '@/lib/gamedata';
+import {
+  CRATES,
+  CRATE_TIERS,
+  materialGlyph,
+  DONOR_TIERS,
+  PAID_DONOR_TIERS,
+} from '@/lib/gamedata';
+import type { DonorTier } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
   title: 'Store — Cosmetics & Convenience Only',
   description:
-    'The Imperium store sells cosmetics and convenience only — never ranks, boosters, or pay-to-win advantages. Preview the seven donor tiers, crate keys, and the Aureus prestige coin. Grind is the only path to power.',
+    'The Imperium store sells cosmetics and convenience only — never ranks, boosters, or pay-to-win advantages. Preview the donor tiers from Servus to Imperator, crate keys, and the Aureus prestige coin. Grind is the only path to power.',
   alternates: { canonical: '/store' },
 };
 
 const DISCORD_URL = 'https://discord.gg/9qdP3Uqx3q';
 
-// ── Seven cosmetic donor tiers (store-only, zero gameplay power) ──────────────
-const PERKS_AVAILABLE = [
-  'Forum Tag',
-  'Join Messages',
-  'Particle Trail',
-  'Hat Access',
-  '/hat Command',
-  'Extra Vault Slots',
-  'Monthly Aureus',
-  'Exclusive Aura',
-  'Discord Role',
-  'Cosmetic Crate Key',
-  'Custom Chat Color',
-  'Pickaxe Skin Slot',
-  'Cell Theme',
-  'Priority Queue',
+// The featured tier — a mid-range supporter package worth highlighting.
+const FEATURED_TIER_ID = 'PATRICIAN';
+
+/** Friendly label for a monthly cosmetic quota (-1 means unlimited). */
+function quotaLabel(quota: number): string {
+  return quota < 0 ? 'Unlimited' : `${quota}`;
+}
+
+/** Format a USD price, showing "Free" for 0. */
+function priceLabel(usd: number): string {
+  if (usd <= 0) return 'Free';
+  return `$${usd.toFixed(usd % 1 === 0 ? 0 : 2)}`;
+}
+
+/** Resolve the trail name to show next to a tier (from the cosmetic defs). */
+function trailName(trailId?: string): string | null {
+  if (!trailId) return null;
+  switch (trailId) {
+    case 'donor_patrician_trail':
+      return 'Patrician Trail';
+    case 'donor_senator_trail':
+      return 'Consul Trail';
+    case 'donor_emperor_trail':
+      return 'Imperator Trail';
+    default:
+      return trailId;
+  }
+}
+
+/** Quantifiable benefits that make up a donor tier's value. */
+const TIER_ROWS: {
+  key: keyof Pick<DonorTier, 'monthlyUsd' | 'permanentUsd' | 'cosmeticQuota' | 'monthlyAureus' | 'sellBonusPct'> | 'trail';
+  label: string;
+  hint: string;
+}[] = [
+  { key: 'monthlyUsd', label: 'Monthly', hint: 'Recurring subscription price' },
+  { key: 'permanentUsd', label: 'Lifetime', hint: 'One-time permanent unlock' },
+  { key: 'cosmeticQuota', label: 'Cosmetic Crates', hint: 'Cosmetic crates granted each month' },
+  { key: 'monthlyAureus', label: 'Aureus / mo', hint: 'Prestige coins granted monthly' },
+  { key: 'sellBonusPct', label: 'Sell Bonus', hint: 'Bonus on NPC sell prices (capped)' },
+  { key: 'trail', label: 'Trail', hint: 'Exclusive cosmetic particle trail' },
 ];
 
-type Rank = {
-  name: string;
-  latin: string;
-  color: string;
-  icon: string;
-  tagline: string;
-  perks: string[];
-  featured?: boolean;
-};
-
-const RANKS: Rank[] = [
-  {
-    name: 'Citizen',
-    latin: 'Civis',
-    color: '#9aa0a6',
-    icon: '🪙',
-    tagline: 'Support the realm and wear the mark of a free citizen.',
-    perks: ['Forum Tag', 'Join Messages', 'Discord Role'],
-  },
-  {
-    name: 'Patron',
-    latin: 'Patronus',
-    color: '#55ef9f',
-    icon: '🌿',
-    tagline: 'A patron of the arts — and a leaf of laurel to prove it.',
-    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command'],
-  },
-  {
-    name: 'Victor',
-    latin: 'Victor',
-    color: '#4adede',
-    icon: '🔱',
-    tagline: 'For the triumphant — stand out in every crowd.',
-    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color'],
-  },
-  {
-    name: 'Praetorian',
-    latin: 'Praetorianus',
-    color: '#b06bd6',
-    icon: '🛡️',
-    tagline: 'The emperor\u2019s guard. A distinctive aura and priority entry.',
-    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue'],
-    featured: true,
-  },
-  {
-    name: 'Consul',
-    latin: 'Consul',
-    color: '#f5a623',
-    icon: '🏛️',
-    tagline: 'Lead the senate of supporters with monthly prestige coin.',
-    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue', 'Monthly Aureus', 'Pickaxe Skin Slot'],
-  },
-  {
-    name: 'Titan',
-    latin: 'Titan Patronus',
-    color: '#ff4d4d',
-    icon: '🔥',
-    tagline: 'A colossus among patrons. The full cosmetic vault opens.',
-    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue', 'Monthly Aureus', 'Pickaxe Skin Slot', 'Cell Theme', 'Cosmetic Crate Key'],
-  },
-  {
-    name: 'Imperator',
-    latin: 'Imperator',
-    color: '#f5e1a4',
-    icon: '👑',
-    tagline: 'The summit of support. Every cosmetic perk, crowned in gold.',
-    perks: ['Forum Tag', 'Join Messages', 'Discord Role', 'Particle Trail', 'Hat Access', '/hat Command', 'Extra Vault Slots', 'Custom Chat Color', 'Exclusive Aura', 'Priority Queue', 'Monthly Aureus', 'Pickaxe Skin Slot', 'Cell Theme', 'Cosmetic Crate Key'],
-  },
-];
+/** Render the value cell for a given tier + row. */
+function TierCellValue({ tier, rowKey }: { tier: DonorTier; rowKey: typeof TIER_ROWS[number]['key'] }) {
+  if (rowKey === 'trail') {
+    const name = trailName(tier.trailId);
+    return name ? (
+      <span className="check" title={name}>
+        {name}
+      </span>
+    ) : (
+      <span className="dash">—</span>
+    );
+  }
+  if (rowKey === 'cosmeticQuota') {
+    const isUnlimited = tier.cosmeticQuota < 0;
+    const label = quotaLabel(tier.cosmeticQuota);
+    return (
+      <span className={isUnlimited ? 'check' : ''} title={label}>
+        {isUnlimited ? `${label} ✓` : label}
+      </span>
+    );
+  }
+  if (rowKey === 'monthlyUsd' || rowKey === 'permanentUsd') {
+    const value = tier[rowKey];
+    return (
+      <span className={value <= 0 ? 'dash' : ''}>{priceLabel(value)}</span>
+    );
+  }
+  if (rowKey === 'sellBonusPct') {
+    const pct = tier.sellBonusPct;
+    return pct > 0 ? (
+      <span className="check">+{pct}%</span>
+    ) : (
+      <span className="dash">—</span>
+    );
+  }
+  if (rowKey === 'monthlyAureus') {
+    return tier.monthlyAureus > 0 ? (
+      <span className="check">{tier.monthlyAureus.toLocaleString()}</span>
+    ) : (
+      <span className="dash">—</span>
+    );
+  }
+  return null;
+}
 
 // ── Aureus explanation ───────────────────────────────────────────────────────
 const AUREUS_FACTS: { label: string; value: string }[] = [
@@ -474,8 +481,8 @@ export default function StorePage() {
         <Reveal delay={200}>
           <p className="page-lead">
             Every purchase supports development — and never buys power. Ranks, boosters, and gameplay
-            advantages will never be sold here. The seven tiers below are visual flair and quality of
-            life, nothing more.
+            advantages will never be sold here. The seven supporter tiers below (Servus through
+            Imperator) are visual flair and quality of life, nothing more.
           </p>
         </Reveal>
       </section>
@@ -498,14 +505,15 @@ export default function StorePage() {
         </section>
       </Reveal>
 
-      {/* Rank comparison */}
+      {/* Donor tier comparison */}
       <section className="section">
         <Reveal className="block-head">
           <span className="eyebrow">Supporter Tiers</span>
           <h2 className="block-title">Seven tiers of patronage</h2>
           <p className="block-sub">
-            Each tier is a cosmetic badge of honor — never a source of strength. Compare perks below,
-            from the humble Citizen to the gilded Imperator.
+            Each tier is a cosmetic badge of honor — never a source of strength. Compare the real,
+            quantifiable benefits below, from the free Servus tier to the gilded Imperator. The
+            sell-multiplier bonus is capped at +14% so no tier buys meaningful gameplay power.
           </p>
         </Reveal>
 
@@ -515,43 +523,39 @@ export default function StorePage() {
             <table className="rank-table">
               <thead>
                 <tr>
-                  <th className="col-perk">Perk</th>
-                  {RANKS.map((r) => (
-                    <th
-                      key={r.name}
-                      style={{ ['--rank-color' as string]: r.color }}
-                      className={r.featured ? 'col-featured' : ''}
-                    >
-                      <div className="rank-th">
-                        <span className="rank-th-icon" aria-hidden>
-                          {r.icon}
-                        </span>
-                        <span className="rank-th-name">{r.name}</span>
-                        <span className="rank-th-latin">{r.latin}</span>
-                        {r.featured ? <span className="rank-th-featured">Most Loved</span> : null}
-                      </div>
-                    </th>
-                  ))}
+                  <th className="col-perk">Benefit</th>
+                  {DONOR_TIERS.map((tier) => {
+                    const featured = tier.id === FEATURED_TIER_ID;
+                    return (
+                      <th
+                        key={tier.id}
+                        style={{ ['--rank-color' as string]: tier.color }}
+                        className={featured ? 'col-featured' : ''}
+                      >
+                        <div className="rank-th">
+                          <span className="rank-th-icon" aria-hidden>
+                            {tier.icon}
+                          </span>
+                          <span className="rank-th-name">{tier.name}</span>
+                          <span className="rank-th-latin">Tier {tier.level}</span>
+                          {featured ? <span className="rank-th-featured">Most Loved</span> : null}
+                        </div>
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody>
-                {PERKS_AVAILABLE.map((perk) => (
-                  <tr key={perk}>
-                    <td className="col-perk">{perk}</td>
-                    {RANKS.map((r) => {
-                      const has = r.perks.includes(perk);
-                      const isFeatured = r.featured;
+                {TIER_ROWS.map((row) => (
+                  <tr key={row.key}>
+                    <td className="col-perk" title={row.hint}>
+                      {row.label}
+                    </td>
+                    {DONOR_TIERS.map((tier) => {
+                      const featured = tier.id === FEATURED_TIER_ID;
                       return (
-                        <td key={r.name} className={isFeatured ? 'col-featured' : ''}>
-                          {has ? (
-                            <span className="check" aria-label={`Included in ${r.name}`}>
-                              ✓
-                            </span>
-                          ) : (
-                            <span className="dash" aria-label={`Not included in ${r.name}`}>
-                              —
-                            </span>
-                          )}
+                        <td key={tier.id} className={featured ? 'col-featured' : ''}>
+                          <TierCellValue tier={tier} rowKey={row.key} />
                         </td>
                       );
                     })}
@@ -562,32 +566,41 @@ export default function StorePage() {
           </div>
         </Reveal>
 
-        {/* Rank cards */}
+        {/* Tier cards */}
         <div className="rank-cards">
-          {RANKS.map((r, i) => (
-            <Reveal key={r.name} delay={(i % 3) * 70}>
-              <article
-                className="card card-hover rank-card"
-                style={{ ['--rank-color' as string]: r.color }}
-              >
-                <div className="rank-card-top">
-                  <span className="rank-card-icon" aria-hidden>
-                    {r.icon}
-                  </span>
-                  <div>
-                    <div className="rank-card-name">{r.name}</div>
-                    <div className="rank-card-latin">{r.latin}</div>
+          {PAID_DONOR_TIERS.map((tier, i) => {
+            const featured = tier.id === FEATURED_TIER_ID;
+            return (
+              <Reveal key={tier.id} delay={(i % 3) * 70}>
+                <article
+                  className="card card-hover rank-card"
+                  style={{ ['--rank-color' as string]: tier.color }}
+                >
+                  <div className="rank-card-top">
+                    <span className="rank-card-icon" aria-hidden>
+                      {tier.icon}
+                    </span>
+                    <div>
+                      <div className="rank-card-name">
+                        {tier.name}
+                        {featured ? ' ★' : ''}
+                      </div>
+                      <div className="rank-card-latin">
+                        {priceLabel(tier.monthlyUsd)}/mo · {priceLabel(tier.permanentUsd)} lifetime
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <p className="rank-card-tag">{r.tagline}</p>
-                <ul className="rank-card-perks">
-                  {r.perks.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
+                  <p className="rank-card-tag">{tier.tagline}</p>
+                  <ul className="rank-card-perks">
+                    <li>{quotaLabel(tier.cosmeticQuota)} cosmetic crates / month</li>
+                    <li>{tier.monthlyAureus.toLocaleString()} Aureus / month</li>
+                    <li>+{tier.sellBonusPct}% sell bonus</li>
+                    {tier.trailId ? <li>{trailName(tier.trailId)} unlocked</li> : null}
+                  </ul>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

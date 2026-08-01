@@ -53,7 +53,7 @@ const POSTS: Post[] = [
     category: 'Development',
     title: 'Designing the Ten-Rank Ladder',
     excerpt:
-      'How we themed each rank — Plebeian to Imperator — to a Minecraft mining tier, from cold stone to mythic netherite, and tuned the multipliers to keep the climb meaningful.',
+      'How we designed the rank ladder — ten ranks at launch (I–X), each with rising costs and multipliers, expanding to 100 over time.',
     date: 'Coming soon',
     read: '6 min',
     icon: 'pickaxe',
@@ -73,9 +73,9 @@ const POSTS: Post[] = [
   {
     id: 3,
     category: 'Lore',
-    title: 'Eight Eras of History — The Prestige Cycle',
+    title: 'The Prestige Cycle — Cosmetics Earned, Never Bought',
     excerpt:
-      'From the Early Republic to the Renaissance, a look at the eight historical eras your cosmetics will travel through as you ascend the prestige ladder again and again.',
+      'A look at the prestige rewards waiting at the top of the climb — cosmetic flair unlocked through effort alone, growing richer as you ascend the prestige ladder again and again.',
     date: 'Coming soon',
     read: '7 min',
     icon: 'scroll',

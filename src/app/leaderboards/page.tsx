@@ -5,6 +5,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { RANKS } from '@/lib/gamedata';
 
 type Category =
   | 'blocks'
@@ -44,10 +45,7 @@ const ROMAN_NAMES = [
   'Julia_Olympus', 'Marcellus_Vine', 'Drusilla_Marble', 'Gaius_Quarry',
 ];
 
-const RANK_TITLES = [
-  'Plebeian', 'Tiro', 'Fossor', 'Operarius', 'Legionary',
-  'Centurion', 'Proconsul', 'Consul', 'Senator', 'Imperator',
-];
+const RANK_TITLES = RANKS.map((r) => r.roman);
 
 const RANK_COLORS = [
   '#9aa0a6', '#cfcfcf', '#d7a878', '#b0b0b0', '#e8c563',
@@ -75,7 +73,7 @@ const fmtNum = (v: number) => v.toLocaleString('en-US');
 const CATEGORIES: CategoryMeta[] = [
   { key: 'blocks', label: 'Blocks Mined', short: 'Blocks', icon: 'pickaxe', valueHeader: 'Blocks', fmt: fmtNum },
   { key: 'denarius', label: 'Denarius Earned', short: 'Denarius', icon: 'coins', valueHeader: 'Denarius', fmt: fmtNum },
-  { key: 'rank', label: 'Rank', short: 'Rank', icon: 'crown', valueHeader: 'Rank', fmt: (v) => RANK_TITLES[v - 1] ?? `Rank ${v}` },
+  { key: 'rank', label: 'Rank', short: 'Rank', icon: 'crown', valueHeader: 'Rank', fmt: (v) => (RANK_TITLES[v - 1] ? `Rank ${RANK_TITLES[v - 1]}` : `Rank ${v}`) },
   { key: 'prestige', label: 'Prestige', short: 'Prestige', icon: 'star', valueHeader: 'Prestige', fmt: (v) => `Prestige ${v}` },
   { key: 'bosses', label: 'Boss Kills', short: 'Bosses', icon: 'swords', valueHeader: 'Kills', fmt: fmtNum },
   { key: 'pvp', label: 'PvP Kills', short: 'PvP', icon: 'crosshair', valueHeader: 'Kills', fmt: fmtNum },

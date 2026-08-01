@@ -192,9 +192,9 @@ const CATEGORIES: Category[] = [
       },
       {
         icon: 'package',
-        title: '20 Crates',
-        desc: 'Twenty crate tiers, from the Plebeian\'s Chest to the Divine Chest of the Pantheon. Each opens with a unique animation and a weighted reward table.',
-        stat: '20',
+        title: '7 Crates',
+        desc: 'Seven crate tiers, from the Plebeian\'s Chest to the Divine Chest of the Pantheon. Each opens with a unique animation and a weighted reward table.',
+        stat: '7',
         statLabel: 'Crates',
       },
       {

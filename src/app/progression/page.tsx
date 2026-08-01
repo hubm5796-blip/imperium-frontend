@@ -4,91 +4,21 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { CurrencyGlyph, Icon } from '@/components/ui';
-import { PROGRESSION, RANK_COUNT, CURRENCIES, type CurrencyKey } from '@/lib/gamedata';
+import {
+  PROGRESSION,
+  RANK_COUNT,
+  PRESTIGE_LEVELS,
+  PRESTIGE_MAX,
+  CURRENCIES,
+  type CurrencyKey,
+} from '@/lib/gamedata';
 
 export const metadata: Metadata = {
-  title: 'Progression — From Prisoner to God',
+  title: 'Progression — The Rank Ladder & Cursus Honorum',
   description:
-    'The complete ImperiumMC progression ladder: seven societal tiers from Prisoner to God, twenty-five prestiges of the Cursus Honorum, and four currencies. Every step earned — never bought.',
+    'The ImperiumMC progression ladder: ten ranks at launch (I–X), expanding to one hundred over time, then twenty-five prestiges of the Cursus Honorum — all earned through grind alone, never bought.',
   alternates: { canonical: '/progression' },
 };
-
-interface TierStage {
-  name: string;
-  latin: string;
-  rankRange: string;
-  unlocks: string;
-  difficulty: number; // 1..5
-  color: string;
-}
-
-const STAGES: TierStage[] = [
-  {
-    name: 'Prisoner',
-    latin: 'Captivus',
-    rankRange: 'Rank I–II',
-    unlocks: 'Basic mining, the starter mines, and your first Denarius.',
-    difficulty: 1,
-    color: '#9aa0a6',
-  },
-  {
-    name: 'Citizen',
-    latin: 'Civis',
-    rankRange: 'Rank III–IV',
-    unlocks: 'The marketplace, professions, and cosmetic shops.',
-    difficulty: 2,
-    color: '#d7a878',
-  },
-  {
-    name: 'Soldier',
-    latin: 'Miles',
-    rankRange: 'Rank V–VI',
-    unlocks: 'PvP arenas, faction enlistment, and the first dungeons.',
-    difficulty: 2,
-    color: '#e0533a',
-  },
-  {
-    name: 'Senator',
-    latin: 'Senator',
-    rankRange: 'Rank VII–VIII',
-    unlocks: 'Faction leadership, high-tier enchants, and CTF battles.',
-    difficulty: 3,
-    color: '#3f74c4',
-  },
-  {
-    name: 'Consul',
-    latin: 'Consul',
-    rankRange: 'Rank IX',
-    unlocks: 'Endgame dungeons, bosses, and the trade exchange.',
-    difficulty: 4,
-    color: '#b06bd6',
-  },
-  {
-    name: 'Emperor',
-    latin: 'Imperator',
-    rankRange: 'Rank X',
-    unlocks: 'Prestige unlocks, mythic cosmetics, and the full arsenal.',
-    difficulty: 5,
-    color: '#f5e1a4',
-  },
-  {
-    name: 'God',
-    latin: 'Deus',
-    rankRange: 'Prestige XXV+',
-    unlocks: 'The Cursus Honorum complete. Transcendent titles and rarest rewards.',
-    difficulty: 5,
-    color: '#ff4d4d',
-  },
-];
-
-// Cursus Honorum — the 25 prestige titles, in Roman offices-of-state order.
-const CURSUS_HONORUM: string[] = [
-  'Quaestor', 'Aedilis', 'Tribunus', 'Praetor', 'Proconsul',
-  'Censor', 'Consul', 'Dictator', 'Pontifex', 'Augur',
-  'Triumvir', 'Imperator', 'Caesar', 'Augustus', 'Pater Patriae',
-  'Divus', 'Magnus', 'Maximus', 'Victor', 'Triumphator',
-  'Aeternus', 'Invictus', 'Olympian', 'Caelestis', 'Deus',
-];
 
 export default function ProgressionPage() {
   return (
@@ -152,11 +82,13 @@ export default function ProgressionPage() {
         .pg-prestige-num { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 900; background: linear-gradient(135deg, #f5e1a4, var(--imperium-gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
         .pg-prestige-cap { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; color: var(--text-muted); margin-top: .5rem; }
 
-        .pg-titles-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+        .pg-titles-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
         .pg-title-chip { display: flex; align-items: center; gap: .6rem; padding: .6rem .85rem; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-card); transition: var(--transition); }
         .pg-title-chip:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(212,175,55,.4); }
-        .pg-title-num { font-family: var(--font-mono); font-size: .72rem; color: var(--text-dim); min-width: 24px; }
-        .pg-title-name { font-family: var(--font-display); font-size: .92rem; font-weight: 600; color: var(--imperium-gold-light); }
+        .pg-title-chip[data-milestone] { border-color: color-mix(in srgb, var(--imperium-gold) 45%, var(--border)); background: color-mix(in srgb, var(--imperium-gold) 6%, var(--bg-card)); }
+        .pg-title-num { font-family: var(--font-display); font-size: .82rem; font-weight: 700; color: var(--imperium-gold-light); min-width: 26px; }
+        .pg-title-name { font-family: var(--font-display); font-size: .92rem; font-weight: 600; color: var(--text); }
+        .pg-roadmap-note { text-align: center; color: var(--text-muted); font-size: .92rem; max-width: 640px; margin: 2rem auto 0; display: flex; align-items: center; justify-content: center; gap: .5rem; }
 
         /* ---- Currencies ---- */
         .pg-cur-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
@@ -181,32 +113,45 @@ export default function ProgressionPage() {
           </Reveal>
           <Reveal delay={100}>
             <h1 className="pg-title">
-              From <span className="text-gradient-gold">Prisoner to God</span>
+              The <span className="text-gradient-gold">Rank Ladder</span>
             </h1>
           </Reveal>
           <Reveal delay={200}>
             <p className="pg-lead">
-              Seven societal tiers span the rise of a citizen of Rome, climbing ten ranks before
-              twenty-five prestiges of the Cursus Honorum. Every rung is earned through grind alone —
-              money never advances your standing.
+              Climb ten ranks at launch (Rank I–Rank X), with one hundred planned for the future.
+              Beyond Rank X lies the Cursus Honorum — twenty-five prestiges of Roman titles. Every
+              rung is earned through grind alone; money never advances your standing.
             </p>
           </Reveal>
         </section>
 
-        {/* DIFFICULTY KEY */}
+        {/* ROADMAP KEY */}
         <Reveal>
           <div className="card pg-key">
             <span className="pg-key-item">
-              <span className="pg-key-dots"><span className="pg-key-dot" /><span className="pg-key-dot" style={{ background: 'var(--border-strong)' }} /></span>
-              Gentle
+              <span className="pg-key-dots">
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-gold)' }} />
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-gold)' }} />
+              </span>
+              10 ranks live at launch (I–X)
             </span>
             <span className="pg-key-item">
-              <span className="pg-key-dots"><span className="pg-key-dot" style={{ background: 'var(--imperium-gold)' }} /><span className="pg-key-dot" style={{ background: 'var(--imperium-gold)' }} /><span className="pg-key-dot" style={{ background: 'var(--imperium-gold)' }} /></span>
-              Demanding
+              <span className="pg-key-dots">
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-gold-light)' }} />
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-gold-light)' }} />
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-gold-light)' }} />
+              </span>
+              Expanding to 100 over time
             </span>
             <span className="pg-key-item">
-              <span className="pg-key-dots"><span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} /><span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} /><span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} /><span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} /><span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} /></span>
-              Mythic
+              <span className="pg-key-dots">
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} />
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} />
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} />
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} />
+                <span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} />
+              </span>
+              25 prestiges of the Cursus Honorum
             </span>
             <span className="pg-key-item" style={{ marginLeft: 'auto' }}>
               <Icon name="arrow-right" /> Scroll to follow the ascent
@@ -214,50 +159,63 @@ export default function ProgressionPage() {
           </div>
         </Reveal>
 
-        {/* TIMELINE */}
+        {/* PROGRESSION OVERVIEW */}
         <section>
           <Reveal className="pg-block-head">
-            <span className="eyebrow">The Ascent</span>
-            <h2>Seven tiers of Roman society</h2>
+            <span className="eyebrow">The Climb</span>
+            <h2>The rank ladder</h2>
             <p>
-              Each tier is a societal rank in the empire, mapped onto the ten-rank mining ladder.
-              Progress and watch Rome open its doors — its markets, its legions, and finally its
-              pantheon.
+              At launch, the ladder runs from Rank I to Rank X. Each rank costs Denarius and raises
+              your global sell multiplier — the higher you climb, the faster you earn. Ranks XI–C
+              will be added gradually in future updates as the world expands.
             </p>
           </Reveal>
           <div className="pg-timeline">
             <div className="pg-rail" aria-hidden />
-            {STAGES.map((stage, i) => (
+            {PROGRESSION.map((r, i) => (
               <Reveal
-                key={stage.name}
-                delay={i * 60}
+                key={r.id}
+                delay={i * 50}
                 className="pg-stage"
-                style={{ ['--stage-color' as string]: stage.color } as React.CSSProperties}
+                style={{ ['--stage-color' as string]: r.color } as React.CSSProperties}
               >
                 <div className="pg-node">
-                  <span className="pg-node-mark">{String(i + 1)}</span>
+                  <span className="pg-node-mark">{r.roman}</span>
                 </div>
                 <article className="pg-card">
                   <div className="pg-card-top">
                     <div className="pg-name-wrap">
-                      <span className="pg-name">{stage.name}</span>
-                      <span className="pg-latin">{stage.latin}</span>
+                      <span className="pg-name">Rank {r.roman}</span>
                     </div>
-                    <span className="pg-range">{stage.rankRange}</span>
+                    <span className="pg-range">
+                      {i === PROGRESSION.length - 1 ? 'Launch cap' : `Step ${i + 1} of ${RANK_COUNT}`}
+                    </span>
                   </div>
-                  <p className="pg-unlocks"><strong>Unlocks: </strong>{stage.unlocks}</p>
+                  <p className="pg-unlocks">
+                    <strong>Unlock: </strong>
+                    {r.cost > 0
+                      ? `${r.cost.toLocaleString('en-US')} Denarius`
+                      : 'Starting rank — free for every player.'}
+                  </p>
                   <div className="pg-diff">
-                    <span className="pg-diff-lbl">Difficulty</span>
-                    <span className="pg-diff-bar" aria-label={`Difficulty ${stage.difficulty} of 5`}>
+                    <span className="pg-diff-lbl">Sell multiplier</span>
+                    <span className="pg-diff-bar" aria-label={`Sell multiplier ${r.multiplier.toFixed(1)}`}>
                       {Array.from({ length: 5 }, (_, d) => (
-                        <span key={d} className={`pg-diff-seg ${d < stage.difficulty ? 'on' : ''}`} />
+                        <span key={d} className={`pg-diff-seg ${d < Math.min(5, Math.round((i / Math.max(1, PROGRESSION.length - 1)) * 5) + 1) ? 'on' : ''}`} />
                       ))}
                     </span>
+                    <span className="pg-range" style={{ marginLeft: '.4rem' }}>×{r.multiplier.toFixed(1)}</span>
                   </div>
                 </article>
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <p className="pg-roadmap-note">
+              <Icon name="arrow-right" /> Ranks I–X are live today. Ranks XI–C are planned for future
+              updates — the ladder keeps growing.
+            </p>
+          </Reveal>
         </section>
 
         {/* RANK TABLE */}
@@ -266,8 +224,8 @@ export default function ProgressionPage() {
             <span className="eyebrow">The Ladder</span>
             <h2>Ten ranks, ten multipliers</h2>
             <p>
-              The numerical backbone of progression — each rank raises your global currency
-              multiplier and gates the next tier of content. Here is the full ladder in Denarius.
+              The numerical backbone of progression — every launch rank (I–X), its unlock cost in
+              Denarius, and the sell multiplier it grants. This is the full ladder available today.
             </p>
           </Reveal>
           <Reveal>
@@ -310,44 +268,47 @@ export default function ProgressionPage() {
         <section>
           <Reveal className="pg-block-head">
             <span className="eyebrow">Prestige · Cursus Honorum</span>
-            <h2>Twenty-five offices of state</h2>
+            <h2>Twenty-five prestiges</h2>
             <p>
-              Reach Emperor, then reset to climb again — twenty-five times. Each prestige bestows a
-              title from the Roman sequence of public offices, and your cosmetics carry forward
-              forever as a permanent record of every empire you built.
+              Reach Rank X, then reset to climb again — up to {PRESTIGE_MAX} times. Each prestige
+              bestows a title drawn from the plugin's Cursus Honorum, and your earned cosmetics,
+              pets, and titles persist across every cycle as a permanent record of every empire you
+              built.
             </p>
           </Reveal>
 
           <div className="pg-prestige-intro">
             <Reveal className="pg-prestige-copy">
-              <h2>The long road to <span className="text-gradient-gold">Deus</span></h2>
+              <h2>The road beyond <span className="text-gradient-gold">Rank X</span></h2>
               <p>
-                The <em>Cursus Honorum</em> — the Roman "course of offices" — is the prestige ladder.
-                Each of the twenty-five prestiges is a title a real Roman citizen might have held,
-                ascending from Quaestor to Consul and finally to the divine.
+                The <em>Cursus Honorum</em> is the prestige ladder. Each of the {PRESTIGE_MAX}{' '}
+                prestiges awards a title synced directly from the plugin's config — beginning with{' '}
+                <em>{PRESTIGE_LEVELS[0].title}</em> and culminating in{' '}
+                <em>{PRESTIGE_LEVELS[PRESTIGE_LEVELS.length - 1].title}</em>.
               </p>
               <p>
-                Prestige raises the stakes: tougher mines, sharper enemies, and richer rewards. Your
-                earned cosmetics, pets, and titles persist across every cycle — a trophy case that
-                grows with every empire you build and abandon.
+                Prestige raises the stakes: tougher mines, sharper enemies, and richer rewards.
+                Milestone prestiges also grant Civitas, Aureus, and rare pets. Your earned cosmetics,
+                pets, and titles persist across every cycle — a trophy case that grows with every
+                empire you build and abandon.
               </p>
             </Reveal>
             <Reveal delay={120} className="pg-prestige-ring">
               <div className="pg-prestige-medal">
                 <div>
-                  <div className="pg-prestige-num">XXV</div>
-                  <div className="pg-prestige-cap">Prestiges to transcendence</div>
+                  <div className="pg-prestige-num">{PRESTIGE_MAX}</div>
+                  <div className="pg-prestige-cap">Prestiges to the summit</div>
                 </div>
               </div>
             </Reveal>
           </div>
 
           <div className="pg-titles-grid" style={{ marginTop: '2.5rem' }}>
-            {CURSUS_HONORUM.map((title, i) => (
-              <Reveal key={title} delay={(i % 8) * 40}>
-                <div className="pg-title-chip">
-                  <span className="pg-title-num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="pg-title-name">{title}</span>
+            {PRESTIGE_LEVELS.map((p, i) => (
+              <Reveal key={p.level} delay={(i % 8) * 40}>
+                <div className="pg-title-chip" data-milestone={p.isMilestone || undefined}>
+                  <span className="pg-title-num">{p.roman}</span>
+                  <span className="pg-title-name">{p.title}</span>
                 </div>
               </Reveal>
             ))}
@@ -383,8 +344,9 @@ export default function ProgressionPage() {
         <Reveal>
           <section className="card pg-note">
             <p>
-              <strong>Note:</strong> Estimated grind times are approximate and will be tuned with
-              player feedback during launch. Nothing in the store affects rank progression speed.
+              <strong>Note:</strong> Ranks XI–C and further Cursus Honorum rewards are planned for
+              future updates. Nothing in the store affects rank or prestige progression speed — every
+              rank on this page is earned through grind alone.
             </p>
             <div className="pg-note-cta">
               <Link href="/features" className="btn btn-outline">

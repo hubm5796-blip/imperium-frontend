@@ -6,12 +6,12 @@ import Styles from '@/components/Styles';
 import LiveStats from '@/components/LiveStats';
 import StatBar, { type StatItem } from '@/components/StatBar';
 import { Icon, type IconName } from '@/components/ui';
-import { PROGRESSION } from '@/lib/gamedata';
+import { DONOR_TIERS, PROGRESSION } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
   title: 'Imperium — Rome-Themed OP Prison Minecraft Server',
   description:
-    'Climb ten ranks from Plebeian to Imperator in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, skill-based PvP, and zero pay-to-win. Coming 2026.',
+    'Climb ten ranks (I\u2013X) at launch \u2014 100 more planned \u2014 in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, skill-based PvP, and zero pay-to-win. Coming 2026.',
   alternates: { canonical: '/' },
 };
 
@@ -26,7 +26,7 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'hammer',
     title: 'Grind-Based Progression',
-    desc: 'No shortcuts. Climb ten ranks from Plebeian to Imperator through sheer effort and dedication.',
+    desc: 'No shortcuts. Climb ten ranks (I\u2013X) at launch through sheer effort and dedication.',
   },
   {
     icon: 'scale',
@@ -46,7 +46,7 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'crown',
     title: 'Prestige System',
-    desc: 'Reach Emperor, then reset to ascend through eight historical eras. Cosmetics carry over forever.',
+    desc: 'Reach Rank X, then reset to ascend through eight historical eras. Cosmetics carry over forever.',
   },
   {
     icon: 'shield',
@@ -74,39 +74,23 @@ const STATS: StatItem[] = [
   { value: 8, label: 'Prestige Eras', glyph: '\u262F' },
 ];
 
-/* Seven donor tiers — cosmetic & QoL only, no pay-to-win. Prices are
-   illustrative launch tiers surfaced on the homepage. */
-const DONOR_TIERS: {
-  name: string;
-  price: string;
-  perk: string;
-  glyph: string;
-  accent: string;
-  featured?: boolean;
-}[] = [
-  { name: 'Plebeian', price: '$0', perk: 'Free forever', glyph: '\u26B9', accent: '#9aa0a6' },
-  { name: 'Tiro', price: '$4.99', perk: '5 vault slots + /hat', glyph: '\u2696', accent: '#cfcfcf' },
-  { name: 'Legionary', price: '$9.99', perk: 'Patrician trail + tag', glyph: '\u26E4', accent: '#d7a878' },
-  { name: 'Centurion', price: '$19.99', perk: '2x cell decor limit', glyph: '\u271B', accent: '#e8c563' },
-  {
-    name: 'Praetorian',
-    price: '$34.99',
-    perk: 'Consul trail + aura',
-    glyph: '\u2629',
-    accent: '#e0533a',
-    featured: true,
-  },
-  { name: 'Senator', price: '$59.99', perk: 'Exclusive lobby + titles', glyph: '\u262C', accent: '#3f74c4' },
-  { name: 'Imperator', price: '$99.99', perk: 'Imperator trail, the apex', glyph: '\u262A', accent: '#f5e1a4' },
-];
+/* Homepage showcase: a 4-tier slice of the REAL donor ladder (synced from
+   DonorTier.kt via @/lib/gamedata). The full set lives on /store. Servus is
+   the free tier; these four span the paid range. */
+const HOME_TIER_IDS = ['PEREGRINUS', 'PLEBEIAN', 'PATRICIAN', 'IMPERATOR'] as const;
+const FEATURED_TIER_ID = 'PATRICIAN';
+const HOME_TIERS = DONOR_TIERS.filter((t) =>
+  (HOME_TIER_IDS as readonly string[]).includes(t.id)
+);
 
-/* Progression journey beats — prisoner → emperor. */
-const JOURNEY = [
-  { stage: 'Prisoner', note: 'Begin in chains, mine your first denarius', rank: 'I' },
-  { stage: 'Fossor', note: 'Master the mines, climb the ladder', rank: 'IV' },
-  { stage: 'Centurion', note: 'Command in the arena, build wealth', rank: 'VI' },
-  { stage: 'Senator', note: 'Shape the economy and faction wars', rank: 'VIII' },
-  { stage: 'Imperator', note: 'Rule Rome. Then prestige through history.', rank: 'X' },
+/* Progression journey beats — accurate to the 10-rank launch ladder.
+   Ranks I–X have no thematic names, so these are milestones plus the
+   post-launch roadmap (no fabricated stage names). */
+const JOURNEY: { stage: string; note: string; rank: string }[] = [
+  { stage: 'Rank I', rank: 'I', note: 'Begin the climb — mine your first Denarius.' },
+  { stage: 'Rank V', rank: 'V', note: 'Mid-tier mines, better ores, and higher multipliers.' },
+  { stage: 'Rank X', rank: 'X', note: 'The launch cap — all 10 ranks conquered.' },
+  { stage: 'Post-Launch', rank: '\u221E', note: '100 ranks planned after launch, plus 25 prestiges.' },
 ];
 
 const CSS = `
@@ -655,9 +639,8 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={240}>
             <p className="hero-sub">
-              Rise from a nameless Plebeian to a legendary Imperator in a Rome-themed Minecraft
-              prison where grit outshines gold. A true economy, branching stories, and cosmetics
-              that endure across the ages.
+              Climb ten ranks in a Rome-themed Minecraft prison where grit outshines gold. A true
+              economy, branching stories, and cosmetics that endure across the ages.
             </p>
           </Reveal>
           <Reveal delay={360}>
@@ -725,7 +708,7 @@ export default function HomePage() {
         <div className="bleed-inner">
           <Reveal className="section-head">
             <span className="eyebrow">The Journey</span>
-            <h2 className="section-title">From Prisoner to Emperor</h2>
+            <h2 className="section-title">From Rank I to Rank X</h2>
             <p className="section-lead">
               One unforgettable ascent through Roman history &mdash; each milestone a new world to
               master.
@@ -789,23 +772,23 @@ export default function HomePage() {
         <div className="bleed-inner">
           <Reveal className="section-head">
             <span className="eyebrow">Support the Empire</span>
-            <h2 className="section-title">Seven Tiers of Patronage</h2>
+            <h2 className="section-title">Tiers of Patronage</h2>
             <p className="section-lead">
               Cosmetics and convenience only &mdash; never power. Every tier keeps Imperium
               free-to-play and pay-to-win-free.
             </p>
           </Reveal>
           <div className="tier-grid">
-            {DONOR_TIERS.map((t, i) => (
-              <Reveal key={t.name} delay={i * 60}>
+            {HOME_TIERS.map((t, i) => (
+              <Reveal key={t.id} delay={i * 60}>
                 <div
-                  className={`tier-card${t.featured ? ' featured' : ''}`}
-                  style={{ ['--tier-color' as string]: t.accent }}
+                  className={`tier-card${t.id === FEATURED_TIER_ID ? ' featured' : ''}`}
+                  style={{ ['--tier-color' as string]: t.color }}
                 >
-                  <span className="tier-glyph" aria-hidden>{t.glyph}</span>
+                  <span className="tier-glyph" aria-hidden>{t.icon}</span>
                   <span className="tier-name">{t.name}</span>
-                  <span className="tier-price">{t.price}</span>
-                  <span className="tier-perk">{t.perk}</span>
+                  <span className="tier-price">{`$${t.monthlyUsd}/mo`}</span>
+                  <span className="tier-perk">{t.tagline}</span>
                   <span className="tier-note">Cosmetic &amp; QoL only</span>
                 </div>
               </Reveal>

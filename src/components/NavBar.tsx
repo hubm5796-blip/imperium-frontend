@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -9,6 +9,8 @@ import { discordAvatarUrl } from '@/lib/api';
 import {
   DISCORD_URL,
   NAV_ITEMS,
+  NAV_PRIMARY,
+  NAV_SECONDARY,
   SERVER_IP,
 } from '@/lib/site';
 
@@ -29,11 +31,13 @@ function DiscordIcon({ size = 20 }: { size?: number }) {
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [status, setStatus] = useState<ServerStatus | null>(null);
   const [copied, setCopied] = useState(false);
   const pathname = usePathname();
   const { user, logout, loginWithDiscord } = useAuth();
+  const moreRef = useRef<HTMLDivElement | null>(null);
 
   // Shadow / stronger glass once the page is scrolled.
   useEffect(() => {
@@ -46,6 +50,11 @@ export default function NavBar() {
   // Close the mobile drawer on route change + lock body scroll while open.
   useEffect(() => {
     setOpen(false);
+  }, [pathname]);
+
+  // Close the "More" dropdown on route change.
+  useEffect(() => {
+    setMoreOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -64,6 +73,25 @@ export default function NavBar() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
+
+  // Close the "More" dropdown on outside click or Escape.
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false);
+    };
+    document.addEventListener('mousedown', onClick);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [moreOpen]);
 
   // Server status pill — polls /api/server/status.
   useEffect(() => {
@@ -127,9 +155,9 @@ export default function NavBar() {
           </span>
         </Link>
 
-        {/* Center: primary nav (all pages) */}
+        {/* Center: primary nav (top links + secondary pages in a "More" dropdown) */}
         <nav className="nav-links" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
+          {NAV_PRIMARY.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -139,6 +167,38 @@ export default function NavBar() {
               {item.label}
             </Link>
           ))}
+
+          {/* Secondary pages grouped under "More" to declutter the bar */}
+          <div
+            className={`nav-more ${moreOpen ? 'is-open' : ''}`}
+            ref={moreRef}
+            onMouseEnter={() => setMoreOpen(true)}
+            onMouseLeave={() => setMoreOpen(false)}
+          >
+            <button
+              type="button"
+              className={`nav-link nav-more-btn ${NAV_SECONDARY.some((i) => isActive(i.href)) ? 'nav-link-active' : ''}`}
+              aria-haspopup="true"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen((v) => !v)}
+            >
+              More <span className="nav-more-chev" aria-hidden>▾</span>
+            </button>
+            <div className="nav-more-menu" role="menu">
+              {NAV_SECONDARY.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  role="menuitem"
+                  className={`nav-more-link ${isActive(item.href) ? 'active' : ''}`}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  onClick={() => setMoreOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </nav>
 
         {/* Right: server status + actions */}
@@ -419,6 +479,84 @@ export default function NavBar() {
           width: 70%;
         }
 
+        /* ── "More" dropdown (secondary nav) ── */
+        .nav-more {
+          position: relative;
+        }
+        .nav-more-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          background: transparent;
+          border: 0;
+          cursor: pointer;
+          font-family: inherit;
+        }
+        .nav-more-chev {
+          font-size: 0.62rem;
+          opacity: 0.7;
+          transition: transform 240ms var(--ease), opacity 200ms var(--ease);
+        }
+        .nav-more.is-open .nav-more-btn .nav-more-chev {
+          transform: rotate(180deg);
+          opacity: 1;
+        }
+        .nav-more-menu {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          margin-top: 0.4rem;
+          min-width: 180px;
+          display: flex;
+          flex-direction: column;
+          gap: 0.15rem;
+          padding: 0.45rem;
+          background: rgba(10, 10, 10, 0.98);
+          border: 1px solid var(--border-strong);
+          border-radius: var(--radius-md);
+          backdrop-filter: blur(16px) saturate(160%);
+          -webkit-backdrop-filter: blur(16px) saturate(160%);
+          box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+          /* Hidden by default; revealed on hover/open (desktop) */
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-6px);
+          transition: opacity 200ms var(--ease), transform 200ms var(--ease),
+            visibility 200ms var(--ease);
+          z-index: 50;
+        }
+        .nav-more.is-open .nav-more-menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+        .nav-more-link {
+          display: block;
+          width: 100%;
+          padding: 0.55rem 0.75rem;
+          border-radius: var(--radius-sm);
+          font-size: 0.82rem;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          color: var(--text);
+          opacity: 0.82;
+          white-space: nowrap;
+          transition: color 200ms var(--ease), opacity 200ms var(--ease),
+            background 200ms var(--ease);
+        }
+        .nav-more-link:hover,
+        .nav-more-link:focus-visible {
+          color: var(--imperium-gold-light);
+          opacity: 1;
+          background: rgba(212, 175, 55, 0.08);
+          outline: none;
+        }
+        .nav-more-link.active {
+          color: var(--imperium-gold);
+          opacity: 1;
+          background: rgba(212, 175, 55, 0.1);
+        }
+
         /* ── Right actions ── */
         .nav-actions {
           display: flex;
@@ -659,7 +797,7 @@ export default function NavBar() {
         }
 
         /* ── Responsive collapse ── */
-        @media (max-width: 1180px) {
+        @media (max-width: 1024px) {
           .nav-links { display: none; }
           .nav-toggle { display: block; }
         }

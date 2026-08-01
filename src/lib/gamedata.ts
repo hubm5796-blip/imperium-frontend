@@ -616,25 +616,220 @@ export const TAGS: Tag[] = TAG_DEFS.map(([id, name, display, rarity, order]) => 
 export const TAG_COUNT = TAGS.length;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Eras (prestige ladder) — unchanged back-compat export.
+// Prestige — the Cursus Honorum (course of offices), 25 levels max.
+// Titles are synced 1:1 from src/main/resources/cursus_honorum.yml
+// (prestige_titles section) so the website always matches the plugin.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export interface Era {
-  name: string;
-  year: string;
-  id: number;
+export interface PrestigeLevel {
+  level: number;
+  roman: string;
+  title: string;
+  /** Milestone reward at this level (if any). Synced from cursus_honorum.yml. */
+  civitasReward?: number;
+  aureusReward?: number;
+  petReward?: boolean;
+  /** True for the milestone levels that have configured rewards (1, 5, 10, 15, 20, 25). */
+  isMilestone: boolean;
 }
 
-export const ERAS: Era[] = [
-  { name: 'Early Republic', year: '509 BC', id: 0 },
-  { name: 'Middle Republic', year: '300 BC', id: 1 },
-  { name: 'Late Republic', year: '100 BC', id: 2 },
-  { name: 'Imperial Era', year: '27 BC', id: 3 },
-  { name: 'Late Empire', year: '400 AD', id: 4 },
-  { name: 'Medieval', year: '1000 AD', id: 5 },
-  { name: 'Renaissance', year: '1400 AD', id: 6 },
-  { name: 'Ottoman', year: '1600 AD', id: 7 },
+const PRESTIGE_TITLES_RAW: [number, string][] = [
+  [1, 'Primus Inter Pares'],
+  [2, 'Restitutor'],
+  [3, 'Restitutor Orbis'],
+  [4, 'Adsertor Libertatis'],
+  [5, 'Conditor'],
+  [6, 'Pacator Orbis'],
+  [7, 'Victor Omnium'],
+  [8, 'Totius Orbis Dominus'],
+  [9, 'Sempiternus'],
+  [10, 'Aeternus Augustus'],
+  [11, 'Pacificus'],
+  [12, 'Magnus'],
+  [13, 'Maximus Magnus'],
+  [14, 'Invictus Magnus'],
+  [15, 'Triumphalis'],
+  [16, 'Triumphalis Maximus'],
+  [17, 'Gloriosus'],
+  [18, 'Gloriosus Maximus'],
+  [19, 'Sublimis'],
+  [20, 'Excelsus'],
+  [21, 'Apotheosis'],
+  [22, 'Inter Deos'],
+  [23, 'Deus Mortalis'],
+  [24, 'Omnipotens'],
+  [25, 'Summus Deus'],
 ];
+
+/** Milestone rewards from cursus_honorum.yml prestige_rewards section. */
+const PRESTIGE_REWARDS: Record<number, { civitas?: number; aureus?: number; pet?: boolean }> = {
+  1: { civitas: 100 },
+  5: { civitas: 1000, pet: true },
+  10: { civitas: 5000, aureus: 1 },
+  15: { civitas: 10000, aureus: 2 },
+  20: { civitas: 25000, aureus: 3 },
+  25: { civitas: 100000, aureus: 10 },
+};
+
+/** All 25 prestige levels with their Roman title and milestone rewards. */
+export const PRESTIGE_LEVELS: PrestigeLevel[] = PRESTIGE_TITLES_RAW.map(([level, title]) => {
+  const reward = PRESTIGE_REWARDS[level];
+  return {
+    level,
+    roman: toRoman(level),
+    title,
+    civitasReward: reward?.civitas,
+    aureusReward: reward?.aureus,
+    petReward: reward?.pet,
+    isMilestone: reward !== undefined,
+  };
+});
+
+/** Maximum prestige level. */
+export const PRESTIGE_MAX = 25;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Donor tiers — synced 1:1 from DonorTier.kt (the live plugin enum).
+// These are REAL monthly/permanent supporter tiers. Cosmetics & QoL only —
+// never pay-to-win. The sell-multiplier bonus is capped at +14% for Imperator.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface DonorTier {
+  /** Internal enum name from DonorTier.kt (uppercase). */
+  id: string;
+  /** Display name (proper case). */
+  name: string;
+  level: number;
+  /** Monthly subscription price in USD. 0 = free tier. */
+  monthlyUsd: number;
+  /** One-time permanent price in USD. */
+  permanentUsd: number;
+  /** Monthly cosmetic crate quota (-1 = unlimited). */
+  cosmeticQuota: number;
+  /** Monthly Aureus granted (monthlyUsd × 100, per DonorTier.kt). */
+  monthlyAureus: number;
+  /** Donor sell-multiplier bonus (level × 0.02, per DonorTier.kt). */
+  sellBonusPct: number;
+  /** The cosmetic trail unlocked at this tier (if any). */
+  trailId?: string;
+  color: string;
+  icon: string;
+  /** Short tagline for cards/marketing. */
+  tagline: string;
+}
+
+export const DONOR_TIERS: DonorTier[] = [
+  {
+    id: 'SERVUS',
+    name: 'Servus',
+    level: 0,
+    monthlyUsd: 0,
+    permanentUsd: 0,
+    cosmeticQuota: 0,
+    monthlyAureus: 0,
+    sellBonusPct: 0,
+    color: '#9aa0a6',
+    icon: '◈',
+    tagline: 'The free tier — every player starts here. Full game access, always.',
+  },
+  {
+    id: 'PEREGRINUS',
+    name: 'Peregrinus',
+    level: 1,
+    monthlyUsd: 4.99,
+    permanentUsd: 14.99,
+    cosmeticQuota: 2,
+    monthlyAureus: 499,
+    sellBonusPct: 2,
+    color: '#cfcfcf',
+    icon: '⚸',
+    tagline: 'A traveler supporting the realm. 2 cosmetic crates monthly.',
+  },
+  {
+    id: 'PLEBEIAN',
+    name: 'Plebeian',
+    level: 2,
+    monthlyUsd: 9.99,
+    permanentUsd: 29.99,
+    cosmeticQuota: 3,
+    monthlyAureus: 999,
+    sellBonusPct: 4,
+    color: '#d7a878',
+    icon: '⚔',
+    tagline: 'A citizen of Rome. 3 cosmetic crates + a slight multiplier edge.',
+  },
+  {
+    id: 'LIBERTUS',
+    name: 'Libertus',
+    level: 3,
+    monthlyUsd: 14.99,
+    permanentUsd: 44.99,
+    cosmeticQuota: 4,
+    monthlyAureus: 1499,
+    sellBonusPct: 6,
+    color: '#e8c563',
+    icon: '⚜',
+    tagline: 'A freed supporter. 4 cosmetic crates and growing rewards.',
+  },
+  {
+    id: 'EQUES',
+    name: 'Eques',
+    level: 4,
+    monthlyUsd: 19.99,
+    permanentUsd: 59.99,
+    cosmeticQuota: 5,
+    monthlyAureus: 1999,
+    sellBonusPct: 8,
+    color: '#e0533a',
+    icon: '♞',
+    tagline: 'A knight of the equestrian order. 5 cosmetic crates monthly.',
+  },
+  {
+    id: 'PATRICIAN',
+    name: 'Patrician',
+    level: 5,
+    monthlyUsd: 29.99,
+    permanentUsd: 89.99,
+    cosmeticQuota: 10,
+    monthlyAureus: 2999,
+    sellBonusPct: 10,
+    trailId: 'donor_patrician_trail',
+    color: '#3f74c4',
+    icon: '◆',
+    tagline: 'A patrician of noble blood. Exclusive Patrician Trail unlocked.',
+  },
+  {
+    id: 'CONSUL',
+    name: 'Consul',
+    level: 6,
+    monthlyUsd: 49.99,
+    permanentUsd: 149.99,
+    cosmeticQuota: 20,
+    monthlyAureus: 4999,
+    sellBonusPct: 12,
+    trailId: 'donor_senator_trail',
+    color: '#b06bd6',
+    icon: '🏛',
+    tagline: 'A consul of the senate. Exclusive Consul Trail + 20 cosmetic crates.',
+  },
+  {
+    id: 'IMPERATOR',
+    name: 'Imperator',
+    level: 7,
+    monthlyUsd: 99.99,
+    permanentUsd: 500.0,
+    cosmeticQuota: -1,
+    monthlyAureus: 9999,
+    sellBonusPct: 14,
+    trailId: 'donor_emperor_trail',
+    color: '#f5e1a4',
+    icon: '👑',
+    tagline: 'The apex of support. Unlimited cosmetics, Imperator Trail, rent-all-free.',
+  },
+];
+
+/** Paid donor tiers (excludes the free Servus tier). */
+export const PAID_DONOR_TIERS: DonorTier[] = DONOR_TIERS.filter((t) => t.level > 0);
 
 /** Legacy alias kept so older imports still compile. Maps to cosmetic rarity labels. */
 export const COSMETIC_RANKS: string[] = (['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] as CosmeticRarity[]).map(

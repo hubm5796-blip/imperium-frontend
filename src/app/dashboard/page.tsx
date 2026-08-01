@@ -393,7 +393,7 @@ function ActivityFeed() {
     text: string;
     time: string;
   }[] = [
-    { type: 'rank', text: 'Ranked up to Centurion VI', time: '12m ago' },
+    { type: 'rank', text: 'Ranked up to Rank VI', time: '12m ago' },
     { type: 'purchase', text: 'Bought Vulcan\u2019s Forge enchantment', time: '47m ago' },
     { type: 'achievement', text: 'Unlocked the Fossor Maximus tag', time: '2h ago' },
     { type: 'combat', text: 'Defeated the Colosseum Champion', time: '3h ago' },

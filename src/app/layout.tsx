@@ -22,7 +22,7 @@ const inter = Inter({
 
 const siteUrl = SITE_URL || 'https://imperiummc.net';
 const description =
-  'Imperium is a free Rome-themed OP prison Minecraft server with grind-based progression, a true player economy, skill-based PvP, and zero pay-to-win. Climb ten ranks from Plebeian to Imperator. Coming 2026.';
+  'Imperium is a free Rome-themed OP prison Minecraft server with grind-based progression, a true player economy, skill-based PvP, and zero pay-to-win. Climb ten ranks (I–X) at launch. Coming 2026.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     siteName: 'Imperium MC',
     title: 'Imperium — Rome-Themed OP Prison Server | Free Minecraft 1.20',
     description:
-      'Climb from Plebeian to Imperator in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, persistent cosmetics. Coming 2026.',
+      'Climb the ranks in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, persistent cosmetics. Coming 2026.',
     images: [
       {
         url: '/banner.png',
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Imperium | Rome-Themed OP Prison Server',
     description:
-      'Rome-themed OP prison where grind beats money. Rise from Plebeian to Imperator. No P2W. Coming 2026.',
+      'Rome-themed OP prison where grind beats money. Climb the ranks. No P2W. Coming 2026.',
     creator: '@imperiummc',
     site: '@imperiummc',
     images: { url: '/banner.png', alt: 'Imperium MC' },

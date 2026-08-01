@@ -139,8 +139,8 @@ export default function Footer() {
               </div>
             </div>
             <p className="footer-tagline">
-              A Rome-themed OP prison where grind matters more than gold. Rise from Plebeian to
-              Imperator. Zero pay-to-win.
+              A Rome-themed OP prison where grind matters more than gold. Climb the ranks. Zero
+              pay-to-win.
             </p>
             <div className="footer-socials" aria-label="Social media">
               {SOCIALS.map((s) => (

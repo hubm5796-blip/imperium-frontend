@@ -4,74 +4,86 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { PRESTIGE_LEVELS, PRESTIGE_MAX, type PrestigeLevel } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
-  title: 'Prestige Guide — Beyond Imperator in ImperiumMC',
+  title: 'Prestige Guide — Cursus Honorum in ImperiumMC',
   description:
     'The complete Imperium prestige guide: 25 titles from Primus Inter Pares to Summus Deus, what carries over and what resets, milestone rewards at 1/5/10/15/20/25, the pickaxe prestige system, and tips for efficient prestiging.',
   alternates: { canonical: '/prestige-guide' },
 };
 
-/** All 25 prestige titles, ascending. Tier color intensifies toward the apex. */
-const TITLES: { n: number; name: string; accent: string }[] = [
-  { n: 1, name: 'Primus Inter Pares', accent: '#9aa0a6' },
-  { n: 2, name: 'Tribunus Plebis', accent: '#cfcfcf' },
-  { n: 3, name: 'Aedilis', accent: '#d7a878' },
-  { n: 4, name: 'Praetor', accent: '#e8c563' },
-  { n: 5, name: 'Proconsul', accent: '#e0a23a' },
-  { n: 6, name: 'Consul', accent: '#e0533a' },
-  { n: 7, name: 'Censor', accent: '#d4533a' },
-  { n: 8, name: 'Dictator', accent: '#c0392b' },
-  { n: 9, name: 'Pontifex Maximus', accent: '#b06bd6' },
-  { n: 10, name: 'Imperator', accent: '#9b59b6' },
-  { n: 11, name: 'Caesar', accent: '#7d5ba6' },
-  { n: 12, name: 'Augustus', accent: '#5b8def' },
-  { n: 13, name: 'Pater Patriae', accent: '#3f74c4' },
-  { n: 14, name: 'Divus', accent: '#2e86c1' },
-  { n: 15, name: 'Dominus Noster', accent: '#17b978' },
-  { n: 16, name: 'Deus Noster', accent: '#13a366' },
-  { n: 17, name: 'Semideus', accent: '#0e8c5a' },
-  { n: 18, name: 'Aeternus', accent: '#1abc9c' },
-  { n: 19, name: 'Invictus', accent: '#16a085' },
-  { n: 20, name: 'Magnus', accent: '#f5e1a4' },
-  { n: 21, name: 'Maximus', accent: '#f4d03f' },
-  { n: 22, name: 'Divinus', accent: '#f1c40f' },
-  { n: 23, name: 'Omnipotens', accent: '#e8c563' },
-  { n: 24, name: 'Caelestis', accent: '#f5e1a4' },
-  { n: 25, name: 'Summus Deus', accent: '#fff4d6' },
+/**
+ * Accent color ramp across the 25 prestige levels, intensifying toward the
+ * apex. Index 0 == prestige 1. Aligned with the cosmetic-rarity palette so the
+ * grid feels continuous with the rest of the site.
+ */
+const PRESTIGE_ACCENTS: string[] = [
+  '#9aa0a6', '#cfcfcf', '#d7a878', '#e8c563', '#e0a23a',
+  '#e0533a', '#d4533a', '#c0392b', '#b06bd6', '#9b59b6',
+  '#7d5ba6', '#5b8def', '#3f74c4', '#2e86c1', '#17b978',
+  '#13a366', '#0e8c5a', '#1abc9c', '#16a085', '#f5e1a4',
+  '#f4d03f', '#f1c40f', '#e8c563', '#f5e1a4', '#fff4d6',
 ];
+
+/** Accent for a prestige level (1..PRESTIGE_MAX). */
+function accentFor(level: number): string {
+  return PRESTIGE_ACCENTS[Math.min(Math.max(level - 1, 0), PRESTIGE_ACCENTS.length - 1)];
+}
 
 const CARRY: { label: string; carries: boolean; note: string }[] = [
   { label: 'Cosmetics (trails, hats, kill effects)', carries: true, note: 'Permanent &mdash; yours forever across every era.' },
   { label: 'Prestige titles & tags', carries: true, note: 'Earned titles remain equippable after each reset.' },
   { label: 'Achievement progress', carries: true, note: 'Lifetime stats and unlocked achievements persist.' },
   { label: 'Cosmetic unlocks & crates opened', carries: true, note: 'Nothing earned through play is ever lost.' },
-  { label: 'Rank (Plebeian \u2192 Imperator)', carries: false, note: 'Resets to Rank I on each prestige &mdash; the climb begins anew.' },
+  { label: 'Rank (I \u2192 X)', carries: false, note: 'Resets to Rank I on each prestige &mdash; the climb begins anew.' },
   { label: 'Currency balances', carries: false, note: 'Denarius, Auctoritas, Civitas reset to starting amounts.' },
   { label: 'Enchantments & gear', carries: false, note: 'Equipment returns to base &mdash; you re-forge your arsenal.' },
 ];
 
-const REWARDS: { milestone: string; reward: string; accent: string }[] = [
-  { milestone: 'Prestige 1', reward: 'First prestige tag [P1] + 250 Auctoritas + aura unlock', accent: '#9aa0a6' },
-  { milestone: 'Prestige 5', reward: '[P5] tag + 1,500 Auctoritas + exclusive trail', accent: '#e0533a' },
-  { milestone: 'Prestige 10', reward: '[P10] tag + 5,000 Auctoritas + Golden Laurel hat', accent: '#9b59b6' },
-  { milestone: 'Prestige 15', reward: '[P15] tag + 12,000 Auctoritas + mythic kill effect', accent: '#2e86c1' },
-  { milestone: 'Prestige 20', reward: '[P20] tag + 25,000 Auctoritas + aura of legend', accent: '#f4d03f' },
-  { milestone: 'Prestige 25', reward: 'Summus Deus title + 100,000 Auctoritas + apex crown', accent: '#fff4d6' },
-];
+/**
+ * Milestone rewards, built from the REAL plugin config (PRESTIGE_LEVELS /
+ * cursus_honorum.yml prestige_rewards). Rewards are Civitas and Aureus (plus a
+ * random pet at prestige 5). No fabricated cosmetics.
+ */
+function formatReward(p: PrestigeLevel): string {
+  const parts: string[] = [];
+  if (p.civitasReward) parts.push(`${p.civitasReward.toLocaleString()} Civitas`);
+  if (p.aureusReward) parts.push(`${p.aureusReward} Aureus`);
+  if (p.petReward) parts.push('a random pet');
+  if (p.level === PRESTIGE_MAX) parts.push('the <strong style="color:var(--imperium-gold)">Summus Deus</strong> title');
+  const base = parts.join(' + ');
+  return `Unlocks the <strong style="color:var(--imperium-gold)">${p.title}</strong> title${
+    base ? ` &mdash; plus ${base}` : ''
+  }.`;
+}
 
+const REWARDS: { milestone: string; reward: string; accent: string }[] = PRESTIGE_LEVELS.filter(
+  (p) => p.isMilestone,
+).map((p) => ({
+  milestone: `Prestige ${p.level}`,
+  reward: formatReward(p),
+  accent: accentFor(p.level),
+}));
+
+/**
+ * Pickaxe leveling tiers, synced to PickaxeManager#getPickaxeName in the plugin.
+ * A pickaxe levels up (1..1000) from mining XP; each tier threshold renames and
+ * recolors it. Separately, "pickaxe prestige" is a 10,000 Civitas sink that
+ * resets enchants in exchange for a bonus enchant slot.
+ */
 const PICKAXE_TIERS: { tier: string; name: string; desc: string; icon: IconName }[] = [
-  { tier: 'I', name: 'Stone-Forged', desc: 'Base pickaxe after prestige. +5% mining yield per tier.', icon: 'pickaxe' },
-  { tier: 'V', name: 'Iron-Veined', desc: 'Unlocks Fortune-tier bonuses on common ores.', icon: 'pickaxe' },
-  { tier: 'X', name: 'Golden-Forged', desc: 'Permanent efficiency glow + double gem drops.', icon: 'pickaxe' },
-  { tier: 'XXV', name: 'Divine Pickaxe', desc: 'Apex pickaxe. All bonuses stack &mdash; a legend among tools.', icon: 'pickaxe' },
+  { tier: 'Lv 1', name: 'Pickaxe', desc: 'Every miner starts here. Level up by mining to unlock higher tiers.', icon: 'pickaxe' },
+  { tier: 'Lv 25+', name: 'Rare Pickaxe', desc: 'First named tier &mdash; a noticeable step up as your tool grows.', icon: 'pickaxe' },
+  { tier: 'Lv 100+', name: 'Legendary Pickaxe', desc: 'A formidable tool forged through steady, dedicated mining.', icon: 'pickaxe' },
+  { tier: 'Lv 500+', name: 'Divine Pickaxe', desc: 'Near the top of the ladder &mdash; reserved for veteran miners.', icon: 'pickaxe' },
 ];
 
 const TIPS: { title: string; desc: string }[] = [
   { title: 'Maximize the Multiplier', desc: 'Climb to Rank X before prestiging &mdash; the higher your final multiplier, the faster the next cycle.' },
-  { title: 'Bank Your Auctoritas', desc: 'Spend Auctoritas on cosmetics before resetting; unspent currency does not carry over.' },
-  { title: 'Stockpile Contracts', desc: 'Complete daily contracts in your final days at top rank to bank a burst of resources for the fresh climb.' },
-  { title: 'Pick a Quiet Era', desc: 'Each historical era reskins the world. Prestige during a festival to enjoy the new theme with fresh rewards.' },
+  { title: 'Spend Before You Reset', desc: 'Currency balances reset to starting amounts on prestige. Buy cosmetics and crate keys before you reset so nothing goes to waste.' },
+  { title: 'Stockpile Contracts', desc: 'Complete contracts in your final days at top rank to bank a burst of resources for the fresh climb.' },
+  { title: 'Prestige During a Festival', desc: 'Roman festivals (Saturnalia, Lupercalia, and more) grant temporary boosts. Timing a prestige to overlap a bonus makes the fresh climb smoother.' },
 ];
 
 const CSS = `
@@ -157,7 +169,7 @@ export default function PrestigeGuidePage() {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="pg-title">
-                Beyond <span className="text-gradient-gold">Imperator</span>
+                The <span className="text-gradient-gold">Cursus Honorum</span>
               </h1>
             </Reveal>
             <Reveal delay={200}>
@@ -179,29 +191,28 @@ export default function PrestigeGuidePage() {
           <div className="pg-what">
             <Reveal className="pg-what-text">
               <p>
-                Once you stand at Rank X &mdash; Imperator &mdash; the empire offers a choice: rest on
-                your laurels, or reset to climb again. Those who choose the reset earn a <strong style={{ color: 'var(--imperium-gold)' }}>Prestige</strong>,
-                a permanent mark of dedication that unlocks titles, cosmetics, and a fresh start.
+                Once you stand at Rank X, the empire offers a choice: rest on your laurels, or reset
+                to climb again. Those who choose the reset earn a <strong style={{ color: 'var(--imperium-gold)' }}>Prestige</strong>,
+                a permanent mark of dedication that unlocks titles and a fresh start.
               </p>
               <p>
-                Each prestige drops you back to Rank I in a new historical era, but your hard-won
-                cosmetics, titles, and achievements travel with you. The climb is faster thanks to
-                pickaxe prestige bonuses, and the rewards grow ever grander &mdash; culminating in the
+                Each prestige drops you back to Rank I, but your hard-won cosmetics, titles, and
+                achievements travel with you. The rewards grow ever grander &mdash; culminating in the
                 divine title of <strong style={{ color: 'var(--imperium-gold)' }}>Summus Deus</strong>.
               </p>
             </Reveal>
             <Reveal delay={120}>
               <div className="pg-diagram">
                 <div className="pg-diagram-cycle">
-                  <div className="pg-diagram-node">Mine to Rank X &mdash; Imperator</div>
+                  <div className="pg-diagram-node">Climb to Rank X</div>
                   <span className="pg-diagram-arrow" aria-hidden>&#8595;</span>
                   <div className="pg-diagram-node">Choose to Prestige</div>
                   <span className="pg-diagram-arrow" aria-hidden>&#8595;</span>
-                  <div className="pg-diagram-node">Reset to Rank I in a New Era</div>
+                  <div className="pg-diagram-node">Reset to Rank I</div>
                   <span className="pg-diagram-arrow" aria-hidden>&#8595;</span>
                   <div className="pg-diagram-node apex">Keep Cosmetics + Earn a Title</div>
                 </div>
-                <p className="pg-diagram-caption">Repeat across 25 titles &mdash; forever.</p>
+                <p className="pg-diagram-caption">Repeat across {PRESTIGE_MAX} titles &mdash; forever.</p>
               </div>
             </Reveal>
           </div>
@@ -215,11 +226,11 @@ export default function PrestigeGuidePage() {
             <p>From First Among Equals to Highest God &mdash; every title a permanent badge of how far you have climbed.</p>
           </Reveal>
           <div className="pg-titles">
-            {TITLES.map((t, i) => (
-              <Reveal key={t.n} delay={(i % 6) * 50} style={{ ['--tt-accent' as string]: t.accent }}>
+            {PRESTIGE_LEVELS.map((t, i) => (
+              <Reveal key={t.level} delay={(i % 6) * 50} style={{ ['--tt-accent' as string]: accentFor(t.level) }}>
                 <div className="pg-title-card">
-                  <span className="pg-title-num">{t.n}</span>
-                  <span className="pg-title-name">{t.name}</span>
+                  <span className="pg-title-num">{t.roman}</span>
+                  <span className="pg-title-name">{t.title}</span>
                 </div>
               </Reveal>
             ))}
@@ -253,14 +264,14 @@ export default function PrestigeGuidePage() {
           <Reveal className="pg-head">
             <span className="eyebrow">The Spoils</span>
             <h2>Milestone Rewards</h2>
-            <p>Six grand milestones mark the ascent &mdash; each showering you in Auctoritas and exclusive cosmetics.</p>
+            <p>Six grand milestones mark the ascent &mdash; each granting Civitas, Aureus, and a new title.</p>
           </Reveal>
           <div className="pg-rewards">
             {REWARDS.map((r, i) => (
               <Reveal key={r.milestone} delay={(i % 3) * 60} style={{ ['--rw-accent' as string]: r.accent }}>
                 <div className="pg-reward">
                   <span className="pg-reward-milestone">{r.milestone}</span>
-                  <span className="pg-reward-text">{r.reward}</span>
+                  <span className="pg-reward-text" dangerouslySetInnerHTML={{ __html: r.reward }} />
                 </div>
               </Reveal>
             ))}
@@ -271,8 +282,12 @@ export default function PrestigeGuidePage() {
         <section>
           <Reveal className="pg-head">
             <span className="eyebrow">The Tool of the Trade</span>
-            <h2>Pickaxe Prestige</h2>
-            <p>Your pickaxe levels alongside you across prestiges &mdash; growing ever more powerful with each cycle, softening the fresh climb.</p>
+            <h2>Pickaxe Levels</h2>
+            <p>
+              Your pickaxe levels up from mining XP (level 1 to 1000), renaming and recoloring at each
+              threshold. Separately, a pickaxe <strong style={{ color: 'var(--imperium-gold)' }}>prestige</strong>{' '}
+              costs 10,000 Civitas and resets your enchants in exchange for a bonus enchant slot.
+            </p>
           </Reveal>
           <div className="pg-pick">
             {PICKAXE_TIERS.map((p, i) => (
@@ -281,7 +296,7 @@ export default function PrestigeGuidePage() {
                   <span className="pg-pick-icon" aria-hidden>
                     <Icon name={p.icon} size={24} />
                   </span>
-                  <span className="pg-pick-tier">Tier {p.tier}</span>
+                  <span className="pg-pick-tier">{p.tier}</span>
                   <h3 className="pg-pick-name">{p.name}</h3>
                   <p className="pg-pick-desc">{p.desc}</p>
                 </article>
