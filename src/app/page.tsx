@@ -65,12 +65,12 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
 ];
 
 const STATS: StatItem[] = [
-  { value: 10, label: 'Ranks to Climb', glyph: '\u2726' },
-  { value: 126, label: 'Enchantments', glyph: '\u2694' },
-  { value: 50, label: 'Story Chapters', glyph: '\u271D' },
-  { value: 45, label: 'Languages', glyph: '\u2630' },
-  { value: 4, label: 'Story Factions', glyph: '\u262D' },
-  { value: 8, label: 'Prestige Eras', glyph: '\u262F' },
+  { value: 10, label: 'Ranks to Climb', glyph: '\u2726', href: '/progression' },
+  { value: 126, label: 'Enchantments', glyph: '\u2694', href: '/features' },
+  { value: 50, label: 'Story Chapters', glyph: '\u271D', href: '/features' },
+  { value: 45, label: 'Languages', glyph: '\u2630', href: '/community' },
+  { value: 4, label: 'Story Factions', glyph: '\u262D', href: '/features' },
+  { value: 8, label: 'Prestige Eras', glyph: '\u262F', href: '/prestige-guide' },
 ];
 
 /* Homepage showcase: a 4-tier slice of the REAL donor ladder (synced from

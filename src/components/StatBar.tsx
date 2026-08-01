@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 
 export interface StatItem {
   /** Target value to count up to. */
@@ -13,6 +14,8 @@ export interface StatItem {
   label: string;
   /** Small accent icon (emoji or glyph). */
   glyph?: string;
+  /** Optional link to navigate to when the tile is clicked. */
+  href?: string;
 }
 
 /**
@@ -88,13 +91,22 @@ export default function StatBar({ stats }: { stats: StatItem[] }) {
 
   return (
     <div className="statbar" ref={ref}>
-      {stats.map((s) => (
-        <div className="statbar-tile" key={s.label}>
-          {s.glyph ? <span className="statbar-glyph" aria-hidden>{s.glyph}</span> : null}
-          <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} run={started} />
-          <span className="statbar-label">{s.label}</span>
-        </div>
-      ))}
+      {stats.map((s) => {
+        const inner = (
+          <>
+            {s.glyph ? <span className="statbar-glyph" aria-hidden>{s.glyph}</span> : null}
+            <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} run={started} />
+            <span className="statbar-label">{s.label}</span>
+          </>
+        );
+        return s.href ? (
+          <Link href={s.href} className="statbar-tile clickable" key={s.label} aria-label={s.label}>
+            {inner}
+          </Link>
+        ) : (
+          <div className="statbar-tile" key={s.label}>{inner}</div>
+        );
+      })}
       <style jsx>{`
         .statbar {
           display: grid;
@@ -150,6 +162,17 @@ export default function StatBar({ stats }: { stats: StatItem[] }) {
           letter-spacing: 0.14em;
           text-transform: uppercase;
           color: var(--text-muted);
+        }
+        .statbar-tile.clickable {
+          cursor: pointer;
+          text-decoration: none;
+          color: inherit;
+        }
+        .statbar-tile.clickable:hover {
+          transform: translateY(-3px);
+        }
+        .statbar-tile.clickable:hover .statbar-label {
+          color: var(--imperium-gold-light);
         }
         /* Counters stack into a clean 2-up then 1-up grid on small phones */
         @media (max-width: 480px) {
