@@ -6,7 +6,7 @@ import Styles from '@/components/Styles';
 import LiveStats from '@/components/LiveStats';
 import StatBar, { type StatItem } from '@/components/StatBar';
 import { Icon, type IconName } from '@/components/ui';
-import { DONOR_TIERS, PROGRESSION } from '@/lib/gamedata';
+import { DONOR_TIERS, PAID_DONOR_TIERS, PROGRESSION } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -73,14 +73,10 @@ const STATS: StatItem[] = [
   { value: 8, label: 'Prestige Eras', glyph: '\u262F', href: '/prestige-guide' },
 ];
 
-/* Homepage showcase: a 4-tier slice of the REAL donor ladder (synced from
-   DonorTier.kt via @/lib/gamedata). The full set lives on /store. Servus is
-   the free tier; these four span the paid range. */
-const HOME_TIER_IDS = ['PEREGRINUS', 'PLEBEIAN', 'PATRICIAN', 'IMPERATOR'] as const;
+/* Homepage showcase: all 7 real paid donor tiers (synced from DonorTier.kt
+   via @/lib/gamedata). Excludes the free Servus tier. Full details on /store. */
 const FEATURED_TIER_ID = 'PATRICIAN';
-const HOME_TIERS = DONOR_TIERS.filter((t) =>
-  (HOME_TIER_IDS as readonly string[]).includes(t.id)
-);
+const HOME_TIERS = PAID_DONOR_TIERS;
 
 /* Progression journey section removed — the rank ladder below covers
    progression more concisely. The /progression page has the full detail. */
