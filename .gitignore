@@ -10,3 +10,9 @@
 
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Cloudflare Pages / OpenNext build output
+.vercel/output/
+.wrangler/
+.open-next/
+.vercel/node/

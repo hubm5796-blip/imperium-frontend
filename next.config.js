@@ -15,10 +15,11 @@ const ContentSecurityPolicy = [
 
 const nextConfig = {
   reactStrictMode: true,
-  output: 'standalone',
   poweredByHeader: false,
   compress: true,
   images: {
+    // Cloudflare Pages: no Node-based image optimizer, so serve images directly.
+    unoptimized: true,
     // The Imperium logo is a hand-authored static asset, so SVG is safe here.
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',

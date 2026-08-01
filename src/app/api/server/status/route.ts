@@ -4,7 +4,7 @@ export async function GET() {
   // Query the backend API for live server status. Falls back to offline if the backend
   // is unreachable (pre-launch or backend down). Previously this was hardcoded online:false
   // which meant the website always showed "Realm Offline" forever.
-  const backendUrl = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || '';
+  const backendUrl = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
   try {
     if (backendUrl) {
       const res = await fetch(`${backendUrl}/api/server/status`, {
