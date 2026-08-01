@@ -1,3 +1,5 @@
+import { cookies } from 'next/headers';
+import { NextResponse } from 'next/server';
 import { signJWT, AUTH_COOKIE } from '@/lib/jwt';
 
 export const runtime = 'edge';
@@ -16,6 +18,17 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get('code');
   const loginUrl = new URL('/login', request.url);
+
+  // Validate OAuth state against the httpOnly cookie set in /api/auth/discord
+  // to prevent login CSRF. Any mismatch (or missing cookie) aborts the flow.
+  const cookieStore = await cookies();
+  const storedState = cookieStore.get('oauth_state')?.value;
+  const returnedState = url.searchParams.get('state');
+  if (!storedState || storedState !== returnedState) {
+    cookieStore.delete('oauth_state');
+    return NextResponse.redirect(new URL('/login?error=state_mismatch', request.url));
+  }
+  cookieStore.delete('oauth_state');
 
   if (!code) {
     loginUrl.searchParams.set('error', 'missing_code');

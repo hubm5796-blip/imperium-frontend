@@ -197,9 +197,10 @@ function DashboardOverview() {
           </section>
 
           {/* ───────────── RECENT ACTIVITY FEED ───────────── */}
+          {/* The feed below is hardcoded sample data, not real user activity. */}
           <section className="block">
             <div className="block-head">
-              <h2>Recent Activity</h2>
+              <h2>Recent Activity <span className="preview-label">(Preview)</span></h2>
               <span className="block-sub">Last 10 events</span>
             </div>
             <div className="card activity-card">
@@ -276,6 +277,9 @@ function DashboardOverview() {
 }
 
 /** Daily reward claim card — shows claimable state with a countdown-style CTA. */
+// NOTE: This card uses hardcoded local state and is not yet wired to the
+// backend. The reward values, streak, and "claimed" status below are
+// illustrative only — claiming here does not grant anything server-side.
 function DailyRewardCard() {
   // Demo state: claimable now. Backend wiring would set these.
   const [claimed, setClaimed] = useState(false);
@@ -295,6 +299,11 @@ function DailyRewardCard() {
             <Icon name="zap" size={13} /> {streak}-day streak
           </div>
         </div>
+      </div>
+      <div className="coming-soon-row">
+        <span className="coming-soon-badge" title="Not yet functional">
+          Coming Soon
+        </span>
       </div>
       <div className="reward-body">
         {claimable ? (
@@ -323,6 +332,9 @@ function DailyRewardCard() {
 }
 
 /** Voting status card — shows streak + the vote sites with claimed/available state. */
+// NOTE: This card uses hardcoded local state and is not yet wired to the
+// backend. The site list, streak, and claimed status below are illustrative
+// only — the links do not currently go anywhere functional.
 function VotingCard() {
   const voteSites = [
     { name: 'MineLists', claimed: true },
@@ -350,11 +362,16 @@ function VotingCard() {
           <span className="vote-count-label">voted</span>
         </div>
       </div>
+      <div className="vote-coming-soon-row">
+        <span className="coming-soon-badge" title="Not yet functional">
+          Coming Soon
+        </span>
+      </div>
       <div className="vote-sites">
         {voteSites.map((site) => (
           <a
             key={site.name}
-            href="https://imperiummc.net/vote"
+            href="#"
             className={`vote-site ${site.claimed ? 'claimed' : 'available'}`}
           >
             <span className="vote-site-name">
@@ -861,6 +878,30 @@ const DASHBOARD_CSS = `
   border-radius: 999px;
   background: linear-gradient(90deg, var(--imperium-gold-dark), var(--imperium-gold-light));
 }
+/* "Coming Soon" badge shared by the not-yet-functional reward/vote cards */
+.coming-soon-row { margin-bottom: 1rem; }
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--imperium-gold-light);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  white-space: nowrap;
+}
+.preview-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
 
 /* Vote card */
 .vote-card { padding: 1.5rem; border-top: 2px solid #b06bd6; }
@@ -870,6 +911,7 @@ const DASHBOARD_CSS = `
   gap: 0.85rem;
   margin-bottom: 1.1rem;
 }
+.vote-coming-soon-row { margin-bottom: 1rem; }
 .vote-icon {
   width: 48px;
   height: 48px;

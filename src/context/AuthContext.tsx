@@ -78,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // ignore - clear local state regardless
     } finally {
       setUser(null);
-      setAuthError(true);
+      setAuthError(false);
       router.push('/');
     }
   }, [router]);
