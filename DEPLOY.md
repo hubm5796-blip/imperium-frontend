@@ -1,20 +1,19 @@
-# Cloudflare Pages Deployment
+# Cloudflare Deployment Guide
 
 ## How it works
 
-The frontend deploys to **Cloudflare Pages** using the `@cloudflare/next-on-pages`
-adapter. All API routes use `runtime = 'edge'` and the JWT uses the Web Crypto
-API, so everything runs on Cloudflare's edge network.
+The frontend deploys to **Cloudflare Workers** using the `@opennextjs/cloudflare`
+adapter (the official 2026 replacement for the deprecated `@cloudflare/next-on-pages`).
+All API routes use `runtime = 'edge'` and the JWT uses the Web Crypto API.
 
 ## Cloudflare Dashboard Settings
 
-Set these in your Pages project → Settings → Build & Deploy:
+Set these in your Workers/Pages project → Settings → Build:
 
 | Setting | Value |
 |---------|-------|
-| Framework preset | Next.js |
 | Build command | `npm run build:pages` |
-| Build output directory | `.vercel/output/static` |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
 | Production branch | `main` |
 
@@ -40,17 +39,18 @@ npm run build        # Standard Next.js build
 npm run typecheck    # TypeScript check
 ```
 
-## Local Pages Preview
+## Build & Deploy
 
-The `build:pages` command may fail on Windows because `next-on-pages` spawns
-`npx vercel build` via Node's `child_process.spawn`, which doesn't resolve
-`npx.cmd` on Windows. This is a known Windows limitation — the build works
-correctly on Cloudflare's Linux CI.
-
-To preview locally on Windows, use WSL:
 ```bash
-wsl npm run build:pages
-wsl npx wrangler pages dev .vercel/output/static
+npm run build:pages  # Build with OpenNext → .open-next/worker.js
+npm run preview      # Build + run locally via wrangler dev
+npm run deploy       # Build + deploy to Cloudflare
 ```
 
-Or just push to GitHub — Cloudflare's build will handle it automatically.
+## Windows Note
+
+OpenNext works on Windows but recommends WSL for best results. If you
+encounter build issues locally, use:
+```bash
+wsl npm run build:pages
+```

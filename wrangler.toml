@@ -1,7 +1,0 @@
-# Cloudflare Pages configuration for ImperiumMC frontend
-# Docs: https://developers.cloudflare.com/pages/framework-guides/nextjs/
-
-name = "imperiummc"
-compatibility_date = "2025-01-01"
-compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".vercel/output/static"

@@ -211,7 +211,7 @@ const CSS = `
   line-height: 1.1;
   letter-spacing: 0.01em;
   margin-bottom: 1.5rem;
-  color: #ffffff;
+  color: #f5e1a4;
 }
 .hero-title .line { display: block; }
 .hero-sub {
