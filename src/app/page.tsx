@@ -211,8 +211,7 @@ const CSS = `
   line-height: 1.1;
   letter-spacing: 0.01em;
   margin-bottom: 1.5rem;
-  /* Subtle light glow to lift text off dark bg (no dark shadow) */
-  filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.15));
+  color: #ffffff;
 }
 .hero-title .line { display: block; }
 .hero-sub {
@@ -633,8 +632,8 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <h1 className="hero-title">
-              <span className="line text-gradient-hero">Forging Empires,</span>
-              <span className="line text-shimmer-gold">One Grind at a Time</span>
+              <span className="line">Forging Empires,</span>
+              <span className="line">One Grind at a Time</span>
             </h1>
           </Reveal>
           <Reveal delay={240}>
