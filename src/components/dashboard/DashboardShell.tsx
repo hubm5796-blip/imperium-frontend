@@ -257,28 +257,8 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
           flex-direction: column;
           gap: 0.2rem;
         }
-        .sidebar-link {
-          display: flex;
-          align-items: center;
-          gap: 0.6rem;
-          padding: 0.7rem 1rem;
-          border-radius: var(--radius-md);
-          text-decoration: none;
-          color: var(--text);
-          font-size: 0.9rem;
-          border: 1px solid transparent;
-          transition: var(--transition);
-        }
-        .sidebar-link:hover {
-          background: rgba(212, 175, 55, 0.08);
-          color: var(--imperium-gold);
-        }
-        .sidebar-link.active {
-          background: rgba(212, 175, 55, 0.12);
-          color: var(--imperium-gold);
-          font-weight: 600;
-          border-color: var(--border);
-        }
+        /* .sidebar-link and .sidebar-link-admin styles moved to globals.css —
+           styled-jsx scoping bug prevents them from applying to next/link <a>. */
         .sidebar-icon {
           width: 20px;
           height: 20px;
@@ -299,41 +279,6 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
           letter-spacing: 0.22em;
           text-transform: uppercase;
           color: var(--text-dim);
-        }
-        /* Admin entry point — distinctive burgundy accent to signal privilege. */
-        .sidebar-link-admin {
-          position: relative;
-          color: var(--imperium-marble);
-        }
-        .sidebar-link-admin .sidebar-icon {
-          color: var(--imperium-blood-light);
-        }
-        .sidebar-link-admin::before {
-          content: '';
-          position: absolute;
-          left: 0;
-          top: 18%;
-          bottom: 18%;
-          width: 2px;
-          border-radius: 2px;
-          background: var(--imperium-blood);
-          opacity: 0.7;
-        }
-        .sidebar-link-admin:hover {
-          background: rgba(139, 0, 0, 0.12);
-          color: var(--imperium-marble);
-        }
-        .sidebar-link-admin:hover .sidebar-icon {
-          color: var(--imperium-blood-light);
-        }
-        .sidebar-link-admin.active {
-          background: rgba(139, 0, 0, 0.18);
-          color: var(--imperium-marble);
-          border-color: rgba(139, 0, 0, 0.4);
-        }
-        .sidebar-link-admin.active::before {
-          opacity: 1;
-          box-shadow: 0 0 8px var(--imperium-blood-light);
         }
         .content {
           flex: 1;
@@ -357,10 +302,6 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
             flex-direction: row;
             flex-wrap: wrap;
             gap: 0.5rem;
-          }
-          .sidebar-nav.open .sidebar-link {
-            flex: 1 1 auto;
-            justify-content: center;
           }
         }
       `}</style>

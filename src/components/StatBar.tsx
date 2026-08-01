@@ -30,23 +30,60 @@ export default function StatBar({ stats }: { stats: StatItem[] }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === 'undefined') {
+
+    // Manual viewport check — works everywhere and catches the "already visible
+    // on load" case that IntersectionObserver can miss on some browsers.
+    const checkVisible = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      // Start if any part of the statbar is in the viewport (top edge below
+      // 90% of viewport height, bottom edge above 10%).
+      if (rect.top < vh * 0.9 && rect.bottom > vh * 0.1) {
+        setStarted(true);
+        return true;
+      }
+      return false;
+    };
+
+    // If already in view on mount, start immediately.
+    if (checkVisible()) return;
+
+    // Otherwise, use IntersectionObserver with a low threshold + fallback scroll listener.
+    let io: IntersectionObserver | null = null;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
       setStarted(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setStarted(true);
-            io.disconnect();
+      io?.disconnect();
+      window.removeEventListener('scroll', onScroll, { passive: true } as EventListenerOptions);
+      window.clearTimeout(fallbackTimer);
+    };
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) start();
           }
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+        },
+        { threshold: 0.01 },
+      );
+      io.observe(el);
+    }
+
+    // Fallback scroll listener in case IO doesn't fire (some headless/embedded browsers).
+    const onScroll = () => { if (checkVisible()) start(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Hard backstop: if nothing triggers within 2.5s, start anyway so the
+    // numbers are never permanently stuck at 0.
+    const fallbackTimer = window.setTimeout(start, 2500);
+
+    return () => {
+      io?.disconnect();
+      window.removeEventListener('scroll', onScroll, { passive: true } as EventListenerOptions);
+      window.clearTimeout(fallbackTimer);
+    };
   }, []);
 
   return (

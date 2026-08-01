@@ -416,18 +416,8 @@ export default function Footer() {
           padding-bottom: 0.6rem;
           border-bottom: 1px solid rgba(212, 175, 55, 0.15);
         }
-        .footer-link {
-          color: var(--text);
-          opacity: 0.7;
-          font-size: 0.88rem;
-          padding: 0.4rem 0;
-          transition: var(--transition);
-        }
-        .footer-link:hover {
-          opacity: 1;
-          color: var(--imperium-gold);
-          transform: translateX(4px);
-        }
+        /* .footer-link styles moved to globals.css — styled-jsx scoping bug
+           prevents them from applying to next/link <a> elements. */
         .footer-mojang {
           font-size: 0.76rem;
           color: var(--text-dim);
