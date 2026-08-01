@@ -31,6 +31,7 @@ function DiscordIcon({ size = 18 }: { size?: number }) {
 export default function NavBar() {
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [morePinned, setMorePinned] = useState(false); // click-to-stick: stays open until clicked again
   const [scrolled, setScrolled] = useState(false);
   const [status, setStatus] = useState<ServerStatus | null>(null);
   const [copied, setCopied] = useState(false);
@@ -46,7 +47,7 @@ export default function NavBar() {
   }, []);
 
   useEffect(() => { setOpen(false); }, [pathname]);
-  useEffect(() => { setMoreOpen(false); }, [pathname]);
+  useEffect(() => { setMoreOpen(false); setMorePinned(false); }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -63,9 +64,12 @@ export default function NavBar() {
   useEffect(() => {
     if (!moreOpen) return;
     const onClick = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+        setMorePinned(false);
+      }
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMoreOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMoreOpen(false); setMorePinned(false); } };
     document.addEventListener('mousedown', onClick);
     window.addEventListener('keydown', onKey);
     return () => {
@@ -123,16 +127,25 @@ export default function NavBar() {
             </Link>
           ))}
           <div className={`nav-more ${moreOpen ? 'open' : ''} ${moreActive ? 'active' : ''}`} ref={moreRef}
-            onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)}>
+            onMouseEnter={() => { if (!morePinned) setMoreOpen(true); }}
+            onMouseLeave={() => { if (!morePinned) setMoreOpen(false); }}>
             <button type="button" className="nav-pill nav-more-trigger" aria-haspopup="true" aria-expanded={moreOpen}
-              onClick={() => setMoreOpen((v) => !v)}>
+              onClick={(e) => {
+                e.stopPropagation();
+                setMorePinned((p) => {
+                  const next = !p;
+                  setMoreOpen(next);
+                  return next;
+                });
+              }}>
               More <svg width="10" height="10" viewBox="0 0 12 12" className="nav-chev"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
-            <div className="nav-dropdown" role="menu">
+            <div className="nav-dropdown" role="menu"
+              onClick={(e) => e.stopPropagation()}>
               {NAV_SECONDARY.map((item) => (
                 <Link key={item.href} href={item.href} role="menuitem"
                   className={`nav-dropdown-link ${isActive(item.href) ? 'active' : ''}`}
-                  onClick={() => setMoreOpen(false)}>
+                  onClick={() => { setMoreOpen(false); setMorePinned(false); }}>
                   {item.label}
                 </Link>
               ))}
