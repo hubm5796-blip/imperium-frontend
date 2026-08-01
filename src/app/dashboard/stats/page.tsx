@@ -143,7 +143,7 @@ export default function StatsPage() {
           }}
         </AsyncCard>
       </div>
-      <style jsx>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .page-header {
           margin-bottom: 1.5rem;
         }
@@ -305,7 +305,7 @@ export default function StatsPage() {
           color: #6ee7b7;
           font-weight: 700;
         }
-      `}</style>
+      ` }} />
     </DashboardShell>
   );
 }

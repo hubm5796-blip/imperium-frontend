@@ -257,19 +257,9 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
           flex-direction: column;
           gap: 0.2rem;
         }
-        /* .sidebar-link and .sidebar-link-admin styles moved to globals.css —
-           styled-jsx scoping bug prevents them from applying to next/link <a>. */
-        .sidebar-icon {
-          width: 20px;
-          height: 20px;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          color: var(--imperium-gold);
-        }
-        .sidebar-link.active .sidebar-icon {
-          color: var(--imperium-gold-light);
-        }
+        /* .sidebar-link, .sidebar-link-admin, .sidebar-icon styles moved to
+           globals.css — styled-jsx scoping bug prevents them from applying
+           to elements rendered inside next/link <a>. */
         .sidebar-divider {
           margin: 1rem 0.4rem 0.4rem;
           padding-top: 0.75rem;

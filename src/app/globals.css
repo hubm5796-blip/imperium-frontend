@@ -1273,6 +1273,17 @@ h1, h2, h3, h4, h5 {
   font-weight: 600;
   border-color: var(--border);
 }
+.sidebar-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--imperium-gold);
+}
+.sidebar-link.active .sidebar-icon {
+  color: var(--imperium-gold-light);
+}
 .sidebar-link-admin {
   position: relative;
   color: var(--imperium-marble);
