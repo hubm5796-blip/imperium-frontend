@@ -4,6 +4,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Development Roadmap — The Road to Launch | ImperiumMC',
@@ -21,7 +22,7 @@ const COMPLETED: { n: string; title: string; desc: string }[] = [
   { n: '4', title: 'Mining & Enchanting', desc: '100 handcrafted mines and 126 Roman-themed enchantments are implemented and tuned.' },
   { n: '5', title: 'Combat & Arena', desc: 'ELO-ranked PvP, capture the flag, endless waves, and 12 dungeons with 8 bosses come online.' },
   { n: '6', title: 'Story & Factions', desc: 'The fifty-chapter branching epic, four factions, and fifty named NPCs are written in.' },
-  { n: '7', title: 'Cosmetics & Crates', desc: 'Trails, hats, kill effects, 22 pets, and 20 crate tiers are built as permanent rewards.' },
+  { n: '7', title: 'Cosmetics & Crates', desc: 'Trails, hats, kill effects, 22 pets, and 7 crate tiers are built as permanent rewards.' },
   { n: '8', title: 'Prestige System', desc: 'Eight historical eras, the pickaxe prestige ladder, and carry-over logic are finalized.' },
   { n: '9', title: 'This Website', desc: 'The imperial web presence &mdash; this site &mdash; is built to gather the legion before launch.' },
 ];
@@ -283,7 +284,7 @@ export default function RoadmapPage() {
               Want a say in what gets forged next?
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
                 Join the Beta Discord
               </a>
               <Link href="/blog" className="btn btn-outline">

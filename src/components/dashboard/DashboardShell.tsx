@@ -7,10 +7,12 @@ import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
 import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
+import { useAdmin } from '@/context/AdminContext';
 import { discordAvatarUrl } from '@/lib/api';
 
 const NAV_ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: '/dashboard', label: 'Overview', icon: 'landmark' },
+  { href: '/dashboard/profile', label: 'Profile', icon: 'user' },
   { href: '/dashboard/cosmetics', label: 'Cosmetics', icon: 'sparkles' },
   { href: '/dashboard/crates', label: 'Crates', icon: 'gift' },
   { href: '/dashboard/tags', label: 'Tags', icon: 'tag' },
@@ -22,6 +24,14 @@ const NAV_ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: '/dashboard/settings', label: 'Settings', icon: 'help' },
 ];
 
+// The staff-only entry point. Rendered separately at the bottom of the nav so
+// it visually reads as a privileged zone (distinct icon + divider).
+const ADMIN_ITEM: { href: string; label: string; icon: IconName } = {
+  href: '/dashboard/admin',
+  label: 'Admin',
+  icon: 'shield-check',
+};
+
 interface DashboardShellProps {
   children: ReactNode;
   /** If true, allow viewing even when minecraft is not yet linked. */
@@ -30,6 +40,7 @@ interface DashboardShellProps {
 
 export default function DashboardShell({ children, allowUnlinked = false }: DashboardShellProps) {
   const { user, loading, isLinked } = useAuth();
+  const { canAccessAdmin } = useAdmin();
   const router = useRouter();
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
@@ -132,6 +143,25 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
                 </Link>
               );
             })}
+
+            {canAccessAdmin && (
+              <>
+                <div className="sidebar-divider" aria-hidden>
+                  <span>Staff</span>
+                </div>
+                <Link
+                  href={ADMIN_ITEM.href}
+                  className={`sidebar-link sidebar-link-admin ${
+                    pathname === ADMIN_ITEM.href ? 'active' : ''
+                  }`}
+                >
+                  <span className="sidebar-icon" aria-hidden>
+                    <Icon name={ADMIN_ITEM.icon} size={18} />
+                  </span>
+                  {ADMIN_ITEM.label}
+                </Link>
+              </>
+            )}
           </nav>
         </aside>
 
@@ -259,6 +289,51 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
         }
         .sidebar-link.active .sidebar-icon {
           color: var(--imperium-gold-light);
+        }
+        .sidebar-divider {
+          margin: 1rem 0.4rem 0.4rem;
+          padding-top: 0.75rem;
+          border-top: 1px solid var(--border);
+          font-family: var(--font-display);
+          font-size: 0.66rem;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: var(--text-dim);
+        }
+        /* Admin entry point — distinctive burgundy accent to signal privilege. */
+        .sidebar-link-admin {
+          position: relative;
+          color: var(--imperium-marble);
+        }
+        .sidebar-link-admin .sidebar-icon {
+          color: var(--imperium-blood-light);
+        }
+        .sidebar-link-admin::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 18%;
+          bottom: 18%;
+          width: 2px;
+          border-radius: 2px;
+          background: var(--imperium-blood);
+          opacity: 0.7;
+        }
+        .sidebar-link-admin:hover {
+          background: rgba(139, 0, 0, 0.12);
+          color: var(--imperium-marble);
+        }
+        .sidebar-link-admin:hover .sidebar-icon {
+          color: var(--imperium-blood-light);
+        }
+        .sidebar-link-admin.active {
+          background: rgba(139, 0, 0, 0.18);
+          color: var(--imperium-marble);
+          border-color: rgba(139, 0, 0, 0.4);
+        }
+        .sidebar-link-admin.active::before {
+          opacity: 1;
+          box-shadow: 0 0 8px var(--imperium-blood-light);
         }
         .content {
           flex: 1;

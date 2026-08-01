@@ -1,0 +1,202 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import SiteLayout from '@/components/SiteLayout';
+import Reveal from '@/components/Reveal';
+import Styles from '@/components/Styles';
+import { Icon } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  description:
+    'The Imperium MC Terms of Service: account responsibility, acceptable use, Mojang EULA compliance, moderation and ban rights, and the no-refund cosmetics store policy.',
+  alternates: { canonical: '/legal/terms' },
+};
+
+type Section = { icon: Parameters<typeof Icon>[0]['name']; title: string; body: string };
+
+const SECTIONS: Section[] = [
+  {
+    icon: 'handshake',
+    title: '1. Acceptance of These Terms',
+    body: 'By connecting to the Imperium Minecraft server, creating an account on this website, or otherwise using any Imperium MC service ("the Service"), you agree to be bound by these Terms of Service. If you do not agree, do not use the Service. These terms apply in addition to the Minecraft EULA, Mojang Studios brand guidelines, and the End User License Agreement for our store.',
+  },
+  {
+    icon: 'user',
+    title: '2. Your Account & Your Responsibility',
+    body: 'You are responsible for maintaining the confidentiality of any credentials used to access the Service and for every action taken under your account. Imperium MC links your Discord ID and Minecraft UUID to your profile; keep both accounts secure. You must be of sufficient age to form a binding contract in your jurisdiction, and you are responsible for all activity that occurs under your identities. Notify us immediately on Discord if you believe your account has been compromised.',
+  },
+  {
+    icon: 'shield',
+    title: '3. Acceptable Use',
+    body: 'You agree not to cheat, exploit bugs, use unauthorized client modifications, automate gameplay, harass other players, transmit malware, evade moderation, impersonate staff, or otherwise disrupt the Service. Imperium is a community-first server; toxic, hateful, or unlawful conduct is not tolerated. Detailed rules are posted in our Discord and may be updated as the community grows.',
+  },
+  {
+    icon: 'ban',
+    title: '4. Moderation & Bans',
+    body: 'The Imperium MC team reserves the right to warn, mute, kick, temporarily suspend, or permanently ban any player who violates these Terms, the in-game rules, or the Mojang EULA. Enforcement decisions are made at the discretion of our staff and are final. Permanent bans may be appealed through the ticket system in our Discord, but are not guaranteed to be overturned.',
+  },
+  {
+    icon: 'scale',
+    title: '5. Mojang EULA Compliance',
+    body: 'Imperium MC is a third-party Minecraft server and is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft. We operate in full compliance with the Minecraft EULA. The store offers cosmetics and quality-of-life perks only — never gameplay power, ranks, currency, or any pay-to-win advantage. Our complete stance is in the EULA page.',
+  },
+  {
+    icon: 'coins',
+    title: '6. The Cosmetics Store Is Non-Refundable',
+    body: 'Purchases in the Imperium store grant a limited license to use digital cosmetic items and convenience perks. Because these are digital goods delivered instantly, all sales are final and non-refundable, except where a refund is required by applicable consumer-protection law. See the Refund Policy and EULA pages for full details.',
+  },
+  {
+    icon: 'alert',
+    title: '7. No Warranties or Guarantees',
+    body: 'The Service is provided "as is" and "as available" without warranties of any kind. We do not guarantee that the server will be uninterrupted, error-free, secure, or available at all times. We may modify, suspend, or discontinue any feature, including purchased cosmetics, with or without notice. Game balance, leaderboards, and rewards may change as the realm evolves.',
+  },
+  {
+    icon: 'lock',
+    title: '8. Limitation of Liability',
+    body: 'To the fullest extent permitted by law, Imperium MC and its operators shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Service, including any loss of in-game progress, currency, cosmetics, or account access. Our total liability for any claim shall not exceed the amount you paid us in the three months preceding the claim.',
+  },
+  {
+    icon: 'settings',
+    title: '9. Changes to These Terms',
+    body: 'We may update these Terms at any time. Material changes will be announced in our Discord, and the "last updated" date below will reflect the revision. Continued use of the Service after changes take effect constitutes your acceptance of the updated Terms.',
+  },
+  {
+    icon: 'message',
+    title: '10. Contact',
+    body: 'Questions about these Terms, account issues, or any dispute should be raised first through the ticket system in our Discord. Reaching out directly lets our staff resolve most matters quickly before they escalate.',
+  },
+];
+
+const LAST_UPDATED = 'July 29, 2026';
+
+const CSS = `
+.legal-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }
+.legal-title { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 900; margin-bottom: 1rem; }
+.legal-lead { font-size: 1.08rem; color: var(--text-muted); line-height: 1.75; }
+.legal-updated {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.legal-toc {
+  display: grid; gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  max-width: 980px; margin: 0 auto 3.5rem;
+}
+.legal-toc a {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.85rem 1rem; font-size: 0.9rem; color: var(--text);
+  opacity: 0.8; transition: var(--transition);
+}
+.legal-toc a:hover { opacity: 1; color: var(--imperium-gold); transform: translateX(3px); }
+.legal-toc svg { color: var(--imperium-gold); flex-shrink: 0; }
+.legal-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+.legal-card { padding: 1.6rem 1.85rem; }
+.legal-card-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem; }
+.legal-card-icon {
+  width: 46px; height: 46px; display: grid; place-items: center;
+  border-radius: var(--radius-md);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--border);
+  color: var(--imperium-gold); flex-shrink: 0;
+}
+.legal-card h2 { font-size: 1.2rem; font-weight: 800; }
+.legal-card p { color: var(--text-muted); line-height: 1.8; font-size: 0.97rem; }
+.legal-card p a { color: var(--imperium-gold); text-decoration: underline; }
+.legal-foot {
+  max-width: 860px; margin: 2.5rem auto 0; text-align: center;
+  padding: clamp(2rem, 5vw, 2.75rem); display: flex; flex-direction: column;
+  align-items: center; gap: 0.85rem;
+}
+.legal-foot h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 900; }
+.legal-foot p { color: var(--text-muted); line-height: 1.75; max-width: 560px; }
+.legal-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem; }
+`;
+
+function ToCText() {
+  return (
+    <>
+      <Styles css={CSS} />
+
+      <section className="legal-head">
+        <Reveal>
+          <span className="eyebrow">Legal</span>
+        </Reveal>
+        <Reveal delay={100}>
+          <h1 className="legal-title">
+            Terms of <span className="text-gradient-gold">Service</span>
+          </h1>
+        </Reveal>
+        <Reveal delay={200}>
+          <p className="legal-lead">
+            The rules of the empire. These terms govern your use of Imperium MC, our website, and the
+            in-game store. Please read them before you enlist.
+          </p>
+        </Reveal>
+        <Reveal delay={300}>
+          <span className="legal-updated">
+            <span className="chip">Last updated {LAST_UPDATED}</span>
+          </span>
+        </Reveal>
+      </section>
+
+      <Reveal>
+        <nav className="legal-toc" aria-label="Terms of Service sections">
+          {SECTIONS.map((s, i) => (
+            <a key={i} href={`#terms-${i}`} className="card card-hover">
+              <Icon name={s.icon} size={18} />
+              <span>{s.title}</span>
+            </a>
+          ))}
+        </nav>
+      </Reveal>
+
+      <div className="legal-list">
+        {SECTIONS.map((s, i) => (
+          <Reveal key={i}>
+            <section id={`terms-${i}`} className="card legal-card">
+              <div className="legal-card-head">
+                <span className="legal-card-icon" aria-hidden>
+                  <Icon name={s.icon} size={22} />
+                </span>
+                <h2>{s.title}</h2>
+              </div>
+              <p>{s.body}</p>
+            </section>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal>
+        <section className="card legal-foot">
+          <h2>Questions about these terms?</h2>
+          <p>
+            Our staff answers questions and handles disputes through the ticket system in our Discord.
+            Open a ticket and a legate will respond.
+          </p>
+          <div className="legal-cta">
+            <a
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-gold"
+            >
+              Ask on Discord
+            </a>
+            <Link href="/" className="btn btn-outline">
+              Back to Home
+            </Link>
+          </div>
+        </section>
+      </Reveal>
+    </>
+  );
+}
+
+export default function TermsPage() {
+  return (
+    <SiteLayout>
+      <ToCText />
+    </SiteLayout>
+  );
+}

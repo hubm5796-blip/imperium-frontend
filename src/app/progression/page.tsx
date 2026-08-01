@@ -12,6 +12,7 @@ import {
   CURRENCIES,
   type CurrencyKey,
 } from '@/lib/gamedata';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Progression — The Rank Ladder & Eight Eras',
@@ -359,7 +360,7 @@ export default function ProgressionPage() {
                 Explore the features
               </Link>
               <a
-                href="https://discord.gg/9qdP3Uqx3q"
+                href={DISCORD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-gold"

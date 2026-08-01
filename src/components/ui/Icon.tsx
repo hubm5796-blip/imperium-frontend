@@ -18,6 +18,7 @@ import {
   Zap,
   Palette,
   Users,
+  User,
   Link2,
   CreditCard,
   HelpCircle,
@@ -37,6 +38,16 @@ import {
   Settings,
   Fish,
   Crosshair,
+  ShieldCheck,
+  Megaphone,
+  RefreshCw,
+  Search,
+  Activity,
+  UserCog,
+  Ban,
+  VolumeX,
+  AlertOctagon,
+  LogOut,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -62,6 +73,7 @@ export const ICONS = {
   handshake: Handshake,
   scroll: Scroll,
   users: Users,
+  user: User,
   shield: Shield,
   // Economy / store
   coins: Coins,
@@ -93,6 +105,17 @@ export const ICONS = {
   settings: Settings,
   fish: Fish,
   crosshair: Crosshair,
+  // Admin / moderation
+  'shield-check': ShieldCheck,
+  megaphone: Megaphone,
+  reload: RefreshCw,
+  search: Search,
+  activity: Activity,
+  'user-cog': UserCog,
+  ban: Ban,
+  mute: VolumeX,
+  'alert-octagon': AlertOctagon,
+  'log-out': LogOut,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

@@ -1,19 +1,23 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import Reveal from '@/components/Reveal';
 import { Icon, CurrencyGlyph, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { formatAmount } from '@/lib/api';
 
-type Category = 'denarius' | 'blocks' | 'rank' | 'pvp' | 'bosses' | 'parkour';
+// Only categories backed by a real /api/leaderboards?type=<key> endpoint.
+// (rank, pvp, bosses, parkour have no API support and were removed.)
+type Category = 'denarius' | 'blocks' | 'prestige' | 'playtime';
 
-interface LeaderRow {
+/** A single leaderboard row as returned by GET /api/leaderboards?type=. */
+interface LeaderEntry {
   rank: number;
-  name: string;
+  uuid: string;
+  username: string;
   value: number;
-  display: string;
+  secondary?: number;
 }
 
 interface CategoryMeta {
@@ -23,73 +27,65 @@ interface CategoryMeta {
   currency?: 'denarius';
   valueHeader: string;
   accent: string;
+  /** Format the primary `value` for display. */
+  format: (value: number, secondary?: number) => string;
+}
+
+/** Format a duration given in seconds as "1d 4h 20m". */
+function formatDuration(seconds: number): string {
+  if (!seconds || seconds <= 0) return '0m';
+  const h = Math.floor(seconds / 3600);
+  const m = Math.round((seconds % 3600) / 60);
+  const d = Math.floor(h / 24);
+  const hh = h % 24;
+  const parts: string[] = [];
+  if (d > 0) parts.push(`${d}d`);
+  if (hh > 0) parts.push(`${hh}h`);
+  if (m > 0 || parts.length === 0) parts.push(`${m}m`);
+  return parts.join(' ');
 }
 
 const CATEGORIES: CategoryMeta[] = [
-  { key: 'blocks', label: 'Blocks Mined', icon: 'pickaxe', valueHeader: 'Blocks', accent: '#d4af37' },
-  { key: 'denarius', label: 'Denarius', icon: 'coins', currency: 'denarius', valueHeader: 'Balance', accent: '#e8c563' },
-  { key: 'rank', label: 'Rank', icon: 'crown', valueHeader: 'Rank', accent: '#f5e1a4' },
-  { key: 'pvp', label: 'PvP Kills', icon: 'swords', valueHeader: 'Kills', accent: '#e0533a' },
-  { key: 'bosses', label: 'Boss Kills', icon: 'skull', valueHeader: 'Bosses', accent: '#b06bd6' },
-  { key: 'parkour', label: 'Parkour', icon: 'zap', valueHeader: 'Best Time', accent: '#4adede' },
+  {
+    key: 'blocks',
+    label: 'Blocks Mined',
+    icon: 'pickaxe',
+    valueHeader: 'Blocks',
+    accent: '#d4af37',
+    format: (v) => formatAmount(v),
+  },
+  {
+    key: 'denarius',
+    label: 'Denarius',
+    icon: 'coins',
+    currency: 'denarius',
+    valueHeader: 'Balance',
+    accent: '#e8c563',
+    format: (v) => formatAmount(v),
+  },
+  {
+    key: 'prestige',
+    label: 'Prestige',
+    icon: 'star',
+    valueHeader: 'Prestige',
+    accent: '#b06bd6',
+    format: (v) => formatAmount(v),
+  },
+  {
+    key: 'playtime',
+    label: 'Playtime',
+    icon: 'clock',
+    valueHeader: 'Playtime',
+    accent: '#4adede',
+    // Backend stores playtime in seconds (see /api/player/stats).
+    format: (v) => formatDuration(v),
+  },
 ];
 
-// Generate a deterministic, dense demo leaderboard per category so the page is
-// fully populated. Each board is long enough to place the player deep in the
-// field with competitors both above and below.
-function buildBoard(cat: Category): LeaderRow[] {
-  const names = [
-    'CaesarAugustus', 'MarcusAurelius', 'TrajanOptimus', 'Hadrianus', 'ScipioAfricanus',
-    'CiceroOrator', 'PompeiusMagnus', 'AugustusPrimus', 'TiberiusClaudius', 'NervaTrajan',
-    'VespasianFlavius', 'AntoninusPius', 'LuciusVerus', 'CommodusAntoninus', 'SeptimiusSeverus',
-    'CaracallaSeverus', 'DiocletianMax', 'ConstantineGr8', 'ValentinianI', 'TheodosiusI',
-    'JustinianGr8', 'Belisarius', 'NarsesGeneral', 'HeracliusEmp', 'LeoIIItheIsaurian',
-    'AurelianRestitutor', 'ClaudiusGothicus', 'QuintusFabius', 'GaiusMarius', 'SullaFelix',
-  ];
-  const base: Record<Category, number> = {
-    denarius: 48200000,
-    blocks: 184000000,
-    rank: 10,
-    pvp: 4820,
-    bosses: 312,
-    parkour: 42, // seconds (lower is better) — handled specially below
-  };
-  return names.map((name, i) => {
-    const factor = 1 - i * 0.035 - (i % 3) * 0.01;
-    let raw: number;
-    let display: string;
-    if (cat === 'parkour') {
-      // Best time: ascends as rank grows (slower = worse). Start fast, get slower.
-      const seconds = base[cat] + i * 1.6 + (i % 2) * 0.4;
-      raw = seconds;
-      display = `${seconds.toFixed(1)}s`;
-    } else if (cat === 'rank') {
-      raw = Math.max(1, 10 - Math.floor(i / 3));
-      const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-      display = roman[Math.min(raw - 1, 9)];
-    } else if (cat === 'pvp' || cat === 'bosses') {
-      raw = Math.max(0, Math.round(base[cat] * factor));
-      display = formatAmount(raw);
-    } else {
-      raw = Math.max(0, Math.round(base[cat] * factor));
-      display = formatAmount(raw);
-    }
-    return { rank: i + 1, name, value: raw, display };
-  });
-}
-
-// The current player's demo position per category (1-indexed).
-const MY_POSITION: Record<Category, number> = {
-  blocks: 7,
-  denarius: 12,
-  rank: 5,
-  pvp: 18,
-  bosses: 9,
-  parkour: 14,
-};
-
-const MY_NAME = 'AugustusPrimus';
-const WINDOW = 10; // show ~10 rows centered on the player's rank.
+type FetchState =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'success'; entries: LeaderEntry[] };
 
 export default function LeaderboardsPage() {
   return (
@@ -101,33 +97,51 @@ export default function LeaderboardsPage() {
 
 function Leaderboards() {
   const { user } = useAuth();
-  const me = user?.minecraft?.username ?? user?.discord.username ?? MY_NAME;
+  // The viewing player's Minecraft identity, if linked.
+  const myUuid = (user?.minecraft?.uuid ?? '').toLowerCase();
+  const myName = (user?.minecraft?.username ?? user?.discord.username ?? '').toLowerCase();
+  const me = user?.minecraft?.username ?? user?.discord.username ?? 'You';
+
   const [category, setCategory] = useState<Category>('blocks');
+  const [state, setState] = useState<FetchState>({ status: 'loading' });
 
-  const board = useMemo(() => buildBoard(category), [category]);
   const cat = CATEGORIES.find((c) => c.key === category)!;
-  const myRank = MY_POSITION[category];
 
-  // Build a window of ~WINDOW rows around the player, always including the
-  // top 3 (the podium) so the leaders are visible even from deep in the field.
-  const half = Math.floor(WINDOW / 2);
-  let start = Math.max(0, myRank - 1 - half);
-  let end = start + WINDOW;
-  if (end > board.length) {
-    end = board.length;
-    start = Math.max(0, end - WINDOW);
-  }
-  const windowRows = board.slice(start, end);
-  const podium = board.slice(0, 3);
+  useEffect(() => {
+    let cancelled = false;
+    setState({ status: 'loading' });
 
-  // Merge podium into the window if the window doesn't already cover them.
-  const podiumRanks = new Set(podium.map((r) => r.rank));
-  const windowRanks = new Set(windowRows.map((r) => r.rank));
-  const missingPodium = podium.filter((r) => !windowRanks.has(r.rank));
-  const rows = [...missingPodium, ...windowRows];
-  const showDivider = missingPodium.length > 0;
+    fetch(`/api/leaderboards?type=${category}`, { credentials: 'include' })
+      .then(async (res) => {
+        if (cancelled) return;
+        if (!res.ok) {
+          throw new Error(`Leaderboards request failed (${res.status})`);
+        }
+        const data = (await res.json()) as { entries?: LeaderEntry[] };
+        if (cancelled) return;
+        const entries = Array.isArray(data.entries) ? data.entries : [];
+        setState({ status: 'success', entries });
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        const message = err instanceof Error ? err.message : 'Failed to load leaderboard.';
+        setState({ status: 'error', message });
+      });
 
-  const myRow = board[myRank - 1];
+    return () => {
+      cancelled = true;
+    };
+  }, [category]);
+
+  // Resolve the viewing player's row from real data (no fake position).
+  const myRow =
+    state.status === 'success'
+      ? state.entries.find(
+          (e) =>
+            (myUuid && e.uuid.toLowerCase() === myUuid) ||
+            (myName && e.username.toLowerCase() === myName)
+        )
+      : undefined;
 
   return (
     <div className="leaderboards">
@@ -164,98 +178,145 @@ function Leaderboards() {
         ))}
       </div>
 
-      {/* ───────────── MY RANK HERO ───────────── */}
-      <Reveal
-        className="card my-rank"
-        style={{ ['--cat-color' as string]: cat.accent }}
-      >
-        <div className="my-rank-glow" aria-hidden />
-        <div className="my-rank-left">
-          <div className="my-rank-num">#{formatAmount(myRank)}</div>
-          <div className="my-rank-meta">
-            <div className="my-rank-name">{me}</div>
-            <div className="my-rank-sub">
-              Your position · <span style={{ color: cat.accent }}>{cat.label}</span>
+      {/* ───────────── MY RANK HERO (only if in the real leaderboard) ───────────── */}
+      {state.status === 'success' && myRow && (
+        <Reveal
+          className="card my-rank"
+          style={{ ['--cat-color' as string]: cat.accent }}
+        >
+          <div className="my-rank-glow" aria-hidden />
+          <div className="my-rank-left">
+            <div className="my-rank-num">#{formatAmount(myRow.rank)}</div>
+            <div className="my-rank-meta">
+              <div className="my-rank-name">{me}</div>
+              <div className="my-rank-sub">
+                Your position · <span style={{ color: cat.accent }}>{cat.label}</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="my-rank-right">
-          <div className="my-rank-value">{myRow?.display ?? '—'}</div>
-          <div className="my-rank-of">of {formatAmount(board.length)} ranked</div>
-        </div>
-      </Reveal>
+          <div className="my-rank-right">
+            <div className="my-rank-value">{cat.format(myRow.value, myRow.secondary)}</div>
+            <div className="my-rank-of">of {formatAmount(state.entries.length)} ranked</div>
+          </div>
+        </Reveal>
+      )}
+
+      {/* ───────────── LOADING ───────────── */}
+      {state.status === 'loading' && (
+        <section className="block">
+          <div className="block-head">
+            <h2>Top Competitors</h2>
+            <span className="block-sub">Loading…</span>
+          </div>
+          <div className="card lb-table-card">
+            <div className="lb-skeleton-list" aria-hidden>
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                <div key={i} className="skeleton lb-skeleton-row" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ───────────── ERROR ───────────── */}
+      {state.status === 'error' && (
+        <section className="block">
+          <div className="card lb-state">
+            <div className="lb-state-icon" aria-hidden>
+              <Icon name="alert" size={28} />
+            </div>
+            <div className="lb-state-title">Couldn&apos;t load the leaderboard</div>
+            <p className="lb-state-text">
+              The {cat.label} board is unavailable right now. {state.message} Please try again in a moment.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* ───────────── EMPTY ───────────── */}
+      {state.status === 'success' && state.entries.length === 0 && (
+        <section className="block">
+          <div className="card lb-state">
+            <div className="lb-state-icon" aria-hidden>
+              <Icon name="trophy" size={28} />
+            </div>
+            <div className="lb-state-title">No rankings yet</div>
+            <p className="lb-state-text">
+              The {cat.label} leaderboard has no entries. Be the first to claim the top spot.
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* ───────────── NEIGHBORHOOD TABLE ───────────── */}
-      <section className="block">
-        <div className="block-head">
-          <h2>Top Competitors</h2>
-          <span className="block-sub">Around your rank · top 10</span>
-        </div>
-        <div className="card lb-table-card">
-          <table className="lb-table">
-            <thead>
-              <tr>
-                <th style={{ width: 80 }}>Rank</th>
-                <th>Player</th>
-                <th style={{ textAlign: 'right' }}>{cat.valueHeader}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => {
-                const isMe =
-                  row.name.toLowerCase() === me.toLowerCase() || row.name === MY_NAME;
-                const onPodium = row.rank <= 3;
-                return (
-                  <tr
-                    key={row.rank}
-                    className={`${isMe ? 'is-me' : ''} ${onPodium ? `podium podium-${row.rank}` : ''}`}
-                  >
-                    <td className="rank-cell">
-                      {onPodium ? <span className="medal">{row.rank}</span> : row.rank}
-                    </td>
-                    <td className="name-cell">
-                      <span className="name-text">{row.name}</span>
-                      {isMe && <span className="me-tag">You</span>}
-                    </td>
-                    <td style={{ textAlign: 'right' }} className="value-cell">
-                      {row.display}
-                    </td>
-                  </tr>
-                );
-              })}
-              {showDivider && (
-                <tr className="gap-row" aria-hidden>
-                  <td colSpan={3}>
-                    <span className="gap-mark">···</span>
-                  </td>
+      {state.status === 'success' && state.entries.length > 0 && (
+        <section className="block">
+          <div className="block-head">
+            <h2>Top Competitors</h2>
+            <span className="block-sub">Top {Math.min(20, state.entries.length)}</span>
+          </div>
+          <div className="card lb-table-card">
+            <table className="lb-table">
+              <thead>
+                <tr>
+                  <th style={{ width: 80 }}>Rank</th>
+                  <th>Player</th>
+                  <th style={{ textAlign: 'right' }}>{cat.valueHeader}</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {state.entries.map((row) => {
+                  const isMe =
+                    (myUuid && row.uuid.toLowerCase() === myUuid) ||
+                    (myName && row.username.toLowerCase() === myName);
+                  const onPodium = row.rank <= 3;
+                  return (
+                    <tr
+                      key={`${row.uuid}-${row.rank}`}
+                      className={`${isMe ? 'is-me' : ''} ${onPodium ? `podium podium-${row.rank}` : ''}`}
+                    >
+                      <td className="rank-cell">
+                        {onPodium ? <span className="medal">{row.rank}</span> : row.rank}
+                      </td>
+                      <td className="name-cell">
+                        <span className="name-text">{row.username || 'Unknown'}</span>
+                        {isMe && <span className="me-tag">You</span>}
+                      </td>
+                      <td style={{ textAlign: 'right' }} className="value-cell">
+                        {cat.format(row.value, row.secondary)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* ───────────── PODIUM SUMMARY ───────────── */}
-      <section className="block">
-        <div className="block-head">
-          <h2>The Podium</h2>
-          <span className="block-sub">Top 3 in {cat.label}</span>
-        </div>
-        <div className="podium-grid">
-          {podium.map((row, i) => (
-            <Reveal
-              key={row.rank}
-              className={`card podium-card podium-card-${row.rank}`}
-              delay={i * 70}
-              style={{ ['--cat-color' as string]: cat.accent }}
-            >
-              <div className="podium-place">#{row.rank}</div>
-              <div className="podium-name">{row.name}</div>
-              <div className="podium-value">{row.display}</div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      {state.status === 'success' && state.entries.length > 0 && (
+        <section className="block">
+          <div className="block-head">
+            <h2>The Podium</h2>
+            <span className="block-sub">Top 3 in {cat.label}</span>
+          </div>
+          <div className="podium-grid">
+            {state.entries.slice(0, 3).map((row, i) => (
+              <Reveal
+                key={`${row.uuid}-${row.rank}`}
+                className={`card podium-card podium-card-${row.rank}`}
+                delay={i * 70}
+                style={{ ['--cat-color' as string]: cat.accent }}
+              >
+                <div className="podium-place">#{row.rank}</div>
+                <div className="podium-name">{row.username || 'Unknown'}</div>
+                <div className="podium-value">{cat.format(row.value, row.secondary)}</div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -499,15 +560,52 @@ const LB_CSS = `
 .is-me .name-text {
   color: var(--imperium-gold);
 }
-.gap-row td {
-  text-align: center;
-  padding: 0.4rem;
-  border-bottom: none;
+
+/* ─── SKELETON (loading) ─── */
+.lb-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem 1rem;
 }
-.gap-mark {
-  color: var(--text-dim);
-  letter-spacing: 0.4em;
-  font-family: var(--font-mono);
+.lb-skeleton-row {
+  height: 2.6rem;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── EMPTY / ERROR STATE ─── */
+.lb-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+.lb-state-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--border);
+  color: var(--imperium-gold);
+  margin-bottom: 1rem;
+}
+.lb-state-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+.lb-state-text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 420px;
+  line-height: 1.6;
+  margin: 0;
 }
 
 /* ─── PODIUM CARDS ─── */

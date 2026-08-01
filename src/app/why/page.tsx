@@ -4,6 +4,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Why Play ImperiumMC — A Different Kind of Prison Server',
@@ -307,7 +308,7 @@ export default function WhyPage() {
               </p>
               <div className="why-cta-actions">
                 <a
-                  href="https://discord.gg/9qdP3Uqx3q"
+                  href={DISCORD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-gold"

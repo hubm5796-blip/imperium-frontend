@@ -62,8 +62,8 @@ export interface PlayerStats {
   deaths: number;
   /** kill/death ratio, derived client-side when both present */
   kdr?: number;
-  mobsKilled?: number;
-  fishCaught?: number;
+  /** total achievement/pvp trophies, returned by the stats route */
+  trophies?: number;
 }
 
 /** Standard backend error envelope */

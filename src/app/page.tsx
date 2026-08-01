@@ -7,6 +7,7 @@ import LiveStats from '@/components/LiveStats';
 import StatBar, { type StatItem } from '@/components/StatBar';
 import { Icon, type IconName } from '@/components/ui';
 import { DONOR_TIERS, PROGRESSION } from '@/lib/gamedata';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Imperium — Rome-Themed OP Prison Minecraft Server',
@@ -643,7 +644,7 @@ export default function HomePage() {
           <Reveal delay={360}>
             <div className="hero-ctas">
               <a
-                href="https://discord.gg/9qdP3Uqx3q"
+                href={DISCORD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-gold btn-glow"
@@ -817,7 +818,7 @@ export default function HomePage() {
                 </p>
                 <div className="cta-buttons">
                   <a
-                    href="https://discord.gg/9qdP3Uqx3q"
+                    href={DISCORD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-gold btn-glow"

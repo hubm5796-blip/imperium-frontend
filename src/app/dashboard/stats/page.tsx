@@ -86,14 +86,9 @@ export default function StatsPage() {
                       accent="var(--imperium-gold)"
                     />
                   </div>
-                  {typeof s.mobsKilled === 'number' || typeof s.fishCaught === 'number' ? (
+                  {typeof s.trophies === 'number' ? (
                     <div className="grid" style={{ marginTop: '1rem' }}>
-                      {typeof s.mobsKilled === 'number' && (
-                        <Tile icon="crosshair" label="Mobs killed" value={formatAmount(s.mobsKilled)} />
-                      )}
-                      {typeof s.fishCaught === 'number' && (
-                        <Tile icon="fish" label="Fish caught" value={formatAmount(s.fishCaught)} />
-                      )}
+                      <Tile icon="trophy" label="Trophies" value={formatAmount(s.trophies)} accent="var(--imperium-gold)" />
                     </div>
                   ) : null}
                 </Section>

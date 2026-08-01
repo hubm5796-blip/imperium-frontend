@@ -4,6 +4,12 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import {
+  DISCORD_URL,
+  TWITTER_URL,
+  YOUTUBE_URL,
+  TIKTOK_URL,
+} from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Community — Join the Legion of ImperiumMC',
@@ -43,9 +49,9 @@ const EVENTS: Event[] = [
 ];
 
 const STATS: { value: string; label: string; icon: IconName }[] = [
-  { value: '12K+', label: 'Citizens', icon: 'users' },
-  { value: '1.4K', label: 'Online Now', icon: 'trending-up' },
-  { value: '830K', label: 'Messages', icon: 'message' },
+  { value: 'Coming at launch', label: 'Citizens', icon: 'users' },
+  { value: 'Coming at launch', label: 'Online Now', icon: 'trending-up' },
+  { value: 'Coming at launch', label: 'Messages', icon: 'message' },
 ];
 
 const RULES: { title: string; desc: string }[] = [
@@ -56,9 +62,9 @@ const RULES: { title: string; desc: string }[] = [
 ];
 
 const SOCIALS: { name: string; handle: string; href: string; icon: IconName; accent: string }[] = [
-  { name: 'TikTok', handle: '@imperiummc', href: '#', icon: 'sparkles', accent: '#ff0050' },
-  { name: 'YouTube', handle: 'ImperiumMC', href: '#', icon: 'star', accent: '#ff0000' },
-  { name: 'Twitter', handle: '@ImperiumMC', href: '#', icon: 'message', accent: '#1d9bf0' },
+  { name: 'TikTok', handle: '@playimperium_mc', href: TIKTOK_URL, icon: 'sparkles', accent: '#ff0050' },
+  { name: 'YouTube', handle: '@PlayImperiumMC', href: YOUTUBE_URL, icon: 'star', accent: '#ff0000' },
+  { name: 'Twitter', handle: '@PlayImperiumMC', href: TWITTER_URL, icon: 'message', accent: '#1d9bf0' },
 ];
 
 const CSS = `
@@ -86,6 +92,8 @@ const CSS = `
 .cm-stat:hover { border-color: var(--border-strong); transform: translateY(-4px); }
 .cm-stat-icon { color: var(--imperium-gold); margin-bottom: .6rem; display: inline-flex; }
 .cm-stat-num { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; background: linear-gradient(135deg,#f5e1a4,var(--imperium-gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+/* Text placeholders (e.g. "Coming at launch") shrink to fit instead of overflowing. */
+.cm-stat-num.is-text { font-size: clamp(.85rem, 2vw, 1.2rem); line-height: 1.3; padding-inline: .25rem; }
 .cm-stat-lbl { margin-top: .4rem; font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); }
 @media (max-width: 640px) { .cm-stats { grid-template-columns: 1fr; } }
 
@@ -170,7 +178,7 @@ export default function CommunityPage() {
                 ask a question, or just say hello.
               </p>
               <a
-                href="https://discord.gg/9qdP3Uqx3q"
+                href={DISCORD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-gold btn-glow"
@@ -192,7 +200,7 @@ export default function CommunityPage() {
                 <span className="cm-stat-icon" aria-hidden>
                   <Icon name={s.icon} size={26} />
                 </span>
-                <div className="cm-stat-num">{s.value}</div>
+                <div className={`cm-stat-num${s.value.length > 4 ? ' is-text' : ''}`}>{s.value}</div>
                 <div className="cm-stat-lbl">{s.label}</div>
               </Reveal>
             ))}
@@ -278,7 +286,13 @@ export default function CommunityPage() {
           <div className="cm-socials">
             {SOCIALS.map((s, i) => (
               <Reveal key={s.name} delay={i * 70} style={{ ['--soc-accent' as string]: s.accent }}>
-                <a href={s.href} className="cm-social" aria-label={`${s.name} — ${s.handle}`}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cm-social"
+                  aria-label={`${s.name} — ${s.handle}`}
+                >
                   <span className="cm-social-icon" aria-hidden>
                     <Icon name={s.icon} size={22} />
                   </span>
@@ -300,7 +314,7 @@ export default function CommunityPage() {
               Ready to swear allegiance to a legion?
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
                 Join the Legion
               </a>
               <Link href="/roadmap" className="btn btn-outline">

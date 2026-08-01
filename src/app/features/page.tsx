@@ -4,11 +4,12 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Features — The Full Arsenal of ImperiumMC',
   description:
-    'Explore every system in ImperiumMC: 100 handcrafted mines, 126 enchantments, crystal socketing & fusing, set bonuses, 22 pets, 23 crystals, 20 crates, 12 dungeons, 8 bosses, parkour, professions, factions, ELO PvP, CTF, endless waves, gadgets, abilities, banking, trading, voting, contracts, 50 story chapters, 50 NPCs, 10 festivals, and 45-language auto-translating chat.',
+    'Explore every system in ImperiumMC: 100 handcrafted mines, 126 enchantments, crystal socketing & fusing, set bonuses, 22 pets, 23 crystals, 7 crates, 12 dungeons, 8 bosses, parkour, professions, factions, ELO PvP, CTF, endless waves, gadgets, abilities, banking, trading, voting, contracts, 50 story chapters, 50 NPCs, 10 festivals, and 45-language auto-translating chat.',
   alternates: { canonical: '/features' },
 };
 
@@ -248,7 +249,7 @@ const HEADLINE_STATS: { stat: string; label: string }[] = [
   { stat: '126', label: 'Enchantments' },
   { stat: '23', label: 'Crystals' },
   { stat: '22', label: 'Pets' },
-  { stat: '20', label: 'Crates' },
+  { stat: '7', label: 'Crates' },
   { stat: '12', label: 'Dungeons' },
   { stat: '50', label: 'Story Chapters' },
   { stat: '45', label: 'Languages' },
@@ -397,7 +398,7 @@ export default function FeaturesPage() {
               </p>
               <div className="fx-cta-actions">
                 <a
-                  href="https://discord.gg/9qdP3Uqx3q"
+                  href={DISCORD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-gold"

@@ -379,7 +379,7 @@ export default function CosmeticsPage() {
           <h2 className="block-title">65 skins for your blade</h2>
           <p className="block-sub">
             Every pickaxe can wear a skin themed to metals, eras, and the Roman pantheon. Pure visual
-            flair — no mining speed, nofortune, just style.
+            flair — no mining speed, no fortune, just style.
           </p>
           <span className="count-chip">{PICKAXE_TOTAL} Skins Available</span>
         </Reveal>

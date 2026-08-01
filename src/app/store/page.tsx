@@ -10,6 +10,7 @@ import {
   PAID_DONOR_TIERS,
 } from '@/lib/gamedata';
 import type { DonorTier } from '@/lib/gamedata';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Store — Cosmetics & Convenience Only',
@@ -17,8 +18,6 @@ export const metadata: Metadata = {
     'The Imperium store sells cosmetics and convenience only — never ranks, boosters, or pay-to-win advantages. Preview the donor tiers from Servus to Imperator, crate keys, and the Aureus prestige coin. Grind is the only path to power.',
   alternates: { canonical: '/store' },
 };
-
-const DISCORD_URL = 'https://discord.gg/9qdP3Uqx3q';
 
 // The featured tier — a mid-range supporter package worth highlighting.
 const FEATURED_TIER_ID = 'PATRICIAN';
@@ -481,7 +480,7 @@ export default function StorePage() {
         <Reveal delay={200}>
           <p className="page-lead">
             Every purchase supports development — and never buys power. Ranks, boosters, and gameplay
-            advantages will never be sold here. The seven supporter tiers below (Servus through
+            advantages will never be sold here. The eight supporter tiers below (Servus through
             Imperator) are visual flair and quality of life, nothing more.
           </p>
         </Reveal>
@@ -509,7 +508,7 @@ export default function StorePage() {
       <section className="section">
         <Reveal className="block-head">
           <span className="eyebrow">Supporter Tiers</span>
-          <h2 className="block-title">Seven tiers of patronage</h2>
+          <h2 className="block-title">Eight tiers of patronage</h2>
           <p className="block-sub">
             Each tier is a cosmetic badge of honor — never a source of strength. Compare the real,
             quantifiable benefits below, from the free Servus tier to the gilded Imperator. The

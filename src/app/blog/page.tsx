@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
 
 /* ── Roman Colosseum imagery (Unsplash, https — CSP-safe for background-image). */
 const FEATURED_IMG =
@@ -209,9 +209,9 @@ export default function BlogPage() {
                 <span className="bl-read">
                   <Icon name="scroll" size={14} /> {FEATURED.read}
                 </span>
-                <Link href="/blog" className="btn btn-gold" aria-disabled>
-                  Read the dispatch
-                </Link>
+                <button type="button" className="btn btn-gold" disabled>
+                  All posts coming soon
+                </button>
               </div>
             </div>
           </article>
@@ -268,7 +268,7 @@ export default function BlogPage() {
               Want these dispatches the moment they are carved into stone?
             </p>
             <a
-              href="https://discord.gg/9qdP3Uqx3q"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-gold"

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import RomanPage from '@/components/RomanPage';
 import { Icon } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Link Discord',
@@ -30,7 +31,7 @@ export default function LinkDiscordPage() {
         </p>
         <div className="link-actions">
           <a
-            href="https://discord.gg/9qdP3Uqx3q"
+            href={DISCORD_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-gold"

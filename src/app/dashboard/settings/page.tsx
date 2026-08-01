@@ -142,7 +142,7 @@ function SettingsView() {
     setUnlinkStatus('working');
     setUnlinkMsg('');
     try {
-      await apiFetch('/api/link/unlink', { method: 'POST' });
+      await apiFetch('/api/player/unlink', { method: 'POST' });
       setUnlinkStatus('done');
       setUnlinkMsg('Your Minecraft account has been unlinked.');
     } catch (err) {

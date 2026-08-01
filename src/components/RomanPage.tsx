@@ -4,6 +4,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
 
 /**
  * Standard themed chrome for a restored public page: NavBar + Footer via
@@ -114,7 +115,7 @@ export default function RomanPage({
               </p>
               <div className="coming-cta">
                 <a
-                  href="https://discord.gg/9qdP3Uqx3q"
+                  href={DISCORD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-gold"

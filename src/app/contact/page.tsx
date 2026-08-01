@@ -4,6 +4,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact & Support — Send a Messenger | ImperiumMC',
@@ -18,7 +19,7 @@ const CHANNELS: { icon: IconName; title: string; desc: string; cta: string; href
     title: 'Discord (Fastest)',
     desc: 'The quickest way to reach the team and community. Open a ticket for account, payment, or in-game support.',
     cta: 'Join Discord',
-    href: 'https://discord.gg/9qdP3Uqx3q',
+    href: DISCORD_URL,
     accent: '#5865f2',
   },
   {
@@ -34,7 +35,7 @@ const CHANNELS: { icon: IconName; title: string; desc: string; cta: string; href
     title: 'Support Tickets',
     desc: 'Logged-in players can open an in-Discord ticket for account, payment, or gameplay issues, tracked end-to-end.',
     cta: 'Open a ticket',
-    href: 'https://discord.gg/9qdP3Uqx3q',
+    href: DISCORD_URL,
     accent: '#17b978',
   },
 ];
@@ -304,7 +305,7 @@ export default function ContactPage() {
             <p style={{ color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Still unsure where to start? Discord is always the answer.
             </p>
-            <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-glow">
+            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-glow">
               Join the Discord
             </a>
           </div>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'FAQ — Questions from the Forum',
@@ -422,7 +423,7 @@ export default function FaqPage() {
           </p>
           <div className="still-cta">
             <a
-              href="https://discord.gg/9qdP3Uqx3q"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-gold"

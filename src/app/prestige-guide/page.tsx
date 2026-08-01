@@ -5,6 +5,7 @@ import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import { Icon } from '@/components/ui';
 import { ERAS, PRESTIGE_MAX } from '@/lib/gamedata';
+import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Prestige Guide — Eight Eras of Rome in ImperiumMC',
@@ -271,7 +272,7 @@ export default function PrestigeGuidePage() {
               <Link href="/progression" className="btn btn-gold">
                 See the Rank Ladder
               </Link>
-              <a href="https://discord.gg/9qdP3Uqx3q" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                 Join the Legion
               </a>
             </div>
