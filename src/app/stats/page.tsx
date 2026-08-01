@@ -19,7 +19,7 @@ const FEATURES: { value: string; label: string; icon: string }[] = [
   { value: '65', label: 'Pickaxe Skins', icon: '🗡️' },
   { value: '10', label: 'Gadgets', icon: '🧰' },
   { value: '10', label: 'Ranks (I–X)', icon: '🏛️' },
-  { value: '8', label: 'Prestige Eras', icon: '👑' },
+  { value: '25', label: 'Prestiges', icon: '👑' },
   { value: '7', label: 'Crate Tiers', icon: '🎁' },
   { value: '4', label: 'Currencies', icon: '◈' },
   { value: '4', label: 'Factions', icon: '🛡️' },

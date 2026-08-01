@@ -15,12 +15,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-/* ── Roman Colosseum / marble imagery (Unsplash, served over https —
-   allowed by CSP for CSS background-image). */
-const HERO_IMG =
-  'https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=2000&q=80';
-const CTA_IMG =
-  'https://images.unsplash.com/photo-1531574318457-65dcd58a1b73?auto=format&fit=crop&w=2000&q=80';
+/* ── Hero uses a pure CSS Roman marble/stone gradient — no stock photo.
+   Dark stone texture + warm gold/blood ambient glows + subtle grain. */
+const HERO_IMG = '';
+const CTA_IMG = '';
 
 const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
@@ -46,7 +44,7 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'crown',
     title: 'Prestige System',
-    desc: 'Reach Rank X, then reset to ascend through eight historical eras. Cosmetics carry over forever.',
+    desc: 'Reach Rank X, then reset to climb again \u2014 25 prestiges of the Cursus Honorum. Cosmetics carry over forever.',
   },
   {
     icon: 'shield',
@@ -56,7 +54,7 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'palette',
     title: 'Persistent Cosmetics',
-    desc: 'Earn trails, hats, and kill effects through achievement. They endure across every era you ascend.',
+    desc: 'Earn trails, hats, and kill effects through achievement. They persist across every prestige.',
   },
   {
     icon: 'sparkles',
@@ -71,7 +69,7 @@ const STATS: StatItem[] = [
   { value: 50, label: 'Story Chapters', glyph: '\u271D' },
   { value: 45, label: 'Languages', glyph: '\u2630' },
   { value: 4, label: 'Story Factions', glyph: '\u262D' },
-  { value: 8, label: 'Prestige Eras', glyph: '\u262F' },
+  { value: 25, label: 'Prestiges', glyph: '\u262F' },
 ];
 
 /* Homepage showcase: a 4-tier slice of the REAL donor ladder (synced from
@@ -125,12 +123,12 @@ const CSS = `
 .hero-img {
   position: absolute;
   inset: 0;
-  background-image: url('${HERO_IMG}');
-  background-size: cover;
-  background-position: center;
-  filter: brightness(0.42) saturate(0.85) contrast(1.05);
-  transform-origin: center;
   z-index: -3;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(60, 40, 15, 0.35), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 80% 20%, rgba(139, 0, 0, 0.12), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 15% 30%, rgba(212, 175, 55, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(18, 16, 14, 1) 0%, rgba(12, 10, 9, 1) 50%, rgba(8, 8, 8, 1) 100%);
 }
 .hero-img-zoom { animation: ken-burns 26s ease-out infinite alternate; }
 /* Dark Roman vignette + gold/blood ambient glows over the photo */
@@ -566,10 +564,9 @@ const CSS = `
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url('${CTA_IMG}');
-  background-size: cover;
-  background-position: center;
-  filter: brightness(0.3) saturate(0.8) contrast(1.05);
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(60, 40, 15, 0.3), transparent 60%),
+    linear-gradient(135deg, rgba(20, 16, 12, 1), rgba(12, 10, 9, 1));
 }
 .cta-overlay {
   position: absolute;
@@ -640,7 +637,7 @@ export default function HomePage() {
           <Reveal delay={240}>
             <p className="hero-sub">
               Climb ten ranks in a Rome-themed Minecraft prison where grit outshines gold. A true
-              economy, branching stories, and cosmetics that endure across the ages.
+              economy, branching stories, and cosmetics that persist across every prestige.
             </p>
           </Reveal>
           <Reveal delay={360}>

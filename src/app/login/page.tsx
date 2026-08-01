@@ -20,7 +20,7 @@ const BENEFITS: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'landmark',
     title: 'Your Imperial Profile',
-    desc: 'See your rank, prestige, and the full record of your ascent across every era you have ruled.',
+    desc: 'See your rank, prestige, and the full record of your ascent through every prestige cycle.',
   },
   {
     icon: 'settings',
@@ -35,7 +35,7 @@ const BENEFITS: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'palette',
     title: 'Cosmetics Management',
-    desc: 'Equip trails, hats, and kill effects. Your collection carries across all eight prestige eras.',
+    desc: 'Equip trails, hats, and kill effects. Your collection carries across all 25 prestiges.',
   },
 ];
 
@@ -62,7 +62,7 @@ function LoginCard() {
       </h1>
       <p className="lg-sub">
         Sign in with Discord to claim your citizen profile, track your rank, and manage your
-        cosmetics across every era you conquer.
+        cosmetics across every prestige.
       </p>
 
       {error ? (
@@ -399,7 +399,7 @@ export default function LoginPage() {
             <Reveal delay={200}>
               <p className="lg-pitch-lead">
                 Linking Discord unlocks the heart of Imperium &mdash; your persistent identity
-                across every era, device, and prestige. No account, no problem: you can still play.
+                across every device and prestige. No account, no problem: you can still play.
                 But a citizen gets the full empire.
               </p>
             </Reveal>

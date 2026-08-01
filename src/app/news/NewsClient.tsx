@@ -100,7 +100,7 @@ const NEWS: NewsItem[] = [
     title: 'Legion Recruitment Drive',
     category: 'Community',
     excerpt:
-      'Founding legions are forming ahead of beta. Find your faction, swear your oath, and claim a founder title that endures across every era you ascend.',
+      'Founding legions are forming ahead of beta. Find your faction, swear your oath, and claim a founder title that endures across every prestige.',
     readHref: '/blog',
   },
 ];

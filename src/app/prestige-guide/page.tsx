@@ -32,7 +32,7 @@ function accentFor(level: number): string {
 }
 
 const CARRY: { label: string; carries: boolean; note: string }[] = [
-  { label: 'Cosmetics (trails, hats, kill effects)', carries: true, note: 'Permanent &mdash; yours forever across every era.' },
+  { label: 'Cosmetics (trails, hats, kill effects)', carries: true, note: 'Permanent &mdash; yours forever across every prestige.' },
   { label: 'Prestige titles & tags', carries: true, note: 'Earned titles remain equippable after each reset.' },
   { label: 'Achievement progress', carries: true, note: 'Lifetime stats and unlocked achievements persist.' },
   { label: 'Cosmetic unlocks & crates opened', carries: true, note: 'Nothing earned through play is ever lost.' },
@@ -174,8 +174,8 @@ export default function PrestigeGuidePage() {
             </Reveal>
             <Reveal delay={200}>
               <p className="pg-lead">
-                Prestige is the eternal cycle. Reach the final rank, then reset the climb through a
-                new historical era &mdash; ascending twenty-five titles from Primus Inter Pares to
+                Prestige is the eternal cycle. Reach the final rank, then reset the climb through
+                twenty-five Cursus Honorum titles &mdash; from Primus Inter Pares to
                 Summus Deus. Your cosmetics endure forever; only the climb begins anew.
               </p>
             </Reveal>
