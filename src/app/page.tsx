@@ -463,16 +463,16 @@ const CSS = `
 /* ===================== DONOR TIERS ===================== */
 .tier-grid {
   display: grid;
-  gap: 1.1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   align-items: stretch;
 }
 .tier-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1.6rem 1.4rem;
+  gap: 0.85rem;
+  padding: 2rem 1.75rem;
   background: linear-gradient(180deg, rgba(26,25,23,0.72), rgba(18,18,18,0.6));
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -511,20 +511,20 @@ const CSS = `
   padding: 0.3rem 3rem;
 }
 .tier-glyph {
-  font-size: 1.6rem;
+  font-size: 2rem;
   line-height: 1;
   color: var(--tier-color);
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--tier-color) 45%, transparent));
 }
 .tier-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--imperium-gold);
 }
 .tier-price {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 800;
   line-height: 1;
   background: linear-gradient(135deg, #f5e1a4, var(--imperium-gold-dark));
@@ -532,13 +532,13 @@ const CSS = `
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.tier-perk { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-top: auto; }
+.tier-perk { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-top: auto; }
 .tier-note {
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   color: var(--text-dim);
   border-top: 1px solid var(--border);
-  padding-top: 0.7rem;
-  margin-top: 0.4rem;
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 /* ===================== FINAL CTA ===================== */
