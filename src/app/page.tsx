@@ -138,11 +138,13 @@ const CSS = `
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(10, 10, 10, 0.95), transparent 70%),
-    radial-gradient(ellipse 90% 80% at 50% 0%, rgba(10, 10, 10, 0.55), transparent 65%),
-    linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(18, 18, 18, 0.5) 50%, rgba(10, 10, 10, 0.92) 100%),
-    radial-gradient(ellipse 50% 40% at 85% 25%, rgba(139, 0, 0, 0.18), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 12% 30%, rgba(212, 175, 55, 0.14), transparent 60%);
+    /* Center glow behind the text — lifts the title off the dark bg */
+    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(212, 175, 55, 0.08), transparent 65%),
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(10, 10, 10, 0.85), transparent 70%),
+    radial-gradient(ellipse 90% 80% at 50% 0%, rgba(10, 10, 10, 0.4), transparent 65%),
+    linear-gradient(180deg, rgba(12, 11, 10, 0.4) 0%, rgba(14, 13, 12, 0.35) 50%, rgba(10, 10, 10, 0.8) 100%),
+    radial-gradient(ellipse 50% 40% at 85% 25%, rgba(139, 0, 0, 0.15), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 12% 30%, rgba(212, 175, 55, 0.1), transparent 60%);
 }
 /* Subtle stone-grain noise via repeating gradient */
 .hero-grain {
@@ -209,13 +211,13 @@ const CSS = `
   line-height: 1.1;
   letter-spacing: 0.01em;
   margin-bottom: 1.5rem;
-  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+  /* Subtle light glow to lift text off dark bg (no dark shadow) */
+  filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.15));
 }
 .hero-title .line { display: block; }
 .hero-sub {
   font-size: clamp(0.95rem, 1.6vw, 1.15rem);
-  color: var(--imperium-marble);
-  opacity: 0.9;
+  color: #e8e4dc;
   max-width: 580px;
   line-height: 1.65;
   margin-bottom: 2rem;

@@ -488,14 +488,14 @@ h1, h2, h3, h4, h5 {
   animation: gold-shimmer 6s linear infinite;
 }
 
-/* Gradient headline — gold bleed into marble for hero titles */
+/* Gradient headline — bright marble→gold for hero titles (high contrast on dark) */
 .text-gradient-hero {
   background: linear-gradient(
     180deg,
-    var(--imperium-marble) 0%,
-    #fff 35%,
-    var(--imperium-gold-light) 60%,
-    var(--imperium-gold) 100%
+    #ffffff 0%,
+    var(--imperium-marble) 30%,
+    var(--imperium-gold-light) 65%,
+    var(--imperium-gold-light) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
