@@ -204,21 +204,21 @@ const CSS = `
 }
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 9vw, 6rem);
-  font-weight: 900;
-  line-height: 1.02;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
   letter-spacing: 0.01em;
-  margin-bottom: 1.75rem;
-  text-shadow: 0 12px 60px rgba(0, 0, 0, 0.7);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
 }
 .hero-title .line { display: block; }
 .hero-sub {
-  font-size: clamp(1.02rem, 2vw, 1.3rem);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
   color: var(--imperium-marble);
   opacity: 0.9;
-  max-width: 680px;
-  line-height: 1.7;
-  margin-bottom: 2.5rem;
+  max-width: 580px;
+  line-height: 1.65;
+  margin-bottom: 2rem;
 }
 .hero-ctas {
   display: flex;

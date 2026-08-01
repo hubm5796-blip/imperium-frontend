@@ -753,24 +753,24 @@ h1, h2, h3, h4, h5 {
 @media (max-width: 640px) {
   .hero {
     min-height: 100svh;
-    padding-block: clamp(5.5rem, 16vh, 7.5rem) clamp(2.5rem, 8vh, 4rem);
+    padding-block: clamp(5rem, 14vh, 7rem) clamp(2.5rem, 8vh, 4rem);
   }
-  .hero-inner { padding-inline: 1rem; }
-  .hero-title { font-size: clamp(2.4rem, 13vw, 3.4rem); letter-spacing: 0; }
-  .hero-sub { font-size: 1rem; margin-bottom: 1.75rem; }
+  .hero-inner { padding-inline: 1rem; max-width: 100%; }
+  .hero-title { font-size: clamp(1.75rem, 8vw, 2.5rem); letter-spacing: 0; line-height: 1.15; }
+  .hero-sub { font-size: 0.95rem; margin-bottom: 1.75rem; line-height: 1.6; }
   .hero-eyebrow {
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    padding: 0.45rem 0.85rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    padding: 0.4rem 0.8rem;
     margin-bottom: 1.25rem;
   }
   .hero-ctas { gap: 0.65rem; margin-bottom: 1.75rem; }
   .hero-scroll { bottom: 1rem; font-size: 0.58rem; }
 }
 @media (max-width: 375px) {
-  .hero-title { font-size: clamp(2rem, 11vw, 2.4rem); }
-  .hero-sub { font-size: 0.95rem; }
-  .hero-eyebrow { font-size: 0.58rem; letter-spacing: 0.16em; }
+  .hero-title { font-size: clamp(1.5rem, 7vw, 2rem); }
+  .hero-sub { font-size: 0.9rem; }
+  .hero-eyebrow { font-size: 0.56rem; letter-spacing: 0.14em; }
 }
 
 /* ===================== Responsive: grids collapse on mobile ===================== */
