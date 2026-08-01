@@ -3,37 +3,19 @@ import Link from 'next/link';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
-import { Icon, type IconName } from '@/components/ui';
-import { PRESTIGE_LEVELS, PRESTIGE_MAX, type PrestigeLevel } from '@/lib/gamedata';
+import { Icon } from '@/components/ui';
+import { ERAS, PRESTIGE_MAX } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
-  title: 'Prestige Guide — Cursus Honorum in ImperiumMC',
+  title: 'Prestige Guide — Eight Eras of Rome in ImperiumMC',
   description:
-    'The complete Imperium prestige guide: 25 titles from Primus Inter Pares to Summus Deus, what carries over and what resets, milestone rewards at 1/5/10/15/20/25, the pickaxe prestige system, and tips for efficient prestiging.',
+    'The complete Imperium prestige guide: 8 historical eras from the Early Republic to the Byzantine Ascendancy, what carries over and what resets, and the rewards each era brings — richer mines, better multipliers, and new visual themes.',
   alternates: { canonical: '/prestige-guide' },
 };
 
-/**
- * Accent color ramp across the 25 prestige levels, intensifying toward the
- * apex. Index 0 == prestige 1. Aligned with the cosmetic-rarity palette so the
- * grid feels continuous with the rest of the site.
- */
-const PRESTIGE_ACCENTS: string[] = [
-  '#9aa0a6', '#cfcfcf', '#d7a878', '#e8c563', '#e0a23a',
-  '#e0533a', '#d4533a', '#c0392b', '#b06bd6', '#9b59b6',
-  '#7d5ba6', '#5b8def', '#3f74c4', '#2e86c1', '#17b978',
-  '#13a366', '#0e8c5a', '#1abc9c', '#16a085', '#f5e1a4',
-  '#f4d03f', '#f1c40f', '#e8c563', '#f5e1a4', '#fff4d6',
-];
-
-/** Accent for a prestige level (1..PRESTIGE_MAX). */
-function accentFor(level: number): string {
-  return PRESTIGE_ACCENTS[Math.min(Math.max(level - 1, 0), PRESTIGE_ACCENTS.length - 1)];
-}
-
 const CARRY: { label: string; carries: boolean; note: string }[] = [
-  { label: 'Cosmetics (trails, hats, kill effects)', carries: true, note: 'Permanent &mdash; yours forever across every prestige.' },
-  { label: 'Prestige titles & tags', carries: true, note: 'Earned titles remain equippable after each reset.' },
+  { label: 'Cosmetics (trails, hats, kill effects)', carries: true, note: 'Permanent &mdash; yours forever across every era.' },
+  { label: 'Prestige era badges & tags', carries: true, note: 'Eras you have lived through remain equippable after each reset.' },
   { label: 'Achievement progress', carries: true, note: 'Lifetime stats and unlocked achievements persist.' },
   { label: 'Cosmetic unlocks & crates opened', carries: true, note: 'Nothing earned through play is ever lost.' },
   { label: 'Rank (I \u2192 X)', carries: false, note: 'Resets to Rank I on each prestige &mdash; the climb begins anew.' },
@@ -42,45 +24,18 @@ const CARRY: { label: string; carries: boolean; note: string }[] = [
 ];
 
 /**
- * Milestone rewards, built from the REAL plugin config (PRESTIGE_LEVELS /
- * cursus_honorum.yml prestige_rewards). Rewards are Civitas and Aureus (plus a
- * random pet at prestige 5). No fabricated cosmetics.
+ * Per-era rewards — each new historical period you prestige into brings a
+ * richer, more dramatic version of the empire. No fabricated cosmetics.
  */
-function formatReward(p: PrestigeLevel): string {
-  const parts: string[] = [];
-  if (p.civitasReward) parts.push(`${p.civitasReward.toLocaleString()} Civitas`);
-  if (p.aureusReward) parts.push(`${p.aureusReward} Aureus`);
-  if (p.petReward) parts.push('a random pet');
-  if (p.level === PRESTIGE_MAX) parts.push('the <strong style="color:var(--imperium-gold)">Summus Deus</strong> title');
-  const base = parts.join(' + ');
-  return `Unlocks the <strong style="color:var(--imperium-gold)">${p.title}</strong> title${
-    base ? ` &mdash; plus ${base}` : ''
-  }.`;
-}
-
-const REWARDS: { milestone: string; reward: string; accent: string }[] = PRESTIGE_LEVELS.filter(
-  (p) => p.isMilestone,
-).map((p) => ({
-  milestone: `Prestige ${p.level}`,
-  reward: formatReward(p),
-  accent: accentFor(p.level),
-}));
-
-/**
- * Pickaxe leveling tiers, synced to PickaxeManager#getPickaxeName in the plugin.
- * A pickaxe levels up (1..1000) from mining XP; each tier threshold renames and
- * recolors it. Separately, "pickaxe prestige" is a 10,000 Civitas sink that
- * resets enchants in exchange for a bonus enchant slot.
- */
-const PICKAXE_TIERS: { tier: string; name: string; desc: string; icon: IconName }[] = [
-  { tier: 'Lv 1', name: 'Pickaxe', desc: 'Every miner starts here. Level up by mining to unlock higher tiers.', icon: 'pickaxe' },
-  { tier: 'Lv 25+', name: 'Rare Pickaxe', desc: 'First named tier &mdash; a noticeable step up as your tool grows.', icon: 'pickaxe' },
-  { tier: 'Lv 100+', name: 'Legendary Pickaxe', desc: 'A formidable tool forged through steady, dedicated mining.', icon: 'pickaxe' },
-  { tier: 'Lv 500+', name: 'Divine Pickaxe', desc: 'Near the top of the ladder &mdash; reserved for veteran miners.', icon: 'pickaxe' },
+const ERA_REWARDS: { reward: string; desc: string }[] = [
+  { reward: 'Richer Mines', desc: 'Each era reskins the mines with denser ore, tougher blocks, and fatter payouts to match the new age.' },
+  { reward: 'Better Multipliers', desc: 'Prestige raises the stakes &mdash; sharper sell multipliers reward players who dare to reset the climb.' },
+  { reward: 'New Visual Themes', desc: 'The world takes on the color of the era, from Republic silver to Imperial blood and Byzantine gold.' },
+  { reward: 'Permanent Cosmetics', desc: 'Every era you cross adds a permanent badge and unlocks era-themed flair you keep forever.' },
 ];
 
 const TIPS: { title: string; desc: string }[] = [
-  { title: 'Maximize the Multiplier', desc: 'Climb to Rank X before prestiging &mdash; the higher your final multiplier, the faster the next cycle.' },
+  { title: 'Maximize the Multiplier', desc: 'Climb to Rank X before prestiging &mdash; the higher your final multiplier, the faster the next era unfolds.' },
   { title: 'Spend Before You Reset', desc: 'Currency balances reset to starting amounts on prestige. Buy cosmetics and crate keys before you reset so nothing goes to waste.' },
   { title: 'Stockpile Contracts', desc: 'Complete contracts in your final days at top rank to bank a burst of resources for the fresh climb.' },
   { title: 'Prestige During a Festival', desc: 'Roman festivals (Saturnalia, Lupercalia, and more) grant temporary boosts. Timing a prestige to overlap a bonus makes the fresh climb smoother.' },
@@ -112,13 +67,18 @@ const CSS = `
 .pg-diagram-caption { margin-top: .5rem; font-size: .8rem; color: var(--text-dim); text-align: center; }
 @media (max-width: 760px) { .pg-what { grid-template-columns: 1fr; } }
 
-/* ---- Titles grid ---- */
-.pg-titles { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
-.pg-title-card { display: flex; align-items: center; gap: .85rem; padding: 1rem 1.15rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); transition: var(--transition); position: relative; overflow: hidden; }
-.pg-title-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tt-accent); opacity: .75; }
-.pg-title-card:hover { transform: translateY(-3px); border-color: var(--tt-accent); box-shadow: 0 16px 36px -20px color-mix(in srgb, var(--tt-accent) 50%, transparent); }
-.pg-title-num { flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font-family: var(--font-display); font-weight: 800; font-size: .82rem; color: var(--tt-accent); background: color-mix(in srgb, var(--tt-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--tt-accent) 35%, transparent); }
-.pg-title-name { font-family: var(--font-display); font-size: .92rem; font-weight: 600; color: var(--imperium-marble); }
+/* ---- Era timeline ---- */
+.pg-eras { position: relative; display: flex; flex-direction: column; gap: 1.25rem; }
+.pg-era { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 1.25rem; align-items: stretch; }
+.pg-era-node { display: grid; place-items: center; }
+.pg-era-mark { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--era-color); background: var(--imperium-black); box-shadow: 0 0 0 4px rgba(0,0,0,.4), 0 0 24px -4px color-mix(in srgb, var(--era-color) 60%, transparent); font-family: var(--font-display); font-weight: 800; color: var(--era-color); font-size: 1.5rem; }
+.pg-era-card { padding: 1.5rem 1.75rem; background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--era-color); border-radius: var(--radius-lg); backdrop-filter: blur(14px); transition: var(--transition); }
+.pg-era-card:hover { border-color: color-mix(in srgb, var(--era-color) 45%, var(--border)); border-left-color: var(--era-color); transform: translateX(4px); box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--era-color) 40%, transparent); }
+.pg-era-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.pg-era-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--era-color); }
+.pg-era-year { font-family: var(--font-mono); font-size: .82rem; color: var(--imperium-gold-light); padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--border); background: rgba(212,175,55,.06); }
+.pg-era-desc { color: var(--text-muted); font-size: .95rem; line-height: 1.7; }
+@media (max-width: 640px) { .pg-era { grid-template-columns: 48px 1fr; gap: .9rem; } .pg-era-mark { width: 48px; height: 48px; font-size: 1.1rem; } }
 
 /* ---- Carry table ---- */
 .pg-carry-list { display: flex; flex-direction: column; gap: .85rem; }
@@ -131,22 +91,12 @@ const CSS = `
 @media (max-width: 640px) { .pg-carry-row { grid-template-columns: 28px 1fr; } .pg-carry-note { grid-column: 1 / -1; text-align: left; } }
 
 /* ---- Rewards ---- */
-.pg-rewards { display: flex; flex-direction: column; gap: 1rem; }
-.pg-reward { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1.3rem 1.5rem; background: linear-gradient(135deg, rgba(26,25,23,.7), rgba(18,18,18,.6)); border: 1px solid var(--border); border-radius: var(--radius-lg); position: relative; overflow: hidden; transition: var(--transition); }
-.pg-reward::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--rw-accent); opacity: .8; }
-.pg-reward:hover { transform: translateX(4px); border-color: var(--rw-accent); box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--rw-accent) 45%, transparent); }
-.pg-reward-milestone { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; color: var(--rw-accent); min-width: 120px; text-align: center; }
-.pg-reward-text { color: var(--text); font-size: .95rem; line-height: 1.6; }
-@media (max-width: 640px) { .pg-reward { grid-template-columns: 1fr; } .pg-reward-milestone { text-align: left; } }
-
-/* ---- Pickaxe ---- */
-.pg-pick { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.pg-pick-card { padding: 1.6rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: .7rem; transition: var(--transition); }
-.pg-pick-card:hover { border-color: var(--border-strong); transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(212,175,55,.35); }
-.pg-pick-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--radius-sm); background: rgba(212,175,55,.1); border: 1px solid var(--border); color: var(--imperium-gold); }
-.pg-pick-tier { font-family: var(--font-display); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--imperium-gold-light); }
-.pg-pick-name { font-size: 1.15rem; font-weight: 700; color: var(--imperium-gold); }
-.pg-pick-desc { color: var(--text-muted); font-size: .88rem; line-height: 1.65; }
+.pg-rewards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.pg-reward { padding: 1.5rem; background: linear-gradient(135deg, rgba(26,25,23,.7), rgba(18,18,18,.6)); border: 1px solid var(--border); border-radius: var(--radius-lg); position: relative; overflow: hidden; transition: var(--transition); }
+.pg-reward::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--imperium-gold); opacity: .8; }
+.pg-reward:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: 0 18px 40px -20px rgba(212,175,55,.35); }
+.pg-reward-title { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--imperium-gold); margin-bottom: .5rem; }
+.pg-reward-desc { color: var(--text-muted); font-size: .9rem; line-height: 1.65; }
 
 /* ---- Tips ---- */
 .pg-tips { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
@@ -169,14 +119,14 @@ export default function PrestigeGuidePage() {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="pg-title">
-                The <span className="text-gradient-gold">Cursus Honorum</span>
+                Eight <span className="text-gradient-gold">Eras of Rome</span>
               </h1>
             </Reveal>
             <Reveal delay={200}>
               <p className="pg-lead">
                 Prestige is the eternal cycle. Reach the final rank, then reset the climb through
-                twenty-five Cursus Honorum titles &mdash; from Primus Inter Pares to
-                Summus Deus. Your cosmetics endure forever; only the climb begins anew.
+                eight historical eras &mdash; from the founding of the Republic to the Byzantine
+                Ascendancy. Your cosmetics endure forever; only the climb begins anew.
               </p>
             </Reveal>
           </div>
@@ -193,12 +143,13 @@ export default function PrestigeGuidePage() {
               <p>
                 Once you stand at Rank X, the empire offers a choice: rest on your laurels, or reset
                 to climb again. Those who choose the reset earn a <strong style={{ color: 'var(--imperium-gold)' }}>Prestige</strong>,
-                a permanent mark of dedication that unlocks titles and a fresh start.
+                advancing the world into a new historical era and unlocking a fresh start.
               </p>
               <p>
-                Each prestige drops you back to Rank I, but your hard-won cosmetics, titles, and
+                Each prestige drops you back to Rank I, but your hard-won cosmetics, era badges, and
                 achievements travel with you. The rewards grow ever grander &mdash; culminating in the
-                divine title of <strong style={{ color: 'var(--imperium-gold)' }}>Summus Deus</strong>.
+                <strong style={{ color: 'var(--imperium-gold)' }}> Byzantine Ascendancy</strong>, the
+                final era of the Roman legacy.
               </p>
             </Reveal>
             <Reveal delay={120}>
@@ -210,28 +161,39 @@ export default function PrestigeGuidePage() {
                   <span className="pg-diagram-arrow" aria-hidden>&#8595;</span>
                   <div className="pg-diagram-node">Reset to Rank I</div>
                   <span className="pg-diagram-arrow" aria-hidden>&#8595;</span>
-                  <div className="pg-diagram-node apex">Keep Cosmetics + Earn a Title</div>
+                  <div className="pg-diagram-node apex">Enter a New Era + Keep Cosmetics</div>
                 </div>
-                <p className="pg-diagram-caption">Repeat across {PRESTIGE_MAX} titles &mdash; forever.</p>
+                <p className="pg-diagram-caption">Repeat across {PRESTIGE_MAX} eras &mdash; forever.</p>
               </div>
             </Reveal>
           </div>
         </section>
 
-        {/* 25 TITLES */}
+        {/* ERA TIMELINE */}
         <section>
           <Reveal className="pg-head">
-            <span className="eyebrow">The Honor Roll</span>
-            <h2>All 25 Prestige Titles</h2>
-            <p>From First Among Equals to Highest God &mdash; every title a permanent badge of how far you have climbed.</p>
+            <span className="eyebrow">The Chronology</span>
+            <h2>All {PRESTIGE_MAX} Prestige Eras</h2>
+            <p>From the overthrow of kings to the rise of Constantinople &mdash; each era a new age of Rome to master.</p>
           </Reveal>
-          <div className="pg-titles">
-            {PRESTIGE_LEVELS.map((t, i) => (
-              <Reveal key={t.level} delay={(i % 6) * 50} style={{ ['--tt-accent' as string]: accentFor(t.level) }}>
-                <div className="pg-title-card">
-                  <span className="pg-title-num">{t.roman}</span>
-                  <span className="pg-title-name">{t.title}</span>
+          <div className="pg-eras">
+            {ERAS.map((era, i) => (
+              <Reveal
+                key={era.id}
+                delay={(i % 4) * 60}
+                className="pg-era"
+                style={{ ['--era-color' as string]: era.color } as React.CSSProperties}
+              >
+                <div className="pg-era-node">
+                  <span className="pg-era-mark">{era.id}</span>
                 </div>
+                <article className="pg-era-card">
+                  <div className="pg-era-top">
+                    <span className="pg-era-name">{era.name}</span>
+                    <span className="pg-era-year">{era.year}</span>
+                  </div>
+                  <p className="pg-era-desc">{era.description}</p>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -263,42 +225,15 @@ export default function PrestigeGuidePage() {
         <section>
           <Reveal className="pg-head">
             <span className="eyebrow">The Spoils</span>
-            <h2>Milestone Rewards</h2>
-            <p>Six grand milestones mark the ascent &mdash; each granting Civitas, Aureus, and a new title.</p>
+            <h2>What Each Era Brings</h2>
+            <p>Every prestige drops you into a richer, more dramatic version of the empire &mdash; here is what changes with each era.</p>
           </Reveal>
           <div className="pg-rewards">
-            {REWARDS.map((r, i) => (
-              <Reveal key={r.milestone} delay={(i % 3) * 60} style={{ ['--rw-accent' as string]: r.accent }}>
-                <div className="pg-reward">
-                  <span className="pg-reward-milestone">{r.milestone}</span>
-                  <span className="pg-reward-text" dangerouslySetInnerHTML={{ __html: r.reward }} />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* PICKAXE PRESTIGE */}
-        <section>
-          <Reveal className="pg-head">
-            <span className="eyebrow">The Tool of the Trade</span>
-            <h2>Pickaxe Levels</h2>
-            <p>
-              Your pickaxe levels up from mining XP (level 1 to 1000), renaming and recoloring at each
-              threshold. Separately, a pickaxe <strong style={{ color: 'var(--imperium-gold)' }}>prestige</strong>{' '}
-              costs 10,000 Civitas and resets your enchants in exchange for a bonus enchant slot.
-            </p>
-          </Reveal>
-          <div className="pg-pick">
-            {PICKAXE_TIERS.map((p, i) => (
-              <Reveal key={p.tier} delay={i * 70}>
-                <article className="pg-pick-card">
-                  <span className="pg-pick-icon" aria-hidden>
-                    <Icon name={p.icon} size={24} />
-                  </span>
-                  <span className="pg-pick-tier">{p.tier}</span>
-                  <h3 className="pg-pick-name">{p.name}</h3>
-                  <p className="pg-pick-desc">{p.desc}</p>
+            {ERA_REWARDS.map((r, i) => (
+              <Reveal key={r.reward} delay={(i % 4) * 60}>
+                <article className="pg-reward">
+                  <h3 className="pg-reward-title">{r.reward}</h3>
+                  <p className="pg-reward-desc">{r.desc}</p>
                 </article>
               </Reveal>
             ))}

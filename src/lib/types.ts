@@ -30,11 +30,11 @@ export interface User {
 export interface PlayerProfile {
   username: string;
   uuid: string;
-  /** rank number 1..25 */
+  /** rank number 1..10 at launch */
   rank: number;
-  /** Roman numeral representation of rank, e.g. "I", "XIV", "XXV" */
+  /** Roman numeral representation of rank, e.g. "I", "X" */
   rankRoman: string;
-  /** prestige tier */
+  /** prestige era 0..8 */
   prestige: number;
   /** faction / story path name */
   faction?: string | null;

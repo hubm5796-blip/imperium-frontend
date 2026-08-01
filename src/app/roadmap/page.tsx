@@ -22,7 +22,7 @@ const COMPLETED: { n: string; title: string; desc: string }[] = [
   { n: '5', title: 'Combat & Arena', desc: 'ELO-ranked PvP, capture the flag, endless waves, and 12 dungeons with 8 bosses come online.' },
   { n: '6', title: 'Story & Factions', desc: 'The fifty-chapter branching epic, four factions, and fifty named NPCs are written in.' },
   { n: '7', title: 'Cosmetics & Crates', desc: 'Trails, hats, kill effects, 22 pets, and 20 crate tiers are built as permanent rewards.' },
-  { n: '8', title: 'Prestige System', desc: 'Twenty-five titles, the pickaxe prestige ladder, and carry-over logic are finalized.' },
+  { n: '8', title: 'Prestige System', desc: 'Eight historical eras, the pickaxe prestige ladder, and carry-over logic are finalized.' },
   { n: '9', title: 'This Website', desc: 'The imperial web presence &mdash; this site &mdash; is built to gather the legion before launch.' },
 ];
 

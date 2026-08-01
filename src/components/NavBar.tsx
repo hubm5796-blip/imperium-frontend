@@ -22,8 +22,8 @@ interface ServerStatus {
 
 function DiscordIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.444.882-.608 1.283a18.27 18.27 0 0 0-5.554 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.7 8.81.875 13.13 1.287 17.39a19.9 19.9 0 0 0 6.073 3.058c.49-.667.927-1.376 1.302-2.122a12.9 12.9 0 0 1-2.05-.978c.172-.125.34-.255.502-.39a14.2 14.2 0 0 0 12.07 0c.164.139.332.269.502.39-.653.385-1.343.713-2.053.98.375.745.81 1.453 1.302 2.121a19.84 19.84 0 0 0 6.075-3.057c.485-4.945-.829-9.226-3.493-13.021ZM8.02 14.86c-1.182 0-2.157-1.083-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.337-.955 2.42-2.157 2.42Zm7.96 0c-1.183 0-2.157-1.083-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.337-.946 2.42-2.157 2.42Z" />
+    <svg width={size} height={size} viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden>
+      <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.54,96.3,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,7.08,11.05A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z" />
     </svg>
   );
 }
@@ -110,10 +110,9 @@ export default function NavBar() {
   return (
     <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="navbar-inner">
-        {/* Brand — just the IMC logo */}
+        {/* Brand — just the IMC logo, no text wordmark */}
         <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="Imperium MC home">
-          <Image src="/Logo.png" alt="Imperium MC" width={38} height={38} priority className="brand-logo" />
-          <span className="brand-text">IMPERIUM MC</span>
+          <Image src="/Logo.png" alt="Imperium MC" width={40} height={40} priority className="brand-logo" />
         </Link>
 
         {/* Desktop nav */}
@@ -180,9 +179,8 @@ export default function NavBar() {
       <div className={`nav-overlay ${open ? 'open' : ''}`} onClick={() => setOpen(false)} aria-hidden />
       <div id="nav-mobile" className={`nav-mobile ${open ? 'open' : ''}`} aria-hidden={!open}>
         <div className="nav-mobile-head">
-          <Link href="/" className="nav-mobile-brand" onClick={() => setOpen(false)}>
-            <Image src="/Logo.png" alt="" width={30} height={30} className="brand-logo" />
-            IMPERIUM MC
+          <Link href="/" className="nav-mobile-brand" onClick={() => setOpen(false)} aria-label="Imperium MC home">
+            <Image src="/Logo.png" alt="Imperium MC" width={36} height={36} className="brand-logo" />
           </Link>
           <button type="button" className="nav-mobile-close" aria-label="Close menu" onClick={() => setOpen(false)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -245,34 +243,24 @@ export default function NavBar() {
           min-height: 64px;
         }
 
-        /* ── Brand ── */
+        /* ── Brand (logo only, no wordmark) ── */
         .brand {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 0.6rem;
           text-decoration: none;
           flex-shrink: 0;
-          padding: 0.25rem 0.5rem 0.25rem 0;
+          padding: 0.35rem 0.5rem;
+          border-radius: var(--radius-sm);
         }
         .brand-logo {
           border-radius: 8px;
-          width: 38px;
-          height: 38px;
+          width: 40px;
+          height: 40px;
           object-fit: cover;
           transition: transform 280ms var(--ease);
+          display: block;
         }
         .brand:hover .brand-logo { transform: scale(1.06); }
-        .brand-text {
-          font-family: var(--font-display);
-          font-weight: 900;
-          font-size: 1rem;
-          letter-spacing: 0.18em;
-          background: linear-gradient(135deg, #f5e1a4, var(--imperium-gold), var(--imperium-gold-dark));
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          white-space: nowrap;
-        }
 
         /* ── Nav pills ── */
         .nav-links {
@@ -285,33 +273,38 @@ export default function NavBar() {
           position: relative;
           display: inline-flex;
           align-items: center;
-          gap: 0.3rem;
+          gap: 0.35rem;
           font-size: 0.82rem;
           font-weight: 600;
           letter-spacing: 0.01em;
           color: var(--text);
-          opacity: 0.72;
-          padding: 0.45rem 0.85rem;
-          border-radius: var(--radius-md);
-          border: 1px solid transparent;
-          background: transparent;
+          padding: 0.45rem 0.9rem;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.03);
           font-family: inherit;
           cursor: pointer;
           white-space: nowrap;
           text-decoration: none;
-          transition: color 200ms var(--ease), opacity 200ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease);
+          transition: color 200ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
         }
         .nav-pill:hover {
           color: var(--imperium-gold-light);
-          opacity: 1;
-          background: rgba(212, 175, 55, 0.06);
-          border-color: rgba(212, 175, 55, 0.12);
+          background: rgba(212, 175, 55, 0.1);
+          border-color: rgba(212, 175, 55, 0.3);
+          transform: translateY(-1px);
         }
         .nav-pill.active {
-          color: var(--imperium-gold);
-          opacity: 1;
-          background: rgba(212, 175, 55, 0.1);
-          border-color: rgba(212, 175, 55, 0.2);
+          color: #1a1208;
+          background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold));
+          border-color: var(--imperium-gold);
+          box-shadow: 0 4px 14px -4px rgba(212, 175, 55, 0.5);
+        }
+        .nav-pill.active:hover {
+          color: #1a1208;
+          background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold));
+          border-color: var(--imperium-gold);
+          transform: translateY(-1px);
         }
         .nav-chev { transition: transform 200ms var(--ease); }
         .nav-more.open .nav-chev { transform: rotate(180deg); }
@@ -346,26 +339,24 @@ export default function NavBar() {
         .nav-dropdown-link {
           display: block;
           width: 100%;
-          padding: 0.5rem 0.75rem;
+          padding: 0.55rem 0.8rem;
           border-radius: var(--radius-sm);
           font-size: 0.82rem;
           font-weight: 600;
           color: var(--text);
-          opacity: 0.8;
           white-space: nowrap;
           text-decoration: none;
-          transition: color 180ms var(--ease), background 180ms var(--ease), opacity 180ms var(--ease);
+          transition: color 180ms var(--ease), background 180ms var(--ease);
         }
         .nav-dropdown-link:hover, .nav-dropdown-link:focus-visible {
           color: var(--imperium-gold-light);
-          opacity: 1;
-          background: rgba(212, 175, 55, 0.08);
+          background: rgba(212, 175, 55, 0.12);
           outline: none;
         }
         .nav-dropdown-link.active {
           color: var(--imperium-gold);
-          opacity: 1;
-          background: rgba(212, 175, 55, 0.1);
+          background: rgba(212, 175, 55, 0.16);
+          font-weight: 700;
         }
 
         /* ── Right actions ── */
@@ -380,16 +371,16 @@ export default function NavBar() {
         .status-pill {
           display: inline-flex;
           align-items: center;
-          gap: 0.45rem;
-          padding: 0.35rem 0.7rem 0.35rem 0.55rem;
+          gap: 0.5rem;
+          padding: 0.4rem 0.8rem 0.4rem 0.6rem;
           border-radius: 999px;
-          border: 1px solid rgba(212, 175, 55, 0.15);
-          background: rgba(10, 10, 10, 0.5);
+          border: 1px solid rgba(212, 175, 55, 0.25);
+          background: rgba(10, 10, 10, 0.6);
           cursor: pointer;
           font-family: var(--font-body);
-          transition: border-color 200ms var(--ease), background 200ms var(--ease);
+          transition: border-color 200ms var(--ease), background 200ms var(--ease), transform 200ms var(--ease);
         }
-        .status-pill:hover { border-color: rgba(212, 175, 55, 0.3); background: rgba(212, 175, 55, 0.04); }
+        .status-pill:hover { border-color: rgba(212, 175, 55, 0.5); background: rgba(212, 175, 55, 0.08); transform: translateY(-1px); }
         .status-dot {
           width: 8px;
           height: 8px;
@@ -407,7 +398,7 @@ export default function NavBar() {
         }
         .status-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
         .status-label {
-          font-size: 0.66rem;
+          font-size: 0.68rem;
           font-weight: 800;
           letter-spacing: 0.06em;
           text-transform: uppercase;
@@ -415,7 +406,7 @@ export default function NavBar() {
         }
         .status-pill.on .status-label { color: #34d399; }
         .status-pill.off .status-label { color: #fbbf24; }
-        .status-count { font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-muted); }
+        .status-count { font-family: var(--font-mono); font-size: 0.66rem; color: rgba(255, 255, 255, 0.65); }
         @keyframes status-ping {
           0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
           70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
@@ -444,20 +435,23 @@ export default function NavBar() {
         .nav-btn-gold {
           background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
           color: #1a1208;
+          border-color: rgba(212, 175, 55, 0.5);
           box-shadow: 0 4px 16px -4px rgba(212, 175, 55, 0.4);
         }
         .nav-btn-gold:hover {
+          color: #1a1208;
           transform: translateY(-1px);
-          box-shadow: 0 6px 20px -4px rgba(212, 175, 55, 0.55);
+          box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.65);
         }
         .nav-btn-outline {
-          background: transparent;
-          color: var(--imperium-gold);
-          border-color: rgba(212, 175, 55, 0.25);
+          background: rgba(212, 175, 55, 0.04);
+          color: var(--imperium-gold-light);
+          border-color: rgba(212, 175, 55, 0.35);
         }
         .nav-btn-outline:hover {
-          background: rgba(212, 175, 55, 0.08);
-          border-color: rgba(212, 175, 55, 0.45);
+          background: rgba(212, 175, 55, 0.12);
+          border-color: var(--imperium-gold);
+          color: var(--imperium-gold-light);
           transform: translateY(-1px);
         }
         .nav-btn-ghost {
@@ -546,12 +540,13 @@ export default function NavBar() {
         .nav-mobile-brand {
           display: inline-flex;
           align-items: center;
-          gap: 0.55rem;
-          font-family: var(--font-display);
-          font-weight: 800;
-          letter-spacing: 0.16em;
-          font-size: 0.9rem;
           text-decoration: none;
+          padding: 0.25rem;
+          border-radius: var(--radius-sm);
+        }
+        .nav-mobile-brand .brand-logo {
+          width: 36px;
+          height: 36px;
         }
         .nav-mobile-close {
           background: transparent;
@@ -610,8 +605,7 @@ export default function NavBar() {
         }
         @media (max-width: 480px) {
           .navbar-inner { padding: 0 1rem; }
-          .brand-text { font-size: 0.9rem; }
-          .brand-logo { width: 34px; height: 34px; }
+          .brand-logo { width: 36px; height: 36px; }
         }
         @media (pointer: coarse) {
           .nav-btn { min-height: 42px; }

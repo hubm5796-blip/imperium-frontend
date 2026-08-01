@@ -35,7 +35,7 @@ const BENEFITS: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'palette',
     title: 'Cosmetics Management',
-    desc: 'Equip trails, hats, and kill effects. Your collection carries across all 25 prestiges.',
+    desc: 'Equip trails, hats, and kill effects. Your collection carries across all 8 eras.',
   },
 ];
 

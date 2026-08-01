@@ -7,16 +7,16 @@ import { CurrencyGlyph, Icon } from '@/components/ui';
 import {
   PROGRESSION,
   RANK_COUNT,
-  PRESTIGE_LEVELS,
+  ERAS,
   PRESTIGE_MAX,
   CURRENCIES,
   type CurrencyKey,
 } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
-  title: 'Progression — The Rank Ladder & Cursus Honorum',
+  title: 'Progression — The Rank Ladder & Eight Eras',
   description:
-    'The ImperiumMC progression ladder: ten ranks at launch (I–X), expanding to one hundred over time, then twenty-five prestiges of the Cursus Honorum — all earned through grind alone, never bought.',
+    'The ImperiumMC progression ladder: ten ranks at launch (I–X), expanding to one hundred over time, then eight prestige eras spanning Roman history — all earned through grind alone, never bought.',
   alternates: { canonical: '/progression' },
 };
 
@@ -70,7 +70,7 @@ export default function ProgressionPage() {
         .pg-rank-cost { color: var(--text-muted); font-size: .85rem; font-family: var(--font-mono); }
         .pg-rank-mult { font-family: var(--font-mono); color: var(--imperium-gold-light); }
 
-        /* ---- Prestige / Cursus Honorum ---- */
+        /* ---- Prestige / Historical Eras ---- */
         .pg-prestige-intro { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: center; }
         @media (min-width: 880px) { .pg-prestige-intro { grid-template-columns: 1.1fr .9fr; } }
         .pg-prestige-copy h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 900; margin-bottom: 1rem; }
@@ -82,12 +82,14 @@ export default function ProgressionPage() {
         .pg-prestige-num { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 900; background: linear-gradient(135deg, #f5e1a4, var(--imperium-gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
         .pg-prestige-cap { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; color: var(--text-muted); margin-top: .5rem; }
 
-        .pg-titles-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
-        .pg-title-chip { display: flex; align-items: center; gap: .6rem; padding: .6rem .85rem; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-card); transition: var(--transition); }
-        .pg-title-chip:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(212,175,55,.4); }
-        .pg-title-chip[data-milestone] { border-color: color-mix(in srgb, var(--imperium-gold) 45%, var(--border)); background: color-mix(in srgb, var(--imperium-gold) 6%, var(--bg-card)); }
-        .pg-title-num { font-family: var(--font-display); font-size: .82rem; font-weight: 700; color: var(--imperium-gold-light); min-width: 26px; }
-        .pg-title-name { font-family: var(--font-display); font-size: .92rem; font-weight: 600; color: var(--text); }
+        .pg-eras-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+        .pg-era-card { display: flex; flex-direction: column; gap: .4rem; padding: 1.2rem 1.35rem; border-radius: var(--radius-md); border: 1px solid var(--border); border-top: 3px solid var(--era-color); background: var(--bg-card); transition: var(--transition); }
+        .pg-era-card:hover { border-color: color-mix(in srgb, var(--era-color) 45%, var(--border)); transform: translateY(-3px); box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--era-color) 50%, transparent); }
+        .pg-era-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+        .pg-era-id { font-family: var(--font-display); font-size: .82rem; font-weight: 700; color: var(--era-color); }
+        .pg-era-year { font-family: var(--font-mono); font-size: .72rem; color: var(--imperium-gold-light); }
+        .pg-era-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); }
+        .pg-era-desc { color: var(--text-muted); font-size: .82rem; line-height: 1.55; }
         .pg-roadmap-note { text-align: center; color: var(--text-muted); font-size: .92rem; max-width: 640px; margin: 2rem auto 0; display: flex; align-items: center; justify-content: center; gap: .5rem; }
 
         /* ---- Currencies ---- */
@@ -119,8 +121,9 @@ export default function ProgressionPage() {
           <Reveal delay={200}>
             <p className="pg-lead">
               Climb ten ranks at launch (Rank I–Rank X), with one hundred planned for the future.
-              Beyond Rank X lies the Cursus Honorum — twenty-five prestiges of Roman titles. Every
-              rung is earned through grind alone; money never advances your standing.
+              Beyond Rank X lie the eight prestige eras — a march through Roman history from the
+              Early Republic to the Byzantine Ascendancy. Every rung is earned through grind alone;
+              money never advances your standing.
             </p>
           </Reveal>
         </section>
@@ -151,7 +154,7 @@ export default function ProgressionPage() {
                 <span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} />
                 <span className="pg-key-dot" style={{ background: 'var(--imperium-blood-light)' }} />
               </span>
-              25 prestiges of the Cursus Honorum
+              8 prestige eras of Roman history
             </span>
             <span className="pg-key-item" style={{ marginLeft: 'auto' }}>
               <Icon name="arrow-right" /> Scroll to follow the ascent
@@ -264,16 +267,16 @@ export default function ProgressionPage() {
           </Reveal>
         </section>
 
-        {/* PRESTIGE / CURSUS HONORUM */}
+        {/* PRESTIGE / HISTORICAL ERAS */}
         <section>
           <Reveal className="pg-block-head">
-            <span className="eyebrow">Prestige · Cursus Honorum</span>
-            <h2>Twenty-five prestiges</h2>
+            <span className="eyebrow">Prestige · Historical Eras</span>
+            <h2>Eight prestige eras</h2>
             <p>
               Reach Rank X, then reset to climb again — up to {PRESTIGE_MAX} times. Each prestige
-              bestows a title drawn from the plugin's Cursus Honorum, and your earned cosmetics,
-              pets, and titles persist across every cycle as a permanent record of every empire you
-              built.
+              advances the world into a new historical era of Rome, and your earned cosmetics,
+              pets, and era badges persist across every cycle as a permanent record of every empire
+              you built.
             </p>
           </Reveal>
 
@@ -281,35 +284,38 @@ export default function ProgressionPage() {
             <Reveal className="pg-prestige-copy">
               <h2>The road beyond <span className="text-gradient-gold">Rank X</span></h2>
               <p>
-                The <em>Cursus Honorum</em> is the prestige ladder. Each of the {PRESTIGE_MAX}{' '}
-                prestiges awards a title synced directly from the plugin's config — beginning with{' '}
-                <em>{PRESTIGE_LEVELS[0].title}</em> and culminating in{' '}
-                <em>{PRESTIGE_LEVELS[PRESTIGE_LEVELS.length - 1].title}</em>.
+                The prestige ladder is a march through Roman history. Each of the {PRESTIGE_MAX}{' '}
+                prestiges drops you into a new era — beginning with{' '}
+                <em>{ERAS[0].name}</em> ({ERAS[0].year}) and culminating in{' '}
+                <em>{ERAS[ERAS.length - 1].name}</em> ({ERAS[ERAS.length - 1].year}).
               </p>
               <p>
-                Prestige raises the stakes: tougher mines, sharper enemies, and richer rewards.
-                Milestone prestiges also grant Civitas, Aureus, and rare pets. Your earned cosmetics,
-                pets, and titles persist across every cycle — a trophy case that grows with every
-                empire you build and abandon.
+                Prestige raises the stakes: richer mines, sharper enemies, and grander rewards.
+                Your earned cosmetics, pets, and era badges persist across every cycle — a trophy
+                case that grows with every empire you build and abandon.
               </p>
             </Reveal>
             <Reveal delay={120} className="pg-prestige-ring">
               <div className="pg-prestige-medal">
                 <div>
                   <div className="pg-prestige-num">{PRESTIGE_MAX}</div>
-                  <div className="pg-prestige-cap">Prestiges to the summit</div>
+                  <div className="pg-prestige-cap">Eras to the summit</div>
                 </div>
               </div>
             </Reveal>
           </div>
 
-          <div className="pg-titles-grid" style={{ marginTop: '2.5rem' }}>
-            {PRESTIGE_LEVELS.map((p, i) => (
-              <Reveal key={p.level} delay={(i % 8) * 40}>
-                <div className="pg-title-chip" data-milestone={p.isMilestone || undefined}>
-                  <span className="pg-title-num">{p.roman}</span>
-                  <span className="pg-title-name">{p.title}</span>
-                </div>
+          <div className="pg-eras-grid" style={{ marginTop: '2.5rem' }}>
+            {ERAS.map((era, i) => (
+              <Reveal key={era.id} delay={(i % 8) * 40} style={{ ['--era-color' as string]: era.color } as React.CSSProperties}>
+                <article className="pg-era-card">
+                  <div className="pg-era-head">
+                    <span className="pg-era-id">Era {era.id}</span>
+                    <span className="pg-era-year">{era.year}</span>
+                  </div>
+                  <span className="pg-era-name">{era.name}</span>
+                  <p className="pg-era-desc">{era.description}</p>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -344,7 +350,7 @@ export default function ProgressionPage() {
         <Reveal>
           <section className="card pg-note">
             <p>
-              <strong>Note:</strong> Ranks XI–C and further Cursus Honorum rewards are planned for
+              <strong>Note:</strong> Ranks XI–C and further prestige era rewards are planned for
               future updates. Nothing in the store affects rank or prestige progression speed — every
               rank on this page is earned through grind alone.
             </p>

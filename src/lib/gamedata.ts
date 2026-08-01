@@ -616,77 +616,79 @@ export const TAGS: Tag[] = TAG_DEFS.map(([id, name, display, rarity, order]) => 
 export const TAG_COUNT = TAGS.length;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Prestige — the Cursus Honorum (course of offices), 25 levels max.
-// Titles are synced 1:1 from src/main/resources/cursus_honorum.yml
-// (prestige_titles section) so the website always matches the plugin.
+// Prestige — 8 historical eras of the Roman world.
+// After reaching the final rank, players prestige to restart the climb
+// through a new era. Each era reskins the world and brings richer rewards.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export interface PrestigeLevel {
-  level: number;
-  roman: string;
-  title: string;
-  /** Milestone reward at this level (if any). Synced from cursus_honorum.yml. */
-  civitasReward?: number;
-  aureusReward?: number;
-  petReward?: boolean;
-  /** True for the milestone levels that have configured rewards (1, 5, 10, 15, 20, 25). */
-  isMilestone: boolean;
+export interface Era {
+  name: string;
+  year: string;
+  id: number;
+  description: string;
+  color: string;
 }
 
-const PRESTIGE_TITLES_RAW: [number, string][] = [
-  [1, 'Primus Inter Pares'],
-  [2, 'Restitutor'],
-  [3, 'Restitutor Orbis'],
-  [4, 'Adsertor Libertatis'],
-  [5, 'Conditor'],
-  [6, 'Pacator Orbis'],
-  [7, 'Victor Omnium'],
-  [8, 'Totius Orbis Dominus'],
-  [9, 'Sempiternus'],
-  [10, 'Aeternus Augustus'],
-  [11, 'Pacificus'],
-  [12, 'Magnus'],
-  [13, 'Maximus Magnus'],
-  [14, 'Invictus Magnus'],
-  [15, 'Triumphalis'],
-  [16, 'Triumphalis Maximus'],
-  [17, 'Gloriosus'],
-  [18, 'Gloriosus Maximus'],
-  [19, 'Sublimis'],
-  [20, 'Excelsus'],
-  [21, 'Apotheosis'],
-  [22, 'Inter Deos'],
-  [23, 'Deus Mortalis'],
-  [24, 'Omnipotens'],
-  [25, 'Summus Deus'],
+export const PRESTIGE_MAX = 8;
+
+export const ERAS: Era[] = [
+  {
+    name: 'Early Republic',
+    year: '509 BC',
+    id: 1,
+    description: 'The founding of Rome. Kings are overthrown, the Republic is born, and citizens first taste liberty.',
+    color: '#9aa0a6',
+  },
+  {
+    name: 'Middle Republic',
+    year: '300 BC',
+    id: 2,
+    description: 'Rome expands through Italy, the Punic Wars rage, and the legions march on Carthage.',
+    color: '#d7a878',
+  },
+  {
+    name: 'Late Republic',
+    year: '100 BC',
+    id: 3,
+    description: 'Caesar crosses the Rubicon. The Republic fractures as ambition outpaces tradition.',
+    color: '#e8c563',
+  },
+  {
+    name: 'Imperial Era',
+    year: '27 BC',
+    id: 4,
+    description: 'Augustus is crowned. The Empire begins — an age of stability, roads, and monuments.',
+    color: '#e0533a',
+  },
+  {
+    name: 'Pax Romana',
+    year: '100 AD',
+    id: 5,
+    description: 'The golden age. Trade flourishes, the Colosseum rises, and Rome rules the known world.',
+    color: '#3f74c4',
+  },
+  {
+    name: 'Late Empire',
+    year: '300 AD',
+    id: 6,
+    description: 'Constantine converts, the capital shifts East, and the Empire splits in two.',
+    color: '#b06bd6',
+  },
+  {
+    name: 'Fall of Rome',
+    year: '476 AD',
+    id: 7,
+    description: 'Barbarians at the gates. The Western Empire crumbles, but the East endures.',
+    color: '#17b978',
+  },
+  {
+    name: 'Byzantine Ascendancy',
+    year: '600 AD',
+    id: 8,
+    description: 'From the ashes, Constantinople rises. The Roman legacy continues in the East.',
+    color: '#f5e1a4',
+  },
 ];
-
-/** Milestone rewards from cursus_honorum.yml prestige_rewards section. */
-const PRESTIGE_REWARDS: Record<number, { civitas?: number; aureus?: number; pet?: boolean }> = {
-  1: { civitas: 100 },
-  5: { civitas: 1000, pet: true },
-  10: { civitas: 5000, aureus: 1 },
-  15: { civitas: 10000, aureus: 2 },
-  20: { civitas: 25000, aureus: 3 },
-  25: { civitas: 100000, aureus: 10 },
-};
-
-/** All 25 prestige levels with their Roman title and milestone rewards. */
-export const PRESTIGE_LEVELS: PrestigeLevel[] = PRESTIGE_TITLES_RAW.map(([level, title]) => {
-  const reward = PRESTIGE_REWARDS[level];
-  return {
-    level,
-    roman: toRoman(level),
-    title,
-    civitasReward: reward?.civitas,
-    aureusReward: reward?.aureus,
-    petReward: reward?.pet,
-    isMilestone: reward !== undefined,
-  };
-});
-
-/** Maximum prestige level. */
-export const PRESTIGE_MAX = 25;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Donor tiers — synced 1:1 from DonorTier.kt (the live plugin enum).

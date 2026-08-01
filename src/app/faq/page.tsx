@@ -7,7 +7,7 @@ import Styles from '@/components/Styles';
 export const metadata: Metadata = {
   title: 'FAQ — Questions from the Forum',
   description:
-    'Comprehensive Imperium FAQ: how to join, supported versions (1.8–26.2) and all Bedrock devices, ranks, enchants, prestige, the four currencies, and the no-pay-to-win store.',
+    'Comprehensive Imperium FAQ: how to join, supported versions (1.8–26.2) and all Bedrock devices, ranks, enchants, the 8 prestige eras, the four currencies, and the no-pay-to-win store.',
   alternates: { canonical: '/faq' },
 };
 
@@ -21,7 +21,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'What is Imperium?',
-        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, 25 prestige titles, and persistent cosmetics — with zero pay-to-win, forever.',
+        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, 8 prestige eras, and persistent cosmetics — with zero pay-to-win, forever.',
       },
       {
         q: 'How do I join the server?',
@@ -60,7 +60,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'How do I prestige?',
-        a: 'Once you reach the top rank, you can prestige to restart the climb. There are 25 prestiges, each granting a permanent Roman title from the Cursus Honorum — from Primus Inter Pares (Prestige 1) to Summus Deus (Prestige 25). Your cosmetics and titles carry forward forever.',
+        a: 'Once you reach the top rank, you can prestige to restart the climb. There are 8 prestige eras, each a new historical period of Rome — from the Early Republic (Prestige 1) to the Byzantine Ascendancy (Prestige 8). Your cosmetics and era badges carry forward forever.',
       },
       {
         q: 'Any mining tips for a new citizen?',
@@ -184,7 +184,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Do cosmetics carry over after prestige?',
-        a: 'Yes. Every cosmetic you earn or unlock is permanent and carries across all 25 prestiges forever. Your collection is a running trophy case of every climb you have completed.',
+        a: 'Yes. Every cosmetic you earn or unlock is permanent and carries across all 8 eras forever. Your collection is a running trophy case of every climb you have completed.',
       },
     ],
   },

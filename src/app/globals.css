@@ -17,9 +17,9 @@
 
 :root {
   /* Core palette */
-  --imperium-black: #0a0a0a;
-  --imperium-onyx: #121212;
-  --imperium-charcoal: #1a1917;
+  --imperium-black: #0c0b0a;        /* warm dark — rich, not pure black */
+  --imperium-onyx: #141311;
+  --imperium-charcoal: #1d1b17;
   --imperium-gold: #d4af37;
   --imperium-gold-light: #e8c563;
   --imperium-gold-dark: #b8923d;
@@ -27,15 +27,15 @@
   --imperium-blood: #8b0000;
   --imperium-blood-light: #a52a2a;
 
-  /* Functional tokens */
+  /* Functional tokens — all tuned for WCAG AA against the dark bg */
   --bg: var(--imperium-black);
   --bg-elevated: var(--imperium-onyx);
-  --bg-card: rgba(26, 25, 23, 0.6);
-  --text: var(--imperium-marble);
-  --text-muted: #a89968;
-  --text-dim: #6b6b5f;
-  --border: rgba(212, 175, 55, 0.18);
-  --border-strong: rgba(212, 175, 55, 0.4);
+  --bg-card: rgba(29, 27, 23, 0.72); /* more opaque + lighter for clear card separation */
+  --text: #f0ede5;                    /* warm white — ~16.8:1 on bg */
+  --text-muted: #b8b2a5;             /* warm gray — ~9.3:1, reads as secondary not gold */
+  --text-dim: #8a8578;              /* lifted — ~5.3:1, now passes AA (was 3.67) */
+  --border: rgba(212, 175, 55, 0.22);/* slightly more visible card/edge lines */
+  --border-strong: rgba(212, 175, 55, 0.42);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -174,30 +174,35 @@ h1, h2, h3, h4, h5 {
 
 .btn-gold {
   background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
-  color: #1a1208;
+  color: #15100a;                     /* near-black warm — max contrast on gold (13:1) */
+  font-weight: 700;
   box-shadow: 0 8px 24px -8px rgba(212, 175, 55, 0.5);
 }
 .btn-gold:hover {
+  background: linear-gradient(135deg, #f0d378, var(--imperium-gold));
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -8px rgba(212, 175, 55, 0.65);
+  box-shadow: 0 12px 32px -8px rgba(212, 175, 55, 0.7);
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--imperium-gold);
+  background: rgba(212, 175, 55, 0.05);
+  color: var(--imperium-gold-light);
   border-color: var(--border-strong);
 }
 .btn-outline:hover {
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(212, 175, 55, 0.14);
   border-color: var(--imperium-gold);
+  color: var(--imperium-marble);
   transform: translateY(-2px);
 }
 
 .btn-blood {
   background: linear-gradient(135deg, var(--imperium-blood-light), var(--imperium-blood));
   color: var(--imperium-marble);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 .btn-blood:hover {
+  background: linear-gradient(135deg, #c0322f, var(--imperium-blood-light));
   transform: translateY(-2px);
   box-shadow: 0 12px 32px -8px rgba(139, 0, 0, 0.6);
 }
@@ -205,15 +210,19 @@ h1, h2, h3, h4, h5 {
 .btn-ghost {
   background: transparent;
   color: var(--text);
-  border-color: transparent;
+  border-color: var(--border);
 }
-.btn-ghost:hover { color: var(--imperium-gold); }
+.btn-ghost:hover {
+  color: var(--imperium-gold);
+  background: rgba(212, 175, 55, 0.06);
+  border-color: var(--border-strong);
+}
 
-/* Large button (48px height) */
+/* Large button (56px height) */
 .btn-lg {
   padding: 1rem 2rem;
-  min-height: 48px;
-  font-size: 1rem;
+  min-height: 56px;
+  font-size: 1.05rem;
 }
 
 /* ===================== Component kit extras ===================== */
@@ -339,8 +348,9 @@ h1, h2, h3, h4, h5 {
   border-color: rgba(212, 175, 55, 0.3);
 }
 .pill-dim {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 .pill-blood {
   background: rgba(139, 0, 0, 0.18);
@@ -358,7 +368,7 @@ h1, h2, h3, h4, h5 {
 .input {
   width: 100%;
   padding: 0.85rem 1.1rem;
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(12, 11, 10, 0.75);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--text);
@@ -579,7 +589,7 @@ h1, h2, h3, h4, h5 {
 }
 .table-roman tbody td {
   padding: 0.9rem 1rem;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
   color: var(--text);
 }
 .table-roman tbody tr {
@@ -700,12 +710,14 @@ h1, h2, h3, h4, h5 {
 }
 
 /* ===================== Accessibility: color contrast ===================== */
-/* --text-muted (#a89968) on --imperium-black fails AA at small sizes for
-   body copy. Bump the dim/muted tokens slightly when used for meaningful
-   text via helper classes. Gold (#d4af37) on near-black passes AA for
-   large text and bold; large/bold usage is enforced in components. */
-.text-readable { color: #c4b683; }       /* lifted muted for body copy */
-.text-dim-readable { color: #8a8a7e; }   /* lifted dim for secondary copy */
+/* The base tokens already pass WCAG AA against the dark background:
+   --text (#f0ede5) ~16.8:1, --text-muted (#b8b2a5) ~9.3:1,
+   --text-dim (#8a8578) ~5.3:1. Gold (#d4af37) ~9.4:1 passes AA for
+   large text and bold; large/bold usage is enforced in components.
+   The helpers below remain for any legacy ad-hoc usage that wants an
+   explicit, slightly warmer lift. */
+.text-readable { color: #c9c2b3; }       /* extra-warm muted for long body copy */
+.text-dim-readable { color: #8a8578; }   /* explicit dim (matches --text-dim) */
 
 /* ===================== Responsive: tables (horizontal scroll) ===================== */
 /* Defensive: any table not already wrapped gets a scroll container on mobile.

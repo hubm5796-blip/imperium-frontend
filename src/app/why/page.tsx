@@ -67,7 +67,7 @@ interface ComparisonRow {
 const COMPARISON: ComparisonRow[] = [
   {
     aspect: 'Progression',
-    imperium: 'Pure grind. Ten ranks and twenty-five prestiges — all earned, never bought.',
+    imperium: 'Pure grind. Ten ranks and eight prestige eras — all earned, never bought.',
     typical: 'Rank packages in the store. Pay to skip the ladder.',
   },
   {

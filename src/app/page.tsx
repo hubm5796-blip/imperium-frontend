@@ -44,7 +44,7 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'crown',
     title: 'Prestige System',
-    desc: 'Reach Rank X, then reset to climb again \u2014 25 prestiges of the Cursus Honorum. Cosmetics carry over forever.',
+    desc: 'Reach Rank X, then reset to climb again \u2014 8 historical prestige eras. Cosmetics carry over forever.',
   },
   {
     icon: 'shield',
@@ -69,7 +69,7 @@ const STATS: StatItem[] = [
   { value: 50, label: 'Story Chapters', glyph: '\u271D' },
   { value: 45, label: 'Languages', glyph: '\u2630' },
   { value: 4, label: 'Story Factions', glyph: '\u262D' },
-  { value: 25, label: 'Prestiges', glyph: '\u262F' },
+  { value: 8, label: 'Prestige Eras', glyph: '\u262F' },
 ];
 
 /* Homepage showcase: a 4-tier slice of the REAL donor ladder (synced from
@@ -88,7 +88,7 @@ const JOURNEY: { stage: string; note: string; rank: string }[] = [
   { stage: 'Rank I', rank: 'I', note: 'Begin the climb — mine your first Denarius.' },
   { stage: 'Rank V', rank: 'V', note: 'Mid-tier mines, better ores, and higher multipliers.' },
   { stage: 'Rank X', rank: 'X', note: 'The launch cap — all 10 ranks conquered.' },
-  { stage: 'Post-Launch', rank: '\u221E', note: '100 ranks planned after launch, plus 25 prestiges.' },
+  { stage: 'Post-Launch', rank: '\u221E', note: '100 ranks planned after launch, plus 8 prestige eras.' },
 ];
 
 const CSS = `
