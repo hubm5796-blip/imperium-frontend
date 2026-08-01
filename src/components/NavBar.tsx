@@ -234,13 +234,13 @@ export default function NavBar() {
           box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.9);
         }
         .navbar-inner {
-          max-width: 1280px;
+          max-width: 1320px;
           margin: 0 auto;
           display: flex;
           align-items: center;
-          gap: 0.75rem;
-          padding: 0 1.5rem;
-          min-height: 64px;
+          gap: 1rem;
+          padding: 0 1.75rem;
+          min-height: 68px;
         }
 
         /* ── Brand (logo only, no wordmark) ── */
@@ -262,11 +262,11 @@ export default function NavBar() {
         }
         .brand:hover .brand-logo { transform: scale(1.06); }
 
-        /* ── Nav pills ── */
+        /* ── Nav pills — real buttons, well spaced ── */
         .nav-links {
           display: flex;
           align-items: center;
-          gap: 0.2rem;
+          gap: 0.5rem;
           margin: 0 auto;
         }
         .nav-pill {
@@ -274,37 +274,38 @@ export default function NavBar() {
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
-          font-size: 0.82rem;
-          font-weight: 600;
-          letter-spacing: 0.01em;
-          color: var(--text);
-          padding: 0.45rem 0.9rem;
-          border-radius: 999px;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          background: rgba(255, 255, 255, 0.03);
+          font-size: 0.84rem;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          color: rgba(240, 237, 229, 0.85);
+          padding: 0.5rem 1.1rem;
+          border-radius: var(--radius-md);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: rgba(255, 255, 255, 0.04);
           font-family: inherit;
           cursor: pointer;
           white-space: nowrap;
           text-decoration: none;
-          transition: color 200ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
+          transition: all 220ms var(--ease);
         }
         .nav-pill:hover {
-          color: var(--imperium-gold-light);
-          background: rgba(212, 175, 55, 0.1);
-          border-color: rgba(212, 175, 55, 0.3);
-          transform: translateY(-1px);
+          color: #f5e1a4;
+          background: rgba(212, 175, 55, 0.12);
+          border-color: rgba(212, 175, 55, 0.4);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px -8px rgba(212, 175, 55, 0.3);
         }
         .nav-pill.active {
           color: #1a1208;
-          background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold));
-          border-color: var(--imperium-gold);
-          box-shadow: 0 4px 14px -4px rgba(212, 175, 55, 0.5);
+          background: linear-gradient(135deg, #f5e1a4, #d4af37);
+          border-color: #d4af37;
+          box-shadow: 0 4px 16px -4px rgba(212, 175, 55, 0.6);
+          font-weight: 800;
         }
         .nav-pill.active:hover {
           color: #1a1208;
-          background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold));
-          border-color: var(--imperium-gold);
-          transform: translateY(-1px);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.7);
         }
         .nav-chev { transition: transform 200ms var(--ease); }
         .nav-more.open .nav-chev { transform: rotate(180deg); }
@@ -363,7 +364,7 @@ export default function NavBar() {
         .nav-right {
           display: flex;
           align-items: center;
-          gap: 0.5rem;
+          gap: 0.65rem;
           flex-shrink: 0;
         }
 
@@ -413,24 +414,24 @@ export default function NavBar() {
           100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
 
-        /* Nav buttons */
+        /* Nav buttons — real, prominent, spaced */
         .nav-btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 0.4rem;
-          padding: 0.45rem 1rem;
-          min-height: 38px;
-          font-size: 0.82rem;
+          gap: 0.45rem;
+          padding: 0.55rem 1.2rem;
+          min-height: 42px;
+          font-size: 0.85rem;
           font-weight: 700;
-          letter-spacing: 0.01em;
+          letter-spacing: 0.02em;
           border-radius: var(--radius-md);
           border: 1px solid transparent;
           font-family: var(--font-body);
           cursor: pointer;
           text-decoration: none;
           white-space: nowrap;
-          transition: all 200ms var(--ease);
+          transition: all 220ms var(--ease);
         }
         .nav-btn-gold {
           background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
