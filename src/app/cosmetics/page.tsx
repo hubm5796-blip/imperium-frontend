@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: 'Cosmetics — Dress Like an Emperor',
   description:
-    'The Imperium cosmetics showcase: 65 pickaxe skins, the crystal socketing system, 22+ collectible pets, 10 fun gadgets, trails and effects, and Roman tags and titles. All earned through play, never pay-to-win.',
+    'The Imperium cosmetics showcase: 65 pickaxe skins, the crystal socketing system, 22+ collectible pets, 10 fun gadgets, trails and effects, and Roman tags and titles. All earned through play and supporter tiers.',
   alternates: { canonical: '/cosmetics' },
 };
 

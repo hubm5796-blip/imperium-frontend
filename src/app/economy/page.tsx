@@ -85,9 +85,9 @@ const CURRENCIES: CurrencyEntry[] = [
     source: 'Store & milestones',
     sink: 'Crate keys, exclusives',
     blurb:
-      'The premium gold coin of the realm. Aureus is the one currency tied to the store, spent on crate keys and premium exclusives — but it never buys power, only cosmetics and keys.',
+      'The premium gold coin of the realm. Aureus is the one currency tied to the store, granted monthly by supporter tiers and spent on crate keys and premium exclusives.',
     points: [
-      'Acquired from the store, milestone achievements, and seasonal events',
+      'Acquired from supporter tiers, milestone achievements, and seasonal events',
       'Spent on crate keys across all seven tiers and exclusive premium items',
       'Capped in daily purchases to keep the economy fair for free players',
     ],
@@ -609,10 +609,11 @@ export default function EconomyPage() {
       <Reveal>
         <section className="card card-accent eco-cta">
           <div className="eco-cta-mark" aria-hidden>✦</div>
-          <h2>Grind is the only path to power</h2>
+          <h2>An economy built on effort</h2>
           <p>
-            The store will only ever sell cosmetics and convenience. No rank, booster, or advantage
-            will ever be for sale — and the economy is built so that it never needs to be.
+            The economy runs on player work — mining, trading, and competing set the prices and move
+            the wealth. The store offers cosmetics and convenience perks that enhance your journey,
+            while the core market stays player-driven and open to everyone.
           </p>
           <div className="eco-cta-actions">
             <Link href="/store" className="btn btn-outline">

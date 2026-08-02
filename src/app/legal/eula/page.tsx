@@ -9,7 +9,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'EULA — End User License Agreement',
   description:
-    'Imperium MC store EULA: Mojang EULA compliance, cosmetics-only (no pay-to-win), digital goods licensed not sold, permanent cosmetics, no refunds, and loss of access if banned.',
+    'Imperium MC store EULA: acknowledgment of Mojang\u2019s Commercial Usage Guidelines and the Minecraft EULA, cosmetic and convenience perks (no unfair competitive advantage), digital goods licensed not sold, no refunds, and loss of access if banned. Not affiliated with Mojang AB or Microsoft.',
   alternates: { canonical: '/legal/eula' },
 };
 
@@ -19,41 +19,46 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'scale',
     title: '1. Agreement & Scope',
-    body: 'This End User License Agreement ("EULA") governs every purchase you make in the Imperium MC store. By buying any cosmetic or convenience item you agree to this EULA, our Terms of Service, and the Minecraft EULA. If you do not agree, do not purchase from the store.',
+    body: 'This End User License Agreement ("EULA") governs every purchase you make in the Imperium MC store. By buying any item you agree to this EULA, our Terms of Service, and the Minecraft EULA. If you do not agree, do not purchase from the store.',
   },
   {
     icon: 'shield',
-    title: '2. Mojang EULA Compliance — No Pay-to-Win, Ever',
-    body: 'Imperium MC fully complies with the Mojang Studios EULA and brand guidelines. The store sells only cosmetic items and quality-of-life perks. We never sell ranks, gameplay power, currency, stat boosters, or any competitive advantage. Every item that affects gameplay is earned through grinding in-game — money never buys power. This is a core design principle and a binding promise.',
-  },
-  {
-    icon: 'sparkles',
-    title: '3. Licensed, Not Sold',
-    body: 'Cosmetic and convenience items are digital goods licensed to you, not sold. Your purchase grants you a limited, non-exclusive, non-transferable, revocable license to use the item within Imperium MC for personal, non-commercial use. You do not receive ownership of the underlying assets, artwork, or intellectual property, which remain the property of Imperium MC and its licensors.',
+    title: '2. Mojang EULA & Commercial Usage Guidelines',
+    body: 'Imperium MC acknowledges and complies with the Minecraft End User License Agreement and Mojang Studios\' Commercial Usage Guidelines. The store offers cosmetic items and convenience perks. We frame everything we sell as cosmetic and convenience enhancements to your experience rather than as a source of unfair competitive advantage. We do not sell anything intended to provide an unfair advantage over other players in competitive play. Perks such as sell bonuses, boosters, and auto-sell are designed as convenience features that make everyday play smoother; they are balanced and capped so the core game remains open and enjoyable for every player, including those who never purchase anything.',
   },
   {
     icon: 'crown',
-    title: '4. Permanent Cosmetics — With Service Continuity',
-    body: 'Cosmetics you unlock or purchase are intended to be permanent and carry across all eight prestige eras forever. However, Imperium MC is a live service. We may modify, rebalance, rework, or retire specific items, features, or the server itself as the realm evolves. The permanence of your collection depends on the continued operation of the Service, which is not guaranteed.',
+    title: '3. Not Affiliated With Mojang or Microsoft',
+    body: 'Imperium MC is an unofficial, third-party Minecraft server. We are not affiliated with, endorsed by, sponsored by, or connected to Mojang AB, Mojang Studios, Microsoft Corporation, or any of their related entities. "Minecraft" is a trademark of Mojang AB. All Mojang and Microsoft trademarks, logos, and brand assets remain the property of their respective owners, and any reference to them on this site or in the game is for descriptive purposes only.',
+  },
+  {
+    icon: 'sparkles',
+    title: '4. Licensed, Not Sold',
+    body: 'Items in the store are digital goods licensed to you, not sold. Your purchase grants you a limited, non-exclusive, non-transferable, revocable license to use the item within Imperium MC for personal, non-commercial use. You do not receive ownership of the underlying assets, artwork, or intellectual property, which remain the property of Imperium MC and its licensors.',
+  },
+  {
+    icon: 'crown',
+    title: '5. Lifetime & Permanent Items — Server Lifetime Only',
+    body: 'Items described as "Lifetime" or "permanent" are intended to last and, where applicable, carry across all eight prestige eras. However, "Lifetime" means the lifetime of the Imperium MC server, not your lifetime or any fixed term. Imperium MC is a live service. We may modify, rebalance, rework, or retire specific items, features, or the server itself as the realm evolves. If the server shuts down, is sold, or is transferred, Lifetime and permanent perks end with it and are NOT refundable. The permanence of your collection depends on the continued operation of the Service, which is not guaranteed.',
   },
   {
     icon: 'coins',
-    title: '5. No Refunds for Digital Goods',
-    body: 'Because store items are digital and delivered instantly, all sales are final and non-refundable, except where a refund is required by applicable consumer-protection law. If you believe a legal exception applies, contact us via Discord as described in our Refund Policy. Opening a payment chargeback without first contacting us may result in suspension of your account.',
+    title: '6. No Refunds for Digital Goods',
+    body: 'Because store items are digital and delivered instantly, all sales are final and non-refundable, except where a refund is required by applicable non-waivable consumer-protection law. Filing a payment chargeback or dispute without first contacting us is a violation of these terms and will result in termination of your account. If you believe a fraudulent or erroneous charge occurred, contact us via Discord within 48 hours as described in our Refund Policy.',
   },
   {
     icon: 'ban',
-    title: '6. Bans May Remove Access to Cosmetics',
-    body: 'If your account is permanently banned for violating our Terms of Service, in-game rules, or the Mojang EULA, you may lose access to purchased cosmetics with no refund. Enforcement is at the discretion of our staff. Temporary suspensions typically do not remove cosmetic access for the duration of the suspension.',
+    title: '7. Bans May Remove Access to Items',
+    body: 'If your account is permanently banned or terminated for any reason — including violations of our Terms of Service, in-game rules, or the Mojang EULA — you may lose access to all purchased items with no refund. Enforcement is at the discretion of our staff and is final. Temporary suspensions typically do not remove item access for the duration of the suspension.',
   },
   {
     icon: 'alert',
-    title: '7. Account & Eligibility',
-    body: 'You must be authorized to make the payment and meet any age requirements in your jurisdiction. You are responsible for all purchases made on your account. Keep your Discord and Minecraft accounts secure — we are not liable for unauthorized purchases made through a compromised account.',
+    title: '8. Account & Eligibility',
+    body: 'You must be authorized to make the payment and meet any age requirements in your jurisdiction. You are responsible for all purchases made on your account, including unauthorized purchases made through a compromised account. Keep your Discord and Minecraft accounts secure — we are not liable for unauthorized purchases.',
   },
   {
     icon: 'settings',
-    title: '8. Changes to This EULA',
+    title: '9. Changes to This EULA',
     body: 'We may update this EULA as the store evolves. Material changes will be announced in our Discord and reflected in the "last updated" date. Continued use of purchased items after changes take effect constitutes acceptance of the revised EULA.',
   },
 ];
@@ -123,8 +128,9 @@ export default function EulaPage() {
         </Reveal>
         <Reveal delay={200}>
           <p className="legal-lead">
-            The End User License Agreement for the Imperium MC cosmetics store. These terms cover what
-            you buy, what you own, and how our no-pay-to-win promise is enforced.
+            The End User License Agreement for the Imperium MC store. These terms cover what you
+            buy, the license you receive, our compliance with Mojang&apos;s guidelines, and what
+            happens if you are banned or the server closes.
           </p>
         </Reveal>
         <Reveal delay={300}>
@@ -138,9 +144,10 @@ export default function EulaPage() {
         <div className="legal-callout">
           <Icon name="shield" size={24} />
           <p>
-            <strong>No pay-to-win, by policy and by design.</strong> The store sells cosmetics and
-            convenience perks only — never ranks, currency, or power. Grind is the only path to
-            strength.
+            <strong>Cosmetic and convenience perks, within Mojang&apos;s guidelines.</strong> The
+            store offers cosmetics and convenience features that enhance your experience. We comply
+            with the Minecraft EULA and Mojang&apos;s Commercial Usage Guidelines, and we are not
+            affiliated with Mojang AB or Microsoft.
           </p>
         </div>
       </Reveal>

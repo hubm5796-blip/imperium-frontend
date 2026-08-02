@@ -9,7 +9,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Refund Policy',
   description:
-    'Imperium MC refund policy: all digital cosmetics sales are final, chargeback and fraud handling, how to contact for billing issues via Discord, and legal requirements by jurisdiction.',
+    'Imperium MC refund policy: all purchases are final and non-refundable, chargebacks result in account termination, fraudulent or erroneous purchases must be reported within 48 hours, and Lifetime perks are not refundable if the server shuts down.',
   alternates: { canonical: '/legal/refunds' },
 };
 
@@ -17,29 +17,34 @@ type IconName = Parameters<typeof Icon>[0]['name'];
 
 const POLICY_POINTS: { icon: IconName; title: string; body: string }[] = [
   {
-    icon: 'coins',
-    title: 'All Sales Are Final',
-    body: 'Every item in the Imperium store is a digital cosmetic or convenience perk delivered instantly upon purchase. Because the goods are delivered and usable immediately, all sales are final and non-refundable. Please review your cart carefully before completing checkout.',
+    icon: 'ban',
+    title: 'All Purchases Are Final & Non-Refundable',
+    body: 'Every purchase in the Imperium store — supporter tiers, cosmetics, crate keys, and all other digital items — is final and non-refundable. These are digital goods delivered and usable the instant you complete checkout, so we do not offer refunds, credits, exchanges, or price adjustments under any circumstances, except where a refund is required by applicable non-waivable consumer-protection law. Please review your cart carefully before you pay.',
   },
   {
     icon: 'alert',
-    title: 'Chargebacks & Payment Fraud',
-    body: 'Opening a payment dispute or chargeback without first contacting us may be treated as fraud and can result in temporary or permanent suspension of your account and loss of access to purchased cosmetics. If something went wrong with a transaction, contact us on Discord first and we will work to resolve it.',
+    title: 'Chargebacks Result in Account Termination',
+    body: 'Filing a payment dispute or chargeback through your bank, card issuer, or PayPal — for any reason, including regret or misunderstanding — is a violation of these terms. Doing so will result in immediate and permanent termination of your account and loss of access to everything on it, with no refund. If something went wrong with a transaction, you must contact us on Discord first and give us the chance to resolve it before involving your payment provider.',
   },
   {
-    icon: 'shield',
-    title: 'Exceptions for Fraud & Errors',
-    body: 'We will refund or credit duplicate charges, unauthorized transactions verified as fraudulent, and clear technical errors on our end. Report these through Discord with your transaction details and we will investigate promptly.',
+    icon: 'clock',
+    title: 'Fraudulent or Erroneous Purchases — 48-Hour Window',
+    body: 'If a purchase was made fraudulently (for example, an unauthorized charge on your card) or in clear error on our end (a duplicate charge or a failed delivery), contact us through Discord within 48 hours of the transaction with your order details. We will investigate and, if we confirm the charge was fraudulent or a clear technical error on our part, we will refund or credit it. Reports made after 48 hours may not be eligible. Buyer\'s remorse, changing your mind, or no longer wanting an item are not valid reasons for a refund.',
   },
   {
-    icon: 'scale',
-    title: 'Where Law Requires It',
-    body: 'Some jurisdictions give consumers a statutory right to a refund or withdrawal that cannot be waived — for example, the EU/UK 14-day cooling-off period, though this right typically lapses once digital content is delivered and you consent to immediate delivery. Where a non-waivable legal right applies, we will honor it. Contact us to invoke it.',
+    icon: 'alert',
+    title: 'Lifetime Perks Are NOT Refundable If the Server Shuts Down',
+    body: '"Lifetime" and "permanent" perks last only as long as the Imperium MC server is operational. If the server shuts down, is sold, is transferred, or otherwise ceases to operate — for any reason — Lifetime and permanent perks end with it and are NOT refundable. You are not entitled to a refund, credit, compensation, or prorated return for any Lifetime or permanent purchase if the server closes. We will try our best to keep the server running, but we cannot guarantee it will operate indefinitely.',
   },
   {
     icon: 'ban',
     title: 'Bans Do Not Trigger Refunds',
-    body: 'If your account is banned for violating our Terms of Service, in-game rules, or the Mojang EULA, you are not entitled to a refund for cosmetics you can no longer access. This is set out in our EULA.',
+    body: 'If your account is banned or terminated for any reason — including violations of our Terms of Service, in-game rules, or the Mojang EULA — you are not entitled to a refund for any items, perks, or currency you can no longer access. Enforcement decisions are final.',
+  },
+  {
+    icon: 'scale',
+    title: 'Where Non-Waivable Law Requires It',
+    body: 'Some jurisdictions give consumers a statutory right to a refund or withdrawal that cannot be waived or contracted away — for example, certain protections for unauthorized or fraudulent transactions. Where a non-waivable legal right genuinely applies, we will honor it. Voluntary change-of-mind refunds and the EU/UK 14-day cooling-off period do NOT apply here, because you consent to immediate delivery of digital content at the time of purchase and that right lapses once delivery begins. Contact us to invoke a legal right.',
   },
 ];
 
@@ -52,12 +57,12 @@ const STEPS: { step: string; title: string; body: string }[] = [
   {
     step: '2',
     title: 'Describe the Issue',
-    body: 'Tell us what happened — a duplicate charge, a failed delivery, a technical error, or a legal refund request under your local law.',
+    body: 'Tell us what happened within 48 hours of the transaction — a duplicate charge, a failed delivery, an unauthorized or fraudulent charge, or a clear technical error on our end. Note that change-of-mind requests are not eligible.',
   },
   {
     step: '3',
     title: 'We Investigate',
-    body: 'Our staff reviews the transaction and replies, usually within 24 hours. Approved refunds or credits are processed through your original payment method where possible.',
+    body: 'Our staff reviews the transaction and replies, usually within 24 hours. We only approve a refund or credit if the charge is confirmed as fraudulent, duplicated, or a clear technical error on our end — not for change of mind. Approved refunds are processed through your original payment method where possible.',
   },
 ];
 
@@ -132,9 +137,9 @@ export default function RefundsPage() {
         </Reveal>
         <Reveal delay={200}>
           <p className="legal-lead">
-            Imperium sells digital cosmetics that are delivered the moment you buy them. This policy
-            explains when refunds apply, how chargebacks are handled, and how to reach us about a
-            billing issue.
+            Imperium sells digital items that are delivered the moment you buy them. This policy
+            explains that all purchases are final, how chargebacks are handled, and the limited
+            circumstances in which we will review a transaction.
           </p>
         </Reveal>
         <Reveal delay={300}>
@@ -148,9 +153,9 @@ export default function RefundsPage() {
         <div className="legal-callout">
           <Icon name="coins" size={24} />
           <p>
-            <strong>Digital goods, delivered instantly.</strong> All cosmetic and convenience
-            purchases are final. Refunds are limited to the exceptions below or where required by
-            law.
+            <strong>All purchases are final — no refunds.</strong> Every store item is a digital good
+            delivered instantly, and chargebacks will result in account termination. Read this policy
+            in full before you buy.
           </p>
         </div>
       </Reveal>

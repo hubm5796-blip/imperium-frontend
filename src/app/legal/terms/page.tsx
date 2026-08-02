@@ -9,7 +9,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
-    'The Imperium MC Terms of Service: account responsibility, acceptable use, Mojang EULA compliance, moderation and ban rights, and the no-refund cosmetics store policy.',
+    'The Imperium MC Terms of Service: no refunds, no uptime guarantee, lifetime perks tied to server lifetime, virtual currency with no real-world value, account responsibility, ban rights, limitation of liability, and Mojang/Microsoft ownership of Minecraft.',
   alternates: { canonical: '/legal/terms' },
 };
 
@@ -19,51 +19,71 @@ const SECTIONS: Section[] = [
   {
     icon: 'handshake',
     title: '1. Acceptance of These Terms',
-    body: 'By connecting to the Imperium Minecraft server, creating an account on this website, or otherwise using any Imperium MC service ("the Service"), you agree to be bound by these Terms of Service. If you do not agree, do not use the Service. These terms apply in addition to the Minecraft EULA, Mojang Studios brand guidelines, and the End User License Agreement for our store.',
+    body: 'By connecting to the Imperium Minecraft server, creating an account on this website, or otherwise using any Imperium MC service ("the Service"), you agree to be bound by these Terms of Service. If you do not agree, do not use the Service or purchase anything from our store. These terms apply in addition to the Minecraft EULA, Mojang Studios brand guidelines, and the End User License Agreement for our store.',
+  },
+  {
+    icon: 'ban',
+    title: '2. All Purchases Are Final & Non-Refundable',
+    body: 'All purchases in the Imperium store — including supporter tiers, cosmetics, crate keys, and any other digital items — are final and non-refundable. Because these are digital goods delivered and usable instantly upon purchase, we do not offer refunds, credits, or exchanges except where a refund is required by applicable non-waivable consumer-protection law. Filing a payment chargeback or dispute without first contacting us will be treated as a violation of these Terms and will result in termination of your account. See our Refund Policy page for the full details.',
+  },
+  {
+    icon: 'alert',
+    title: '3. No Uptime Guarantee',
+    body: 'We are not obligated to keep the server online or available at any time. The Service is provided on a best-effort basis, and we make no guarantee that it will be uninterrupted, error-free, secure, or accessible. The server may go down for maintenance, technical failure, hosting issues, or any other reason, with or without notice. If the server is offline, slow, or unavailable for any period, you are not entitled to any compensation, refund, credit, or extension of your perks.',
+  },
+  {
+    icon: 'clock',
+    title: '4. "Lifetime" Means the Server Lifetime',
+    body: 'Where any perk, tier, or item is described as "Lifetime" or "permanent", that means it lasts for as long as the Imperium MC server is operational — nothing more. If the server shuts down, is sold, is transferred to new ownership, or otherwise ceases to operate, all Lifetime and permanent perks end with it. You are NOT entitled to a refund, credit, compensation, or any continuation of perks if the server shuts down or changes hands. We will try our best to keep the server running, but we cannot guarantee indefinite operation.',
+  },
+  {
+    icon: 'settings',
+    title: '5. Perks May Change at Any Time',
+    body: 'We reserve the right to add, modify, rebalance, rework, or remove any perk, item, feature, or benefit at any time, with or without notice. This includes perks that were paid for. We will try our best not to remove or significantly weaken perks that players have paid for, but we reserve the right to do so if necessary for game balance, technical reasons, legal compliance, or the continued health of the server. Game balance, leaderboards, reward values, and perk effects may change as the realm evolves, and no perk is guaranteed to remain unchanged forever.',
+  },
+  {
+    icon: 'coins',
+    title: '6. Virtual Currency Has No Real-World Value',
+    body: 'Aureus, Denarius, Auctoritas, Civitas, and every other in-game currency, token, or point are virtual currency with no real-world monetary value. They cannot be exchanged for real money, refunded for cash, or transferred outside the Service. They represent a limited license to use features within Imperium MC only and may not be sold, traded, or bartered for real-world goods, services, or money outside the game. We may adjust currency balances, earning rates, or sinks at any time.',
   },
   {
     icon: 'user',
-    title: '2. Your Account & Your Responsibility',
-    body: 'You are responsible for maintaining the confidentiality of any credentials used to access the Service and for every action taken under your account. Imperium MC links your Discord ID and Minecraft UUID to your profile; keep both accounts secure. You must be of sufficient age to form a binding contract in your jurisdiction, and you are responsible for all activity that occurs under your identities. Notify us immediately on Discord if you believe your account has been compromised.',
+    title: '7. Your Account & Your Responsibility',
+    body: 'You are responsible for maintaining the confidentiality of any credentials used to access the Service and for every action taken under your account. Imperium MC links your Discord ID and Minecraft UUID to your profile; keep both accounts secure. You must be of sufficient age to form a binding contract in your jurisdiction, and you are responsible for all activity and all purchases made under your identities, including unauthorized purchases made through a compromised account. Notify us immediately on Discord if you believe your account has been compromised.',
   },
   {
     icon: 'shield',
-    title: '3. Acceptable Use',
+    title: '8. Acceptable Use',
     body: 'You agree not to cheat, exploit bugs, use unauthorized client modifications, automate gameplay, harass other players, transmit malware, evade moderation, impersonate staff, or otherwise disrupt the Service. Imperium is a community-first server; toxic, hateful, or unlawful conduct is not tolerated. Detailed rules are posted in our Discord and may be updated as the community grows.',
   },
   {
     icon: 'ban',
-    title: '4. Moderation & Bans',
-    body: 'The Imperium MC team reserves the right to warn, mute, kick, temporarily suspend, or permanently ban any player who violates these Terms, the in-game rules, or the Mojang EULA. Enforcement decisions are made at the discretion of our staff and are final. Permanent bans may be appealed through the ticket system in our Discord, but are not guaranteed to be overturned.',
+    title: '9. We May Ban or Terminate Access',
+    body: 'The Imperium MC team reserves the right to warn, mute, kick, temporarily suspend, permanently ban, or otherwise terminate access to the Service for any player, at any time, for any reason — including (but not limited to) violations of these Terms, the in-game rules, or the Mojang EULA. Enforcement decisions are made at the discretion of our staff and are final. If your account is terminated, you may lose access to all purchased items with no refund. Bans may be appealed through the ticket system in our Discord, but are not guaranteed to be overturned.',
   },
   {
     icon: 'scale',
-    title: '5. Mojang EULA Compliance',
-    body: 'Imperium MC is a third-party Minecraft server and is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft. We operate in full compliance with the Minecraft EULA. The store offers cosmetics and quality-of-life perks only — never gameplay power, ranks, currency, or any pay-to-win advantage. Our complete stance is in the EULA page.',
-  },
-  {
-    icon: 'coins',
-    title: '6. The Cosmetics Store Is Non-Refundable',
-    body: 'Purchases in the Imperium store grant a limited license to use digital cosmetic items and convenience perks. Because these are digital goods delivered instantly, all sales are final and non-refundable, except where a refund is required by applicable consumer-protection law. See the Refund Policy and EULA pages for full details.',
-  },
-  {
-    icon: 'alert',
-    title: '7. No Warranties or Guarantees',
-    body: 'The Service is provided "as is" and "as available" without warranties of any kind. We do not guarantee that the server will be uninterrupted, error-free, secure, or available at all times. We may modify, suspend, or discontinue any feature, including purchased cosmetics, with or without notice. Game balance, leaderboards, and rewards may change as the realm evolves.',
+    title: '10. No Warranty',
+    body: 'The Service is provided "as is" and "as available" without warranties of any kind, whether express or implied. We disclaim all warranties, including any implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that the Service will meet your requirements, that it will be uninterrupted or error-free, or that defects will be corrected. You use the Service entirely at your own risk.',
   },
   {
     icon: 'lock',
-    title: '8. Limitation of Liability',
-    body: 'To the fullest extent permitted by law, Imperium MC and its operators shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Service, including any loss of in-game progress, currency, cosmetics, or account access. Our total liability for any claim shall not exceed the amount you paid us in the three months preceding the claim.',
+    title: '11. Limitation of Liability',
+    body: 'To the fullest extent permitted by law, Imperium MC and its operators, staff, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of (or inability to use) the Service. This includes any loss of in-game progress, currency, cosmetics, account access, data, or goodwill, and any amount spent on purchases. Our total liability for any claim arising from the Service shall not exceed the amount you paid us in the three (3) months preceding the claim.',
+  },
+  {
+    icon: 'crown',
+    title: '12. Minecraft Is Owned by Mojang & Microsoft',
+    body: 'Imperium MC is an unofficial, third-party Minecraft server. Minecraft is owned by Mojang Studios and Microsoft Corporation. We are not affiliated with, endorsed by, sponsored by, or connected to Mojang Studios, Microsoft Corporation, or any of their related entities. "Minecraft" is a trademark of Mojang AB. All references to Minecraft, Mojang, or Microsoft are for descriptive purposes only. We operate under Mojang\'s Commercial Usage Guidelines; see our EULA page for details.',
   },
   {
     icon: 'settings',
-    title: '9. Changes to These Terms',
-    body: 'We may update these Terms at any time. Material changes will be announced in our Discord, and the "last updated" date below will reflect the revision. Continued use of the Service after changes take effect constitutes your acceptance of the updated Terms.',
+    title: '13. Changes to These Terms',
+    body: 'We may update these Terms at any time. Material changes will be announced in our Discord, and the "last updated" date below will reflect the revision. Continued use of the Service after changes take effect constitutes your acceptance of the updated Terms. It is your responsibility to review these Terms periodically.',
   },
   {
     icon: 'message',
-    title: '10. Contact',
+    title: '14. Contact',
     body: 'Questions about these Terms, account issues, or any dispute should be raised first through the ticket system in our Discord. Reaching out directly lets our staff resolve most matters quickly before they escalate.',
   },
 ];

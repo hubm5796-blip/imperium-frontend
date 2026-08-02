@@ -26,7 +26,7 @@ const SUPPORT_LINKS: { label: string; href: string }[] = [
 const LEGAL_LINKS: { label: string; href: string }[] = [
   { label: 'Terms of Service', href: '/legal/terms' },
   { label: 'Privacy Policy', href: '/legal/privacy' },
-  { label: 'EULA Compliance', href: '/legal/eula' },
+  { label: 'EULA', href: '/legal/eula' },
   { label: 'Refund Policy', href: '/legal/refunds' },
 ];
 
@@ -139,8 +139,8 @@ export default function Footer() {
               </div>
             </div>
             <p className="footer-tagline">
-              A Rome-themed OP prison where grind matters more than gold. Climb the ranks. Zero
-              pay-to-win.
+              A Rome-themed OP prison with grind-based progression, a true economy, and supporter
+              perks that enhance your journey. Climb the ranks.
             </p>
             <div className="footer-socials" aria-label="Social media">
               {SOCIALS.map((s) => (
@@ -197,7 +197,7 @@ export default function Footer() {
           <div className="footer-bottom-left">
             <p>© {year} Imperium MC · Roma Aeterna. All rights reserved.</p>
             <p className="footer-sub">
-              Grind-Based · Rome-Themed · Zero Pay-to-Win · Coming 2026
+              Grind-Based · Rome-Themed · Supporter Perks · Coming 2026
             </p>
             <p className="footer-server">
               Play at <span className="footer-server-ip">{SERVER_IP}</span>

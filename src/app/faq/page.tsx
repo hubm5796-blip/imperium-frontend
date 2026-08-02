@@ -8,7 +8,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'FAQ — Questions from the Forum',
   description:
-    'Comprehensive Imperium FAQ: how to join, supported versions (1.8–26.2) and all Bedrock devices, ranks, enchants, the 8 prestige eras, the four currencies, and the no-pay-to-win store.',
+    'Comprehensive Imperium FAQ: how to join, supported versions (1.8–26.2) and all Bedrock devices, ranks, enchants, the 8 prestige eras, the four currencies, and the supporter store.',
   alternates: { canonical: '/faq' },
 };
 
@@ -22,7 +22,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'What is Imperium?',
-        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, 8 prestige eras, and persistent cosmetics — with zero pay-to-win, forever.',
+        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, 8 prestige eras, and persistent cosmetics — with a supporter store full of perks that enhance your journey.',
       },
       {
         q: 'How do I join the server?',
@@ -42,7 +42,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Is it free to play?',
-        a: 'Completely. There is no purchase required to access the full game, climb every rank, earn every currency, and reach the top of every leaderboard. The store only offers cosmetics and convenience — never gameplay power.',
+        a: 'Completely. There is no purchase required to access the full game, climb every rank, earn every currency, and reach the top of every leaderboard. The store offers cosmetics and convenience perks that enhance your experience — supporting the server is entirely optional.',
       },
     ],
   },
@@ -57,7 +57,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'What are enchants?',
-        a: 'Imperium ships 126 bespoke enchantments themed to Roman lore — from Mars\u2019 Fury to Vulcan\u2019s Forge. Each has real gameplay impact on your pickaxe, armor, and weapons, and there are no pay-to-win enchants. Mix and match to build your ideal loadout.',
+        a: 'Imperium ships 126 bespoke enchantments themed to Roman lore — from Mars\u2019 Fury to Vulcan\u2019s Forge. Each has real gameplay impact on your pickaxe, armor, and weapons, and every enchant is earned in-game. Mix and match to build your ideal loadout.',
       },
       {
         q: 'How do I prestige?',
@@ -69,7 +69,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'How does PvP work?',
-        a: 'PvP is skill-based and balanced. Enter the arena for 1v1 duels or free-for-all brawls; kill/death ratios are tracked across seasons and tournaments. There are no pay-to-win combat advantages — your reflexes and build decide every fight.',
+        a: 'PvP is skill-based and balanced. Enter the arena for 1v1 duels or free-for-all brawls; kill/death ratios are tracked across seasons and tournaments. Your reflexes and build decide every fight — the arena rewards skill above all else.',
       },
       {
         q: 'What is the branching story?',
@@ -92,11 +92,11 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'How do I earn currency?',
-        a: 'Mine blocks for Denarius, win PvP and complete achievements for Auctoritas, contribute to your legion for Civitas, and hit milestones for Aureus. Every coin flows from gameplay — never from the store.',
+        a: 'Mine blocks for Denarius, win PvP and complete achievements for Auctoritas, contribute to your legion for Civitas, and hit milestones for Aureus. Coins flow from gameplay, and supporter tiers also grant monthly Aureus as a perk.',
       },
       {
         q: 'Is there a bank system?',
-        a: 'Yes. The imperial bank lets you store Denarius securely, earn interest over time, and protect your wealth from PvP looting. Vault slots expand with rank, and convenience-tier store perks can add extra slots — but never more purchasing power.',
+        a: 'Yes. The imperial bank lets you store Denarius securely, earn interest over time, and protect your wealth from PvP looting. Vault slots expand with rank, and convenience-tier store perks can add extra slots to your vault.',
       },
       {
         q: 'How does the trade exchange work?',
@@ -164,7 +164,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
   },
   {
     name: 'Store',
-    blurb: 'Cosmetics, convenience, and the no-pay-to-win promise.',
+    blurb: 'Cosmetics, convenience, and supporter perks.',
     icon: '✦',
     items: [
       {
@@ -173,15 +173,15 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'What is the refund policy?',
-        a: 'Cosmetic and convenience purchases are eligible for refund within the window stated at checkout, provided the items have not been used. Contact support through the dashboard ticket system for any billing issue and our staff will help resolve it.',
+        a: 'All purchases are final and non-refundable, including chargebacks — filing a chargeback will result in account termination. If a purchase was made fraudulently or in error, contact support through the dashboard ticket system within 48 hours. See the Refund Policy page for full details.',
       },
       {
         q: 'Is everything EULA compliant?',
-        a: 'Yes. Imperium is strictly compliant with the Mojang EULA. The store sells only cosmetics and quality-of-life perks — never ranks, boosters, currency, or gameplay advantages. Grind is the only path to power, by design and by policy.',
+        a: 'Yes. Imperium complies with the Minecraft EULA and Mojang\u2019s Commercial Usage Guidelines. The store offers cosmetics and convenience perks — supporter tiers that grant sell bonuses, boosters, auto-sell, and monthly Aureus. We are not affiliated with Mojang AB or Microsoft.',
       },
       {
         q: 'What exactly does the store sell?',
-        a: 'Imperial cosmetics (crowns, cloaks, laurels, auras), particle packs, pickaxe skins, cell themes, gadget tools, and convenience perks like extra vault slots and /hat access. Everything is visual or quality-of-life — nothing that makes you stronger.',
+        a: 'Imperial cosmetics (crowns, cloaks, laurels, auras), particle packs, pickaxe skins, cell themes, gadget tools, and convenience perks like extra vault slots and /hat access. Supporter tiers also bundle sell bonuses, boosters, auto-sell, and monthly Aureus to enhance your progression.',
       },
       {
         q: 'Do cosmetics carry over after prestige?',

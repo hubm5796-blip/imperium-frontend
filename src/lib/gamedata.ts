@@ -692,8 +692,9 @@ export const ERAS: Era[] = [
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Donor tiers — synced 1:1 from DonorTier.kt (the live plugin enum).
-// These are REAL monthly/permanent supporter tiers. Cosmetics & QoL only —
-// never pay-to-win. The sell-multiplier bonus is capped at +14% for Imperator.
+// These are REAL monthly/permanent supporter tiers. Supporter perks that
+// enhance your journey — cosmetics, boosters, auto-sell, and sell bonuses.
+// The sell-multiplier bonus is capped at +35% for Imperator.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface DonorTier {
@@ -708,7 +709,7 @@ export interface DonorTier {
   permanentUsd: number;
   /** Monthly cosmetic crate quota (-1 = unlimited). */
   cosmeticQuota: number;
-  /** Monthly Aureus granted (monthlyUsd × 100, per DonorTier.kt). */
+  /** Monthly Aureus granted (round(permanentUsd × 0.05 × 100), i.e. 5% of lifetime × 100). */
   monthlyAureus: number;
   /** Donor sell-multiplier bonus (level × 0.02, per DonorTier.kt). */
   sellBonusPct: number;
@@ -750,7 +751,7 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 2.99,
     permanentUsd: 14.99,
     cosmeticQuota: 2,
-    monthlyAureus: 250,
+    monthlyAureus: 75,
     sellBonusPct: 5,
     monthlyBoosterHours: 2,
     autoSellPct: 0,
@@ -766,7 +767,7 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 5.99,
     permanentUsd: 29.99,
     cosmeticQuota: 3,
-    monthlyAureus: 500,
+    monthlyAureus: 150,
     sellBonusPct: 10,
     monthlyBoosterHours: 4,
     autoSellPct: 10,
@@ -782,7 +783,7 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 8.99,
     permanentUsd: 44.99,
     cosmeticQuota: 4,
-    monthlyAureus: 750,
+    monthlyAureus: 225,
     sellBonusPct: 15,
     monthlyBoosterHours: 6,
     autoSellPct: 25,
@@ -798,7 +799,7 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 11.99,
     permanentUsd: 59.99,
     cosmeticQuota: 5,
-    monthlyAureus: 1000,
+    monthlyAureus: 300,
     sellBonusPct: 20,
     monthlyBoosterHours: 10,
     autoSellPct: 50,
@@ -814,7 +815,7 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 17.99,
     permanentUsd: 89.99,
     cosmeticQuota: 10,
-    monthlyAureus: 1500,
+    monthlyAureus: 450,
     sellBonusPct: 25,
     monthlyBoosterHours: 15,
     autoSellPct: 75,
@@ -831,7 +832,7 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 23.99,
     permanentUsd: 119.99,
     cosmeticQuota: 20,
-    monthlyAureus: 1200,
+    monthlyAureus: 600,
     sellBonusPct: 30,
     monthlyBoosterHours: 20,
     autoSellPct: 100,
@@ -848,7 +849,7 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 29.99,
     permanentUsd: 149.99,
     cosmeticQuota: -1,
-    monthlyAureus: 1500,
+    monthlyAureus: 750,
     sellBonusPct: 35,
     monthlyBoosterHours: 30,
     autoSellPct: 100,

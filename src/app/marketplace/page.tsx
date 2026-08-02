@@ -9,7 +9,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Marketplace — The Trading Hub of the Empire',
   description:
-    'The Imperium marketplace: an auction house for rare loot, a player-run trading post, NPC vendor shops, secure player-to-player trade, and a contraband black market. Four currencies, dynamic pricing, zero pay-to-win.',
+    'The Imperium marketplace: an auction house for rare loot, a player-run trading post, NPC vendor shops, secure player-to-player trade, and a contraband black market. Four currencies, dynamic pricing, player-driven prices.',
   alternates: { canonical: '/marketplace' },
 };
 
@@ -192,7 +192,7 @@ const CSS = `
 const STRIP_STATS: { num: string; lbl: string }[] = [
   { num: '5', lbl: 'Trading Avenues' },
   { num: '4', lbl: 'Currencies Accepted' },
-  { num: '0', lbl: 'Pay-to-Win Items' },
+  { num: '100%', lbl: 'Player-Set Prices' },
   { num: '24/7', lbl: 'Market Always Open' },
 ];
 

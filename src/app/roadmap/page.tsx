@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 /** Ten development phases, 0-9, all complete (checkmarks). */
 const COMPLETED: { n: string; title: string; desc: string }[] = [
-  { n: '0', title: 'Conception & Vision', desc: 'The founding philosophy: grind-first, zero-pay-to-win, Rome-themed. The dream takes shape.' },
+  { n: '0', title: 'Conception & Vision', desc: 'The founding philosophy: grind-first, Rome-themed, with supporter perks that enhance the journey. The dream takes shape.' },
   { n: '1', title: 'Core Design', desc: 'The ten-rank ladder, the four-currency model, and the prestige cycle are defined.' },
   { n: '2', title: 'Visual Identity', desc: 'The Roman design system &mdash; Cinzel, imperial gold, marble, and blood red &mdash; is forged.' },
   { n: '3', title: 'Economy Build', desc: 'Denarius, Auctoritas, Civitas, and Aureus are wired into a living player-run marketplace.' },
@@ -30,7 +30,7 @@ const COMPLETED: { n: string; title: string; desc: string }[] = [
 const CURRENT: { status: string; title: string; desc: string; state: 'active' | 'next' | 'later' }[] = [
   { status: 'Now', title: 'Closed Beta', desc: 'Invite-only testing of progression, the marketplace, and skill-based PvP. Join Discord for a chance at access.', state: 'active' },
   { status: 'Next', title: 'Open Beta & Polish', desc: 'Broader testing, balancing passes, cosmetics rollout, and the branching faction story.', state: 'next' },
-  { status: '2026', title: 'Launch', desc: 'The full Rome-themed OP prison experience goes live &mdash; free to play, zero pay-to-win.', state: 'later' },
+  { status: '2026', title: 'Launch', desc: 'The full Rome-themed OP prison experience goes live &mdash; free to play, with supporter tiers and perks.', state: 'later' },
 ];
 
 const FUTURE: { icon: IconName; title: string; desc: string }[] = [

@@ -12,7 +12,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Imperium — Rome-Themed OP Prison Minecraft Server',
   description:
-    'Climb ten ranks (I\u2013X) at launch \u2014 100 more planned \u2014 in a Rome-themed OP prison where grind matters more than money. Free-to-play, true economy, skill-based PvP, and zero pay-to-win. Coming 2026.',
+    'Climb ten ranks (I\u2013X) at launch \u2014 100 more planned \u2014 in a Rome-themed OP prison with grind-based progression, a true economy, skill-based PvP, and supporter perks that enhance your journey. Coming 2026.',
   alternates: { canonical: '/' },
 };
 
@@ -59,8 +59,8 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   },
   {
     icon: 'sparkles',
-    title: 'Zero Pay-to-Win',
-    desc: 'Store cosmetics and quality-of-life only. Grind is king — money never buys power.',
+    title: 'Supporter Perks',
+    desc: 'Back the server and unlock cosmetics, boosters, and convenience perks that enhance your journey.',
   },
 ];
 
@@ -733,8 +733,8 @@ export default function HomePage() {
             <span className="eyebrow">Support the Empire</span>
             <h2 className="section-title">Tiers of Patronage</h2>
             <p className="section-lead">
-              Cosmetics and convenience only &mdash; never power. Every tier keeps Imperium
-              free-to-play and pay-to-win-free.
+              Support the server and unlock perks. Every tier offers cosmetics, boosters, and
+              convenience enhancements that make the climb smoother.
             </p>
           </Reveal>
           <div className="tier-grid">
@@ -748,7 +748,7 @@ export default function HomePage() {
                   <span className="tier-name">{t.name}</span>
                   <span className="tier-price">{`$${t.monthlyUsd}/mo`}</span>
                   <span className="tier-perk">{t.tagline}</span>
-                  <span className="tier-note">Cosmetic &amp; QoL only</span>
+                  <span className="tier-note">Supporter perks &amp; boosters</span>
                 </div>
               </Reveal>
             ))}

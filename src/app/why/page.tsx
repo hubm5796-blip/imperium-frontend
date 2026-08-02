@@ -9,7 +9,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Why Play ImperiumMC — A Different Kind of Prison Server',
   description:
-    'Why play ImperiumMC? Handcrafted (not AI-generated) content, a solo owner who answers to the community, full EULA compliance with zero pay-to-win, cross-platform support for Java and Bedrock, and 45-language auto-translating chat. Built for players, not for wallets.',
+    'Why play ImperiumMC? Handcrafted (not AI-generated) content, a solo owner who answers to the community, a supporter store full of cosmetics and convenience perks, cross-platform support for Java and Bedrock, and 45-language auto-translating chat. Built for players.',
   alternates: { canonical: '/why' },
 };
 
@@ -38,9 +38,9 @@ const DIFFERENTIATORS: Differentiator[] = [
   },
   {
     icon: 'scale',
-    title: 'EULA Compliant · Zero Pay-to-Win',
-    tagline: 'No power for sale',
-    desc: 'The store sells cosmetics and quality-of-life only — strictly within Mojang\'s EULA. Money never buys rank, enchants, gear, or combat advantage. Your effort is the only currency that raises your standing.',
+    title: 'Honest Supporter Perks',
+    tagline: 'Enhance your journey',
+    desc: 'The store sells cosmetics and quality-of-life perks alongside supporter tiers that bundle sell bonuses, boosters, auto-sell, and monthly Aureus. We are upfront about exactly what each tier includes — no hidden mechanics, no mystery boxes of power.',
     accent: '#17b978',
   },
   {
@@ -78,8 +78,8 @@ const COMPARISON: ComparisonRow[] = [
   },
   {
     aspect: 'Store',
-    imperium: 'Cosmetics and quality-of-life only. Strictly EULA-compliant.',
-    typical: 'Pay-to-win enchants, keys, gear, and rank-ups.',
+    imperium: 'Cosmetics and quality-of-life perks, with transparent supporter tiers. Everything listed up front.',
+    typical: 'Mystery boxes, hidden mechanics, and vague paywalls.',
   },
   {
     aspect: 'Ownership',
@@ -99,7 +99,7 @@ const COMPARISON: ComparisonRow[] = [
 ];
 
 const PROMISES: { icon: IconName; text: string }[] = [
-  { icon: 'check', text: 'No rank, enchant, or gear will ever be sold for real money.' },
+  { icon: 'check', text: 'Every store perk is listed up front — no mystery boxes or hidden mechanics.' },
   { icon: 'check', text: 'No AI-generated quests, dialogue, or world content.' },
   { icon: 'check', text: 'No content locks behind a paywall.' },
   { icon: 'check', text: 'No publisher or investor steering the design.' },
@@ -190,9 +190,9 @@ export default function WhyPage() {
               <Reveal delay={200}>
                 <p className="why-lead">
                   <span className="why-lead-mark" aria-hidden>“</span>
-                  Most prison servers sell the climb. ImperiumMC <em>makes you earn it</em> — handcrafted
-                  by one owner, strictly EULA-compliant, cross-platform, and open to forty-five languages
-                  of chat. Here is exactly what sets the empire apart.
+                  Most prison servers sell the climb. ImperiumMC <em>respects your time</em> — handcrafted
+                  by one owner, with an honest supporter store, cross-platform, and open to forty-five
+                  languages of chat. Here is exactly what sets the empire apart.
                 </p>
               </Reveal>
             </div>

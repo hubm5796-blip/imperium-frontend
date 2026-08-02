@@ -39,7 +39,7 @@ const FEATURED: Post = {
   category: 'Development',
   title: 'Forging the Empire — Our Vision for a Grind-First Rome',
   excerpt:
-    'Why we are building a zero-pay-to-win, grind-first Rome-themed prison server where effort outshines gold. A look at the founding philosophy, the ten-rank ladder, and what makes Imperium unlike any server before it.',
+    'Why we are building a grind-first Rome-themed prison server where effort outshines gold. A look at the founding philosophy, the ten-rank ladder, and what makes Imperium unlike any server before it.',
   date: 'Coming with launch',
   read: '8 min read',
   icon: 'crown',

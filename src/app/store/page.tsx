@@ -13,9 +13,9 @@ import type { DonorTier } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Store — Cosmetics & Convenience Only',
+  title: 'Store — Supporter Tiers & Perks',
   description:
-    'The Imperium store sells cosmetics and convenience only — never ranks, boosters, or pay-to-win advantages. Preview the donor tiers from Servus to Imperator, crate keys, and the Aureus prestige coin. Grind is the only path to power.',
+    'Support the Imperium server and unlock perks: eight supporter tiers from Servus to Imperator offering cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus, plus crate keys and the Aureus prestige coin.',
   alternates: { canonical: '/store' },
 };
 
@@ -110,9 +110,9 @@ function TierCellValue({ tier, rowKey }: { tier: DonorTier; rowKey: typeof TIER_
 // ── Aureus explanation ───────────────────────────────────────────────────────
 const AUREUS_FACTS: { label: string; value: string }[] = [
   { label: 'Currency', value: 'Prestige Gold Coin' },
-  { label: 'Earned By', value: 'Milestones & achievements' },
+  { label: 'Earned By', value: 'Milestones, achievements & tiers' },
   { label: 'Spent On', value: 'Crate keys & rare items' },
-  { label: 'Purchasable', value: 'Never for cash' },
+  { label: 'Granted By', value: 'Supporter tiers (monthly)' },
 ];
 
 export default function StorePage() {
@@ -474,14 +474,14 @@ export default function StorePage() {
         </Reveal>
         <Reveal delay={100}>
           <h1 className="page-title">
-            Cosmetics &amp; <span className="text-gradient-gold">convenience only</span>
+            Support the server, <span className="text-gradient-gold">unlock perks</span>
           </h1>
         </Reveal>
         <Reveal delay={200}>
           <p className="page-lead">
-            Every purchase supports development — and never buys power. Ranks, boosters, and gameplay
-            advantages will never be sold here. The eight supporter tiers below (Servus through
-            Imperator) are visual flair and quality of life, nothing more.
+            Back the empire and enhance your experience. The eight supporter tiers below (Servus
+            through Imperator) offer cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus
+            — perks that make the grind smoother and help fund development.
           </p>
         </Reveal>
       </section>
@@ -492,14 +492,15 @@ export default function StorePage() {
           <div className="promise-mark" aria-hidden>
             ✦
           </div>
-          <h2>Our no-pay-to-win guarantee</h2>
+          <h2>Supporter perks that enhance your journey</h2>
           <p>
-            The store is reserved for cosmetics and quality-of-life perks. Progression speed and
-            gameplay power are earned through play, full stop — by design and by Mojang EULA policy.
+            Every tier bundles cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus to
+            make the climb smoother. Your support funds the server&apos;s development and keeps the
+            empire running.
           </p>
           <span className="promise-pill">
-            <span className="pill pill-gold">EULA Compliant</span>
-            <span className="pill pill-dim">No P2W · Ever</span>
+            <span className="pill pill-gold">Cosmetic &amp; Convenience Perks</span>
+            <span className="pill pill-dim">Funds Development</span>
           </span>
         </section>
       </Reveal>
@@ -510,9 +511,9 @@ export default function StorePage() {
           <span className="eyebrow">Supporter Tiers</span>
           <h2 className="block-title">Eight tiers of patronage</h2>
           <p className="block-sub">
-            Each tier is a cosmetic badge of honor — never a source of strength. Compare the real,
-            quantifiable benefits below, from the free Servus tier to the gilded Imperator. The
-            sell-multiplier bonus is capped at +14% so no tier buys meaningful gameplay power.
+            Each tier bundles cosmetic flair with convenience perks that enhance your experience.
+            Compare the real, quantifiable benefits below, from the free Servus tier to the gilded
+            Imperator — including sell bonuses, boosters, auto-sell, and monthly Aureus.
           </p>
         </Reveal>
 
@@ -609,8 +610,8 @@ export default function StorePage() {
           <span className="eyebrow">Crates</span>
           <h2 className="block-title">Keys to the reliquary</h2>
           <p className="block-sub">
-            Seven tiers of chest, each opened with Aureus keys earned in-game. The rewards inside are
-            currencies and items — never pay-to-win power, and never sold for cash.
+            Seven tiers of chest, each opened with Aureus keys earned in-game or through supporter
+            tiers. The rewards inside are currencies and items that help your progression.
           </p>
         </Reveal>
         <div className="crate-grid">
@@ -641,8 +642,9 @@ export default function StorePage() {
           <span className="eyebrow">The Prestige Coin</span>
           <h2 className="block-title">What is Aureus?</h2>
           <p className="block-sub">
-            Aureus is the prestige gold coin of the empire — earned only through milestones and
-            achievements, and spent on crate keys and rare cosmetics. It can never be bought with cash.
+            Aureus is the prestige gold coin of the empire — earned through milestones and
+            achievements, granted monthly by supporter tiers, and spent on crate keys and rare
+            cosmetics.
           </p>
         </Reveal>
         <div className="aureus-grid">
