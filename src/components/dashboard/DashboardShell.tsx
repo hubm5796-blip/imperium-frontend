@@ -8,7 +8,13 @@ import Footer from '@/components/Footer';
 import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { useAdmin } from '@/context/AdminContext';
-import { discordAvatarUrl } from '@/lib/api';
+import { apiFetch, discordAvatarUrl, formatAmount } from '@/lib/api';
+
+interface ServerStatus {
+  online: boolean;
+  playerCount: number;
+  maxPlayers: number;
+}
 
 const NAV_ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: '/dashboard', label: 'Overview', icon: 'landmark' },
@@ -39,11 +45,13 @@ interface DashboardShellProps {
 }
 
 export default function DashboardShell({ children, allowUnlinked = false }: DashboardShellProps) {
-  const { user, loading, isLinked } = useAuth();
+  const { user, loading, isLinked, loginWithDiscord } = useAuth();
   const { canAccessAdmin } = useAdmin();
   const router = useRouter();
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
+  // Server status for the guest-facing login prompt (logged-out viewers).
+  const [server, setServer] = useState<ServerStatus | null>(null);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -51,20 +59,40 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
     }
   }, [loading, user, router]);
 
+  // When logged out, fetch the server pill in the background so the guest
+  // block can show live status immediately (instead of a blank page).
+  useEffect(() => {
+    if (loading || user) return;
+    let cancelled = false;
+    apiFetch<ServerStatus>('/api/server/status')
+      .then((data) => {
+        if (!cancelled) setServer(data);
+      })
+      .catch(() => {
+        /* best-effort; the guest block falls back to a neutral pill */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [loading, user]);
+
   // Close the mobile drawer whenever the route changes.
   useEffect(() => {
     setDrawer(false);
   }, [pathname]);
 
-  if (loading || !user) {
+  // While the session is still being resolved, show a visible gold-tinted
+  // loading skeleton (the old near-invisible white-at-4% was effectively blank).
+  if (loading) {
     return (
       <div className="shell-loading">
         <NavBar />
         <div className="loading-inner">
-          <div className="skeleton" style={{ height: '2.5rem', width: '18rem', marginBottom: '1.5rem' }} />
+          <span className="loading-label">Loading your empire&hellip;</span>
+          <div className="skeleton-gold" style={{ height: '2.5rem', width: '18rem', marginBottom: '1.5rem' }} />
           <div className="loading-grid">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="skeleton" style={{ height: '8rem' }} />
+              <div key={i} className="skeleton-gold" style={{ height: '8rem' }} />
             ))}
           </div>
         </div>
@@ -78,6 +106,29 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
             margin: 0 auto;
             padding: 4rem 1.5rem;
           }
+          .loading-label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--imperium-gold-light);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+          }
+          /* Gold-tinted shimmer — visible against the dark background,
+             unlike the old white-at-4% skeleton. */
+          .skeleton-gold {
+            background: linear-gradient(
+              90deg,
+              rgba(212, 175, 55, 0.12) 25%,
+              rgba(212, 175, 55, 0.24) 37%,
+              rgba(212, 175, 55, 0.12) 63%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+          }
           .loading-grid {
             display: grid;
             gap: 1.5rem;
@@ -86,6 +137,13 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
         `}</style>
       </div>
     );
+  }
+
+  // Auth resolved and the viewer is not logged in. The redirect to /login
+  // is already in flight, but render a guest-facing block now so they see
+  // something useful immediately instead of a blank page.
+  if (!user) {
+    return <GuestBlock onLogin={loginWithDiscord} server={server} />;
   }
 
   const discord = user.discord;
@@ -336,6 +394,134 @@ function UnlinkedPrompt({ username }: { username: string }) {
           max-width: 480px;
           margin: 0 auto 1.5rem;
           line-height: 1.7;
+        }
+      `}</style>
+    </div>
+  );
+}
+
+/**
+ * Guest-facing block shown to logged-out viewers who land on /dashboard.
+ *
+ * Middleware redirects them to /login, but before that redirect fires the
+ * page is otherwise blank. This renders immediately so they see a path
+ * forward: a Discord login button, a short pitch, and the live server pill.
+ */
+function GuestBlock({
+  onLogin,
+  server,
+}: {
+  onLogin: () => void;
+  server: ServerStatus | null;
+}) {
+  return (
+    <div className="guest-shell">
+      <NavBar />
+      <div className="guest-inner">
+        <div className="card guest-card">
+          <div className="guest-pill">
+            <span
+              className={`guest-dot ${server?.online ? 'on' : 'off'}`}
+              aria-hidden
+            />
+            <span className="guest-state">
+              {server ? (server.online ? 'Realm Online' : 'Realm Offline') : 'Checking realm\u2026'}
+            </span>
+            {server && (
+              <span className="guest-count">
+                {formatAmount(server.playerCount)} / {formatAmount(server.maxPlayers)}
+              </span>
+            )}
+          </div>
+          <h1 className="guest-title">Access your citizen dashboard</h1>
+          <p className="guest-text">
+            Link your Discord to access your citizen dashboard &mdash; track your rank,
+            balances, cosmetics, and more.
+          </p>
+          <button className="btn btn-gold btn-glow guest-btn" onClick={onLogin}>
+            <Icon name="message" size={16} /> Continue with Discord
+          </button>
+          <span className="guest-note">Redirecting to login&hellip;</span>
+        </div>
+      </div>
+      <style jsx>{`
+        .guest-shell {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          background: var(--bg);
+          color: var(--text);
+        }
+        .guest-inner {
+          flex: 1;
+          display: grid;
+          place-items: center;
+          padding: 3rem 1.5rem;
+        }
+        .guest-card {
+          max-width: 520px;
+          width: 100%;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 2.75rem;
+        }
+        /* Server status pill */
+        .guest-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+          padding: 0.45rem 0.9rem;
+          border-radius: 999px;
+          background: rgba(18, 18, 18, 0.6);
+          border: 1px solid var(--border);
+          font-size: 0.82rem;
+          margin-bottom: 1.5rem;
+        }
+        .guest-dot {
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          flex-shrink: 0;
+        }
+        .guest-dot.on {
+          background: #10b981;
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+          animation: guest-pulse 2s infinite;
+        }
+        .guest-dot.off { background: #6b6b5f; }
+        .guest-state { font-weight: 700; }
+        .guest-count {
+          font-family: var(--font-mono);
+          color: var(--text-muted);
+          padding-left: 0.6rem;
+          border-left: 1px solid var(--border);
+        }
+        @keyframes guest-pulse {
+          0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+          70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .guest-title {
+          font-size: 1.8rem;
+          font-weight: 900;
+          margin-bottom: 0.75rem;
+        }
+        .guest-text {
+          color: var(--text-muted);
+          max-width: 380px;
+          line-height: 1.7;
+          margin-bottom: 1.5rem;
+        }
+        .guest-btn {
+          width: 100%;
+          max-width: 320px;
+        }
+        .guest-note {
+          margin-top: 1rem;
+          font-size: 0.78rem;
+          color: var(--text-dim);
         }
       `}</style>
     </div>
