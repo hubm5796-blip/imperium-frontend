@@ -72,7 +72,7 @@ export default function LegionPage() {
 
 function LegionView() {
   const { user } = useAuth();
-  const me = user?.minecraft?.username ?? user?.discord.username ?? 'You';
+  const me = user?.minecraft?.username ?? user?.discord?.username ?? 'You';
   const [inLegion] = useState(true);
 
   if (!inLegion) {

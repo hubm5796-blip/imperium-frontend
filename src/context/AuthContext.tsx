@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { apiFetch, BACKEND_URL } from '@/lib/api';
+import { apiFetch } from '@/lib/api';
 import type { AuthMeResponse, User } from '@/lib/types';
 
 interface AuthContextValue {
@@ -20,6 +20,8 @@ interface AuthContextValue {
   logout: () => Promise<void>;
   /** Begin Discord OAuth by navigating to the backend. */
   loginWithDiscord: () => void;
+  /** Exchange an in-game 6-digit code for a session. Throws on invalid/expired codes. */
+  loginWithCode: (code: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -32,36 +34,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchUser = useCallback(async () => {
     try {
+      // apiFetch throws on any non-2xx (401 = not logged in), so reaching
+      // here at all means there's a valid session — /api/auth/me itself
+      // already tells us whether the Minecraft account is linked, no
+      // second round-trip needed.
       const data = await apiFetch<AuthMeResponse>('/api/auth/me');
-      if (!data || !data.discord) {
-        setUser(null);
-        setAuthError(false);
-        return;
-      }
-
-      // Check if this Discord user is linked to a Minecraft account
-      // by querying the backend (which has SQLite/PostgreSQL access).
-      let minecraft: { uuid: string; linked: boolean } | null = null;
-      try {
-        const linkResp = await fetch(`${BACKEND_URL}/api/player/profile?discord_id=${data.discord.id}`, {
-          credentials: 'include',
-        });
-        if (linkResp.ok) {
-          const profile = await linkResp.json();
-          if (profile.uuid) {
-            minecraft = { uuid: profile.uuid, linked: true };
-          }
-        }
-      } catch {
-        // Backend may be unreachable in some environments — that's OK,
-        // the user is still logged in to Discord, just not linked.
-      }
-
-      setUser({ discord: data.discord, minecraft });
+      setUser({
+        authMethod: data.authMethod,
+        discord: data.discord,
+        minecraft: data.mcUuid ? { uuid: data.mcUuid, linked: data.mcLinked } : null,
+      });
       setAuthError(false);
-    } catch {
+    } catch (err) {
+      // 401 is the normal "not logged in" case, not an error to surface.
+      const status = (err as Error & { status?: number }).status;
       setUser(null);
-      setAuthError(true);
+      setAuthError(status !== undefined && status !== 401);
     } finally {
       setLoading(false);
     }
@@ -89,6 +77,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  /** Exchange an in-game 6-digit code for a session. Throws on invalid/expired codes. */
+  const loginWithCode = useCallback(
+    async (code: string) => {
+      await apiFetch('/api/auth/webcode/verify', {
+        method: 'POST',
+        body: JSON.stringify({ code }),
+      });
+      await fetchUser();
+    },
+    [fetchUser],
+  );
+
   const value: AuthContextValue = {
     user,
     loading,
@@ -97,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refreshUser: fetchUser,
     logout,
     loginWithDiscord,
+    loginWithCode,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

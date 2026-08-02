@@ -36,7 +36,7 @@ export default function TagsPage() {
 
 function TagsManager() {
   const { user } = useAuth();
-  const name = user?.minecraft?.username ?? user?.discord.username ?? 'YourName';
+  const name = user?.minecraft?.username ?? user?.discord?.username ?? 'YourName';
   const [rarityFilter, setRarityFilter] = useState<RarityFilter>('ALL');
   const [owned] = useState<Set<string>>(INITIAL_OWNED);
   const [equippedTagId, setEquippedTagId] = useState<string | null>('miner');

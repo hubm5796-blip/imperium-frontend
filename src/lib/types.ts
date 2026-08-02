@@ -14,15 +14,19 @@ export interface MinecraftLink {
   linked: boolean;
 }
 
-/** Shape returned by GET /api/auth/me */
+/** Shape returned by GET /api/auth/me. A 2xx response always means logged in — check status, not field presence. */
 export interface AuthMeResponse {
-  discord: DiscordProfile;
-  minecraft: MinecraftLink | null;
+  authMethod: 'discord' | 'mc_code';
+  /** Null for an mc_code session whose Minecraft account isn't linked to Discord. */
+  discord: DiscordProfile | null;
+  mcLinked: boolean;
+  mcUuid: string | null;
 }
 
-/** A normalized, fully-linked user object built from AuthMeResponse. */
+/** A normalized user object built from AuthMeResponse. */
 export interface User {
-  discord: DiscordProfile;
+  authMethod: 'discord' | 'mc_code';
+  discord: DiscordProfile | null;
   minecraft: MinecraftLink | null;
 }
 

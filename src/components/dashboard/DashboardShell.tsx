@@ -147,8 +147,13 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
     return <GuestBlock onLogin={loginWithDiscord} server={server} />;
   }
 
+  // Identity display works for either session type: a Discord session always
+  // has `discord`; an mc_code session has it only if that Minecraft account
+  // happens to already be linked. Otherwise fall back to a Minecraft-flavored
+  // identity built from the session's UUID — never assume `discord` exists.
   const discord = user.discord;
-  const avatarUrl = discordAvatarUrl(discord.id, discord.avatar);
+  const displayName = discord?.username ?? user.minecraft?.username ?? 'Citizen';
+  const avatarUrl = discord ? discordAvatarUrl(discord.id, discord.avatar) : null;
   const showUnlinkedPrompt = !isLinked && !allowUnlinked;
 
   return (
@@ -161,14 +166,14 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
             <div className="identity-row">
               {avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={avatarUrl} alt={discord.username} className="identity-avatar" />
+                <img src={avatarUrl} alt={displayName} className="identity-avatar" />
               ) : (
                 <div className="identity-avatar identity-avatar-fallback">
-                  {discord.username.charAt(0).toUpperCase()}
+                  {displayName.charAt(0).toUpperCase()}
                 </div>
               )}
               <div className="identity-meta">
-                <div className="identity-name">{discord.username}</div>
+                <div className="identity-name">{displayName}</div>
                 <div className={`identity-status ${isLinked ? 'ok' : 'warn'}`}>
                   {isLinked ? '● Linked' : '○ Not linked'}
                 </div>
@@ -226,7 +231,7 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
 
         {/* Content */}
         <main className="content">
-          {showUnlinkedPrompt ? <UnlinkedPrompt username={discord.username} /> : children}
+          {showUnlinkedPrompt ? <UnlinkedPrompt username={displayName} /> : children}
         </main>
       </div>
       <Footer />
@@ -366,8 +371,8 @@ function UnlinkedPrompt({ username }: { username: string }) {
       </div>
       <h1 className="prompt-title">Link your Minecraft account</h1>
       <p className="prompt-text">
-        Welcome, <strong>{username}</strong>. Your Discord is connected, but we still need your
-        Minecraft account to pull your rank, balances, and stats.
+        Welcome, <strong>{username}</strong>. You&apos;re signed in, but we still need your
+        Minecraft account linked to pull your rank, balances, and stats.
       </p>
       <Link href="/dashboard/link" className="btn btn-gold">
         Link your account
