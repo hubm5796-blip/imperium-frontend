@@ -16,3 +16,6 @@
 .wrangler/
 .open-next/
 .vercel/node/
+libraries/
+cache/
+versions/
