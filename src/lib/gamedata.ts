@@ -714,6 +714,14 @@ export interface DonorTier {
   sellBonusPct: number;
   /** The cosmetic trail unlocked at this tier (if any). */
   trailId?: string;
+  /** Monthly booster hours included (2x sell booster). 0 = none. */
+  monthlyBoosterHours: number;
+  /** Auto-sell percentage (automatically sells mined blocks). 0 = off. */
+  autoSellPct: number;
+  /** Bonus crate luck percentage (better odds on rare rewards). */
+  crateLuckPct: number;
+  /** XP gain bonus percentage. */
+  xpBonusPct: number;
   color: string;
   icon: string;
   /** Short tagline for cards/marketing. */
@@ -730,6 +738,10 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: 0,
     monthlyAureus: 0,
     sellBonusPct: 0,
+    monthlyBoosterHours: 0,
+    autoSellPct: 0,
+    crateLuckPct: 0,
+    xpBonusPct: 0,
     color: '#9aa0a6',
     icon: '◈',
     tagline: 'The free tier — every player starts here. Full game access, always.',
@@ -743,9 +755,13 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: 2,
     monthlyAureus: 250,
     sellBonusPct: 2,
+    monthlyBoosterHours: 2,
+    autoSellPct: 0,
+    crateLuckPct: 1,
+    xpBonusPct: 5,
     color: '#cfcfcf',
     icon: '⚸',
-    tagline: 'A traveler supporting the realm. 2 cosmetic crates monthly.',
+    tagline: 'A traveler supporting the realm. 2 cosmetic crates + 2hr booster monthly.',
   },
   {
     id: 'PLEBEIAN',
@@ -756,9 +772,13 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: 3,
     monthlyAureus: 500,
     sellBonusPct: 4,
+    monthlyBoosterHours: 4,
+    autoSellPct: 10,
+    crateLuckPct: 2,
+    xpBonusPct: 10,
     color: '#d7a878',
     icon: '⚔',
-    tagline: 'A citizen of Rome. 3 cosmetic crates + a slight multiplier edge.',
+    tagline: 'A citizen of Rome. 3 crates + 4hr booster + 10% auto-sell.',
   },
   {
     id: 'LIBERTUS',
@@ -769,9 +789,13 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: 4,
     monthlyAureus: 750,
     sellBonusPct: 6,
+    monthlyBoosterHours: 6,
+    autoSellPct: 25,
+    crateLuckPct: 3,
+    xpBonusPct: 15,
     color: '#e8c563',
     icon: '⚜',
-    tagline: 'A freed supporter. 4 cosmetic crates and growing rewards.',
+    tagline: 'A freed supporter. 4 crates + 6hr booster + 25% auto-sell.',
   },
   {
     id: 'EQUES',
@@ -782,9 +806,13 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: 5,
     monthlyAureus: 1000,
     sellBonusPct: 8,
+    monthlyBoosterHours: 10,
+    autoSellPct: 50,
+    crateLuckPct: 5,
+    xpBonusPct: 20,
     color: '#e0533a',
     icon: '♞',
-    tagline: 'A knight of the equestrian order. 5 cosmetic crates monthly.',
+    tagline: 'Knight of the equestrian order. 5 crates + 10hr booster + 50% auto-sell.',
   },
   {
     id: 'PATRICIAN',
@@ -795,10 +823,14 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: 10,
     monthlyAureus: 1500,
     sellBonusPct: 10,
+    monthlyBoosterHours: 15,
+    autoSellPct: 75,
+    crateLuckPct: 7,
+    xpBonusPct: 25,
     trailId: 'donor_patrician_trail',
     color: '#3f74c4',
     icon: '◆',
-    tagline: 'A patrician of noble blood. Exclusive Patrician Trail unlocked.',
+    tagline: 'Noble blood. 10 crates + 15hr booster + 75% auto-sell + exclusive trail.',
   },
   {
     id: 'CONSUL',
@@ -809,10 +841,14 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: 20,
     monthlyAureus: 1200,
     sellBonusPct: 12,
+    monthlyBoosterHours: 20,
+    autoSellPct: 100,
+    crateLuckPct: 10,
+    xpBonusPct: 30,
     trailId: 'donor_senator_trail',
     color: '#b06bd6',
     icon: '🏛',
-    tagline: 'A consul of the senate. Exclusive Consul Trail + 20 cosmetic crates.',
+    tagline: 'Consul of the senate. 20 crates + full auto-sell + 10% crate luck.',
   },
   {
     id: 'IMPERATOR',
@@ -823,10 +859,14 @@ export const DONOR_TIERS: DonorTier[] = [
     cosmeticQuota: -1,
     monthlyAureus: 1500,
     sellBonusPct: 14,
+    monthlyBoosterHours: 30,
+    autoSellPct: 100,
+    crateLuckPct: 15,
+    xpBonusPct: 40,
     trailId: 'donor_emperor_trail',
     color: '#f5e1a4',
     icon: '👑',
-    tagline: 'The apex of support. Unlimited cosmetics, Imperator Trail, rent-all-free.',
+    tagline: 'The apex. Unlimited cosmetics + full auto-sell + 15% crate luck + 30hr booster.',
   },
 ];
 
