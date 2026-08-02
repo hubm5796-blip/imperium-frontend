@@ -725,6 +725,14 @@ export interface DonorTier {
   icon: string;
   /** Short tagline for cards/marketing. */
   tagline: string;
+  /** PayNow product id for the monthly subscription. Absent for the free Servus tier. */
+  paynowSubscriptionProductId?: string;
+  /** PayNow product id for the one-time lifetime purchase. Absent for the free Servus tier. */
+  paynowLifetimeProductId?: string;
+  /** Generated emblem artwork for this rank (square, PayNow product image). Absent for Servus. */
+  emblemUrl?: string;
+  /** URL-safe slug for the tier's detail page (/store/[slug]). */
+  slug?: string;
 }
 
 export const DONOR_TIERS: DonorTier[] = [
@@ -759,6 +767,10 @@ export const DONOR_TIERS: DonorTier[] = [
     color: '#cfcfcf',
     icon: '⚸',
     tagline: 'A traveler supporting the realm. 2 crates + 5% sell bonus + 2hr booster monthly.',
+    paynowSubscriptionProductId: '586713857251082240',
+    paynowLifetimeProductId: '587751069837164544',
+    emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/3f6cd828-a298-45d4-0279-f4ad492cda00/public',
+    slug: 'peregrinus',
   },
   {
     id: 'PLEBEIAN',
@@ -775,6 +787,10 @@ export const DONOR_TIERS: DonorTier[] = [
     color: '#d7a878',
     icon: '⚔',
     tagline: 'A citizen of Rome. 3 crates + 10% sell bonus + 10% auto-sell.',
+    paynowSubscriptionProductId: '587751422515216384',
+    paynowLifetimeProductId: '587751431704944640',
+    emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/02103e15-38e6-4e57-b345-a7dcb1543900/public',
+    slug: 'plebeian',
   },
   {
     id: 'LIBERTUS',
@@ -791,6 +807,10 @@ export const DONOR_TIERS: DonorTier[] = [
     color: '#e8c563',
     icon: '⚜',
     tagline: 'A freed supporter. 4 crates + 15% sell bonus + 25% auto-sell.',
+    paynowSubscriptionProductId: '587751440877887488',
+    paynowLifetimeProductId: '587751448431828992',
+    emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/e81df896-d88d-4f51-f936-945a2c226600/public',
+    slug: 'libertus',
   },
   {
     id: 'EQUES',
@@ -807,6 +827,10 @@ export const DONOR_TIERS: DonorTier[] = [
     color: '#e0533a',
     icon: '♞',
     tagline: 'Knight of the equestrian order. 5 crates + 20% sell bonus + 50% auto-sell.',
+    paynowSubscriptionProductId: '587751459118911488',
+    paynowLifetimeProductId: '587751466760933376',
+    emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/e8bf5af0-2ee7-4d18-eee4-4a31e097e900/public',
+    slug: 'eques',
   },
   {
     id: 'PATRICIAN',
@@ -824,6 +848,10 @@ export const DONOR_TIERS: DonorTier[] = [
     color: '#3f74c4',
     icon: '◆',
     tagline: 'Noble blood. 10 crates + 25% sell bonus + 75% auto-sell + exclusive trail.',
+    paynowSubscriptionProductId: '587751475954851840',
+    paynowLifetimeProductId: '587751485048094720',
+    emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/c952596e-32a4-49d0-6738-86497c2c4700/public',
+    slug: 'patrician',
   },
   {
     id: 'CONSUL',
@@ -841,6 +869,10 @@ export const DONOR_TIERS: DonorTier[] = [
     color: '#b06bd6',
     icon: '🏛',
     tagline: 'Consul of the senate. 20 crates + 30% sell bonus + full auto-sell.',
+    paynowSubscriptionProductId: '587751494204264448',
+    paynowLifetimeProductId: '587751501867257856',
+    emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/49dab8a0-713f-4d70-d604-8a42d88fed00/public',
+    slug: 'consul',
   },
   {
     id: 'IMPERATOR',
@@ -858,6 +890,10 @@ export const DONOR_TIERS: DonorTier[] = [
     color: '#f5e1a4',
     icon: '👑',
     tagline: 'The apex. Unlimited cosmetics + 35% sell bonus + full auto-sell + 30hr booster.',
+    paynowSubscriptionProductId: '587751512696950784',
+    paynowLifetimeProductId: '587751519030345728',
+    emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/ae3f8543-38ee-43b4-3e61-8f8bef32d200/public',
+    slug: 'imperator',
   },
 ];
 

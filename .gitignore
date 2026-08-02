@@ -3,6 +3,8 @@
 .turbopack/
 .env.local
 .env.production
+.dev.vars
+.dev.vars.*
 .DS_Store
 .idea/
 .vscode/

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
+import BuyButtons from '@/components/store/BuyButtons';
 import {
   CRATES,
   CRATE_TIERS,
@@ -295,6 +297,24 @@ export default function StorePage() {
             border: 1px solid var(--border);
             flex-shrink: 0;
           }
+          .rank-card-emblem {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            border: 1px solid color-mix(in srgb, var(--rank-color) 40%, transparent);
+            flex-shrink: 0;
+          }
+          .rank-card-details {
+            margin-top: -0.2rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: var(--transition);
+          }
+          .rank-card-details:hover {
+            color: var(--rank-color);
+          }
           .rank-card-name {
             font-family: var(--font-display);
             font-size: 1.2rem;
@@ -577,9 +597,13 @@ export default function StorePage() {
                   style={{ ['--rank-color' as string]: tier.color }}
                 >
                   <div className="rank-card-top">
-                    <span className="rank-card-icon" aria-hidden>
-                      {tier.icon}
-                    </span>
+                    {tier.emblemUrl ? (
+                      <img src={tier.emblemUrl} alt="" className="rank-card-emblem" width={56} height={56} />
+                    ) : (
+                      <span className="rank-card-icon" aria-hidden>
+                        {tier.icon}
+                      </span>
+                    )}
                     <div>
                       <div className="rank-card-name">
                         {tier.name}
@@ -597,6 +621,12 @@ export default function StorePage() {
                     <li>+{tier.sellBonusPct}% sell bonus</li>
                     {tier.trailId ? <li>{trailName(tier.trailId)} unlocked</li> : null}
                   </ul>
+                  <BuyButtons tier={tier} />
+                  {tier.slug ? (
+                    <Link href={`/store/${tier.slug}`} className="rank-card-details">
+                      Full breakdown →
+                    </Link>
+                  ) : null}
                 </article>
               </Reveal>
             );
@@ -676,10 +706,10 @@ export default function StorePage() {
       {/* CTA */}
       <Reveal>
         <section className="card cta">
-          <h2>The full store is coming soon</h2>
+          <h2>Questions before you buy?</h2>
           <p>
-            The vault opens alongside the server launch. Get notified the moment it goes live — and
-            help shape what ends up inside — in our Discord.
+            All supporter tiers, crate keys, and the full perk list live above. If anything&apos;s
+            unclear or you hit an issue at checkout, our staff are a message away in Discord.
           </p>
           <div className="cta-actions">
             <a
@@ -690,9 +720,6 @@ export default function StorePage() {
             >
               Join the Discord
             </a>
-            <span className="btn btn-outline" aria-disabled="true">
-              Store coming soon
-            </span>
           </div>
         </section>
       </Reveal>
