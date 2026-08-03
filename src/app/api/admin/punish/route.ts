@@ -2,7 +2,7 @@ import { requireAdmin, adminOk, adminError } from '@/app/api/admin/_guard';
 
 export const runtime = 'edge';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 
 /**
  * POST /api/admin/punish — forward a moderation action to the backend.

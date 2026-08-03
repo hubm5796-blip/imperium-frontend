@@ -3,7 +3,7 @@ import { deriveFlags, NO_ACCESS, type AdminPermissions } from '@/lib/admin';
 
 export const runtime = 'edge';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 
 /** GET /api/player/permissions — LuckPerms-derived admin flags for the logged-in user.
  *

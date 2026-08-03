@@ -11,7 +11,7 @@
 import { verifyJWT, parseCookies, AUTH_COOKIE, type SessionPayload } from '@/lib/jwt';
 import { deriveFlags, type AdminPermissions } from '@/lib/admin';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 
 /** Minimum role required to perform an admin action. */
 export type AdminRole = 'helper' | 'mod' | 'admin';

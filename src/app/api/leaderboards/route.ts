@@ -1,6 +1,6 @@
 export const runtime = 'edge';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 
 /** GET /api/leaderboards?type=denarius — public proxy to backend leaderboards. */
 export async function GET(request: Request) {

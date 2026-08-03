@@ -2,7 +2,7 @@ import { verifyJWT, parseCookies, AUTH_COOKIE } from '@/lib/jwt';
 
 export const runtime = 'edge';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 
 /** GET /api/player/stats — proxy to the backend for player statistics. */
 export async function GET(request: Request) {

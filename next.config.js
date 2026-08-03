@@ -6,7 +6,7 @@ const ContentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline' https:",
   "img-src 'self' data: https: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://discord.com https://cdn.discordapp.com https://mc-heads.net",
+  "connect-src 'self' https://api.imperiummc.net https://discord.com https://cdn.discordapp.com https://mc-heads.net",
   "frame-ancestors 'none'",
   "form-action 'self' https://discord.com",
   "base-uri 'self'",

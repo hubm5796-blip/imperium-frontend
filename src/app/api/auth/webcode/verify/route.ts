@@ -2,7 +2,7 @@ import { signJWT, AUTH_COOKIE } from '@/lib/jwt';
 
 export const runtime = 'edge';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 const BOT_TOKEN = process.env.BOT_API_TOKEN || '';
 
 /**
