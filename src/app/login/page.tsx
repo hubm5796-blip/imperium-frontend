@@ -11,8 +11,17 @@ import Styles from '@/components/Styles';
 
 const ERROR_MESSAGES: Record<string, string> = {
   missing_code: 'The login request was incomplete. Please try again.',
+  missing_session: 'The login session was incomplete. Please try again.',
   token_failed: 'Discord did not grant a token. Please try again.',
   user_failed: 'We could not fetch your Discord profile. Please try again.',
+  callback_failed: 'Discord login failed on the server. Please try again.',
+  exchange_failed: 'Your login session expired. Please try again.',
+  backend_unreachable: 'Could not reach the login server. Please try again shortly.',
+  oauth_denied: 'Discord authorization was cancelled.',
+  // These two indicate a server-side misconfiguration rather than a user error —
+  // surface them distinctly so staff know it's not a user-side flake.
+  state_mismatch: 'Login session expired. Please try again.',
+  server_config: 'Login is misconfigured on the server. Please contact staff.',
 };
 
 /* Benefits of linking your account — the "why sign in" pitch. */

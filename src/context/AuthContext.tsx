@@ -71,9 +71,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [router]);
 
+  // Discord OAuth lives entirely in the backend (it holds DISCORD_CLIENT_SECRET).
+  // Send the browser to the backend's authorize endpoint; after OAuth completes
+  // the backend redirects back to /auth/callback?session=<CODE>, which this
+  // frontend exchanges for its own session cookie. No Discord secret on the frontend.
   const loginWithDiscord = useCallback(() => {
     if (typeof window !== 'undefined') {
-      window.location.href = '/api/auth/discord';
+      const backend = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
+      window.location.href = `${backend}/api/auth/discord`;
     }
   }, []);
 
