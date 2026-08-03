@@ -84,6 +84,7 @@ export async function GET(request: Request) {
 
   // Store the avatar HASH (not the URL) so the client can build it via discordAvatarUrl().
   const jwt = await signJWT({
+    authMethod: 'discord',
     discordId: user.id,
     discordUsername: user.username,
     discordAvatar: user.avatar ?? null,

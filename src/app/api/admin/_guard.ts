@@ -33,7 +33,9 @@ export function hasRole(held: AdminPermissions, required: AdminRole): boolean {
 }
 
 export interface GuardedSession {
-  payload: SessionPayload & { iat: number; exp: number };
+  // discordId is guaranteed present here — requireAdmin rejects (403) any
+  // session without one before this type is ever constructed.
+  payload: SessionPayload & { iat: number; exp: number; discordId: string };
   perms: AdminPermissions;
 }
 
@@ -68,13 +70,25 @@ export async function requireAdmin(
     return { ok: false, status: 401, error: 'Invalid session' };
   }
 
-  const perms = await resolvePermissions(payload.discordId);
+  // Admin permissions are resolved by Discord identity (LuckPerms groups keyed
+  // on discordId) — an in-game-code session with no linked Discord account
+  // has nothing to check against. Fail closed rather than resolving
+  // permissions for `undefined`. (Rebinding to a new const, rather than just
+  // narrowing `payload.discordId` in place, so the object literal below
+  // type-checks as guaranteed non-optional — TS doesn't carry a narrowed
+  // property through to a differently-typed object literal automatically.)
+  const discordId = payload.discordId;
+  if (!discordId) {
+    return { ok: false, status: 403, error: 'Admin access requires a linked Discord account' };
+  }
+
+  const perms = await resolvePermissions(discordId);
 
   if (!hasRole(perms, required)) {
     return { ok: false, status: 403, error: 'Insufficient permissions' };
   }
 
-  return { ok: true, session: { payload, perms } };
+  return { ok: true, session: { payload: { ...payload, discordId }, perms } };
 }
 
 /** Ask the backend for the caller's LuckPerms groups; fail closed on error. */

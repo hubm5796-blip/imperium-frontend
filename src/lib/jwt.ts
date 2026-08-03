@@ -41,11 +41,19 @@ async function getKey(): Promise<CryptoKey> {
   );
 }
 
+/**
+ * Two session shapes: a Discord OAuth session (discordId always set), or an
+ * in-game 6-digit-code session (mcUuid always set; discordId only present if
+ * that Minecraft account happened to already be linked to Discord). Always
+ * check `authMethod`, not field presence, when branching.
+ */
 export interface SessionPayload {
-  discordId: string;
-  discordUsername: string;
+  authMethod: 'discord' | 'mc_code';
+  discordId?: string;
+  discordUsername?: string;
   /** Discord avatar hash (not a URL) — render via discordAvatarUrl() */
-  discordAvatar: string | null;
+  discordAvatar?: string | null;
+  mcUuid?: string;
 }
 
 /** Sign a session payload into an HS256 JWT valid for `ttlSeconds`. */
