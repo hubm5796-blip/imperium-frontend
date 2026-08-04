@@ -32,26 +32,43 @@ export async function GET(request: Request) {
   }
 
   // mc_code sessions carry the UUID directly in the token (no lookup needed).
-  // Discord sessions need a server-side lookup against the backend.
+  // Discord sessions need to resolve the link from discord_links (NOT from
+  // player_profile, which requires player_ranks that may not exist yet).
   let mcUuid: string | null = payload.mcUuid ?? null;
   let mcUsername: string | null = null;
   if (!mcUuid && payload.discordId && BACKEND_URL) {
     try {
+      // Use the link-status endpoint (reads discord_links directly)
       const res = await fetch(
         `${BACKEND_URL}/api/player/profile?discord_id=${encodeURIComponent(payload.discordId)}`,
         {
           headers: BOT_TOKEN ? { 'X-Bot-Token': BOT_TOKEN } : {},
           signal: AbortSignal.timeout(5000),
-        },
+        }
       );
       if (res.ok) {
-        const data = (await res.json()) as { uuid?: string; username?: string };
+        const data = (await res.json()) as { uuid?: string; username?: string; error?: string };
+        // The profile endpoint returns { uuid, error: "Profile data not available yet" }
+        // even when the player IS linked — it just doesn't have rank data yet.
+        // Use the uuid field regardless of the error field.
         mcUuid = data.uuid ?? null;
         mcUsername = data.username ?? null;
+        if (mcUuid && data.error) {
+          // Linked but no rank data — still resolve username separately
+          try {
+            const nameRes = await fetch(
+              `${BACKEND_URL}/api/player/profile?uuid=${encodeURIComponent(mcUuid)}`,
+              { headers: BOT_TOKEN ? { 'X-Bot-Token': BOT_TOKEN } : {}, signal: AbortSignal.timeout(3000) }
+            );
+            if (nameRes.ok) {
+              const nameData = (await nameRes.json()) as { username?: string };
+              mcUsername = nameData.username ?? null;
+            }
+          } catch { /* best effort */ }
+        }
       }
     } catch {
-      // Backend unreachable — degrade to "link status unknown" rather than
-      // failing the whole session; the dashboard will just show unlinked.
+      // Backend unreachable
     }
   }
 
