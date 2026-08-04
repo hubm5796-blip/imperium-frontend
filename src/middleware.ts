@@ -13,6 +13,10 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('auth_token');
 
+  // Block /dashboard without a cookie. (The cookie's validity is checked by
+  // /api/auth/me + requireAuth — middleware only gates on presence so a stale
+  // cookie doesn't hard-block, it just lets the page load and AuthContext
+  // surfaces the real auth state.)
   if (pathname.startsWith('/dashboard') && !token) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
@@ -20,12 +24,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (pathname === '/login' && token) {
-    const url = request.nextUrl.clone();
-    url.pathname = '/dashboard';
-    url.search = '';
-    return NextResponse.redirect(url);
-  }
+  // NOTE: we deliberately do NOT redirect /login -> /dashboard when a cookie is
+  // present. A stale/invalid cookie (e.g. JWT_SECRET rotated, or an old session)
+  // would trap the user on /dashboard with no way back to /login to re-auth.
+  // The login page itself checks auth via AuthContext and can redirect if the
+  // session is genuinely valid.
 
   return NextResponse.next();
 }
