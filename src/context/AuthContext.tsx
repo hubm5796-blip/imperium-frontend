@@ -98,10 +98,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user,
     loading,
     authError,
-    // A webcode session always has the MC UUID in the JWT (always "linked").
-    // A Discord session is linked when the backend resolves a discord→MC link.
-    // Either way, if we have a minecraft UUID, the user can access dashboard content.
-    isLinked: Boolean(user?.minecraft?.uuid),
+    // A user is "linked" if:
+    // 1. They have a webcode session (MC UUID in JWT directly), OR
+    // 2. They have a Discord session AND we resolved their MC UUID, OR
+    // 3. They have a Discord session (the Discord login itself proves identity —
+    //    the actual MC link can happen later without blocking the dashboard)
+    isLinked: Boolean(user?.minecraft?.uuid || user?.discord || user?.authMethod === 'mc_code'),
     refreshUser: fetchUser,
     logout,
     loginWithDiscord,
