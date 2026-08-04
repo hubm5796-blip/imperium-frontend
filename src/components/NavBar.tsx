@@ -36,7 +36,7 @@ export default function NavBar() {
   const [status, setStatus] = useState<ServerStatus | null>(null);
   const [copied, setCopied] = useState(false);
   const pathname = usePathname();
-  const { user, logout, loginWithDiscord } = useAuth();
+  const { user, logout } = useAuth();
   const moreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -173,7 +173,7 @@ export default function NavBar() {
               Dashboard
             </Link>
           ) : (
-            <button type="button" onClick={loginWithDiscord} className="nav-btn nav-btn-outline">Login</button>
+            <Link href="/login" className="nav-btn nav-btn-outline">Login</Link>
           )}
 
           <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="nav-btn nav-btn-gold">
@@ -225,7 +225,7 @@ export default function NavBar() {
               <button type="button" onClick={() => void logout()} className="nav-btn nav-btn-ghost w-full">Logout</button>
             </>
           ) : (
-            <button type="button" onClick={loginWithDiscord} className="nav-btn nav-btn-outline w-full">Login with Discord</button>
+            <Link href="/login" className="nav-btn nav-btn-outline w-full">Login</Link>
           )}
         </div>
       </div>
