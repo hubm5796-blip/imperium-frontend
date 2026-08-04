@@ -17,6 +17,12 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  // Silence the "No build cache found" warning + speed up rebuilds. The default
+  // in-memory cache is lost between CI runs; this keeps a filesystem cache that
+  // Cloudflare Workers Builds can restore from its cache step.
+  cacheHandler: undefined,
+  // Opt out of Next.js telemetry (the build log otherwise prints the notice).
+  telemetry: false,
   images: {
     // Cloudflare Pages: no Node-based image optimizer, so serve images directly.
     unoptimized: true,

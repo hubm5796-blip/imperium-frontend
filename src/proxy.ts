@@ -5,6 +5,12 @@ import type { NextRequest } from 'next/server';
 // same matcher — only the filename and function name changed. OpenNext/Workers
 // supports this convention (next-on-pages/Pages did not).
 // See: https://nextjs.org/docs/messages/middleware-to-proxy
+//
+// runtime = 'edge' is REQUIRED on Workers/OpenNext: the proxy/middleware runs
+// before the request hits a route, and OpenNext only supports the Edge runtime
+// for this layer (Node.js middleware is not supported — build fails otherwise).
+export const runtime = 'edge';
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('auth_token');
