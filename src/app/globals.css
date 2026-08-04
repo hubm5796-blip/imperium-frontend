@@ -20,9 +20,9 @@
   --color-imperium-black: #0a0a0a;
   --color-imperium-onyx: #121212;
   --color-imperium-charcoal: #1a1917;
-  --color-imperium-gold: #d4af37;
-  --color-imperium-gold-light: #e8c563;
-  --color-imperium-gold-dark: #b8923d;
+  --color-imperium-gold: #f0c040;
+  --color-imperium-gold-light: #f5e1a4;
+  --color-imperium-gold-dark: #d4af37;
   --color-imperium-marble: #f5f1e8;
   --color-imperium-blood: #8b0000;
   --color-imperium-blood-light: #a52a2a;
@@ -62,9 +62,9 @@
   --imperium-black: #0c0b0a;        /* warm dark — rich, not pure black */
   --imperium-onyx: #141311;
   --imperium-charcoal: #1d1b17;
-  --imperium-gold: #d4af37;
-  --imperium-gold-light: #e8c563;
-  --imperium-gold-dark: #b8923d;
+  --imperium-gold: #f0c040;
+  --imperium-gold-light: #f5e1a4;
+  --imperium-gold-dark: #d4af37;
   --imperium-marble: #f5f1e8;
   --imperium-blood: #8b0000;
   --imperium-blood-light: #a52a2a;
@@ -137,10 +137,11 @@ h1, h2, h3, h4, h5 {
 .font-mono { font-family: var(--font-mono); }
 
 .text-gradient-gold {
-  background: linear-gradient(135deg, #f5e1a4 0%, var(--imperium-gold) 45%, var(--imperium-gold-dark) 100%);
+  background: linear-gradient(135deg, #faecc0 0%, var(--imperium-gold) 40%, var(--imperium-gold-dark) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 6px rgba(240, 192, 64, 0.25));
 }
 
 .text-blood { color: var(--imperium-blood-light); }
