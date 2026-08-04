@@ -34,6 +34,7 @@ export async function GET(request: Request) {
   // mc_code sessions carry the UUID directly in the token (no lookup needed).
   // Discord sessions need a server-side lookup against the backend.
   let mcUuid: string | null = payload.mcUuid ?? null;
+  let mcUsername: string | null = null;
   if (!mcUuid && payload.discordId && BACKEND_URL) {
     try {
       const res = await fetch(
@@ -44,12 +45,33 @@ export async function GET(request: Request) {
         },
       );
       if (res.ok) {
-        const data = (await res.json()) as { uuid?: string };
+        const data = (await res.json()) as { uuid?: string; username?: string };
         mcUuid = data.uuid ?? null;
+        mcUsername = data.username ?? null;
       }
     } catch {
       // Backend unreachable — degrade to "link status unknown" rather than
       // failing the whole session; the dashboard will just show unlinked.
+    }
+  }
+
+  // For mc_code sessions (UUID known from the token), still try to resolve the
+  // username from the backend so the dashboard shows a name, not just a UUID.
+  if (mcUuid && !mcUsername && BACKEND_URL) {
+    try {
+      const res = await fetch(
+        `${BACKEND_URL}/api/player/profile?uuid=${encodeURIComponent(mcUuid)}`,
+        {
+          headers: BOT_TOKEN ? { 'X-Bot-Token': BOT_TOKEN } : {},
+          signal: AbortSignal.timeout(5000),
+        },
+      );
+      if (res.ok) {
+        const data = (await res.json()) as { username?: string };
+        mcUsername = data.username ?? null;
+      }
+    } catch {
+      // Best-effort — the UUID still shows if the username can't be resolved.
     }
   }
 
@@ -64,5 +86,6 @@ export async function GET(request: Request) {
       : null,
     mcLinked: mcUuid !== null,
     mcUuid,
+    mcUsername,
   });
 }

@@ -21,6 +21,8 @@ export interface AuthMeResponse {
   discord: DiscordProfile | null;
   mcLinked: boolean;
   mcUuid: string | null;
+  /** Resolved Minecraft username (from the backend's player_names registry). */
+  mcUsername: string | null;
 }
 
 /** A normalized user object built from AuthMeResponse. */

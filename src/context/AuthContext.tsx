@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser({
         authMethod: data.authMethod,
         discord: data.discord,
-        minecraft: data.mcUuid ? { uuid: data.mcUuid, linked: data.mcLinked } : null,
+        minecraft: data.mcUuid ? { uuid: data.mcUuid, linked: data.mcLinked, username: data.mcUsername ?? undefined } : null,
       });
       setAuthError(false);
     } catch (err) {

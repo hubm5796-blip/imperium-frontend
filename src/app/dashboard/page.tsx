@@ -153,7 +153,7 @@ function DashboardOverview() {
                   </div>
                 )}
                 <div className="mc-meta">
-                  <span className="mc-name">{mc?.username ?? 'Not linked'}</span>
+                  <span className="mc-name">{mc?.username ?? (mc?.uuid ? 'Linked' : 'Not linked')}</span>
                   <span className="mc-uuid">{mc?.uuid ?? 'Link your account to load game data'}</span>
                 </div>
               </div>
