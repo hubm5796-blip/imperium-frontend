@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import Reveal from '@/components/Reveal';
@@ -53,6 +53,13 @@ function LinkAccountView() {
     await refreshUser();
     setChecking(false);
   };
+
+  // Auto-refresh link status every 10s so the user doesn't have to click "Verify"
+  useEffect(() => {
+    if (isLinked) return;
+    const interval = setInterval(() => { void refreshUser(); }, 10000);
+    return () => clearInterval(interval);
+  }, [isLinked, refreshUser]);
 
   const handleUnlink = async () => {
     setUnlinking(true);
