@@ -33,8 +33,8 @@ export async function GET(request: Request) {
 
   try {
     // Use mcUuid for webcode sessions, discordId for Discord sessions
-    const uuid = payload.mcUuid;
-    const discordId = payload.discordId;
+    const uuid = payload.mcUuid ?? '';
+    const discordId = payload.discordId ?? '';
     const queryParam = uuid ? `uuid=${encodeURIComponent(uuid)}` : `discord_id=${encodeURIComponent(discordId)}`;
     const res = await fetch(
       `${BACKEND_URL}/api/player/profile?${queryParam}`,
