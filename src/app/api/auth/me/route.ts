@@ -32,43 +32,36 @@ export async function GET(request: Request) {
   }
 
   // mc_code sessions carry the UUID directly in the token (no lookup needed).
-  // Discord sessions need to resolve the link from discord_links (NOT from
-  // player_profile, which requires player_ranks that may not exist yet).
+  // Discord sessions: try discord_links lookup first, then username match.
   let mcUuid: string | null = payload.mcUuid ?? null;
   let mcUsername: string | null = null;
   if (!mcUuid && payload.discordId && BACKEND_URL) {
+    // Method 1: Check discord_links table
     try {
-      // Use the link-status endpoint (reads discord_links directly)
       const res = await fetch(
         `${BACKEND_URL}/api/player/profile?discord_id=${encodeURIComponent(payload.discordId)}`,
-        {
-          headers: BOT_TOKEN ? { 'X-Bot-Token': BOT_TOKEN } : {},
-          signal: AbortSignal.timeout(5000),
-        }
+        { headers: BOT_TOKEN ? { 'X-Bot-Token': BOT_TOKEN } : {}, signal: AbortSignal.timeout(3000) }
       );
       if (res.ok) {
-        const data = (await res.json()) as { uuid?: string; username?: string; error?: string };
-        // The profile endpoint returns { uuid, error: "Profile data not available yet" }
-        // even when the player IS linked — it just doesn't have rank data yet.
-        // Use the uuid field regardless of the error field.
+        const data = (await res.json()) as { uuid?: string; username?: string };
         mcUuid = data.uuid ?? null;
         mcUsername = data.username ?? null;
-        if (mcUuid && data.error) {
-          // Linked but no rank data — still resolve username separately
-          try {
-            const nameRes = await fetch(
-              `${BACKEND_URL}/api/player/profile?uuid=${encodeURIComponent(mcUuid)}`,
-              { headers: BOT_TOKEN ? { 'X-Bot-Token': BOT_TOKEN } : {}, signal: AbortSignal.timeout(3000) }
-            );
-            if (nameRes.ok) {
-              const nameData = (await nameRes.json()) as { username?: string };
-              mcUsername = nameData.username ?? null;
-            }
-          } catch { /* best effort */ }
-        }
       }
-    } catch {
-      // Backend unreachable
+    } catch { /* backend unreachable */ }
+
+    // Method 2: If no link, try matching Discord username to MC username
+    if (!mcUuid && payload.discordUsername && BACKEND_URL) {
+      try {
+        const res = await fetch(
+          `${BACKEND_URL}/api/player/lookup?username=${encodeURIComponent(payload.discordUsername)}`,
+          { headers: BOT_TOKEN ? { 'X-Bot-Token': BOT_TOKEN } : {}, signal: AbortSignal.timeout(3000) }
+        );
+        if (res.ok) {
+          const data = (await res.json()) as { uuid?: string; username?: string };
+          mcUuid = data.uuid ?? null;
+          mcUsername = data.username ?? null;
+        }
+      } catch { /* best effort */ }
     }
   }
 
