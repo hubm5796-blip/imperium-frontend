@@ -13,10 +13,31 @@ export interface LinkedSession {
  * do anything store-related (checkout, view/change subscription) until it's
  * linked, matching the same rule the dashboard already nudges for.
  * Returns a Response to send as-is on failure, or the resolved session.
+ *
+ * CSRF defense: checks that the request Origin matches the expected host.
+ * SameSite=Lax on the cookie handles most cross-site attacks, but explicit
+ * Origin validation closes the gap for same-site-subdomain and older-browser
+ * scenarios — especially important on payment routes.
  */
 export async function requireLinkedSession(
   request: Request
 ): Promise<{ ok: true; session: LinkedSession } | { ok: false; response: Response }> {
+  // CSRF: verify the request originated from our own site
+  const origin = request.headers.get('origin');
+  if (origin) {
+    const allowedHosts = ['imperiummc.net', 'www.imperiummc.net', 'localhost:3000'];
+    try {
+      const host = new URL(origin).hostname;
+      const port = new URL(origin).port;
+      const originKey = port ? `${host}:${port}` : host;
+      if (!allowedHosts.includes(originKey) && !allowedHosts.includes(host)) {
+        return { ok: false, response: Response.json({ error: 'Cross-origin request blocked' }, { status: 403 }) };
+      }
+    } catch {
+      return { ok: false, response: Response.json({ error: 'Invalid origin' }, { status: 403 }) };
+    }
+  }
+
   const cookieHeader = request.headers.get('Cookie') || '';
   const cookies = parseCookies(cookieHeader);
   const token = cookies[AUTH_COOKIE];
