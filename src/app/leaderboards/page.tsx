@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
-import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
 import { formatAmount } from '@/lib/api';
 
