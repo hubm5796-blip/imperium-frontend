@@ -39,7 +39,11 @@ function ProfileView() {
         if (cancelled) return;
         if (p.status === 'fulfilled') setProfile(p.value);
         if (s.status === 'fulfilled') setStats(s.value);
-        if (p.status === 'rejected') setError(true);
+        if (p.status === 'rejected') {
+          // Only show error for actual network failures, not "not available yet"
+          const err = p.reason as { status?: number };
+          if (err?.status === 503) setError(true);
+        }
       } catch {
         if (!cancelled) setError(true);
       }
