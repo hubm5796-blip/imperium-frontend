@@ -50,7 +50,7 @@ function ProfileView() {
     };
   }, []);
 
-  const username = profile?.username ?? user?.minecraft?.username ?? user?.discord?.username ?? 'Citizen';
+  const username = profile?.username ?? user?.minecraft?.username ?? 'Citizen';
   const uuid = profile?.uuid ?? '—';
   const rankId = profile?.rank ?? 1;
   const rankInfo = PROGRESSION[Math.min(Math.max(rankId - 1, 0), PROGRESSION.length - 1)];
