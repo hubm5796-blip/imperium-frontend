@@ -6,12 +6,24 @@
 // live secret to source, allowing anyone to forge session JWTs. Removed; signJWT
 // throws if JWT_SECRET is unset (rotate the leaked secret and set it in the env).
 //
-// Read at CALL TIME, not module-load time: on Cloudflare Workers with OpenNext,
-// process.env is populated from the Worker's env bindings, which may not be fully
-// available when this module first loads in a fresh isolate. Reading lazily inside
-// getKey() ensures the env is resolved by the time a request is being handled.
-function getJwtSecret(): string | undefined {
-  return process.env.JWT_SECRET;
+// On Cloudflare Workers with OpenNext, secrets set in the dashboard arrive as
+// Worker env bindings, NOT as process.env. process.env may be undefined or
+// incomplete for secrets. getCloudflareContext() is the official way to access
+// the request-scoped env (which carries the secrets). Fall back to process.env
+// for local dev / Node environments.
+async function getJwtSecret(): Promise<string | undefined> {
+  // Try process.env first (works in Node dev, and sometimes on Workers)
+  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+  // On Cloudflare Workers, access the env binding via OpenNext's context
+  try {
+    const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+    const ctx = getCloudflareContext();
+    const env = ctx?.env as Record<string, string> | undefined;
+    if (env?.JWT_SECRET) return env.JWT_SECRET;
+  } catch {
+    // Not in a Workers context (local dev) — process.env was the only option
+  }
+  return undefined;
 }
 
 /** Base64URL-encode without padding. */
@@ -36,7 +48,7 @@ function base64urlDecode(str: string): string {
 const encoder = new TextEncoder();
 
 async function getKey(): Promise<CryptoKey> {
-  const secret = getJwtSecret();
+  const secret = await getJwtSecret();
   if (!secret) {
     throw new Error('JWT_SECRET environment variable is not set — cannot sign/verify sessions.');
   }
