@@ -1,11 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon, type IconName } from '@/components/ui';
 import Reveal from '@/components/Reveal';
 import { CurrencyGlyph } from '@/components/ui';
+import { apiFetch } from '@/lib/api';
 import {
   COSMETICS,
   COSMETIC_TYPE_LABELS,
@@ -21,15 +22,6 @@ type RarityFilter = 'ALL' | CosmeticRarity;
 
 const TYPE_TABS: TypeFilter[] = ['ALL', 'TRAIL', 'HAT', 'KILL_EFFECT', 'MINE_EFFECT'];
 
-// Demo marketplace listings (static, since the trade API isn't live yet).
-const MARKETPLACE: { id: string; seller: string; cosmetic: Cosmetic; price: number }[] = [
-  { id: 'mk1', seller: 'CaesarAugustus', cosmetic: COSMETICS.find((c) => c.id === 'void_trail')!, price: 8500 },
-  { id: 'mk2', seller: 'LegioX', cosmetic: COSMETICS.find((c) => c.id === 'crown_hat')!, price: 6200 },
-  { id: 'mk3', seller: 'Spartacus', cosmetic: COSMETICS.find((c) => c.id === 'electric_mine')!, price: 4800 },
-  { id: 'mk4', seller: 'PaxRomana', cosmetic: COSMETICS.find((c) => c.id === 'rainbow_kill')!, price: 5400 },
-];
-
-// Icon per cosmetic type for the equipped showcase.
 const TYPE_ICON: Record<CosmeticType, IconName> = {
   TRAIL: 'zap',
   HAT: 'crown',
@@ -48,13 +40,24 @@ export default function CosmeticsPage() {
 function CosmeticsHub() {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('ALL');
   const [rarityFilter, setRarityFilter] = useState<RarityFilter>('ALL');
-  const [owned, setOwned] = useState<Set<string>>(() => new Set(['flame_trail', 'santa_hat', 'sparkle_mine']));
+  const [owned, setOwned] = useState<Set<string>>(new Set());
   const [equipped, setEquipped] = useState<Record<CosmeticType, string | null>>({
-    TRAIL: 'flame_trail',
-    HAT: 'santa_hat',
-    KILL_EFFECT: null,
-    MINE_EFFECT: 'sparkle_mine',
+    TRAIL: null, HAT: null, KILL_EFFECT: null, MINE_EFFECT: null,
   });
+
+  useEffect(() => {
+    apiFetch<{ unlocked: string[]; activeTrail: string | null; activeHat: string | null; activeKillEffect: string | null; activeMineEffect: string | null }>('/api/player/cosmetics')
+      .then((data) => {
+        setOwned(new Set(data.unlocked));
+        setEquipped({
+          TRAIL: data.activeTrail,
+          HAT: data.activeHat,
+          KILL_EFFECT: data.activeKillEffect,
+          MINE_EFFECT: data.activeMineEffect,
+        });
+      })
+      .catch(() => {});
+  }, []);
 
   const filtered = useMemo(() => {
     return COSMETICS.filter((c) => {
@@ -289,39 +292,10 @@ function CosmeticsHub() {
       <section className="block">
         <div className="block-head">
           <h2>Marketplace</h2>
-          <span className="block-sub">Player-to-player trading</span>
+          <span className="block-sub">Player-to-player trading — Coming Soon</span>
         </div>
-        <div className="market-grid">
-          {MARKETPLACE.map((m, i) => {
-            const rarity = COSMETIC_RARITIES[m.cosmetic.rarity];
-            return (
-              <Reveal
-                key={m.id}
-                delay={Math.min(i * 60, 240)}
-                className="card card-hover market-card"
-                style={{ borderColor: `${rarity.color}44`, ['--cos-color' as string]: rarity.color } as React.CSSProperties}
-              >
-                <div className="market-top">
-                  <span className="cos-glyph sm" aria-hidden>
-                    {materialGlyph(m.cosmetic.material)}
-                  </span>
-                  <div className="market-meta">
-                    <h3 className="market-name">{m.cosmetic.name}</h3>
-                    <span className="market-seller">Sold by {m.seller}</span>
-                  </div>
-                </div>
-                <div className="market-foot">
-                  <div className="market-price">
-                    <span className="cost-icon">
-                      <CurrencyGlyph currency="denarius" size={14} />
-                    </span>
-                    <span>{m.price.toLocaleString('en-US')}</span>
-                  </div>
-                  <button className="btn btn-sm btn-outline">Buy</button>
-                </div>
-              </Reveal>
-            );
-          })}
+        <div className="card" style={{ padding: '2rem', textAlign: 'center' }}>
+          <p style={{ color: 'var(--text-muted)' }}>The cosmetics marketplace is being built. Check back after launch!</p>
         </div>
       </section>
     </div>

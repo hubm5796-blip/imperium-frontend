@@ -20,31 +20,6 @@ interface Transaction {
   when: string;
 }
 
-// Demo ledger (static until the live transaction API ships). 20 entries so the
-// history section reads as a real, scrollable treasury record.
-const TRANSACTIONS: Transaction[] = [
-  { id: 'tx1', currency: 'denarius', type: 'reward', amount: 125000, description: 'Blocks mined payout', when: '2m ago' },
-  { id: 'tx2', currency: 'auctoritas', type: 'deposit', amount: 200, description: 'Daily login bonus', when: '1h ago' },
-  { id: 'tx3', currency: 'denarius', type: 'withdraw', amount: 50000, description: 'Bought Rank IV unlock', when: '3h ago' },
-  { id: 'tx4', currency: 'civitas', type: 'deposit', amount: 35, description: 'Legion weekly payout', when: '5h ago' },
-  { id: 'tx5', currency: 'aureus', type: 'withdraw', amount: 8, description: 'Bought Rare crate key', when: '8h ago' },
-  { id: 'tx6', currency: 'denarius', type: 'reward', amount: 84000, description: 'PvP arena winnings', when: '1d ago' },
-  { id: 'tx7', currency: 'auctoritas', type: 'reward', amount: 150, description: 'Quest completion', when: '1d ago' },
-  { id: 'tx8', currency: 'civitas', type: 'withdraw', amount: 20, description: 'Donated to legion bank', when: '2d ago' },
-  { id: 'tx9', currency: 'denarius', type: 'deposit', amount: 250000, description: 'Sold netherite on exchange', when: '2d ago' },
-  { id: 'tx10', currency: 'aureus', type: 'reward', amount: 3, description: 'Voting streak milestone', when: '3d ago' },
-  { id: 'tx11', currency: 'denarius', type: 'reward', amount: 62000, description: 'Boss raid spoils', when: '3d ago' },
-  { id: 'tx12', currency: 'auctoritas', type: 'withdraw', amount: 750, description: 'Unlocked Vulcan\u2019s Wake trail', when: '4d ago' },
-  { id: 'tx13', currency: 'civitas', type: 'deposit', amount: 50, description: 'Built a public monument', when: '4d ago' },
-  { id: 'tx14', currency: 'denarius', type: 'withdraw', amount: 180000, description: 'Purchased plot of land', when: '5d ago' },
-  { id: 'tx15', currency: 'aureus', type: 'deposit', amount: 5, description: 'Mythic crate reward', when: '6d ago' },
-  { id: 'tx16', currency: 'denarius', type: 'reward', amount: 95000, description: 'Mob grind session', when: '6d ago' },
-  { id: 'tx17', currency: 'auctoritas', type: 'reward', amount: 300, description: 'Achievement unlocked', when: '7d ago' },
-  { id: 'tx18', currency: 'denarius', type: 'withdraw', amount: 40000, description: 'Repair all gear', when: '8d ago' },
-  { id: 'tx19', currency: 'civitas', type: 'deposit', amount: 28, description: 'Held a senate seat', when: '9d ago' },
-  { id: 'tx20', currency: 'aureus', type: 'withdraw', amount: 12, description: 'Bought Legendary crate key', when: '10d ago' },
-];
-
 const TX_SIGN: Record<TxType, string> = {
   deposit: '+',
   reward: '+',
@@ -133,42 +108,64 @@ function BalancesView() {
               </section>
 
               {/* ───────────── TRANSACTION HISTORY ───────────── */}
-              <section className="block">
-                <div className="block-head">
-                  <h2>Transaction History</h2>
-                  <span className="block-sub">Last 20 transactions</span>
-                </div>
-                <div className="card tx-card">
-                  <div className="tx-list">
-                    {TRANSACTIONS.map((tx) => {
-                      const cur = CURRENCIES.find((c) => c.key === tx.currency)!;
-                      const positive = tx.type !== 'withdraw';
-                      return (
-                        <div key={tx.id} className="tx-row">
-                          <span className="tx-icon" style={{ color: cur.accent }} aria-hidden>
-                            <CurrencyGlyph currency={cur.key} size={20} />
-                          </span>
-                          <div className="tx-body">
-                            <div className="tx-desc">{tx.description}</div>
-                            <div className="tx-meta">
-                              <span className="tx-cur">{cur.name}</span>
-                              <span className="tx-sep">·</span>
-                              <span className="tx-when">{tx.when}</span>
-                              <span className="tx-type-tag" data-type={tx.type}>
-                                {tx.type}
-                              </span>
-                            </div>
-                          </div>
-                          <div className={`tx-amount ${positive ? 'pos' : 'neg'}`}>
-                            {TX_SIGN[tx.type]}
-                            {formatAmount(tx.amount)}
-                          </div>
+              <AsyncCard
+                load={() => apiFetch<{ transactions: Array<{ id: string; type: string; currency: string; amount: number; description: string; createdAt: string }> }>('/api/player/transactions')}
+              >
+                {(rawData) => {
+                  const data = rawData as { transactions: Array<{ id: string; type: string; currency: string; amount: number; description: string; createdAt: string }> } | null;
+                  const txs = data?.transactions ?? [];
+                  if (txs.length === 0) {
+                    return (
+                      <section className="block">
+                        <div className="block-head">
+                          <h2>Transaction History</h2>
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </section>
+                        <div className="card" style={{ padding: '2rem', textAlign: 'center' }}>
+                          <p style={{ color: 'var(--text-muted)' }}>No transactions yet. Start earning to see your history here.</p>
+                        </div>
+                      </section>
+                    );
+                  }
+                  return (
+                    <section className="block">
+                      <div className="block-head">
+                        <h2>Transaction History</h2>
+                        <span className="block-sub">Last {txs.length} transactions</span>
+                      </div>
+                      <div className="card tx-card">
+                        <div className="tx-list">
+                          {txs.map((tx) => {
+                            const isPositive = tx.amount > 0;
+                            const curKey = (tx.currency === 'money' ? 'denarius' : tx.currency === 'tokens' ? 'auctoritas' : tx.currency === 'beacons' ? 'civitas' : tx.currency === 'gc' ? 'aureus' : tx.currency) as CurrencyKey;
+                            const cur = CURRENCIES.find((c) => c.key === curKey);
+                            return (
+                              <div key={tx.id} className="tx-row">
+                                <span className="tx-icon" style={{ color: cur?.accent ?? '#d4af37' }} aria-hidden>
+                                  {cur ? <CurrencyGlyph currency={curKey} size={20} /> : <Icon name="coins" size={20} />}
+                                </span>
+                                <div className="tx-body">
+                                  <div className="tx-desc">{tx.description || tx.type}</div>
+                                  <div className="tx-meta">
+                                    <span className="tx-cur">{cur?.name ?? tx.currency}</span>
+                                    <span className="tx-sep">·</span>
+                                    <span className="tx-when">{new Date(tx.createdAt).toLocaleDateString()}</span>
+                                    <span className="tx-type-tag" data-type={isPositive ? 'reward' : 'withdraw'}>
+                                      {isPositive ? 'reward' : 'withdraw'}
+                                    </span>
+                                  </div>
+                                </div>
+                                <div className={`tx-amount ${isPositive ? 'pos' : 'neg'}`}>
+                                  {isPositive ? '+' : ''}{formatAmount(Math.abs(tx.amount))}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </section>
+                  );
+                }}
+              </AsyncCard>
             </>
           );
         }}
