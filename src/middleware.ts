@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// Next.js 16 renamed the "middleware" file convention to "proxy". Same behavior,
-// same matcher — only the filename and function name changed. See:
-// https://nextjs.org/docs/messages/middleware-to-proxy
-export function proxy(request: NextRequest) {
+// NOTE: kept as middleware.ts (not proxy.ts) for @cloudflare/next-on-pages.
+// next-on-pages does not recognize the Next 16 proxy.ts convention and fails
+// with "routes not configured to run with the Edge Runtime: /_middleware".
+// middleware.ts still works on Next 16 (deprecation warning only). When we
+// migrate to Workers + OpenNext this can become proxy.ts.
+export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('auth_token');
 
@@ -28,3 +30,4 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: ['/dashboard/:path*', '/login'],
 };
+
