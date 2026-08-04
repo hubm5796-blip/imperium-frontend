@@ -1,16 +1,14 @@
-import { verifyJWT, parseCookies, AUTH_COOKIE } from '@/lib/jwt';
+import { resolveSession, backendHeaders, BACKEND_URL } from '@/lib/session';
 
 export const runtime = 'nodejs';
 
-const BACKEND_URL =
-  process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
-
 /** POST /api/player/preferences — saves dashboard preferences.
  *
- * Verifies the session JWT and forwards the preference payload to the backend
- * when it is reachable. If the backend does not support preferences yet (or is
- * not configured), the route still returns success so the optimistic client UI
- * is not disturbed — preferences are intentionally non-blocking.
+ * Verifies the session and forwards the preference payload to the backend
+ * (keyed on the caller's linked MC account) when it is reachable. If the
+ * backend does not support preferences yet (or is not configured), the route
+ * still returns success so the optimistic client UI is not disturbed —
+ * preferences are intentionally non-blocking.
  *
  * Accepted body shape (all optional): {
  *   notifications?: Record<string, boolean>,
@@ -19,17 +17,12 @@ const BACKEND_URL =
  * }
  */
 export async function POST(request: Request) {
-  const cookieHeader = request.headers.get('Cookie') || '';
-  const cookies = parseCookies(cookieHeader);
-  const token = cookies[AUTH_COOKIE];
-
-  if (!token) {
-    return Response.json({ error: 'Not authenticated' }, { status: 401 });
-  }
-
-  const payload = await verifyJWT(token);
-  if (!payload) {
-    return Response.json({ error: 'Invalid session' }, { status: 401 });
+  const session = await resolveSession(request);
+  if (!session.ok) {
+    return Response.json(
+      { error: session.error, ...('linkRequired' in session ? { linkRequired: true } : {}) },
+      { status: session.status },
+    );
   }
 
   let body: unknown = null;
@@ -46,16 +39,11 @@ export async function POST(request: Request) {
     return Response.json({ success: true, persisted: false });
   }
 
-  const botToken = process.env.BOT_API_TOKEN || '';
-
   try {
     const res = await fetch(`${BACKEND_URL}/api/player/preferences`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(botToken ? { 'X-Bot-Token': botToken } : {}),
-      },
-      body: JSON.stringify({ discord_id: payload.discordId, preferences: body }),
+      headers: backendHeaders(),
+      body: JSON.stringify({ uuid: session.uuid, preferences: body }),
       signal: AbortSignal.timeout(8000),
     });
 

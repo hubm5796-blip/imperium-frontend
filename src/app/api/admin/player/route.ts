@@ -34,7 +34,7 @@ export async function GET(request: Request) {
           headers: {
             'Content-Type': 'application/json',
             ...(botToken ? { 'X-Bot-Token': botToken } : {}),
-            'X-Admin-Discord-Id': guard.session.payload.discordId,
+            'X-Admin-Uuid': guard.session.uuid,
           },
           signal: AbortSignal.timeout(9000),
         }

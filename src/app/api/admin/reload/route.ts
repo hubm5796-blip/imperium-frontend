@@ -22,9 +22,9 @@ export async function POST(request: Request) {
         headers: {
           'Content-Type': 'application/json',
           ...(botToken ? { 'X-Bot-Token': botToken } : {}),
-          'X-Admin-Discord-Id': guard.session.payload.discordId,
+          'X-Admin-Uuid': guard.session.uuid,
         },
-        body: JSON.stringify({ actor: guard.session.payload.discordUsername }),
+        body: JSON.stringify({ actor: guard.session.discordUsername ?? guard.session.uuid }),
         signal: AbortSignal.timeout(12000),
       });
       if (res.ok) {

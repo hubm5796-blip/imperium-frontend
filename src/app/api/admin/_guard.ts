@@ -8,10 +8,8 @@
 // Each route calls requireAdmin(request, role) and short-circuits on a 401/403
 // when the caller isn't allowed. The returned payload is the caller's session.
 
-import { verifyJWT, parseCookies, AUTH_COOKIE, type SessionPayload } from '@/lib/jwt';
+import { resolveSession, backendHeaders, BACKEND_URL } from '@/lib/session';
 import { deriveFlags, type AdminPermissions } from '@/lib/admin';
-
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 
 /** Minimum role required to perform an admin action. */
 export type AdminRole = 'helper' | 'mod' | 'admin';
@@ -33,9 +31,13 @@ export function hasRole(held: AdminPermissions, required: AdminRole): boolean {
 }
 
 export interface GuardedSession {
-  // discordId is guaranteed present here — requireAdmin rejects (403) any
-  // session without one before this type is ever constructed.
-  payload: SessionPayload & { iat: number; exp: number; discordId: string };
+  // uuid is guaranteed present here — requireAdmin rejects (403) any session
+  // that can't resolve one before this type is ever constructed. LuckPerms
+  // (where staff groups actually live) is a Minecraft plugin — it has no
+  // concept of Discord identity, so uuid is the real key; discordUsername is
+  // carried through only as an optional display label for audit trails.
+  uuid: string;
+  discordUsername?: string;
   perms: AdminPermissions;
 }
 
@@ -57,54 +59,27 @@ export async function requireAdmin(
   request: Request,
   required: AdminRole
 ): Promise<GuardResult> {
-  const cookieHeader = request.headers.get('Cookie') || '';
-  const cookies = parseCookies(cookieHeader);
-  const token = cookies[AUTH_COOKIE];
-
-  if (!token) {
-    return { ok: false, status: 401, error: 'Not authenticated' };
+  const session = await resolveSession(request);
+  if (!session.ok) {
+    return { ok: false, status: session.status, error: session.error };
   }
 
-  const payload = await verifyJWT(token);
-  if (!payload) {
-    return { ok: false, status: 401, error: 'Invalid session' };
-  }
-
-  // Admin permissions are resolved by Discord identity (LuckPerms groups keyed
-  // on discordId) — an in-game-code session with no linked Discord account
-  // has nothing to check against. Fail closed rather than resolving
-  // permissions for `undefined`. (Rebinding to a new const, rather than just
-  // narrowing `payload.discordId` in place, so the object literal below
-  // type-checks as guaranteed non-optional — TS doesn't carry a narrowed
-  // property through to a differently-typed object literal automatically.)
-  const discordId = payload.discordId;
-  if (!discordId) {
-    return { ok: false, status: 403, error: 'Admin access requires a linked Discord account' };
-  }
-
-  const perms = await resolvePermissions(discordId);
+  const perms = await resolvePermissions(session.uuid);
 
   if (!hasRole(perms, required)) {
     return { ok: false, status: 403, error: 'Insufficient permissions' };
   }
 
-  return { ok: true, session: { payload: { ...payload, discordId }, perms } };
+  return { ok: true, session: { uuid: session.uuid, discordUsername: session.discordUsername, perms } };
 }
 
-/** Ask the backend for the caller's LuckPerms groups; fail closed on error. */
-async function resolvePermissions(discordId: string): Promise<AdminPermissions> {
-  const botToken = process.env.BOT_API_TOKEN || '';
+/** Ask the backend for the caller's LuckPerms groups (by MC uuid); fail closed on error. */
+async function resolvePermissions(uuid: string): Promise<AdminPermissions> {
   try {
     if (!BACKEND_URL) return deriveFlags([]);
     const res = await fetch(
-      `${BACKEND_URL}/api/player/permissions?discord_id=${discordId}`,
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          ...(botToken ? { 'X-Bot-Token': botToken } : {}),
-        },
-        signal: AbortSignal.timeout(8000),
-      }
+      `${BACKEND_URL}/api/player/permissions?uuid=${encodeURIComponent(uuid)}`,
+      { headers: backendHeaders(), signal: AbortSignal.timeout(8000) },
     );
     if (!res.ok) return deriveFlags([]);
     const data = await res.json();

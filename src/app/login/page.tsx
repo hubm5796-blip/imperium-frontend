@@ -18,6 +18,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   exchange_failed: 'Your login session expired. Please try again.',
   backend_unreachable: 'Could not reach the login server. Please try again shortly.',
   oauth_denied: 'Discord authorization was cancelled.',
+  discord_not_linked:
+    'This Discord account isn’t linked to a Minecraft account yet. Run /webcode in-game and use that code to sign in first — Discord login only works once your accounts are linked.',
   // These two indicate a server-side misconfiguration rather than a user error —
   // surface them distinctly so staff know it's not a user-side flake.
   state_mismatch: 'Login session expired. Please try again.',

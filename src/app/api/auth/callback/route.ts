@@ -1,9 +1,9 @@
 import { signJWT, AUTH_COOKIE } from '@/lib/jwt';
+import { resolveMcUuid, BACKEND_URL } from '@/lib/session';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 const BOT_TOKEN = process.env.BOT_API_TOKEN || '';
 
 /**
@@ -58,6 +58,20 @@ export async function GET(request: Request) {
     discordAvatar: string | null;
   };
 
+  // Discord login is only a sign-in shortcut for an already-linked Minecraft
+  // account — resolve it now (not lazily on every later request) and reject
+  // outright if unresolvable, rather than issuing a session that then hits
+  // "link required" on every single thing it tries to do.
+  const mcUuid = await resolveMcUuid({
+    authMethod: 'discord',
+    discordId: data.discordId,
+    discordUsername: data.discordUsername ?? undefined,
+  });
+  if (!mcUuid) {
+    loginUrl.searchParams.set('error', 'discord_not_linked');
+    return Response.redirect(loginUrl, 302);
+  }
+
   // signJWT throws if JWT_SECRET is unset (the frontend's own session-signing secret). Catch it
   // so the user sees a clear 'server_config' error on /login instead of a raw 500 — the OAuth
   // itself succeeded, the failure is purely a missing frontend env var only staff can set.
@@ -68,6 +82,7 @@ export async function GET(request: Request) {
       discordId: data.discordId,
       discordUsername: data.discordUsername ?? undefined,
       discordAvatar: data.discordAvatar,
+      mcUuid,
     });
   } catch {
     console.error('[auth/callback] signJWT failed — JWT_SECRET is likely unset on the frontend.');

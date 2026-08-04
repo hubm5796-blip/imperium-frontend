@@ -1,45 +1,31 @@
-import { verifyJWT, parseCookies, AUTH_COOKIE } from '@/lib/jwt';
+import { resolveSession, backendHeaders, BACKEND_URL } from '@/lib/session';
 
 export const runtime = 'nodejs';
 
-const BACKEND_URL =
-  process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
-
-/** POST /api/player/unlink — removes the Discord↔Minecraft link on the backend.
+/** POST /api/player/unlink — removes the Discord link on the caller's MC account.
  *
- * Verifies the session JWT, extracts the Discord ID, and forwards a DELETE to
- * the backend's link endpoint with the bot token (backend requires bot auth for
- * discord_id mutations). Mirrors the auth pattern used by the other /api/player
- * routes (profile, balances, stats).
+ * Resolves the session to its linked MC account and sends the DELETE keyed on
+ * `uuid` (a query param, matching the backend's actual DELETE /api/link
+ * contract — the previous discord_id-in-the-body version never matched what
+ * the backend reads and was silently broken).
  */
 export async function POST(request: Request) {
-  const cookieHeader = request.headers.get('Cookie') || '';
-  const cookies = parseCookies(cookieHeader);
-  const token = cookies[AUTH_COOKIE];
-
-  if (!token) {
-    return Response.json({ error: 'Not authenticated' }, { status: 401 });
-  }
-
-  const payload = await verifyJWT(token);
-  if (!payload) {
-    return Response.json({ error: 'Invalid session' }, { status: 401 });
+  const session = await resolveSession(request);
+  if (!session.ok) {
+    return Response.json(
+      { error: session.error, ...('linkRequired' in session ? { linkRequired: true } : {}) },
+      { status: session.status },
+    );
   }
 
   if (!BACKEND_URL) {
     return Response.json({ error: 'Backend not configured' }, { status: 503 });
   }
 
-  const botToken = process.env.BOT_API_TOKEN || '';
-
   try {
-    const res = await fetch(`${BACKEND_URL}/api/link`, {
+    const res = await fetch(`${BACKEND_URL}/api/link?uuid=${encodeURIComponent(session.uuid)}`, {
       method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(botToken ? { 'X-Bot-Token': botToken } : {}),
-      },
-      body: JSON.stringify({ discord_id: payload.discordId }),
+      headers: backendHeaders(),
       signal: AbortSignal.timeout(8000),
     });
 

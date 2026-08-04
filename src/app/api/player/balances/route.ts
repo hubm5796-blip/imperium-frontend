@@ -1,43 +1,25 @@
-import { verifyJWT, parseCookies, AUTH_COOKIE } from '@/lib/jwt';
+import { resolveSession, backendHeaders, BACKEND_URL } from '@/lib/session';
 
 export const runtime = 'nodejs';
 
-const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
-
-/** GET /api/player/balances — proxy to the backend for currency balances. */
+/** GET /api/player/balances — proxy to the backend, keyed on the caller's linked MC account. */
 export async function GET(request: Request) {
-  const cookieHeader = request.headers.get('Cookie') || '';
-  const cookies = parseCookies(cookieHeader);
-  const token = cookies[AUTH_COOKIE];
-
-  if (!token) {
-    return Response.json({ error: 'Not authenticated' }, { status: 401 });
-  }
-
-  const payload = await verifyJWT(token);
-  if (!payload) {
-    return Response.json({ error: 'Invalid session' }, { status: 401 });
+  const session = await resolveSession(request);
+  if (!session.ok) {
+    return Response.json(
+      { error: session.error, ...('linkRequired' in session ? { linkRequired: true } : {}) },
+      { status: session.status },
+    );
   }
 
   if (!BACKEND_URL) {
     return Response.json({ error: 'Backend not configured' }, { status: 503 });
   }
 
-  const botToken = process.env.BOT_API_TOKEN || '';
-
   try {
-    const uuid = payload.mcUuid ?? '';
-    const discordId = payload.discordId ?? '';
-    const queryParam = uuid ? `uuid=${encodeURIComponent(uuid)}` : `discord_id=${encodeURIComponent(discordId)}`;
     const res = await fetch(
-      `${BACKEND_URL}/api/player/profile?${queryParam}`,
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          ...(botToken ? { 'X-Bot-Token': botToken } : {}),
-        },
-        signal: AbortSignal.timeout(8000),
-      }
+      `${BACKEND_URL}/api/player/profile?uuid=${encodeURIComponent(session.uuid)}`,
+      { headers: backendHeaders(), signal: AbortSignal.timeout(8000) },
     );
 
     if (!res.ok) {

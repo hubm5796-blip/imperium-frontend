@@ -74,16 +74,14 @@ export async function requireLinkedSession(
   }
 
   if (!mcUuid) {
-    // For webcode sessions, mcUuid should always be present. For Discord sessions
-    // where no link exists, we can't determine the MC account. But we don't block
-    // the purchase — the backend resolves the identity from the session.
-    // Use discordId as fallback so the checkout can proceed (PayNow uses its own
-    // customer ID system; the MC link happens when the player joins the server).
-    const fallback = payload.discordId ?? payload.mcUuid ?? '';
-    if (!fallback) {
-      return { ok: false, response: Response.json({ error: 'Not authenticated' }, { status: 401 }) };
-    }
-    return { ok: true, session: { mcUuid: fallback } };
+    // Discord login with no linked Minecraft account: Discord is only a sign-in
+    // shortcut, not an identity of its own on this site, so there's nothing to
+    // check out with. 403 + linkRequired matches AsyncCard's expected shape —
+    // same "link your account" prompt the dashboard cards already show.
+    return {
+      ok: false,
+      response: Response.json({ error: 'Minecraft account not linked', linkRequired: true }, { status: 403 }),
+    };
   }
 
   return { ok: true, session: { mcUuid } };
