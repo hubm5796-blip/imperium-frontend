@@ -23,5 +23,14 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
+	},
+	"vars": {
+		// Plaintext vars declared here are baked into the deploy. Secrets
+		// (JWT_SECRET, BOT_API_TOKEN) are NOT declared here — they're set in the
+		// Cloudflare dashboard and referenced by name at runtime. Declaring them
+		// here would expose their values in the repo.
+		"BACKEND_URL": "https://api.imperiummc.net",
+		"NODE_VERSION": "26.5.1",
+		"NEXT_TELEMETRY_DISABLED": "1"
 	}
 }
