@@ -24,12 +24,13 @@ export default function DashboardPage() {
 }
 
 function DashboardOverview() {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [balances, setBalances] = useState<PlayerBalances | null>(null);
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [server, setServer] = useState<ServerStatus | null>(null);
   const [error, setError] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,6 +71,22 @@ function DashboardOverview() {
     };
   }, []);
 
+  const refresh = async () => {
+    setRefreshing(true);
+    await refreshUser();
+    try {
+      const [p, b, s] = await Promise.allSettled([
+        apiFetch<PlayerProfile>('/api/player/profile'),
+        apiFetch<PlayerBalances>('/api/player/balances'),
+        apiFetch<PlayerStats>('/api/player/stats'),
+      ]);
+      if (p.status === 'fulfilled') setProfile(p.value);
+      if (b.status === 'fulfilled') setBalances(b.value);
+      if (s.status === 'fulfilled') setStats(s.value);
+    } catch { /* best effort */ }
+    setRefreshing(false);
+  };
+
   const discord = user?.discord;
   const mc = user?.minecraft;
 
@@ -106,14 +123,27 @@ function DashboardOverview() {
             </h1>
             <p>Your empire at a glance. The grind never sleeps.</p>
           </div>
-          <div className="server-pill">
-            <span className={`server-dot ${server?.online ? 'on' : 'off'}`} aria-hidden />
-            <span className="server-state">{server?.online ? 'Realm Online' : 'Realm Offline'}</span>
-            {server && (
-              <span className="server-count-pill">
-                {formatAmount(server.playerCount)} / {formatAmount(server.maxPlayers)}
-              </span>
-            )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <button
+              onClick={() => void refresh()}
+              disabled={refreshing}
+              style={{
+                background: 'transparent', border: '1px solid var(--border)', borderRadius: '8px',
+                padding: '0.5rem 1rem', color: 'var(--imperium-gold)', cursor: 'pointer',
+                fontFamily: 'var(--font-display)', fontSize: '0.85rem', transition: 'all 0.2s',
+              }}
+            >
+              {refreshing ? '⟳ Refreshing...' : '↻ Refresh'}
+            </button>
+            <div className="server-pill">
+              <span className={`server-dot ${server?.online ? 'on' : 'off'}`} aria-hidden />
+              <span className="server-state">{server?.online ? 'Realm Online' : 'Realm Offline'}</span>
+              {server && (
+                <span className="server-count-pill">
+                  {formatAmount(server.playerCount)} / {formatAmount(server.maxPlayers)}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </header>
