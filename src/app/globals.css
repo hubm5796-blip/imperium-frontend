@@ -11,9 +11,51 @@
    component classes (.btn-gold, .card, .eyebrow …) remain the
    canonical primitives; Tailwind utilities are for ad-hoc
    layout/spacing/responsive needs alongside them. */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tailwind v4 CSS-first config (replaces tailwind.config.js). Maps the
+   imperium palette/fonts/spacing from the old JS config to theme tokens so
+   any utilities used (bg-imperium-gold, font-display, gap-5, …) resolve. */
+@theme {
+  --color-imperium-black: #0a0a0a;
+  --color-imperium-onyx: #121212;
+  --color-imperium-charcoal: #1a1917;
+  --color-imperium-gold: #d4af37;
+  --color-imperium-gold-light: #e8c563;
+  --color-imperium-gold-dark: #b8923d;
+  --color-imperium-marble: #f5f1e8;
+  --color-imperium-blood: #8b0000;
+  --color-imperium-blood-light: #a52a2a;
+  --color-imperium-muted: #a89968;
+  --color-imperium-dim: #6b6b5f;
+
+  --font-display: var(--font-cinzel), "Cinzel", "Times New Roman", serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* 8px-base spacing scale (design system §4) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-7: 48px;
+  --spacing-8: 64px;
+  --spacing-9: 96px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-gold: 0 8px 24px -8px rgba(212, 175, 55, 0.5);
+  --shadow-gold-lg: 0 12px 32px -8px rgba(212, 175, 55, 0.65);
+  --shadow-blood: 0 8px 24px -8px rgba(139, 0, 0, 0.5);
+
+  --ease-imperium: cubic-bezier(0.4, 0, 0.2, 1);
+  --max-width-content: 1240px;
+}
 
 :root {
   /* Core palette */
