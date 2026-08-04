@@ -102,7 +102,7 @@ function DashboardOverview() {
           <div>
             <span className="eyebrow">Imperium Dashboard</span>
             <h1>
-              Ave, <span className="text-gradient-gold">{mc?.username ?? discord?.username}</span>
+              Ave, <span className="text-gradient-gold">{mc?.username ?? 'Citizen'}</span>
             </h1>
             <p>Your empire at a glance. The grind never sleeps.</p>
           </div>

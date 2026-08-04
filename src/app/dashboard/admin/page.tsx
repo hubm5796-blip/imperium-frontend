@@ -1149,7 +1149,7 @@ const ADMIN_CSS = `
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.5rem;
-  color: #2a1f0a;
+  color: var(--imperium-gold);
   background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
 }
 .profile-meta { flex: 1; min-width: 0; }

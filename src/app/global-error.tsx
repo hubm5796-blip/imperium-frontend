@@ -72,7 +72,7 @@ export default function GlobalError({
                 font-weight: 700;
                 font-size: 0.95rem;
                 cursor: pointer;
-                color: #2a1f0a;
+                color: var(--imperium-gold);
                 background: linear-gradient(135deg, #e8c563, #b8923d);
                 box-shadow: 0 8px 24px -8px rgba(212,175,55,0.5);
                 transition: transform 200ms ease, box-shadow 200ms ease;

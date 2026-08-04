@@ -14,7 +14,7 @@ const BEDROCK_PREFIX = '.';
 
 /** "Subscribe" + "Buy Lifetime" + "Gift" for a single donor tier card. */
 export default function BuyButtons({ tier }: { tier: DonorTier }) {
-  const { user, loginWithDiscord } = useAuth();
+  const { user } = useAuth();
   const [pending, setPending] = useState<'monthly' | 'lifetime' | 'gift' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,11 +24,10 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
 
   function requireAuth(): boolean {
     if (!user) {
-      loginWithDiscord();
+      // Send to login page (NOT Discord) — user can choose webcode or Discord
+      window.location.href = '/login?redirect=/store';
       return false;
     }
-    // Being logged in is enough to buy — either Discord or webcode session
-    // gives us the player's identity. No separate "linked" check needed.
     return true;
   }
 

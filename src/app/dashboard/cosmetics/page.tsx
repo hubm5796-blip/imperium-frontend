@@ -462,7 +462,7 @@ const COSMETICS_CSS = `
   background: rgba(212, 175, 55, 0.06);
 }
 .tab.active {
-  color: #2a1f0a;
+  color: var(--imperium-gold);
   background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
   border-color: var(--imperium-gold);
 }

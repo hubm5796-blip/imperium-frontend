@@ -440,7 +440,7 @@ const LINK_CSS = `
   place-items: center;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
-  color: #2a1f0a;
+  color: var(--imperium-gold);
   font-weight: 900;
   font-family: var(--font-display);
   font-size: 1.1rem;
