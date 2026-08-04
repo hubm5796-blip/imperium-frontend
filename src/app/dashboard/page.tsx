@@ -62,8 +62,11 @@ function DashboardOverview() {
       }
     }
     void load();
+    // Auto-refresh every 30s so data updates without manual page reload.
+    const interval = setInterval(() => { if (!cancelled) void load(); }, 30000);
     return () => {
       cancelled = true;
+      clearInterval(interval);
     };
   }, []);
 
