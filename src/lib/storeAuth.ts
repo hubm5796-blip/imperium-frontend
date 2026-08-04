@@ -51,11 +51,11 @@ export async function requireLinkedSession(
     return { ok: false, response: Response.json({ error: 'Invalid session' }, { status: 401 }) };
   }
 
-  // Resolve the player's MC UUID. For webcode sessions it's in the JWT directly.
-  // For Discord sessions, try the backend lookup. If neither works, fall back to
-  // the discordId — the checkout will still work (PayNow only needs a customer ID).
+  // Resolve the player's MC UUID. Minecraft is the primary identity —
+  // Discord is just an optional sign-in convenience, not the account itself.
   let mcUuid: string | null = payload.mcUuid ?? null;
   if (!mcUuid && payload.discordId && BACKEND_URL) {
+    // Discord session: resolve the linked MC account from the backend
     try {
       const res = await fetch(
         `${BACKEND_URL}/api/player/profile?discord_id=${encodeURIComponent(payload.discordId)}`,
@@ -69,18 +69,21 @@ export async function requireLinkedSession(
         mcUuid = data.uuid ?? null;
       }
     } catch {
-      // Backend unreachable — fall through to fallback
+      // Backend unreachable
     }
   }
 
-  // Don't block — any logged-in user can purchase. Fall back to discordId if
-  // no MC UUID is resolved (the checkout route resolves the customer ID server-side).
-  const identity = mcUuid ?? payload.discordId ?? '';
-  if (!identity) {
-    return { ok: false, response: Response.json({ error: 'No player identity in session' }, { status: 403 }) };
+  if (!mcUuid) {
+    return {
+      ok: false,
+      response: Response.json(
+        { error: 'Please join the server at least once to link your Minecraft account, or use /webcode in-game to sign in.', linkRequired: true },
+        { status: 403 }
+      ),
+    };
   }
 
-  return { ok: true, session: { mcUuid: identity } };
+  return { ok: true, session: { mcUuid } };
 }
 
 /** Standard headers for a server-to-server call into the backend's /store/* routes. */
