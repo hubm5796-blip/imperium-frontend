@@ -27,25 +27,8 @@ function formatPlaytime(hours: number): string {
   return parts.join(' ');
 }
 
-// Demo session + history data (static until the stats API is live).
-const SESSION_BLOCKS = 18450;
-const SESSION_KILLS = 32;
-const SESSION_DEATHS = 14;
-
-const RANK_HISTORY: { from: number; to: number; when: string }[] = [
-  { from: 6, to: 7, when: '2d ago' },
-  { from: 5, to: 6, when: '5d ago' },
-  { from: 4, to: 5, when: '9d ago' },
-  { from: 3, to: 4, when: '14d ago' },
-];
-
-const ACHIEVEMENTS: { id: string; name: string; desc: string; progress: number; total: number; icon: IconName }[] = [
-  { id: 'a1', name: 'Master Miner', desc: 'Mine 100M blocks', progress: 184000000, total: 100000000, icon: 'pickaxe' },
-  { id: 'a2', name: 'PvP Legend', desc: 'Reach 10,000 kills', progress: 4820, total: 10000, icon: 'swords' },
-  { id: 'a3', name: 'Wealthy Roman', desc: 'Earn 1B Denarius', progress: 48200000, total: 1000000000, icon: 'coins' },
-  { id: 'a4', name: 'Veteran', desc: 'Play 5,000 hours', progress: 4200, total: 5000, icon: 'clock' },
-  { id: 'a5', name: 'Prestige Master', desc: 'Reach prestige 25', progress: 12, total: 25, icon: 'star' },
-];
+// Session stats and rank-up history require endpoints that aren't built yet.
+// Using real achievements data from /api/player/achievements.
 
 export default function StatsPage() {
   return (
@@ -65,9 +48,7 @@ export default function StatsPage() {
                 <Section title="Mining & Activity">
                   <div className="grid">
                     <Tile icon="pickaxe" label="Blocks mined (total)" value={formatAmount(s.blocksMined)} accent="var(--imperium-gold)" />
-                    <Tile icon="pickaxe" label="Blocks mined (session)" value={formatAmount(SESSION_BLOCKS)} />
                     <Tile icon="clock" label="Playtime" value={formatPlaytime(s.playtimeHours)} accent="var(--imperium-gold)" />
-                    <Tile icon="coins" label="Session Denarius" value={formatAmount(SESSION_BLOCKS * 6)} />
                   </div>
                 </Section>
 
@@ -77,14 +58,6 @@ export default function StatsPage() {
                     <Tile icon="swords" label="Kills (total)" value={formatAmount(s.kills)} accent="var(--imperium-blood-light)" />
                     <Tile icon="skull" label="Deaths (total)" value={formatAmount(s.deaths)} />
                     <Tile icon="scale" label="K/D Ratio" value={computeKdr(s)} accent="var(--imperium-gold)" />
-                    <Tile icon="trophy" label="Kills (session)" value={formatAmount(SESSION_KILLS)} />
-                    <Tile icon="skull" label="Deaths (session)" value={formatAmount(SESSION_DEATHS)} />
-                    <Tile
-                      icon="trophy"
-                      label="Session KDR"
-                      value={(SESSION_KILLS / Math.max(1, SESSION_DEATHS)).toFixed(2)}
-                      accent="var(--imperium-gold)"
-                    />
                   </div>
                   {typeof s.trophies === 'number' ? (
                     <div className="grid" style={{ marginTop: '1rem' }}>
@@ -93,51 +66,32 @@ export default function StatsPage() {
                   ) : null}
                 </Section>
 
-                {/* Rank-up history */}
-                <Section title="Rank-up History">
-                  <div className="timeline card">
-                    {RANK_HISTORY.map((h, i) => (
-                      <div key={i} className="timeline-row">
-                        <span className="timeline-dot" aria-hidden />
-                        <div className="timeline-body">
-                          <span className="timeline-rank">
-                            Rank {toRoman(h.from)} → Rank {toRoman(h.to)}
-                          </span>
-                          <span className="timeline-when">{h.when}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </Section>
-
-                {/* Achievements */}
-                <Section title="Achievement Progress">
-                  <div className="achv-list">
-                    {ACHIEVEMENTS.map((a) => {
-                      const pct = Math.min(100, Math.round((a.progress / a.total) * 100));
-                      const done = pct >= 100;
-                      return (
-                        <div key={a.id} className={`card achv ${done ? 'done' : ''}`}>
-                          <div className="achv-top">
-                            <span className="achv-icon" aria-hidden><Icon name={a.icon} size={18} /></span>
-                            <div className="achv-meta">
-                              <div className="achv-name">{a.name}</div>
-                              <div className="achv-desc">{a.desc}</div>
+                {/* Achievements (real data from /api/player/achievements) */}
+                <AsyncCard load={() => apiFetch<{ achievements: Array<{ achievementId: string; progress: number; completed: boolean; claimed: boolean }> }>('/api/player/achievements')} bare>
+                  {(rawAchv) => {
+                    const achvData = rawAchv as { achievements: Array<{ achievementId: string; progress: number; completed: boolean; claimed: boolean }> } | null;
+                    const achvs = achvData?.achievements ?? [];
+                    if (achvs.length === 0) return null;
+                    return (
+                      <Section title="Achievement Progress">
+                        <div className="achv-list">
+                          {achvs.slice(0, 20).map((a) => (
+                            <div key={a.achievementId} className={`card achv ${a.completed ? 'done' : ''}`}>
+                              <div className="achv-top">
+                                <span className="achv-icon" aria-hidden><Icon name="trophy" size={18} /></span>
+                                <div className="achv-meta">
+                                  <div className="achv-name">{a.achievementId.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</div>
+                                  <div className="achv-desc">{a.completed ? 'Completed' : `In progress (${a.progress})`}</div>
+                                </div>
+                                {a.completed && <span className="achv-pct">Done</span>}
+                              </div>
                             </div>
-                            <span className="achv-pct">{pct}%</span>
-                          </div>
-                          <div className="achv-bar">
-                            <div className="achv-fill" style={{ width: `${pct}%` }} />
-                          </div>
-                          <div className="achv-counts">
-                            {formatAmount(a.progress)} / {formatAmount(a.total)}
-                            {done && <span className="achv-done">✓ Complete</span>}
-                          </div>
+                          ))}
                         </div>
-                      );
-                    })}
-                  </div>
-                </Section>
+                      </Section>
+                    );
+                  }}
+                </AsyncCard>
               </>
             );
           }}
