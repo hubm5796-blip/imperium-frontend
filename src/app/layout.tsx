@@ -1,24 +1,16 @@
 import './globals.css';
+import './font-faces.css';
 import type { Metadata, Viewport } from 'next';
-import { Cinzel, Inter } from 'next/font/google';
 import { Providers } from './Providers';
 import { SITE_URL } from '@/lib/api';
 
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-cinzel',
-  display: 'swap',
-  preload: true,
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-inter',
-  display: 'swap',
-  preload: true,
-});
+// Fonts are self-hosted in /public/fonts and declared in font-faces.css (loaded
+// above). This replaces next/font/google, which silently failed on Cloudflare
+// Workers Builds (the @font-face injection didn't make it into the bundle, so
+// the browser fell back to system sans-serif). Self-hosting is build-time-
+// fetch-free and works identically across all environments.
+// The CSS variables (--font-cinzel, --font-inter) are set in globals.css :root
+// and consumed by the design system.
 
 const siteUrl = SITE_URL || 'https://imperiummc.net';
 const description =
@@ -125,7 +117,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
         <script

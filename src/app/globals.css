@@ -1,8 +1,9 @@
 /* ============================================================
    IMPERIUM MC — Roman Empire Design System
    Deep black · Imperial gold · Marble white · Blood red
-   Fonts are self-hosted via next/font and exposed as
-   --font-cinzel / --font-inter on <html>. (see layout.tsx)
+   Fonts are self-hosted in /public/fonts and declared in font-faces.css.
+   The --font-cinzel / --font-inter variables below resolve to the family
+   names; the design system reads --font-display / --font-body.
    ============================================================ */
 
 /* Tailwind layer directives. The `imperium` palette/fonts/spacing
@@ -84,6 +85,8 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
 
+  --font-cinzel: 'Cinzel';
+  --font-inter: 'Inter';
   --font-display: var(--font-cinzel), 'Cinzel', 'Times New Roman', serif;
   --font-body: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
