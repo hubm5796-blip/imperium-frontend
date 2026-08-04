@@ -2,14 +2,7 @@
 // All authenticated requests send credentials (cookies) so the backend
 // session is forwarded transparently.
 
-// When deployed on Cloudflare Pages, the API runs as Pages Functions
-// at the same origin (/api/*). In development, use the backend URL.
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  (typeof window !== 'undefined' ? '' : 'http://localhost:3001');
-
-// Backend URL for data queries (player profile, balances, etc.)
-// This hits the Node backend which has direct SQLite/PostgreSQL access.
+// Backend URL for server-to-server data queries (used in API route handlers).
 export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 
 export const SITE_URL =
@@ -50,15 +43,6 @@ export async function apiFetch<T>(
   }
 
   return data as T;
-}
-
-export function authUrl(path: string): string {
-  return `${API_URL}${path}`;
-}
-
-/** Discord OAuth entrypoint on the backend. */
-export function discordLoginUrl(): string {
-  return authUrl('/api/auth/discord');
 }
 
 /** Build a Discord CDN avatar URL from a user id + avatar hash. */
