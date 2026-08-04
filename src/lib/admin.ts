@@ -32,12 +32,11 @@ export const NO_ACCESS: AdminPermissions = {
   groups: [],
 };
 
-// LuckPerms group names used on ImperiumMC. The backend maps these to the
-// boolean flags above; we also keep a local fallback so the UI still works
-// if the backend returns only the raw groups list.
-const ADMIN_GROUPS = new Set(['admin', 'owner', 'manager', 'dev']);
-const MOD_GROUPS = new Set(['mod', 'moderator', 'srmod', 'headmod', 'admin', 'owner', 'manager', 'dev']);
-const HELPER_GROUPS = new Set(['helper', 'mod', 'moderator', 'srmod', 'headmod', 'admin', 'owner', 'manager', 'dev']);
+// LuckPerms group names created by RankGroupBootstrapService.kt.
+// Group names use underscores (sr_mod, head_admin, jr_mod).
+const ADMIN_GROUPS = new Set(['admin', 'sr_admin', 'head_admin', 'developer', 'manager', 'owner']);
+const MOD_GROUPS = new Set(['mod', 'sr_mod', 'jr_mod', 'admin', 'sr_admin', 'head_admin', 'developer', 'manager', 'owner']);
+const HELPER_GROUPS = new Set(['trainee', 'tester', 'builder', 'mod', 'sr_mod', 'jr_mod', 'admin', 'sr_admin', 'head_admin', 'developer', 'manager', 'owner']);
 
 /** Derive boolean flags from a raw list of LuckPerms groups. */
 export function deriveFlags(groups: string[]): AdminPermissions {
