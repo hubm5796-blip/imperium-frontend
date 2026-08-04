@@ -70,7 +70,6 @@ function LeaderboardsContent() {
   return (
     <>
       <div className="lb-page">
-        <Styles />
         <header className="lb-header">
           <span className="eyebrow">Hall of Legends</span>
           <h1>Leaderboards</h1>
