@@ -37,5 +37,8 @@
   "engines": {
     "node": "26.x",
     "npm": ">=10.9.0"
-  }
+  },
+  "cacheDirectories": [
+    ".next/cache"
+  ]
 }
