@@ -26,8 +26,11 @@ export async function GET(request: Request) {
   const botToken = process.env.BOT_API_TOKEN || '';
 
   try {
+    const uuid = payload.mcUuid ?? '';
+    const discordId = payload.discordId ?? '';
+    const queryParam = uuid ? `uuid=${encodeURIComponent(uuid)}` : `discord_id=${encodeURIComponent(discordId)}`;
     const res = await fetch(
-      `${BACKEND_URL}/api/player/profile?discord_id=${payload.discordId}`,
+      `${BACKEND_URL}/api/player/profile?${queryParam}`,
       {
         headers: {
           'Content-Type': 'application/json',
