@@ -1,6 +1,6 @@
 import { requireLinkedSession, storeBackendHeaders, BACKEND_URL } from '@/lib/storeAuth';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 /** POST /api/store/gift-checkout — proxy: create a checkout session that delivers to another player. */
 export async function POST(request: Request) {

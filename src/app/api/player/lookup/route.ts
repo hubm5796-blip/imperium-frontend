@@ -1,6 +1,6 @@
 import { requireLinkedSession, storeBackendHeaders, BACKEND_URL } from '@/lib/storeAuth';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 /** GET /api/player/lookup?username=... — resolve a gift recipient's username to a UUID. */
 export async function GET(request: Request) {

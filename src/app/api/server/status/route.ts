@@ -1,4 +1,4 @@
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 export async function GET() {
   // Query the backend API for live server status. Falls back to offline if the backend

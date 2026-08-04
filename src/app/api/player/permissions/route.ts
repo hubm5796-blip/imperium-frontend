@@ -1,7 +1,7 @@
 import { verifyJWT, parseCookies, AUTH_COOKIE } from '@/lib/jwt';
 import { deriveFlags, NO_ACCESS, type AdminPermissions } from '@/lib/admin';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'https://api.imperiummc.net';
 

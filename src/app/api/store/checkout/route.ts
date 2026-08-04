@@ -1,6 +1,6 @@
 import { requireLinkedSession, storeBackendHeaders, BACKEND_URL } from '@/lib/storeAuth';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 /** POST /api/store/checkout — proxy to the backend to create a PayNow checkout session. */
 export async function POST(request: Request) {

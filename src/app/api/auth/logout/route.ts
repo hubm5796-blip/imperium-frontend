@@ -1,6 +1,6 @@
 import { AUTH_COOKIE } from '@/lib/jwt';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 function clearSession(request: Request): Response {
   const isApi =

@@ -1,6 +1,6 @@
 import { requireLinkedSession, storeBackendHeaders, BACKEND_URL } from '@/lib/storeAuth';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 /** GET /api/store/subscription — proxy to the backend for the caller's active donor subscription. */
 export async function GET(request: Request) {

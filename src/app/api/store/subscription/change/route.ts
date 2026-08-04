@@ -1,6 +1,6 @@
 import { requireLinkedSession, storeBackendHeaders, BACKEND_URL } from '@/lib/storeAuth';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 /** POST /api/store/subscription/change — proxy: apply a tier change with proration. */
 export async function POST(request: Request) {
