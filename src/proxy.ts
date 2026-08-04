@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// NOTE: kept as middleware.ts (not proxy.ts) for @cloudflare/next-on-pages
-// compatibility — that adapter predates Next.js 16's middleware->proxy rename
-// and may not recognize proxy.ts. Next.js 16 still supports middleware.ts
-// (emits a deprecation warning) so this works on both adapters.
-export function middleware(request: NextRequest) {
+// Next.js 16 renamed the "middleware" file convention to "proxy". Same behavior,
+// same matcher — only the filename and function name changed. See:
+// https://nextjs.org/docs/messages/middleware-to-proxy
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('auth_token');
 
