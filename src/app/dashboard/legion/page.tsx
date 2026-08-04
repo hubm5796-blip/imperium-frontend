@@ -1,66 +1,34 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon, type IconName } from '@/components/ui';
 import Reveal from '@/components/Reveal';
 import { useAuth } from '@/context/AuthContext';
-import { formatAmount } from '@/lib/api';
+import { apiFetch, formatAmount } from '@/lib/api';
 
-interface LegionMember {
-  name: string;
-  role: 'Leader' | 'Officer' | 'Elite' | 'Member';
-  rank: number;
-  contribution: number;
-  online: boolean;
+interface LegionData {
+  legion: {
+    name: string;
+    displayName: string | null;
+    level: number;
+    ownerUuid: string;
+    xp: number;
+    maxMembers: number;
+  } | null;
+  members: Array<{
+    uuid: string;
+    username: string | null;
+    role: string;
+  }>;
 }
 
-// Demo legion data (static until the legion API is live).
-const DEMO_LEGION = {
-  name: 'Legio XIII Gemina',
-  tag: 'XIII',
-  rank: 4,
-  level: 12,
-  bankCivitas: 18450,
-  weeklyPayout: 2500,
-  nextPayoutDays: 3,
-  members: [
-    { name: 'CaesarAugustus', role: 'Leader' as const, rank: 10, contribution: 48200, online: true },
-    { name: 'MarcusAurelius', role: 'Officer' as const, rank: 9, contribution: 31100, online: true },
-    { name: 'TrajanOptimus', role: 'Officer' as const, rank: 8, contribution: 27800, online: false },
-    { name: 'Hadrianus', role: 'Elite' as const, rank: 7, contribution: 19400, online: true },
-    { name: 'ScipioAfricanus', role: 'Elite' as const, rank: 6, contribution: 15600, online: false },
-    { name: 'CiceroOrator', role: 'Member' as const, rank: 5, contribution: 9200, online: true },
-    { name: 'PompeiusMagnus', role: 'Member' as const, rank: 4, contribution: 6100, online: false },
-  ] as LegionMember[],
-};
-
-const ROLE_COLOR: Record<LegionMember['role'], string> = {
-  Leader: '#f5a623',
-  Officer: '#b06bd6',
+const ROLE_COLOR: Record<string, string> = {
+  LEADER: '#f5a623',
+  OFFICER: '#b06bd6',
   Elite: '#4adede',
   Member: '#9aa0a6',
 };
-
-// Demo projects + upgrades + warps.
-const PROJECTS: { name: string; progress: number; status: 'complete' | 'progress' }[] = [
-  { name: 'Aqueduct of Latium', progress: 100, status: 'complete' },
-  { name: 'Castra Praetoria', progress: 72, status: 'progress' },
-  { name: 'Temple of Mars', progress: 45, status: 'progress' },
-  { name: 'Via Appia Extension', progress: 100, status: 'complete' },
-];
-
-const UPGRADES: { name: string; level: number; max: number; desc: string }[] = [
-  { name: 'Bank Capacity', level: 7, max: 10, desc: 'Increases the legion vault ceiling.' },
-  { name: 'Payout Multiplier', level: 5, max: 10, desc: 'Boosts weekly Civitas distributions.' },
-  { name: 'Member Slots', level: 4, max: 8, desc: 'Allows more legionnaires to enlist.' },
-];
-
-const WARPS: { name: string; desc: string; icon: IconName }[] = [
-  { name: 'Castra', desc: 'Legion stronghold', icon: 'shield' },
-  { name: 'Forum', desc: 'Trade & gathering', icon: 'landmark' },
-  { name: 'Arenam', desc: 'Training grounds', icon: 'swords' },
-];
 
 export default function LegionPage() {
   return (
@@ -73,9 +41,24 @@ export default function LegionPage() {
 function LegionView() {
   const { user } = useAuth();
   const me = user?.minecraft?.username ?? user?.discord?.username ?? 'You';
-  const [inLegion] = useState(true);
+  const [legionData, setLegionData] = useState<LegionData | null>(null);
+  const [loaded, setLoaded] = useState(false);
 
-  if (!inLegion) {
+  useEffect(() => {
+    apiFetch<LegionData>('/api/player/legion')
+      .then((data) => { setLegionData(data); setLoaded(true); })
+      .catch(() => setLoaded(true));
+  }, []);
+
+  if (!loaded) {
+    return (
+      <DashboardShell>
+        <div className="legion"><p style={{ color: 'var(--text-muted)', padding: '2rem' }}>Loading legion...</p></div>
+      </DashboardShell>
+    );
+  }
+
+  if (!legionData?.legion) {
     return (
       <div className="legion">
         <Styles />
@@ -111,11 +94,9 @@ function LegionView() {
     );
   }
 
-  const legion = DEMO_LEGION;
-  const myMember = legion.members.find((m) => m.name.toLowerCase() === me.toLowerCase()) ?? legion.members[0];
-  const onlineCount = legion.members.filter((m) => m.online).length;
-  const totalContribution = legion.members.reduce((s, m) => s + m.contribution, 0);
-  const completedProjects = PROJECTS.filter((p) => p.status === 'complete').length;
+  const legion = legionData.legion;
+  const members = legionData.members;
+  const memberCount = members.length;
 
   return (
     <div className="legion">
@@ -126,13 +107,9 @@ function LegionView() {
           <div>
             <span className="eyebrow">Legio</span>
             <h1>
-              The <span className="text-gradient-gold">{legion.name}</span>
+              The <span className="text-gradient-gold">{legion.displayName ?? legion.name}</span>
             </h1>
-            <p>Your legion overview, members, and weekly Civitas payouts.</p>
-          </div>
-          <div className="rank-pill">
-            <span className="rank-pill-label">Empire Rank</span>
-            <span className="rank-pill-num">#{legion.rank}</span>
+            <p>Your legion overview and members.</p>
           </div>
         </div>
       </header>
@@ -141,48 +118,21 @@ function LegionView() {
       <section className="block">
         <Reveal className="card banner">
           <div className="banner-glow" aria-hidden />
-          <div className="banner-crest" aria-hidden>{legion.tag}</div>
           <div className="banner-info">
             <div className="banner-level">Level {legion.level}</div>
             <div className="banner-meta">
-              <span className="bm-item"><Icon name="users" size={14} /> {legion.members.length} members</span>
-              <span className="bm-item online"><span className="bm-dot on" /> {onlineCount} online</span>
+              <span className="bm-item"><Icon name="users" size={14} /> {memberCount} / {legion.maxMembers} members</span>
+              <span className="bm-item"><Icon name="zap" size={14} /> {formatAmount(legion.xp)} XP</span>
             </div>
           </div>
         </Reveal>
-      </section>
-
-      {/* Stats row */}
-      <section className="block">
-        <div className="stat-row">
-          <Reveal className="card stat-block" style={{ ['--stat-color' as string]: '#3e7cb1' } as React.CSSProperties}>
-            <div className="stat-icon-sm" aria-hidden><Icon name="coins" size={18} /></div>
-            <div className="stat-label">Bank Balance</div>
-            <div className="stat-value">{formatAmount(legion.bankCivitas)}</div>
-            <div className="stat-sub">Civitas</div>
-          </Reveal>
-          <Reveal className="card stat-block" delay={80} style={{ ['--stat-color' as string]: 'var(--imperium-gold)' } as React.CSSProperties}>
-            <div className="stat-icon-sm" aria-hidden><Icon name="star" size={18} /></div>
-            <div className="stat-label">Weekly Payout</div>
-            <div className="stat-value">{formatAmount(legion.weeklyPayout)}</div>
-            <div className="stat-sub">In {legion.nextPayoutDays} days</div>
-          </Reveal>
-          <Reveal className="card stat-block" delay={160} style={{ ['--stat-color' as string]: '#b06bd6' } as React.CSSProperties}>
-            <div className="stat-icon-sm" aria-hidden><Icon name="trophy" size={18} /></div>
-            <div className="stat-label">Your Contribution</div>
-            <div className="stat-value">{formatAmount(myMember.contribution)}</div>
-            <div className="stat-sub">
-              {((myMember.contribution / totalContribution) * 100).toFixed(1)}% of total
-            </div>
-          </Reveal>
-        </div>
       </section>
 
       {/* Members */}
       <section className="block">
         <div className="block-head">
           <h2>Roster</h2>
-          <span className="block-sub">{legion.members.length} legionnaires</span>
+          <span className="block-sub">{memberCount} legionnaires</span>
         </div>
         <Reveal className="table-wrap">
           <table className="table-roman">
@@ -190,26 +140,16 @@ function LegionView() {
               <tr>
                 <th>Legionnaire</th>
                 <th>Role</th>
-                <th>Rank</th>
-                <th style={{ textAlign: 'right' }}>Contribution</th>
               </tr>
             </thead>
             <tbody>
-              {legion.members.map((m) => (
-                <tr key={m.name} className={m.name === myMember.name ? 'is-me' : ''}>
+              {members.map((m) => (
+                <tr key={m.uuid}>
+                  <td>{m.username ?? m.uuid.slice(0, 8)}</td>
                   <td>
-                    <span className={`status-dot ${m.online ? 'on' : 'off'}`} aria-hidden />
-                    {m.name}
-                    {m.name === myMember.name && <span className="me-tag">You</span>}
-                  </td>
-                  <td>
-                    <span className="role-badge" style={{ color: ROLE_COLOR[m.role], borderColor: `${ROLE_COLOR[m.role]}66`, background: `${ROLE_COLOR[m.role]}14` }}>
+                    <span className="role-badge" style={{ color: ROLE_COLOR[m.role] ?? '#9aa0a6', borderColor: `${ROLE_COLOR[m.role] ?? '#9aa0a6'}66`, background: `${ROLE_COLOR[m.role] ?? '#9aa0a6'}14` }}>
                       {m.role}
                     </span>
-                  </td>
-                  <td className="rank-cell">Rank {m.rank}</td>
-                  <td style={{ textAlign: 'right' }} className="contrib-cell">
-                    {formatAmount(m.contribution)}
                   </td>
                 </tr>
               ))}
@@ -218,90 +158,26 @@ function LegionView() {
         </Reveal>
       </section>
 
-      {/* Projects + Upgrades */}
+      {/* Projects + Upgrades — Coming Soon */}
       <section className="block duo-grid">
         <div className="sub-block">
           <div className="block-head">
             <h2>Projects</h2>
-            <span className="block-sub">{completedProjects}/{PROJECTS.length} complete</span>
+            <span className="block-sub">Coming Soon</span>
           </div>
-          <div className="projects-list">
-            {PROJECTS.map((p, i) => (
-              <Reveal key={p.name} delay={Math.min(i * 60, 240)} className="card project-card">
-                <div className="project-top">
-                  <span className="project-name">{p.name}</span>
-                  <span className={`project-status ${p.status}`}>
-                    {p.status === 'complete' ? (
-                      <><Icon name="check" size={13} /> Built</>
-                    ) : (
-                      <>{p.progress}%</>
-                    )}
-                  </span>
-                </div>
-                <div className="project-track">
-                  <div
-                    className={`project-fill ${p.status}`}
-                    style={{ width: `${p.progress}%` }}
-                  />
-                </div>
-              </Reveal>
-            ))}
+          <div className="card" style={{ padding: '2rem', textAlign: 'center' }}>
+            <p style={{ color: 'var(--text-muted)' }}>Legion projects are being built. Check back after launch!</p>
           </div>
         </div>
 
         <div className="sub-block">
           <div className="block-head">
             <h2>Upgrades</h2>
-            <span className="block-sub">{UPGRADES.length} tracks</span>
+            <span className="block-sub">Coming Soon</span>
           </div>
-          <div className="upgrades-list">
-            {UPGRADES.map((u, i) => (
-              <Reveal key={u.name} delay={Math.min(i * 60, 240)} className="card upgrade-card">
-                <div className="upgrade-top">
-                  <div>
-                    <div className="upgrade-name">{u.name}</div>
-                    <div className="upgrade-desc">{u.desc}</div>
-                  </div>
-                  <span className="upgrade-level">
-                    Lv {u.level}<span className="upgrade-max">/{u.max}</span>
-                  </span>
-                </div>
-                <div className="upgrade-dots">
-                  {Array.from({ length: u.max }).map((_, d) => (
-                    <span key={d} className={`upgrade-dot ${d < u.level ? 'filled' : ''}`} />
-                  ))}
-                </div>
-              </Reveal>
-            ))}
+          <div className="card" style={{ padding: '2rem', textAlign: 'center' }}>
+            <p style={{ color: 'var(--text-muted)' }}>Legion upgrades are being built. Check back after launch!</p>
           </div>
-        </div>
-      </section>
-
-      {/* Warps */}
-      <section className="block">
-        <div className="block-head">
-          <h2>Legion Warps</h2>
-          <span className="block-sub">Quick travel</span>
-        </div>
-        <div className="warps-grid">
-          {WARPS.map((w, i) => (
-            <Reveal
-              key={w.name}
-              delay={Math.min(i * 70, 210)}
-              className="card card-hover warp-card"
-            >
-              <span className="warp-icon" aria-hidden>
-                <Icon name={w.icon} size={20} />
-              </span>
-              <div className="warp-meta">
-                <div className="warp-name">{w.name}</div>
-                <div className="warp-desc">{w.desc}</div>
-              </div>
-              <span className="warp-arrow" aria-hidden>
-                <Icon name="arrow-right" size={16} />
-              </span>
-            </Reveal>
-          ))}
         </div>
       </section>
     </div>
