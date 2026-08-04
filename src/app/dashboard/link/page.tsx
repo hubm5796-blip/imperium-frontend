@@ -180,10 +180,10 @@ function LinkAccountView() {
                 <>
                   <p>Join <strong>ImperiumMC</strong> and type in chat:</p>
                   <div className="cmd-box">
-                    <code>/discord link</code>
+                    <code>/link</code>
                     <button
                       className="copy-btn"
-                      onClick={() => copyToClipboard('/discord link')}
+                      onClick={() => copyToClipboard('/link')}
                       aria-label="Copy command"
                     >
                       <Icon name="package" size={14} />
