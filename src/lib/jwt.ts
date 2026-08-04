@@ -1,11 +1,18 @@
 // Edge-compatible JWT (HS256) using the Web Crypto API only.
-// No Node.js APIs, no external dependencies. Works on Cloudflare Pages.
+// No Node.js APIs, no external dependencies. Works on Cloudflare Pages + Workers.
 
 // SECURITY (MASTER-PLAN-V2/01-AUDITS/03 §3): the JWT secret MUST NOT have a
 // hardcoded fallback — the previous `|| 'ImperiumMC_SuperSecret_...'` committed a
 // live secret to source, allowing anyone to forge session JWTs. Removed; signJWT
 // throws if JWT_SECRET is unset (rotate the leaked secret and set it in the env).
-const JWT_SECRET = process.env.JWT_SECRET;
+//
+// Read at CALL TIME, not module-load time: on Cloudflare Workers with OpenNext,
+// process.env is populated from the Worker's env bindings, which may not be fully
+// available when this module first loads in a fresh isolate. Reading lazily inside
+// getKey() ensures the env is resolved by the time a request is being handled.
+function getJwtSecret(): string | undefined {
+  return process.env.JWT_SECRET;
+}
 
 /** Base64URL-encode without padding. */
 function base64url(input: string | ArrayBuffer): string {
@@ -29,12 +36,13 @@ function base64urlDecode(str: string): string {
 const encoder = new TextEncoder();
 
 async function getKey(): Promise<CryptoKey> {
-  if (!JWT_SECRET) {
+  const secret = getJwtSecret();
+  if (!secret) {
     throw new Error('JWT_SECRET environment variable is not set — cannot sign/verify sessions.');
   }
   return crypto.subtle.importKey(
     'raw',
-    encoder.encode(JWT_SECRET),
+    encoder.encode(secret),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['sign', 'verify']
