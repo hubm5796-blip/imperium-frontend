@@ -16,49 +16,10 @@ export default function ProfilePage() {
   );
 }
 
-interface ProfileExtras {
-  totalEarned: number;
-  storyChapters: number;
-  storyTotal: number;
-  petsOwned: number;
-  petsTotal: number;
-  achievementsEarned: number;
-  achievementsTotal: number;
-  joinedAt: string | null;
-}
-
-// Demo progression figures until the full profile API is live. The profile
-// payload carries rank/prestige/faction; the richer counts below are static
-// placeholders that match the spec (50 chapters, 52 pets, 194 achievements).
-const DEMO_EXTRAS: ProfileExtras = {
-  totalEarned: 48200000,
-  storyChapters: 38,
-  storyTotal: 50,
-  petsOwned: 41,
-  petsTotal: 52,
-  achievementsEarned: 167,
-  achievementsTotal: 194,
-  joinedAt: '2023-06-14T00:00:00.000Z',
-};
-
-const FACTIONS = [
-  { key: 'senate', name: 'The Senate', rep: 8400, max: 10000, tier: 'Exalted' },
-  { key: 'legion', name: 'Imperial Legion', rep: 6200, max: 10000, tier: 'Revered' },
-  { key: 'colosseum', name: 'Colosseum Gladiators', rep: 9100, max: 10000, tier: 'Exalted' },
-  { key: 'merchants', name: "Marcus's Merchants", rep: 3100, max: 10000, tier: 'Honored' },
-  { key: 'temple', name: 'Temple of Jupiter', rep: 5400, max: 10000, tier: 'Honored' },
-  { key: 'thieves', name: 'Cloaca Thieves Guild', rep: 1200, max: 10000, tier: 'Friendly' },
-  { key: 'scholars', name: 'Alexandrian Scholars', rep: 4700, max: 10000, tier: 'Honored' },
-  { key: 'cult', name: 'Cult of Mithras', rep: 800, max: 10000, tier: 'Neutral' },
-] as const;
-
-const TIER_COLOR: Record<string, string> = {
-  Exalted: '#f5e1a4',
-  Revered: '#e8c563',
-  Honored: '#d4af37',
-  Friendly: '#9aa0a6',
-  Neutral: '#6b6b5f',
-};
+// Removed fake DEMO_EXTRAS and FACTIONS — the profile page now only shows
+// real data from the backend. Progression tracks (story/pets/achievements)
+// and faction standings require backend endpoints that don't exist yet.
+// They'll be added when those endpoints ship.
 
 function ProfileView() {
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
@@ -87,7 +48,6 @@ function ProfileView() {
     };
   }, []);
 
-  const extras = DEMO_EXTRAS;
   const username = profile?.username ?? 'Unknown Citizen';
   const uuid = profile?.uuid ?? '—';
   const rankId = profile?.rank ?? 1;
@@ -103,7 +63,7 @@ function ProfileView() {
       ? stats.kills.toFixed(2)
       : '0.00';
 
-  const joinedAt = profile?.joinedAt ?? extras.joinedAt;
+  const joinedAt = profile?.joinedAt;
   const daysPlayed = joinedAt
     ? Math.max(0, Math.floor((Date.now() - new Date(joinedAt).getTime()) / 86_400_000))
     : 0;
@@ -181,76 +141,9 @@ function ProfileView() {
         <div className="stat-grid">
           <StatTile icon="clock" label="Playtime" value={stats ? `${formatAmount(stats.playtimeHours)}h` : '—'} accent="#4adede" />
           <StatTile icon="pickaxe" label="Blocks Mined" value={stats ? formatAmount(stats.blocksMined) : '—'} accent="#d4af37" />
-          <StatTile icon="coins" label="Total Earned" value={formatAmount(extras.totalEarned)} accent="#d4af37" />
           <StatTile icon="swords" label="PvP KDR" value={kdr} accent="#e0533a" />
           <StatTile icon="crosshair" label="Kills" value={stats ? formatAmount(stats.kills) : '—'} accent="#e0533a" />
           <StatTile icon="skull" label="Deaths" value={stats ? formatAmount(stats.deaths) : '—'} accent="#9aa0a6" />
-        </div>
-      </section>
-
-      {/* ───────────── PROGRESS TRACKS ───────────── */}
-      <section className="block">
-        <div className="block-head">
-          <h2>Progression</h2>
-        </div>
-        <div className="progress-grid">
-          <ProgressTrack
-            icon="scroll"
-            label="Story Chapters"
-            value={extras.storyChapters}
-            total={extras.storyTotal}
-            accent="#d4af37"
-          />
-          <ProgressTrack
-            icon="users"
-            label="Pet Collection"
-            value={extras.petsOwned}
-            total={extras.petsTotal}
-            accent="#b06bd6"
-          />
-          <ProgressTrack
-            icon="trophy"
-            label="Achievements"
-            value={extras.achievementsEarned}
-            total={extras.achievementsTotal}
-            accent="#4adede"
-          />
-        </div>
-      </section>
-
-      {/* ───────────── FACTION STANDINGS ───────────── */}
-      <section className="block">
-        <div className="block-head">
-          <h2>Faction Standings</h2>
-          <span className="block-sub">8 factions · reputation tiers</span>
-        </div>
-        <div className="card factions-card">
-          {FACTIONS.map((f, i) => {
-            const pct = Math.round((f.rep / f.max) * 100);
-            const tierColor = TIER_COLOR[f.tier] ?? '#d4af37';
-            return (
-              <Reveal
-                key={f.key}
-                className="faction-row"
-                delay={i * 40}
-                style={{ ['--tier-color' as string]: tierColor }}
-              >
-                <div className="faction-left">
-                  <span className="faction-name">{f.name}</span>
-                  <span className="faction-tier">{f.tier}</span>
-                </div>
-                <div className="faction-right">
-                  <div className="faction-bar">
-                    <div
-                      className="faction-fill"
-                      style={{ width: `${pct}%`, background: tierColor }}
-                    />
-                  </div>
-                  <span className="faction-rep">{formatAmount(f.rep)}</span>
-                </div>
-              </Reveal>
-            );
-          })}
         </div>
       </section>
 
@@ -294,39 +187,6 @@ function StatTile({
       <div className="stat-value" style={{ color: accent }}>
         {value}
       </div>
-    </Reveal>
-  );
-}
-
-function ProgressTrack({
-  icon,
-  label,
-  value,
-  total,
-  accent,
-}: {
-  icon: IconName;
-  label: string;
-  value: number;
-  total: number;
-  accent: string;
-}) {
-  const pct = Math.min(100, Math.round((value / total) * 100));
-  return (
-    <Reveal className="card progress-track" style={{ ['--track-color' as string]: accent }}>
-      <div className="progress-top">
-        <span className="progress-icon" aria-hidden>
-          <Icon name={icon} size={20} />
-        </span>
-        <span className="progress-label">{label}</span>
-        <span className="progress-count">
-          {formatAmount(value)} / {formatAmount(total)}
-        </span>
-      </div>
-      <div className="progress-bar">
-        <div className="progress-fill" style={{ width: `${pct}%` }} />
-      </div>
-      <div className="progress-pct">{pct}% complete</div>
     </Reveal>
   );
 }
