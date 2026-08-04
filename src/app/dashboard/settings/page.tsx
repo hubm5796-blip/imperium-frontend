@@ -413,7 +413,7 @@ const SETTINGS_CSS = `
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
-  color: #1a1208;
+  color: #2a1f0a;
   font-weight: 800;
   font-size: 1.5rem;
   font-family: var(--font-display);

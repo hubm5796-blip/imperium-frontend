@@ -46,7 +46,7 @@ function tierBySubscriptionProductId(productId: string | undefined): DonorTier |
 
 export default function SubscriptionPage() {
   return (
-    <DashboardShell>
+    <DashboardShell allowUnlinked>
       <SubscriptionView />
     </DashboardShell>
   );

@@ -307,8 +307,8 @@ const CRATE_DEFS: Omit<Crate, 'keyCost'>[] = [
     animation: 'SPIN',
     broadcastRare: false,
     rewards: [
-      { id: 'money_5k', display: '$5,000 Cash', material: 'GOLD_NUGGET', weight: 50 },
-      { id: 'money_10k', display: '$10,000 Cash', material: 'GOLD_INGOT', weight: 30 },
+      { id: 'money_5k', display: '5,000 Denarius', material: 'GOLD_NUGGET', weight: 50 },
+      { id: 'money_10k', display: '10,000 Denarius', material: 'GOLD_INGOT', weight: 30 },
       { id: 'tokens_200', display: '200 Auctoritas', material: 'EMERALD', weight: 30 },
       { id: 'rankup', display: 'Free Rankup', material: 'PAPER', weight: 10 },
     ],
@@ -321,7 +321,7 @@ const CRATE_DEFS: Omit<Crate, 'keyCost'>[] = [
     animation: 'SPIN',
     broadcastRare: false,
     rewards: [
-      { id: 'money_25k', display: '$25,000 Cash', material: 'GOLD_INGOT', weight: 40 },
+      { id: 'money_25k', display: '25,000 Denarius', material: 'GOLD_INGOT', weight: 40 },
       { id: 'tokens_500', display: '500 Auctoritas', material: 'EMERALD', weight: 35 },
       { id: 'beacons_5', display: '5 Civitas', material: 'BEACON', weight: 25 },
     ],
@@ -334,7 +334,7 @@ const CRATE_DEFS: Omit<Crate, 'keyCost'>[] = [
     animation: 'ROTATE',
     broadcastRare: true,
     rewards: [
-      { id: 'money_100k', display: '$100,000 Cash', material: 'GOLD_BLOCK', weight: 35 },
+      { id: 'money_100k', display: '100,000 Denarius', material: 'GOLD_BLOCK', weight: 35 },
       { id: 'tokens_2000', display: '2,000 Auctoritas', material: 'EMERALD_BLOCK', weight: 30 },
       { id: 'beacons_20', display: '20 Civitas', material: 'BEACON', weight: 25 },
       { id: 'prestige_token', display: 'Prestige Token', material: 'NETHER_STAR', weight: 10 },
@@ -348,7 +348,7 @@ const CRATE_DEFS: Omit<Crate, 'keyCost'>[] = [
     animation: 'ROTATE',
     broadcastRare: true,
     rewards: [
-      { id: 'money_500k', display: '$500,000 Cash', material: 'GOLD_BLOCK', weight: 30 },
+      { id: 'money_500k', display: '500,000 Denarius', material: 'GOLD_BLOCK', weight: 30 },
       { id: 'tokens_5000', display: '5,000 Auctoritas', material: 'DIAMOND', weight: 25 },
       { id: 'beacons_50', display: '50 Civitas', material: 'BEACON', weight: 25 },
       { id: 'gc_10', display: '10 Aureus', material: 'PAPER', weight: 15 },
@@ -363,7 +363,7 @@ const CRATE_DEFS: Omit<Crate, 'keyCost'>[] = [
     animation: 'MATRIX',
     broadcastRare: true,
     rewards: [
-      { id: 'money_2m', display: '$2,000,000 Cash', material: 'NETHERITE_INGOT', weight: 25 },
+      { id: 'money_2m', display: '2,000,000 Denarius', material: 'NETHERITE_INGOT', weight: 25 },
       { id: 'tokens_20k', display: '20,000 Auctoritas', material: 'DIAMOND_BLOCK', weight: 20 },
       { id: 'beacons_200', display: '200 Civitas', material: 'BEACON', weight: 20 },
       { id: 'gc_50', display: '50 Aureus', material: 'PAPER', weight: 20 },
@@ -379,7 +379,7 @@ const CRATE_DEFS: Omit<Crate, 'keyCost'>[] = [
     animation: 'MATRIX',
     broadcastRare: true,
     rewards: [
-      { id: 'money_10m', display: '$10,000,000 Cash', material: 'NETHERITE_BLOCK', weight: 25 },
+      { id: 'money_10m', display: '10,000,000 Denarius', material: 'NETHERITE_BLOCK', weight: 25 },
       { id: 'tokens_100k', display: '100,000 Auctoritas', material: 'DIAMOND_BLOCK', weight: 20 },
       { id: 'beacons_1000', display: '1,000 Civitas', material: 'BEACON', weight: 20 },
       { id: 'gc_200', display: '200 Aureus', material: 'PAPER', weight: 20 },
@@ -394,7 +394,7 @@ const CRATE_DEFS: Omit<Crate, 'keyCost'>[] = [
     animation: 'MATRIX',
     broadcastRare: true,
     rewards: [
-      { id: 'money_50m', display: '$50,000,000 Cash', material: 'NETHERITE_BLOCK', weight: 20 },
+      { id: 'money_50m', display: '50,000,000 Denarius', material: 'NETHERITE_BLOCK', weight: 20 },
       { id: 'tokens_500k', display: '500,000 Auctoritas', material: 'DIAMOND_BLOCK', weight: 18 },
       { id: 'beacons_5000', display: '5,000 Civitas', material: 'BEACON', weight: 18 },
       { id: 'gc_500', display: '500 Aureus', material: 'PAPER', weight: 18 },

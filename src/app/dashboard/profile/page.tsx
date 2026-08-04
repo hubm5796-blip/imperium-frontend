@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import Reveal from '@/components/Reveal';
+import { useAuth } from '@/context/AuthContext';
 import { Icon, type IconName } from '@/components/ui';
 import { apiFetch, formatAmount } from '@/lib/api';
 import type { PlayerProfile, PlayerStats } from '@/lib/types';
@@ -22,6 +23,7 @@ export default function ProfilePage() {
 // They'll be added when those endpoints ship.
 
 function ProfileView() {
+  const { user } = useAuth();
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [error, setError] = useState(false);
@@ -48,7 +50,7 @@ function ProfileView() {
     };
   }, []);
 
-  const username = profile?.username ?? 'Unknown Citizen';
+  const username = profile?.username ?? user?.minecraft?.username ?? user?.discord?.username ?? 'Citizen';
   const uuid = profile?.uuid ?? '—';
   const rankId = profile?.rank ?? 1;
   const rankInfo = PROGRESSION[Math.min(Math.max(rankId - 1, 0), PROGRESSION.length - 1)];

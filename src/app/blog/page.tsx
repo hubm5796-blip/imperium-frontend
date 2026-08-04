@@ -140,7 +140,7 @@ const CSS = `
 .bl-filters { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
 .bl-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.2rem; border-radius: 999px; border: 1px solid var(--border); background: rgba(212,175,55,.05); color: var(--text-muted); font-family: var(--font-display); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: var(--transition); }
 .bl-chip:hover { border-color: var(--border-strong); color: var(--imperium-gold); transform: translateY(-2px); }
-.bl-chip.is-active { background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark)); color: #1a1208; border-color: transparent; box-shadow: 0 8px 24px -8px rgba(212,175,55,.5); }
+.bl-chip.is-active { background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark)); color: #2a1f0a; border-color: transparent; box-shadow: 0 8px 24px -8px rgba(212,175,55,.5); }
 
 /* ---- Card grid ---- */
 .bl-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }

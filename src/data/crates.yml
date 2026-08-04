@@ -14,12 +14,12 @@ crates:
     broadcast-rare: false
     rewards:
       money_5k:
-        display: "$5,000 Cash"
+        display: "5,000 Denarius"
         material: GOLD_NUGGET
         weight: 50.0
         money: 5000
       money_10k:
-        display: "$10,000 Cash"
+        display: "10,000 Denarius"
         material: GOLD_INGOT
         weight: 30.0
         money: 10000
@@ -44,7 +44,7 @@ crates:
     broadcast-rare: false
     rewards:
       money_25k:
-        display: "$25,000 Cash"
+        display: "25,000 Denarius"
         material: GOLD_INGOT
         weight: 40.0
         money: 25000
@@ -68,7 +68,7 @@ crates:
     broadcast-rare: true
     rewards:
       money_100k:
-        display: "$100,000 Cash"
+        display: "100,000 Denarius"
         material: GOLD_BLOCK
         weight: 35.0
         money: 100000
@@ -98,7 +98,7 @@ crates:
     broadcast-rare: true
     rewards:
       money_500k:
-        display: "$500,000 Cash"
+        display: "500,000 Denarius"
         material: GOLD_BLOCK
         weight: 30.0
         money: 500000
@@ -133,7 +133,7 @@ crates:
     broadcast-rare: true
     rewards:
       money_2m:
-        display: "$2,000,000 Cash"
+        display: "2,000,000 Denarius"
         material: NETHERITE_INGOT
         weight: 25.0
         money: 2000000
@@ -178,7 +178,7 @@ crates:
     broadcast-rare: true
     rewards:
       money_10m:
-        display: "$10,000,000 Cash"
+        display: "10,000,000 Denarius"
         material: NETHERITE_BLOCK
         weight: 25.0
         money: 10000000
@@ -213,7 +213,7 @@ crates:
     broadcast-rare: true
     rewards:
       money_50m:
-        display: "$50,000,000 Cash"
+        display: "50,000,000 Denarius"
         material: NETHERITE_BLOCK
         weight: 20.0
         money: 50000000

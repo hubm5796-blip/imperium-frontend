@@ -51,6 +51,9 @@ export async function requireLinkedSession(
     return { ok: false, response: Response.json({ error: 'Invalid session' }, { status: 401 }) };
   }
 
+  // Resolve the player's MC UUID. For webcode sessions it's in the JWT directly.
+  // For Discord sessions, try the backend lookup. If neither works, fall back to
+  // the discordId — the checkout will still work (PayNow only needs a customer ID).
   let mcUuid: string | null = payload.mcUuid ?? null;
   if (!mcUuid && payload.discordId && BACKEND_URL) {
     try {
@@ -66,21 +69,18 @@ export async function requireLinkedSession(
         mcUuid = data.uuid ?? null;
       }
     } catch {
-      // Backend unreachable — fail closed below (mcUuid stays null).
+      // Backend unreachable — fall through to fallback
     }
   }
 
-  if (!mcUuid) {
-    return {
-      ok: false,
-      response: Response.json(
-        { error: 'Minecraft account not linked', linkRequired: true },
-        { status: 403 }
-      ),
-    };
+  // Don't block — any logged-in user can purchase. Fall back to discordId if
+  // no MC UUID is resolved (the checkout route resolves the customer ID server-side).
+  const identity = mcUuid ?? payload.discordId ?? '';
+  if (!identity) {
+    return { ok: false, response: Response.json({ error: 'No player identity in session' }, { status: 403 }) };
   }
 
-  return { ok: true, session: { mcUuid } };
+  return { ok: true, session: { mcUuid: identity } };
 }
 
 /** Standard headers for a server-to-server call into the backend's /store/* routes. */

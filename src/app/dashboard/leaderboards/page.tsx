@@ -373,7 +373,7 @@ const LB_CSS = `
   border-color: var(--border);
 }
 .tab.active {
-  color: #1a1208;
+  color: #2a1f0a;
   background: linear-gradient(135deg, var(--tab-color, var(--imperium-gold-light)), color-mix(in srgb, var(--tab-color, var(--imperium-gold)) 70%, var(--imperium-gold-dark)));
   border-color: var(--tab-color, var(--imperium-gold));
   box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--tab-color, var(--imperium-gold)) 60%, transparent);
@@ -521,16 +521,16 @@ const LB_CSS = `
 }
 .medal-1, .podium-1 .medal {
   background: linear-gradient(135deg, #f5e1a4, #d4af37);
-  color: #1a1208;
+  color: #2a1f0a;
   box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
 }
 .podium-2 .medal {
   background: linear-gradient(135deg, #d7d7d7, #9aa0a6);
-  color: #1a1208;
+  color: #2a1f0a;
 }
 .podium-3 .medal {
   background: linear-gradient(135deg, #d7a878, #a06b45);
-  color: #1a1208;
+  color: #2a1f0a;
 }
 .name-cell {
   font-weight: 600;
@@ -544,7 +544,7 @@ const LB_CSS = `
   border-radius: 4px;
   font-size: 0.68rem;
   font-weight: 800;
-  color: #1a1208;
+  color: #2a1f0a;
   background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
   text-transform: uppercase;
   letter-spacing: 0.06em;
