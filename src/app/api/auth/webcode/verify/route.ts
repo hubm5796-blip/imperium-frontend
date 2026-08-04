@@ -59,11 +59,18 @@ export async function POST(request: Request) {
 
   const data = (await res.json()) as { uuid: string; username: string | null; discordId: string | null };
 
-  const jwt = await signJWT({
-    authMethod: 'mc_code',
-    mcUuid: data.uuid,
-    ...(data.discordId ? { discordId: data.discordId } : {}),
-  });
+  // signJWT throws if JWT_SECRET is unset. Surface a clear error instead of a 500.
+  let jwt: string;
+  try {
+    jwt = await signJWT({
+      authMethod: 'mc_code',
+      mcUuid: data.uuid,
+      ...(data.discordId ? { discordId: data.discordId } : {}),
+    });
+  } catch {
+    console.error('[auth/webcode/verify] signJWT failed — JWT_SECRET is likely unset.');
+    return Response.json({ error: 'Login is misconfigured on the server (JWT_SECRET unset)' }, { status: 500 });
+  }
 
   return new Response(JSON.stringify({ ok: true, uuid: data.uuid }), {
     status: 200,
