@@ -20,11 +20,9 @@ type RarityFilter = 'ALL' | TagRarity;
 // while everything else is a chat "tag" shown before the name.
 const TITLE_RARITIES: TagRarity[] = ['LEGENDARY', 'PRESTIGE', 'STAFF'];
 
-// Demo: which tags the player has unlocked (static until the unlock API is live).
-const INITIAL_OWNED = new Set<string>([
-  'prisoner', 'miner', 'rookie', 'newcomer', 'enforcer', 'crafter',
-  'top_miner', 'speedster',
-]);
+// Tags owned state starts empty — no backend endpoint for tags yet.
+// The tag catalog (names, rarities) is static gamedata, which is correct.
+// When a /api/player/tags endpoint ships, fetch owned tags from there.
 
 export default function TagsPage() {
   return (
@@ -38,8 +36,8 @@ function TagsManager() {
   const { user } = useAuth();
   const name = user?.minecraft?.username ?? user?.discord?.username ?? 'YourName';
   const [rarityFilter, setRarityFilter] = useState<RarityFilter>('ALL');
-  const [owned] = useState<Set<string>>(INITIAL_OWNED);
-  const [equippedTagId, setEquippedTagId] = useState<string | null>('miner');
+  const [owned] = useState<Set<string>>(new Set());
+  const [equippedTagId, setEquippedTagId] = useState<string | null>(null);
   const [equippedTitleId, setEquippedTitleId] = useState<string | null>(null);
 
   const equippedTag = useMemo(() => TAGS.find((t) => t.id === equippedTagId) ?? null, [equippedTagId]);
