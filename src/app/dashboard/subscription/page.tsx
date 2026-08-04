@@ -115,7 +115,80 @@ function SubscriptionContent({ current }: { current: CurrentSubscription }) {
           ))}
         </div>
       </section>
+
+      <section className="block">
+        <div className="block-head">
+          <h2>Cancel Subscription</h2>
+        </div>
+        <CancelSubscriptionCard />
+      </section>
     </>
+  );
+}
+
+type CancelState =
+  | { step: 'idle' }
+  | { step: 'confirming' }
+  | { step: 'canceling' }
+  | { step: 'done' }
+  | { step: 'error'; message: string };
+
+function CancelSubscriptionCard() {
+  const [state, setState] = useState<CancelState>({ step: 'idle' });
+
+  async function doCancel() {
+    setState({ step: 'canceling' });
+    try {
+      await apiFetch('/api/store/subscription/cancel', { method: 'POST' });
+      setState({ step: 'done' });
+    } catch (err) {
+      setState({ step: 'error', message: err instanceof Error ? err.message : 'Cancellation failed.' });
+    }
+  }
+
+  if (state.step === 'done') {
+    return (
+      <div className="card cancel-card">
+        <p>Your subscription has been canceled. You&apos;ll keep access until the end of the current billing period.</p>
+        <a href="/store" className="btn btn-outline btn-sm" style={{ width: 'auto' }}>
+          Back to Store
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div className="card cancel-card">
+      <p>Canceling stops future billing. You keep your current tier until the end of the paid period.</p>
+      {state.step === 'idle' && (
+        <button type="button" className="btn btn-outline btn-sm cancel-btn" onClick={() => setState({ step: 'confirming' })}>
+          Cancel Subscription
+        </button>
+      )}
+      {state.step === 'confirming' && (
+        <div className="preview-actions">
+          <button type="button" className="btn btn-outline btn-sm cancel-btn" onClick={() => void doCancel()}>
+            Yes, cancel it
+          </button>
+          <button type="button" className="btn btn-outline btn-sm" onClick={() => setState({ step: 'idle' })}>
+            Never mind
+          </button>
+        </div>
+      )}
+      {state.step === 'canceling' && (
+        <button type="button" className="btn btn-outline btn-sm" disabled>
+          Canceling…
+        </button>
+      )}
+      {state.step === 'error' && (
+        <>
+          <p className="tier-error">{state.message}</p>
+          <button type="button" className="btn btn-outline btn-sm" onClick={() => setState({ step: 'idle' })}>
+            Try Again
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -365,4 +438,14 @@ const SUBSCRIPTION_CSS = `
   color: var(--imperium-marble);
   font-size: 0.85rem;
 }
+
+.cancel-card {
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.cancel-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.cancel-btn { width: auto; border-color: #fca5a5; color: #fca5a5; }
+.cancel-btn:hover { background: color-mix(in srgb, #fca5a5 12%, transparent); }
 `;
