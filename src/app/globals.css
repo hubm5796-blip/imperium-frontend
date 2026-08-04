@@ -140,11 +140,12 @@ h1, h2, h3, h4, h5 {
 .font-mono { font-family: var(--font-mono); }
 
 .text-gradient-gold {
+  /* Fallback color first — if background-clip:text fails, text is still visible gold */
+  color: var(--imperium-gold);
   background: linear-gradient(135deg, #faecc0 0%, var(--imperium-gold) 40%, var(--imperium-gold-dark) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 6px rgba(240, 192, 64, 0.25));
 }
 
 .text-blood { color: var(--imperium-blood-light); }
