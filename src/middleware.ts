@@ -1,15 +1,15 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// Next.js 16 renamed the "middleware" file convention to "proxy". Same behavior,
-// same matcher — only the filename and function name changed. OpenNext/Workers
-// supports this convention (next-on-pages/Pages did not).
-// See: https://nextjs.org/docs/messages/middleware-to-proxy
-//
-// NOTE: do NOT add `export const runtime` here — Next.js 16 errors with
-// "Route segment config is not allowed in Proxy file. Proxy always runs on
-// Node.js runtime." The proxy layer is always Node.js in Next 16.
-export function proxy(request: NextRequest) {
+// KEPT AS middleware.ts (not proxy.ts) — required by OpenNext/Cloudflare.
+// Next.js 16 renamed this file to proxy.ts and runs it on Node.js, but
+// OpenNext's Cloudflare adapter only supports the legacy Edge middleware
+// (it errors: "Node.js middleware is not currently supported"). middleware.ts
+// still works on Next 16 (deprecation warning) and runs on Edge, which is what
+// OpenNext needs. Rename to proxy.ts once OpenNext lands Node.js middleware
+// support (tracked: github.com/opennextjs/opennextjs-cloudflare/issues/1279).
+// Do NOT add `export const runtime` here either way.
+export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('auth_token');
 
