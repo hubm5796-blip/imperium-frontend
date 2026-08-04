@@ -85,11 +85,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   /** Exchange an in-game 6-digit code for a session. Throws on invalid/expired codes. */
   const loginWithCode = useCallback(
     async (code: string) => {
-      await apiFetch('/api/auth/webcode/verify', {
-        method: 'POST',
-        body: JSON.stringify({ code }),
+      const data = await apiFetch<{ uuid: string; username: string | null; discordId: string | null }>(
+        '/api/auth/webcode/verify',
+        { method: 'POST', body: JSON.stringify({ code }) },
+      );
+      // Set the user immediately from what the backend already resolved as
+      // part of verifying the code — no need to wait on a second round trip
+      // through /api/auth/me just to show the same data a beat later.
+      setUser({
+        authMethod: 'mc_code',
+        discord: data.discordId ? { id: data.discordId, username: '', avatar: null } : null,
+        minecraft: { uuid: data.uuid, linked: true, username: data.username ?? undefined },
       });
-      await fetchUser();
+      setAuthError(false);
+      // Still refresh in the background to pick up the fuller Discord profile
+      // (avatar, username) if this account happens to also be Discord-linked.
+      void fetchUser();
     },
     [fetchUser],
   );

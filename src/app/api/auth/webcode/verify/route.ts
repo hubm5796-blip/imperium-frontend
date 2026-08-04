@@ -72,7 +72,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Login is misconfigured on the server (JWT_SECRET unset)' }, { status: 500 });
   }
 
-  return new Response(JSON.stringify({ ok: true, uuid: data.uuid }), {
+  return new Response(JSON.stringify({ ok: true, uuid: data.uuid, username: data.username, discordId: data.discordId }), {
     status: 200,
     headers: {
       'Content-Type': 'application/json',
