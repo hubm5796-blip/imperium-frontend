@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+// Next.js 16 renamed the "middleware" file convention to "proxy". Same behavior,
+// same matcher — only the filename and function name changed. See:
+// https://nextjs.org/docs/messages/middleware-to-proxy
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('auth_token');
 
