@@ -192,21 +192,12 @@ function DashboardOverview() {
 
           {/* ───────────── DAILY REWARD + VOTING (two-up) ───────────── */}
           <section className="reward-vote-grid">
-            <DailyRewardCard />
-            <VotingCard />
+            <ComingSoonCard title="Daily Rewards" desc="Claim daily Denarius and Auctoritas for your streak." icon="gift" />
+            <ComingSoonCard title="Voting" desc="Vote on server lists and earn rewards." icon="star" />
           </section>
 
-          {/* ───────────── RECENT ACTIVITY FEED ───────────── */}
-          {/* The feed below is hardcoded sample data, not real user activity. */}
-          <section className="block">
-            <div className="block-head">
-              <h2>Recent Activity <span className="preview-label">(Preview)</span></h2>
-              <span className="block-sub">Last 10 events</span>
-            </div>
-            <div className="card activity-card">
-              <ActivityFeed />
-            </div>
-          </section>
+          {/* ───────────── RECENT ACTIVITY ───────────── */}
+          {/* Activity feed requires a backend endpoint that doesn't exist yet. */}
 
           {/* ───────────── BALANCES ───────────── */}
           <section className="block">
@@ -280,141 +271,24 @@ function DashboardOverview() {
 // NOTE: This card uses hardcoded local state and is not yet wired to the
 // backend. The reward values, streak, and "claimed" status below are
 // illustrative only — claiming here does not grant anything server-side.
-function DailyRewardCard() {
-  // Demo state: claimable now. Backend wiring would set these.
-  const [claimed, setClaimed] = useState(false);
-  const claimable = !claimed;
-  const streak = 12;
-
+function ComingSoonCard({ title, desc, icon }: { title: string; desc: string; icon: IconName }) {
   return (
-    <div className={`card reward-card ${claimable ? 'claimable' : 'claimed'}`}>
-      <div className="reward-glow" aria-hidden />
+    <div className="card reward-card claimed">
       <div className="reward-head">
         <span className="reward-icon" aria-hidden>
-          <Icon name="gift" size={26} />
+          <Icon name={icon} size={26} />
         </span>
         <div className="reward-meta">
-          <SectionLabel>Daily Tribute</SectionLabel>
-          <div className="reward-streak">
-            <Icon name="zap" size={13} /> {streak}-day streak
-          </div>
+          <div className="section-label">{title}</div>
         </div>
       </div>
       <div className="coming-soon-row">
-        <span className="coming-soon-badge" title="Not yet functional">
-          Coming Soon
-        </span>
+        <span className="coming-soon-badge">Coming Soon</span>
       </div>
       <div className="reward-body">
-        {claimable ? (
-          <>
-            <p className="reward-text">
-              Your daily tribute from the Senate awaits &mdash; <strong>2,500 Denarius</strong> +{' '}
-              <strong>5 Auctoritas</strong>.
-            </p>
-            <button className="btn btn-gold btn-glow reward-btn" onClick={() => setClaimed(true)}>
-              Claim Tribute
-            </button>
-          </>
-        ) : (
-          <>
-            <p className="reward-text claimed-text">
-              <Icon name="check" size={16} /> Tribute claimed. Return in <strong>14h 22m</strong>.
-            </p>
-            <div className="reward-next-bar">
-              <div className="reward-next-fill" style={{ width: '40%' }} />
-            </div>
-          </>
-        )}
+        <p className="reward-text">{desc}</p>
       </div>
     </div>
-  );
-}
-
-/** Voting status card — shows streak + the vote sites with claimed/available state. */
-// NOTE: This card uses hardcoded local state and is not yet wired to the
-// backend. The site list, streak, and claimed status below are illustrative
-// only — the links do not currently go anywhere functional.
-function VotingCard() {
-  const voteSites = [
-    { name: 'MineLists', claimed: true },
-    { name: 'ServerPact', claimed: true },
-    { name: 'Minecraft-MP', claimed: false },
-    { name: 'TopG', claimed: false },
-  ];
-  const claimedCount = voteSites.filter((v) => v.claimed).length;
-  const streak = 8;
-
-  return (
-    <div className="card vote-card">
-      <div className="vote-head">
-        <span className="vote-icon" aria-hidden>
-          <Icon name="star" size={24} />
-        </span>
-        <div className="vote-meta">
-          <SectionLabel>Senate Ballot</SectionLabel>
-          <div className="vote-streak">
-            <Icon name="zap" size={13} /> {streak}-day streak
-          </div>
-        </div>
-        <div className="vote-count">
-          <span className="vote-count-num">{claimedCount}/{voteSites.length}</span>
-          <span className="vote-count-label">voted</span>
-        </div>
-      </div>
-      <div className="vote-coming-soon-row">
-        <span className="coming-soon-badge" title="Not yet functional">
-          Coming Soon
-        </span>
-      </div>
-      <div className="vote-sites">
-        {voteSites.map((site) => (
-          <a
-            key={site.name}
-            href="#"
-            className={`vote-site ${site.claimed ? 'claimed' : 'available'}`}
-          >
-            <span className="vote-site-name">
-              {site.claimed ? <Icon name="check" size={14} /> : <Icon name="arrow-right" size={14} />}
-              {site.name}
-            </span>
-            <span className="vote-site-state">{site.claimed ? 'Claimed' : 'Vote'}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Recent activity feed — last 10 events with type-colored markers. */
-function ActivityFeed() {
-  const events: {
-    type: 'rank' | 'purchase' | 'achievement' | 'combat' | 'vote';
-    text: string;
-    time: string;
-  }[] = [
-    { type: 'rank', text: 'Ranked up to Rank VI', time: '12m ago' },
-    { type: 'purchase', text: 'Bought Vulcan\u2019s Forge enchantment', time: '47m ago' },
-    { type: 'achievement', text: 'Unlocked the Fossor Maximus tag', time: '2h ago' },
-    { type: 'combat', text: 'Defeated the Colosseum Champion', time: '3h ago' },
-    { type: 'vote', text: 'Voted on Minecraft-MP (+250 Denarius)', time: '5h ago' },
-    { type: 'rank', text: 'Reached Prestige 2', time: '8h ago' },
-    { type: 'purchase', text: 'Opened a Praetorian\u2019s Vault crate', time: '11h ago' },
-    { type: 'achievement', text: 'Mined 100,000 blocks lifetime', time: '1d ago' },
-    { type: 'combat', text: 'Won 10 arena matches in a row', time: '1d ago' },
-    { type: 'vote', text: 'Claimed daily voting streak reward', time: '2d ago' },
-  ];
-
-  return (
-    <ul className="activity-list">
-      {events.map((e, i) => (
-        <li key={i} className={`activity-item type-${e.type}`}>
-          <span className="activity-marker" aria-hidden />
-          <span className="activity-text">{e.text}</span>
-          <span className="activity-time">{e.time}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
