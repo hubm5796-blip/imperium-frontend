@@ -5,7 +5,7 @@ import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon } from '@/components/ui';
 import Reveal from '@/components/Reveal';
 import { useAuth } from '@/context/AuthContext';
-import { apiFetch, discordAvatarUrl } from '@/lib/api';
+import { apiFetch } from '@/lib/api';
 
 interface NotificationPrefs {
   rankUps: boolean;
@@ -107,7 +107,7 @@ function SettingsView() {
   const { user, isLinked, logout } = useAuth();
   const discord = user?.discord;
   const mc = user?.minecraft;
-  const avatarUrl = discord ? discordAvatarUrl(discord.id, discord.avatar) : null;
+  const avatarUrl = mc?.uuid ? `https://mc-heads.net/avatar/${mc.uuid}/64` : null;
 
   const [prefs, setPrefs] = useState<NotificationPrefs>(DEFAULT_PREFS);
   const [a11y, setA11y] = useState<AccessibilityPrefs>(DEFAULT_A11Y);
@@ -177,20 +177,20 @@ function SettingsView() {
             <div className="account-left">
               {avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={avatarUrl} alt={discord?.username} className="account-avatar" />
+                <img src={avatarUrl} alt={mc?.username} className="account-avatar" />
               ) : (
                 <div className="account-avatar fallback">
-                  {discord?.username.charAt(0).toUpperCase()}
+                  {(mc?.username ?? '?').charAt(0).toUpperCase()}
                 </div>
               )}
               <div className="account-meta">
-                <div className="account-name">{discord?.username ?? 'Unknown'}</div>
+                <div className="account-name">{mc?.username ?? 'Unknown'}</div>
                 <div className="account-status">
                   <span className={`status-pill ${isLinked ? 'linked' : 'unlinked'}`}>
                     {isLinked ? 'Minecraft linked' : 'Minecraft not linked'}
                   </span>
                 </div>
-                <div className="account-id">Discord ID: {discord?.id ?? '—'}</div>
+                {discord && <div className="account-id">Discord linked: {discord.username}</div>}
               </div>
             </div>
             <div className="account-rows">

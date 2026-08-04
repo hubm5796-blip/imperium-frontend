@@ -40,7 +40,7 @@ export default function LegionPage() {
 
 function LegionView() {
   const { user } = useAuth();
-  const me = user?.minecraft?.username ?? user?.discord?.username ?? 'You';
+  const me = user?.minecraft?.username ?? 'You';
   const [legionData, setLegionData] = useState<LegionData | null>(null);
   const [loaded, setLoaded] = useState(false);
 

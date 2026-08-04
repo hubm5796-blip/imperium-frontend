@@ -99,8 +99,8 @@ function Leaderboards() {
   const { user } = useAuth();
   // The viewing player's Minecraft identity, if linked.
   const myUuid = (user?.minecraft?.uuid ?? '').toLowerCase();
-  const myName = (user?.minecraft?.username ?? user?.discord?.username ?? '').toLowerCase();
-  const me = user?.minecraft?.username ?? user?.discord?.username ?? 'You';
+  const myName = (user?.minecraft?.username ?? '').toLowerCase();
+  const me = user?.minecraft?.username ?? 'You';
 
   const [category, setCategory] = useState<Category>('blocks');
   const [state, setState] = useState<FetchState>({ status: 'loading' });

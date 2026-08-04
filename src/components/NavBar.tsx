@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { discordAvatarUrl } from '@/lib/api';
 import {
   DISCORD_URL,
   NAV_ITEMS,
@@ -105,8 +104,11 @@ export default function NavBar() {
     } catch { /* clipboard unavailable */ }
   };
 
-  const discord = user?.discord;
-  const avatarUrl = discord ? discordAvatarUrl(discord.id, discord.avatar) : null;
+  // Discord and webcode are both just sign-in methods for the same Minecraft
+  // account — always show the MC skin head, not whichever login method
+  // happens to have its own avatar. mc-heads.net renders it from the UUID,
+  // no API key needed.
+  const avatarUrl = user?.minecraft?.uuid ? `https://mc-heads.net/avatar/${user.minecraft.uuid}/22` : null;
   const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
   const online = status?.online ?? false;
   const moreActive = NAV_SECONDARY.some((i) => isActive(i.href));

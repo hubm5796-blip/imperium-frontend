@@ -8,7 +8,7 @@ import Footer from '@/components/Footer';
 import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { useAdmin } from '@/context/AdminContext';
-import { apiFetch, discordAvatarUrl, formatAmount } from '@/lib/api';
+import { apiFetch, formatAmount } from '@/lib/api';
 
 interface ServerStatus {
   online: boolean;
@@ -147,13 +147,11 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
     return <GuestBlock onLogin={loginWithDiscord} server={server} />;
   }
 
-  // Identity display works for either session type: a Discord session always
-  // has `discord`; an mc_code session has it only if that Minecraft account
-  // happens to already be linked. Otherwise fall back to a Minecraft-flavored
-  // identity built from the session's UUID — never assume `discord` exists.
-  const discord = user.discord;
-  const displayName = discord?.username ?? user.minecraft?.username ?? 'Citizen';
-  const avatarUrl = discord ? discordAvatarUrl(discord.id, discord.avatar) : null;
+  // Identity display is always Minecraft-first regardless of how the player
+  // signed in (webcode or Discord) — Discord is only a login shortcut, never
+  // its own identity on the site.
+  const displayName = user.minecraft?.username ?? 'Citizen';
+  const avatarUrl = user.minecraft?.uuid ? `https://mc-heads.net/avatar/${user.minecraft.uuid}/32` : null;
   const showUnlinkedPrompt = !isLinked && !allowUnlinked;
 
   return (
