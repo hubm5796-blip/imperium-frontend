@@ -46,8 +46,17 @@ function DashboardOverview() {
         if (b.status === 'fulfilled') setBalances(b.value);
         if (s.status === 'fulfilled') setStats(s.value);
         if (sv.status === 'fulfilled') setServer(sv.value);
-        // Only treat as a hard error if the profile itself failed.
-        if (p.status === 'rejected') setError(true);
+        // Only show error if the fetch itself failed (network/backend down).
+        // A 200 with "not available yet" is NOT an error — the player just hasn't
+        // joined the server yet. Show a friendly welcome instead.
+        if (p.status === 'rejected') {
+          // Check if it's a 503 (backend unreachable) vs other errors
+          const err = p.reason as { status?: number };
+          if (err?.status === 503) {
+            setError(true);
+          }
+          // Other rejections (401, etc.) are handled by the auth layer
+        }
       } catch {
         if (!cancelled) setError(true);
       }
@@ -108,6 +117,15 @@ function DashboardOverview() {
 
       {error ? (
         <ErrorCard />
+      ) : !profile ? (
+        <div className="card" style={{ padding: '2.5rem', textAlign: 'center', marginBottom: '1.5rem' }}>
+          <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }} aria-hidden>🏛️</div>
+          <h3 style={{ marginBottom: '0.5rem' }}>Welcome to ImperiumMC</h3>
+          <p style={{ color: 'var(--text-muted)', maxWidth: '480px', margin: '0 auto' }}>
+            Your dashboard will populate with your rank, balances, and stats once you&apos;ve joined the server
+            at <code style={{ color: 'var(--imperium-gold)' }}>imperiummc.net</code> and started playing.
+          </p>
+        </div>
       ) : (
         <>
           {/* ───────────── RANK HERO + IDENTITY ───────────── */}
@@ -367,8 +385,8 @@ function ErrorCard() {
       <div className="error-icon" aria-hidden>
         <Icon name="alert" size={32} />
       </div>
-      <h3>Could not load your data</h3>
-      <p>The game server isn&apos;t reachable yet. Check back once the realm has launched.</p>
+      <h3>Having trouble reaching the server</h3>
+      <p>The backend is taking longer than expected. Try refreshing in a moment.</p>
     </div>
   );
 }
