@@ -5,6 +5,7 @@ import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
 import { apiFetch, formatAmount } from '@/lib/api';
 import type { PlayerProfile, PlayerBalances, PlayerStats } from '@/lib/types';
 import { CURRENCIES, toRoman, PROGRESSION } from '@/lib/gamedata';
@@ -110,9 +111,31 @@ function DashboardOverview() {
   const prestige = profile?.prestige ?? 0;
   const playtimeHours = stats?.playtimeHours ?? 0;
 
+  const { items: cartItems, count: cartCount, subtotal: cartSubtotal } = useCart();
+
   return (
     <div className="overview">
       <Styles />
+
+      {/* Abandoned cart reminder */}
+      {cartCount > 0 ? (
+        <div style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          gap: '1rem', flexWrap: 'wrap', padding: '0.75rem 1.25rem',
+          background: 'rgba(212, 175, 55, 0.08)', border: '1px solid rgba(212, 175, 55, 0.25)',
+          borderRadius: '10px', marginBottom: '1.5rem',
+        }}>
+          <div>
+            <span style={{ fontWeight: 700, color: 'var(--imperium-gold)', fontSize: '0.9rem' }}>
+              You have {cartCount} item{cartCount > 1 ? 's' : ''} in your cart
+            </span>
+            <span style={{ marginLeft: '0.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+              (${cartSubtotal.toFixed(2)} subtotal)
+            </span>
+          </div>
+          <Link href="/store" className="btn btn-gold btn-sm">Complete checkout</Link>
+        </div>
+      ) : null}
 
       <header className="page-header">
         <div className="page-header-top">
