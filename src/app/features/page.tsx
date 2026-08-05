@@ -7,7 +7,7 @@ import { Icon, type IconName } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Features — The Full Arsenal of ImperiumMC',
+  title: 'Features and Game Systems | Imperium MC',
   description:
     'Explore every system in ImperiumMC: 100 handcrafted mines, 126 enchantments, crystal socketing & fusing, set bonuses, 22 pets, 23 crystals, 7 crates, 12 dungeons, 8 bosses, parkour, professions, factions, ELO PvP, CTF, endless waves, gadgets, abilities, banking, trading, voting, contracts, 50 story chapters, 50 NPCs, 10 festivals, and 45-language auto-translating chat.',
   alternates: { canonical: '/features' },
@@ -42,14 +42,14 @@ const CATEGORIES: Category[] = [
       {
         icon: 'pickaxe',
         title: '100 Handcrafted Mines',
-        desc: 'No procedural filler. Every one of the hundred mines is individually themed — from the marble quarries of Luni to the obsidian rifts of Etna — with bespoke spawners, layouts, and loot.',
+        desc: 'No procedural filler. Every mine is individually themed, from the marble quarries of Luni to the obsidian rifts of Etna, with bespoke spawners, layouts, and loot.',
         stat: '100',
         statLabel: 'Mines',
       },
       {
         icon: 'sparkles',
         title: '126 Custom Enchantments',
-        desc: 'Roman-themed enchants with real gameplay impact: Vulcan\'s Forge, Mars\' Fury, Minerva\'s Wit. 126 of them, none for sale — all earned, fused, and socketed.',
+        desc: 'Roman-themed enchants with real gameplay impact: Vulcan\'s Forge, Mars\' Fury, Minerva\'s Wit. 126 of them, none for sale. All earned, fused, and socketed in-game.',
         stat: '126',
         statLabel: 'Enchants',
       },
@@ -63,7 +63,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'sparkles',
         title: 'Enchant Fusing',
-        desc: 'Fuse duplicates to push an enchant toward its cap. A risk-and-reward forge where higher tiers demand rarer reagents — the heart of late-game itemization.',
+        desc: 'Fuse duplicates to push an enchant toward its cap. A risk-and-reward forge where higher tiers demand rarer reagents — the heart of the late-game itemization system.',
       },
       {
         icon: 'shield',
@@ -83,7 +83,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'swords',
         title: 'ELO-Ranked PvP',
-        desc: 'A true rating system tracks every duel. Climb the ELO ladder, defend your standing, and earn seasonal gladiator rewards based on skill — never on store-bought gear.',
+        desc: 'A true rating system tracks every duel. Climb the ELO ladder, defend your standing, and earn seasonal gladiator rewards based on skill, never on store-bought gear.',
         stat: 'ELO',
         statLabel: 'Rated',
       },
@@ -117,7 +117,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'users',
         title: 'Four Factions',
-        desc: 'Swear allegiance to one of four rival factions. Each shapes your story, your cosmetics, your alliances — and the fate of Rome itself.',
+        desc: 'Swear allegiance to one of four rival factions. Each shapes your story, your cosmetics, your alliances, and the fate of Rome itself.',
         stat: '4',
         statLabel: 'Factions',
       },
@@ -131,14 +131,14 @@ const CATEGORIES: Category[] = [
       {
         icon: 'landmark',
         title: '50 Named NPCs',
-        desc: 'Fifty hand-written characters — senators, legionaries, merchants, and schemers — each with dialogue, schedules, and quests woven through the world.',
+        desc: 'Fifty hand-written characters. Senators, legionaries, merchants, and schemers, each with dialogue, schedules, and quests woven through the world.',
         stat: '50',
         statLabel: 'NPCs',
       },
       {
         icon: 'gift',
         title: '10 Seasonal Festivals',
-        desc: 'Ten rotating festivals — Saturnalia, Lemuria, Lupercalia, and more — each retheming the capital with events, cosmetics, and limited rewards.',
+        desc: 'Ten rotating festivals: Saturnalia, Lemuria, Lupercalia, and more. Each retheming the capital with events, cosmetics, and limited rewards.',
         stat: '10',
         statLabel: 'Festivals',
       },
@@ -155,7 +155,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'coins',
         title: 'Four Imperial Currencies',
-        desc: 'Denarius for daily trade, Auctoritas for cosmetics, Civitas for civic might, and Aureus for crate keys. Each currency has a distinct role — no bloat, just depth.',
+        desc: 'Denarius for daily trade, Auctoritas for cosmetics, Civitas for civic might, and Aureus for crate keys. Each currency has a distinct role. No bloat, just depth.',
         stat: '4',
         statLabel: 'Currencies',
       },
@@ -172,7 +172,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'handshake',
         title: 'Voting & Contracts',
-        desc: 'Vote daily for the realm and earn contracts — repeatable objectives that pay out in every currency. The reliable backbone of the free-to-play grind.',
+        desc: 'Vote daily for the realm and earn contracts: repeatable objectives that pay out in every currency. The reliable backbone of the free-to-play grind.',
       },
     ],
   },

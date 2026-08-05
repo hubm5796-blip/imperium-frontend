@@ -10,7 +10,7 @@ import { DONOR_TIERS, PAID_DONOR_TIERS, PROGRESSION } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Imperium — Rome-Themed OP Prison Minecraft Server',
+  title: 'Imperium MC | Rome-Themed OP Prison Minecraft Server',
   description:
     'Climb ten ranks (I\u2013X) at launch \u2014 100 more planned \u2014 in a Rome-themed OP prison with grind-based progression, a true economy, skill-based PvP, and supporter perks that enhance your journey. Coming 2026.',
   alternates: { canonical: '/' },
