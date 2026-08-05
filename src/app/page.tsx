@@ -617,18 +617,19 @@ export default function HomePage() {
 
         <div className="hero-inner">
           <Reveal>
-            <span className="hero-eyebrow">Rome-Themed OP Prison &middot; Coming 2026</span>
+            <span className="hero-eyebrow">Best OP Prison Server &middot; Java + Bedrock &middot; play.imperiummc.net</span>
           </Reveal>
           <Reveal delay={120}>
             <h1 className="hero-title">
-              <span className="line">Forging Empires,</span>
-              <span className="line">One Grind at a Time</span>
+              <span className="line">The Best OP Prison</span>
+              <span className="line">Minecraft Server</span>
             </h1>
           </Reveal>
           <Reveal delay={240}>
             <p className="hero-sub">
-              Climb ten ranks in a Rome-themed Minecraft prison where grit outshines gold. A true
-              economy, branching stories, and cosmetics that persist across every prestige.
+              Imperium MC is a Rome-themed OP Prison Minecraft server with grind-based progression,
+              custom enchantments, a true player economy, skill-based PvP, and persistent cosmetics.
+              Free to play on Java and Bedrock.
             </p>
           </Reveal>
           <Reveal delay={360}>
