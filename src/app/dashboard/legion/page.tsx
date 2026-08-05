@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon, type IconName } from '@/components/ui';
+import { apiFetch, formatAmount } from '@/lib/api';
 import Reveal from '@/components/Reveal';
 import { useAuth } from '@/context/AuthContext';
-import { apiFetch, formatAmount } from '@/lib/api';
 
 interface LegionData {
   legion: {
@@ -43,12 +43,22 @@ function LegionView() {
   const me = user?.minecraft?.username ?? 'You';
   const [legionData, setLegionData] = useState<LegionData | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [showFoundModal, setShowFoundModal] = useState(false);
+  const [legionName, setLegionName] = useState('');
+  const [founding, setFounding] = useState(false);
+  const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [showInviteModal, setShowInviteModal] = useState(false);
+  const [inviteName, setInviteName] = useState('');
+  const [inviting, setInviting] = useState(false);
 
-  useEffect(() => {
+  const load = useCallback(() => {
     apiFetch<LegionData>('/api/player/legion')
       .then((data) => { setLegionData(data); setLoaded(true); })
       .catch(() => setLoaded(true));
   }, []);
+
+  useEffect(() => { load(); }, [load]);
 
   if (!loaded) {
     return (
@@ -86,10 +96,36 @@ function LegionView() {
             or raise your own standard.
           </p>
           <div className="prompt-actions">
-            <button className="btn btn-gold btn-glow">Found a Legion</button>
-            <button className="btn btn-outline">Browse Legions</button>
+            <button className="btn btn-gold btn-glow" onClick={() => setShowFoundModal(true)}>Found a Legion</button>
+            <button className="btn btn-outline" onClick={() => load()}>Refresh</button>
           </div>
         </Reveal>
+
+        {/* Found a Legion modal */}
+        {showFoundModal && (
+          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setShowFoundModal(false)}>
+            <div className="card" style={{ padding: '2rem', maxWidth: '400px', width: '90%' }} onClick={e => e.stopPropagation()}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.75rem' }}>Found a Legion</h3>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1rem' }}>Choose a name for your legion (3-20 characters).</p>
+              <input
+                type="text" value={legionName} onChange={e => setLegionName(e.target.value)}
+                placeholder="Legion name" maxLength={20}
+                style={{ width: '100%', padding: '0.6rem 0.8rem', fontSize: '0.9rem', background: 'var(--bg-input, rgba(0,0,0,0.2))', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', marginBottom: '1rem' }}
+              />
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button className="btn btn-gold btn-sm" disabled={founding || legionName.trim().length < 3} onClick={async () => {
+                  setFounding(true);
+                  try {
+                    await apiFetch('/api/legion/create', { method: 'POST', body: JSON.stringify({ name: legionName.trim() }) });
+                    setShowFoundModal(false); setLegionName(''); load();
+                  } catch { /* error shown by apiFetch */ }
+                  setFounding(false);
+                }}>{founding ? 'Founding...' : 'Found Legion'}</button>
+                <button className="btn btn-outline btn-sm" onClick={() => setShowFoundModal(false)}>Cancel</button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -110,6 +146,11 @@ function LegionView() {
               The <span className="text-gradient-gold">{legion.displayName ?? legion.name}</span>
             </h1>
             <p>Your legion overview and members.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <button className="btn btn-outline btn-sm" onClick={() => setShowInviteModal(true)}>Invite</button>
+            <button className="btn btn-outline btn-sm" onClick={() => load()}>Refresh</button>
+            <button className="btn btn-blood btn-sm" onClick={() => setShowLeaveConfirm(true)}>Leave</button>
           </div>
         </div>
       </header>
@@ -180,6 +221,46 @@ function LegionView() {
           </div>
         </div>
       </section>
+
+      {/* Leave legion confirmation */}
+      {showLeaveConfirm && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setShowLeaveConfirm(false)}>
+          <div className="card" style={{ padding: '2rem', maxWidth: '400px', width: '90%' }} onClick={e => e.stopPropagation()}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem' }}>Leave {legion.name}?</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1rem' }}>You will lose access to the legion bank and shared perks.</p>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button className="btn btn-blood btn-sm" disabled={leaving} onClick={async () => {
+                setLeaving(true);
+                try { await apiFetch('/api/legion/leave', { method: 'POST' }); setShowLeaveConfirm(false); load(); } catch {}
+                setLeaving(false);
+              }}>{leaving ? 'Leaving...' : 'Yes, leave'}</button>
+              <button className="btn btn-outline btn-sm" onClick={() => setShowLeaveConfirm(false)}>Stay</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Invite modal */}
+      {showInviteModal && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setShowInviteModal(false)}>
+          <div className="card" style={{ padding: '2rem', maxWidth: '400px', width: '90%' }} onClick={e => e.stopPropagation()}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.75rem' }}>Invite to {legion.name}</h3>
+            <input
+              type="text" value={inviteName} onChange={e => setInviteName(e.target.value)}
+              placeholder="Player username" maxLength={16}
+              style={{ width: '100%', padding: '0.6rem 0.8rem', fontSize: '0.9rem', background: 'var(--bg-input, rgba(0,0,0,0.2))', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', marginBottom: '1rem' }}
+            />
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button className="btn btn-gold btn-sm" disabled={inviting || inviteName.trim().length < 3} onClick={async () => {
+                setInviting(true);
+                try { await apiFetch('/api/legion/invite', { method: 'POST', body: JSON.stringify({ username: inviteName.trim() }) }); setShowInviteModal(false); setInviteName(''); } catch {}
+                setInviting(false);
+              }}>{inviting ? 'Inviting...' : 'Send Invite'}</button>
+              <button className="btn btn-outline btn-sm" onClick={() => setShowInviteModal(false)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
