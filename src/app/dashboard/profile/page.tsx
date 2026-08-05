@@ -17,7 +17,7 @@ export default function ProfilePage() {
   );
 }
 
-// Removed fake DEMO_EXTRAS and FACTIONS — the profile page now only shows
+// Removed fake DEMO_EXTRAS and FACTIONS, the profile page now only shows
 // real data from the backend. Progression tracks (story/pets/achievements)
 // and faction standings require backend endpoints that don't exist yet.
 // They'll be added when those endpoints ship.
@@ -209,7 +209,7 @@ function InfoTile({ icon, label, value }: { icon: IconName; label: string; value
   );
 }
 
-/** Scoped <style> — matches the dashboard page's Styles() pattern. */
+/** Scoped <style>, matches the dashboard page's Styles() pattern. */
 function Styles() {
   return <style dangerouslySetInnerHTML={{ __html: PROFILE_CSS }} />;
 }

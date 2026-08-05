@@ -1,7 +1,7 @@
 import { HTMLAttributes, ReactNode } from 'react';
 
 /**
- * Card — the charcoal-glass surface (design system §6). Replaces the duplicated
+ * Card, the charcoal-glass surface (design system §6). Replaces the duplicated
  * inline .card markup across pages. `hover` adds the lift + gold glow; `accent`
  * adds the gold top hairline.
  */

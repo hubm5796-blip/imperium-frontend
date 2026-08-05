@@ -7,13 +7,13 @@ import { Icon, type IconName } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Support Hub — Seek Counsel | ImperiumMC',
+  title: 'Support Hub, Seek Counsel | ImperiumMC',
   description:
     'All ImperiumMC support options in one place: Discord support, email, the in-game /help command, FAQ quick links, bug report guidance, account recovery, and privacy/GDPR data controls.',
   alternates: { canonical: '/support' },
 };
 
-/* Primary support channels — the roads to the magistrates. */
+/* Primary support channels, the roads to the magistrates. */
 const CHANNELS: {
   icon: IconName;
   title: string;
@@ -51,14 +51,14 @@ const CHANNELS: {
   {
     icon: 'scroll',
     title: 'The Tribunal',
-    desc: 'Open a tracked support ticket for account, payment, or in-game issues — followed end to end until a verdict.',
+    desc: 'Open a tracked support ticket for account, payment, or in-game issues, followed end to end until a verdict.',
     cta: 'Open a Ticket',
     href: '/support/tickets',
     accent: '#e0533a',
   },
 ];
 
-/* FAQ quick links — most questions answered before they are asked. */
+/* FAQ quick links, most questions answered before they are asked. */
 const FAQ_LINKS: { q: string; href: string }[] = [
   { q: 'How do I join the server?', href: '/faq#getting-started' },
   { q: 'How do ranks work?', href: '/faq#gameplay' },
@@ -68,7 +68,7 @@ const FAQ_LINKS: { q: string; href: string }[] = [
   { q: 'What currencies exist?', href: '/faq#economy' },
 ];
 
-/* Bug report guide — the four steps to a clean report. */
+/* Bug report guide, the four steps to a clean report. */
 const BUG_STEPS: { step: string; title: string; desc: string }[] = [
   { step: '1', title: 'Reproduce It', desc: 'Confirm the bug triggers consistently. Note the exact steps that cause it.' },
   { step: '2', title: 'Capture Evidence', desc: 'Screenshot or record the moment. Note the date, time, and your in-game name.' },
@@ -76,7 +76,7 @@ const BUG_STEPS: { step: string; title: string; desc: string }[] = [
   { step: '4', title: 'Submit a Report', desc: 'Open a #bug-report ticket in Discord with everything above for fast triage.' },
 ];
 
-/* Account recovery — what to bring to recover a lost identity. */
+/* Account recovery, what to bring to recover a lost identity. */
 const RECOVERY: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'link',
@@ -95,19 +95,19 @@ const RECOVERY: { icon: IconName; title: string; desc: string }[] = [
   },
 ];
 
-/* Privacy / GDPR — your data, your command. */
+/* Privacy / GDPR, your data, your command. */
 const PRIVACY: { icon: IconName; command: string; title: string; desc: string }[] = [
   {
     icon: 'package',
     command: '/dataexport',
     title: 'Export Your Data',
-    desc: 'Download a full copy of the data we hold about your citizen — stats, balances, purchases, and cosmetics.',
+    desc: 'Download a full copy of the data we hold about your citizen, stats, balances, purchases, and cosmetics.',
   },
   {
     icon: 'skull',
     command: '/datadelete',
     title: 'Delete Your Data',
-    desc: 'Permanently erase your account data. This cannot be undone — your rank, cosmetics, and history are gone.',
+    desc: 'Permanently erase your account data. This cannot be undone, your rank, cosmetics, and history are gone.',
   },
 ];
 

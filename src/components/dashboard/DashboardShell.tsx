@@ -25,6 +25,8 @@ const NAV_ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: '/dashboard/legion', label: 'Legion', icon: 'shield' },
   { href: '/dashboard/leaderboards', label: 'Leaderboards', icon: 'trophy' },
   { href: '/dashboard/balances', label: 'Balances', icon: 'coins' },
+  { href: '/dashboard/referrals', label: 'Referrals', icon: 'users' },
+  { href: '/dashboard/marketplace', label: 'Marketplace', icon: 'coins' },
   { href: '/dashboard/subscription', label: 'Subscription', icon: 'crown' },
   { href: '/dashboard/stats', label: 'Stats', icon: 'trending-up' },
   { href: '/dashboard/link', label: 'Link Account', icon: 'link' },
@@ -116,7 +118,7 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
             margin-bottom: 1.5rem;
             letter-spacing: 0.02em;
           }
-          /* Gold-tinted shimmer — visible against the dark background,
+          /* Gold-tinted shimmer, visible against the dark background,
              unlike the old white-at-4% skeleton. */
           .skeleton-gold {
             background: linear-gradient(
@@ -148,7 +150,7 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
   }
 
   // Identity display is always Minecraft-first regardless of how the player
-  // signed in (webcode or Discord) — Discord is only a login shortcut, never
+  // signed in (webcode or Discord), Discord is only a login shortcut, never
   // its own identity on the site.
   const displayName = user.minecraft?.username ?? 'Citizen';
   const avatarUrl = user.minecraft?.uuid ? `https://mc-heads.net/avatar/${user.minecraft.uuid}/32` : null;
@@ -320,7 +322,7 @@ export default function DashboardShell({ children, allowUnlinked = false }: Dash
           gap: 0.2rem;
         }
         /* .sidebar-link, .sidebar-link-admin, .sidebar-icon styles moved to
-           globals.css — styled-jsx scoping bug prevents them from applying
+           globals.css, styled-jsx scoping bug prevents them from applying
            to elements rendered inside next/link <a>. */
         .sidebar-divider {
           margin: 1rem 0.4rem 0.4rem;

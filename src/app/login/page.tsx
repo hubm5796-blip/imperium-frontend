@@ -19,14 +19,14 @@ const ERROR_MESSAGES: Record<string, string> = {
   backend_unreachable: 'Could not reach the login server. Please try again shortly.',
   oauth_denied: 'Discord authorization was cancelled.',
   discord_not_linked:
-    'This Discord account isn’t linked to a Minecraft account yet. Run /webcode in-game and use that code to sign in first — Discord login only works once your accounts are linked.',
+    'This Discord account isn’t linked to a Minecraft account yet. Run /webcode in-game and use that code to sign in first, Discord login only works once your accounts are linked.',
   // These two indicate a server-side misconfiguration rather than a user error —
   // surface them distinctly so staff know it's not a user-side flake.
   state_mismatch: 'Login session expired. Please try again.',
   server_config: 'Login is misconfigured on the server. Please contact staff.',
 };
 
-/* Benefits of linking your account — the "why sign in" pitch. */
+/* Benefits of linking your account, the "why sign in" pitch. */
 const BENEFITS: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'landmark',
@@ -53,7 +53,7 @@ const BENEFITS: { icon: IconName; title: string; desc: string }[] = [
 const PRIVACY_POINTS: string[] = [
   'Your Discord user ID and username',
   'Your avatar (for your profile picture)',
-  'Nothing else — no messages, no servers, no friends list',
+  'Nothing else, no messages, no servers, no friends list',
 ];
 
 function CodeLoginForm() {
@@ -200,7 +200,7 @@ const CSS = `
   .lg-shell-inner { grid-template-columns: 1fr; padding-top: clamp(2.5rem, 6vw, 4rem); }
 }
 
-/* Ambient background — gold + blood glows matching the landing page */
+/* Ambient background, gold + blood glows matching the landing page */
 .lg-bg {
   position: absolute;
   inset: 0;

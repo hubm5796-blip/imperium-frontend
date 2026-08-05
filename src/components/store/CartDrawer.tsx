@@ -163,7 +163,7 @@ export default function CartDrawer() {
                 onClick={() => void checkout()}
                 disabled={pending}
               >
-                {pending ? 'Redirecting to PayNow…' : `Checkout — $${subtotal.toFixed(2)}`}
+                {pending ? 'Redirecting to PayNow…' : `Checkout, $${subtotal.toFixed(2)}`}
               </button>
               <button type="button" className="cart-clear" onClick={clear}>
                 Clear cart

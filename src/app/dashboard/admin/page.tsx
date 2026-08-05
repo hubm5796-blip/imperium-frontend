@@ -9,7 +9,7 @@ import { checkAdminPermissions, type AdminPermissions } from '@/lib/admin';
 import { apiFetch, formatAmount } from '@/lib/api';
 
 // ──────────────────────────────────────────────────────────────────────────
-// Types — match the backend admin contract (and degrade gracefully when the
+// Types, match the backend admin contract (and degrade gracefully when the
 // backend returns partial / "not yet implemented" payloads).
 // ──────────────────────────────────────────────────────────────────────────
 
@@ -73,7 +73,7 @@ export default function AdminPage() {
 function AdminGate() {
   // The client-side perms come from the shared AdminContext (used by the
   // sidebar too). But the page also re-checks on load directly so the gate
-  // can't be spoofed by a stale cache — and the API routes verify again
+  // can't be spoofed by a stale cache, and the API routes verify again
   // server-side, so even this is just a UX layer.
   const { perms: ctxPerms, loading } = useAdmin();
   const [perms, setPerms] = useState<AdminPermissions>(ctxPerms);
@@ -232,6 +232,9 @@ function AdminPanel({ perms }: { perms: AdminPermissions }) {
           setBroadcastOpen={setBroadcastOpen}
         />
       </section>
+
+      {/* ───────────── SUPPORT TICKETS ───────────── */}
+      <TicketManager />
     </div>
   );
 }
@@ -346,7 +349,7 @@ function ServerStatus({
 
       {status?.source === 'fallback' && (
         <div className="status-note">
-          <Icon name="alert" size={14} /> Detailed server metrics unavailable — showing fallback
+          <Icon name="alert" size={14} /> Detailed server metrics unavailable, showing fallback
           data. The backend may not be connected yet.
         </div>
       )}
@@ -1387,3 +1390,144 @@ const ADMIN_CSS = `
   .profile-head { flex-wrap: wrap; }
 }
 `;
+
+// ──────────────────────────────────────────────────────────────────────────
+// Support Tickets, shows all tickets, allows staff to respond
+// ──────────────────────────────────────────────────────────────────────────
+
+interface AdminTicket {
+  id: string;
+  uuid: string;
+  username: string;
+  category: string;
+  subject: string;
+  status: string;
+  priority: string;
+  staff_response: string | null;
+  responded_at: string | null;
+  created_at: string;
+}
+
+function TicketManager() {
+  const [tickets, setTickets] = useState<AdminTicket[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [response, setResponse] = useState('');
+  const [responding, setResponding] = useState(false);
+  const [filter, setFilter] = useState<'all' | 'open' | 'responded' | 'closed'>('all');
+
+  const loadTickets = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await apiFetch<{ tickets: AdminTicket[] }>('/api/tickets/list' + (filter !== 'all' ? `?status=${filter}` : ''));
+      setTickets(data.tickets ?? []);
+    } catch {
+      setTickets([]);
+    }
+    setLoading(false);
+  }, [filter]);
+
+  useEffect(() => { loadTickets(); }, [loadTickets]);
+
+  async function handleRespond(ticketId: string) {
+    if (!response.trim()) return;
+    setResponding(true);
+    try {
+      await apiFetch('/api/tickets/respond', {
+        method: 'POST',
+        body: JSON.stringify({ id: ticketId, response: response.trim(), status: 'responded' }),
+      });
+      setResponse('');
+      setExpanded(null);
+      loadTickets();
+    } catch {
+      // ignore
+    }
+    setResponding(false);
+  }
+
+  const openCount = tickets.filter((t) => t.status === 'open').length;
+
+  return (
+    <section className="block">
+      <div className="block-head">
+        <h2>Support Tickets</h2>
+        <span className="block-sub">
+          {openCount > 0 ? `${openCount} open` : 'All handled'}
+          <button onClick={loadTickets} style={{ marginLeft: '0.75rem', fontSize: '0.8rem', background: 'none', border: '1px solid var(--border)', color: 'var(--text-muted)', borderRadius: '6px', padding: '0.2rem 0.5rem', cursor: 'pointer' }}>
+            Refresh
+          </button>
+        </span>
+      </div>
+
+      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+        {(['all', 'open', 'responded', 'closed'] as const).map((f) => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            style={{
+              padding: '0.3rem 0.75rem', fontSize: '0.8rem', borderRadius: '6px', cursor: 'pointer',
+              background: filter === f ? 'rgba(212,175,55,0.15)' : 'transparent',
+              color: filter === f ? 'var(--imperium-gold)' : 'var(--text-muted)',
+              border: `1px solid ${filter === f ? 'rgba(212,175,55,0.4)' : 'var(--border)'}`,
+            }}
+          >
+            {f.charAt(0).toUpperCase() + f.slice(1)}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading tickets...</p>
+      ) : tickets.length === 0 ? (
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>No tickets found.</p>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          {tickets.map((t) => (
+            <div key={t.id} className="card" style={{ padding: '1rem 1.25rem' }}>
+              <div
+                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', cursor: 'pointer' }}
+                onClick={() => { setExpanded(expanded === t.id ? null : t.id); setResponse(''); }}
+              >
+                <div>
+                  <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{t.subject}</span>
+                  <span style={{ marginLeft: '0.5rem', fontSize: '0.7rem', fontWeight: 600, padding: '0.1rem 0.4rem', borderRadius: '4px', background: t.status === 'open' ? 'rgba(239,68,68,0.15)' : 'rgba(34,197,94,0.15)', color: t.status === 'open' ? '#fca5a5' : '#4ade80' }}>
+                    {t.status}
+                  </span>
+                </div>
+                <div style={{ textAlign: 'right', fontSize: '0.75rem', color: 'var(--text-dim)' }}>
+                  <div>{t.username}</div>
+                  <div>{new Date(t.created_at).toLocaleDateString()}</div>
+                </div>
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', marginTop: '0.25rem' }}>#{t.id} · {t.category}</div>
+
+              {expanded === t.id && (
+                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid var(--border)' }}>
+                  {t.staff_response && (
+                    <div style={{ marginBottom: '0.75rem', padding: '0.6rem 0.75rem', background: 'rgba(212,175,55,0.06)', borderRadius: '6px', fontSize: '0.85rem' }}>
+                      <strong style={{ color: 'var(--imperium-gold)' }}>Previous response:</strong> {t.staff_response}
+                    </div>
+                  )}
+                  <textarea
+                    value={response}
+                    onChange={(e) => setResponse(e.target.value)}
+                    placeholder="Type your response..."
+                    rows={3}
+                    style={{ width: '100%', padding: '0.5rem', fontSize: '0.85rem', background: 'var(--bg-input, rgba(0,0,0,0.2))', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '6px', resize: 'vertical' }}
+                  />
+                  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+                    <button onClick={() => handleRespond(t.id)} className="btn btn-gold btn-sm" disabled={responding || !response.trim()}>
+                      {responding ? 'Sending...' : 'Respond & mark handled'}
+                    </button>
+                    <button onClick={() => setExpanded(null)} className="btn btn-ghost btn-sm">Cancel</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

@@ -111,7 +111,7 @@ export default function RomanPage({
               <h2>Arriving with the realm launch</h2>
               <p>
                 This section is being forged as we approach the 2026 launch. Join the Discord to be
-                the first to know when it goes live — and to help shape how it turns out.
+                the first to know when it goes live, and to help shape how it turns out.
               </p>
               <div className="coming-cta">
                 <a

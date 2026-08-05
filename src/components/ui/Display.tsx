@@ -1,12 +1,12 @@
 import { ReactNode } from 'react';
 
 /**
- * Display primitives — the small uppercase gold label (Eyebrow), a Roman-numeral
+ * Display primitives, the small uppercase gold label (Eyebrow), a Roman-numeral
  * status pill (StatusPill), and the signature laurel divider. All consume the
  * globals.css token classes (design system §6).
  */
 
-/** Small uppercase gold label above section titles — a signature Imperium motif. */
+/** Small uppercase gold label above section titles, a signature Imperium motif. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return <span className={['eyebrow', className].filter(Boolean).join(' ')}>{children}</span>;
 }
@@ -34,7 +34,7 @@ export function StatusPill({
   );
 }
 
-/** Thin gold rule broken by a centered laurel/SPQR mark — section separator. */
+/** Thin gold rule broken by a centered laurel/SPQR mark, section separator. */
 export function DividerLaurel({ mark = '✦', className }: { mark?: string; className?: string }) {
   return (
     <div className={['divider-laurel', className].filter(Boolean).join(' ')} aria-hidden>

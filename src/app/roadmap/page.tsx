@@ -7,7 +7,7 @@ import { Icon, type IconName } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Development Roadmap — The Road to Launch | ImperiumMC',
+  title: 'Development Roadmap, The Road to Launch | ImperiumMC',
   description:
     'A transparent look at the ImperiumMC development roadmap: ten completed phases, the closed beta, post-launch plans, a seasonal content calendar, and how player feedback shapes every update as we forge toward the 2026 launch.',
   alternates: { canonical: '/roadmap' },

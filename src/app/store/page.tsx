@@ -6,6 +6,7 @@ import Styles from '@/components/Styles';
 import BuyButtons from '@/components/store/BuyButtons';
 import RankCardLink from '@/components/store/RankCardLink';
 import UpgradeButton from '@/components/store/UpgradeButton';
+import CurrencySwitcher from '@/components/store/CurrencySwitcher';
 import {
   CRATES,
   CRATE_TIERS,
@@ -18,13 +19,13 @@ import type { DonorTier } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Store — Supporter Tiers & Perks',
+  title: 'Store, Supporter Tiers & Perks',
   description:
     'Support the Imperium server and unlock perks: eight supporter tiers from Servus to Imperator offering cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus, plus crate keys and the Aureus prestige coin.',
   alternates: { canonical: '/store' },
 };
 
-// The featured tier — a mid-range supporter package worth highlighting.
+// The featured tier, a mid-range supporter package worth highlighting.
 const FEATURED_TIER_ID = 'PATRICIAN';
 
 /** Friendly label for a monthly cosmetic quota (-1 means unlimited). */
@@ -559,8 +560,13 @@ export default function StorePage() {
           <p className="page-lead">
             Back the empire and enhance your experience. The eight supporter tiers below (Servus
             through Imperator) offer cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus
-            — perks that make the grind smoother and help fund development.
+           , perks that make the grind smoother and help fund development.
           </p>
+        </Reveal>
+        <Reveal delay={300}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
+            <CurrencySwitcher />
+          </div>
         </Reveal>
       </section>
 
@@ -592,7 +598,7 @@ export default function StorePage() {
           <p className="block-sub">
             Each tier bundles cosmetic flair with convenience perks that enhance your experience.
             Compare the real, quantifiable benefits below, from the free Servus tier to the gilded
-            Imperator — including sell bonuses, boosters, auto-sell, and monthly Aureus.
+            Imperator, including sell bonuses, boosters, auto-sell, and monthly Aureus.
           </p>
         </Reveal>
 
@@ -759,7 +765,7 @@ export default function StorePage() {
           <span className="eyebrow">The Prestige Coin</span>
           <h2 className="block-title">What is Aureus?</h2>
           <p className="block-sub">
-            Aureus is the prestige gold coin of the empire — earned through milestones and
+            Aureus is the prestige gold coin of the empire, earned through milestones and
             achievements, granted monthly by supporter tiers, and spent on crate keys and rare
             cosmetics.
           </p>
@@ -773,7 +779,7 @@ export default function StorePage() {
               <div className="aureus-name">Aureus</div>
               <p className="aureus-tag">
                 The coin of accomplishment. Every Aureus in your vault is proof of a milestone reached
-                — a permanent record of effort, not expenditure.
+               , a permanent record of effort, not expenditure.
               </p>
             </div>
           </Reveal>
@@ -806,7 +812,7 @@ export default function StorePage() {
             <div className="store-legal-item">
               <h3>No Refunds</h3>
               <p>
-                All purchases are final and non-refundable — these are digital goods delivered
+                All purchases are final and non-refundable, these are digital goods delivered
                 instantly. Chargebacks result in account termination. See our{' '}
                 <Link href="/legal/refunds">Refund Policy</Link> for details.
               </p>
@@ -825,7 +831,7 @@ export default function StorePage() {
               <p>
                 Monthly subscriptions automatically renew each month until you cancel. Cancel anytime
                 from your{' '}
-                <Link href="/dashboard/subscription">dashboard</Link> — cancellation stops future
+                <Link href="/dashboard/subscription">dashboard</Link>, cancellation stops future
                 charges but does not refund the current period. You will not be charged again after
                 cancelling.
               </p>
@@ -848,6 +854,41 @@ export default function StorePage() {
                 immediate delivery of digital content, which causes that right to lapse once delivery
                 begins. Refund requests can be submitted to PayNow within 14 days; see our{' '}
                 <Link href="/legal/refunds">Refund Policy</Link>.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>Payment Methods &amp; Processing Times</h3>
+              <p>
+                PayNow supports 120+ payment methods including credit and debit cards (Visa,
+                Mastercard, American Express, Discover, JCB, UnionPay), digital wallets (Apple Pay,
+                Google Pay, PayPal, Cash App Pay, Samsung Pay), buy-now-pay-later (Klarna, Afterpay,
+                Zip), bank transfers, prepaid vouchers (Paysafecard, OXXO), and cryptocurrency.
+                <strong> Most major payment methods (cards, PayPal, Apple Pay, Google Pay) process
+                instantly</strong> and your perks are delivered automatically within seconds of
+                confirmation. Some methods like bank transfers, Paysafecard, and regional options
+                may take longer to confirm (minutes to hours). You will receive your items as soon
+                as PayNow confirms the payment. No manual action is needed from you or our staff.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>Automatic Delivery</h3>
+              <p>
+                All purchases are delivered automatically. When PayNow confirms your payment, the
+                purchased rank and perks are applied to your Minecraft account instantly through
+                PayNow&apos;s product command system. You will see a confirmation message in-game.
+                If you don&apos;t receive your items within 10 minutes of payment confirmation,
+                open a <Link href="/support/tickets">support ticket</Link> and we will resolve it
+                promptly.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>Paysafecard Notice</h3>
+              <p>
+                Paysafecard is available as a prepaid payment option. It may carry additional
+                processing fees (up to 12% depending on region) and processing time may be slower
+                than card payments. Paysafecard purchases are subject to Paysafecard&apos;s own
+                terms and age restrictions, which vary by country. Refunds for Paysafecard
+                purchases follow our standard Refund Policy and PayNow&apos;s 14-day review window.
               </p>
             </div>
           </div>

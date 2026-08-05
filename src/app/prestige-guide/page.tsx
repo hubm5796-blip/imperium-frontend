@@ -8,9 +8,9 @@ import { ERAS, PRESTIGE_MAX } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Prestige Guide — Eight Eras of Rome in ImperiumMC',
+  title: 'Prestige Guide, Eight Eras of Rome in ImperiumMC',
   description:
-    'The complete Imperium prestige guide: 8 historical eras from the Early Republic to the Byzantine Ascendancy, what carries over and what resets, and the rewards each era brings — richer mines, better multipliers, and new visual themes.',
+    'The complete Imperium prestige guide: 8 historical eras from the Early Republic to the Byzantine Ascendancy, what carries over and what resets, and the rewards each era brings, richer mines, better multipliers, and new visual themes.',
   alternates: { canonical: '/prestige-guide' },
 };
 
@@ -25,7 +25,7 @@ const CARRY: { label: string; carries: boolean; note: string }[] = [
 ];
 
 /**
- * Per-era rewards — each new historical period you prestige into brings a
+ * Per-era rewards, each new historical period you prestige into brings a
  * richer, more dramatic version of the empire. No fabricated cosmetics.
  */
 const ERA_REWARDS: { reward: string; desc: string }[] = [

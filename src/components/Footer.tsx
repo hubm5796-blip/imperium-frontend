@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -13,7 +12,7 @@ import {
 } from '@/lib/site';
 import LanguageSwitcher from './LanguageSwitcher';
 
-/* A subset of NAV_ITEMS for the "Quick Links" column — the full game pages. */
+/* A subset of NAV_ITEMS for the "Quick Links" column, the full game pages. */
 const QUICK_LINKS = NAV_ITEMS;
 
 const SUPPORT_LINKS: { label: string; href: string }[] = [
@@ -75,16 +74,6 @@ function SocialIcon({ name }: { name: 'discord' | 'tiktok' | 'youtube' | 'x' }) 
 }
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const onSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-  };
-
   const year = new Date().getFullYear();
 
   return (
@@ -93,38 +82,6 @@ export default function Footer() {
       <div className="footer-accent" aria-hidden />
 
       <div className="footer-inner">
-        {/* ── Newsletter strip ── */}
-        <div className="footer-newsletter">
-          <div className="footer-newsletter-text">
-            <h3 className="footer-newsletter-title">Join the Legion&apos;s Dispatch</h3>
-            <p className="footer-newsletter-sub">
-              Roadmap reveals, beta keys, and Roman lore — straight to your inbox. No spam, ever.
-            </p>
-          </div>
-          <form className="footer-newsletter-form" onSubmit={onSubscribe}>
-            {subscribed ? (
-              <span className="footer-newsletter-done" role="status">
-                <span aria-hidden>✦</span> Ave! You&apos;re on the list.
-              </span>
-            ) : (
-              <>
-                <input
-                  type="email"
-                  className="footer-newsletter-input"
-                  placeholder="patrician@example.com"
-                  aria-label="Email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-                <button type="submit" className="btn btn-gold footer-newsletter-btn">
-                  Enlist
-                </button>
-              </>
-            )}
-          </form>
-        </div>
-
         <div className="divider-laurel footer-divider" aria-hidden>
           <span>✦</span>
         </div>
@@ -211,7 +168,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="footer-bottom-right">
-            {/* Language switcher — notranslate so it stays functional in all languages */}
+            {/* Language switcher, notranslate so it stays functional in all languages */}
             <div className="notranslate" translate="no">
               <LanguageSwitcher />
             </div>
@@ -220,7 +177,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="footer-paynow"
-              title="Payments powered by PayNow — Terms of Service"
+              title="Payments powered by PayNow, Terms of Service"
             >
               <span className="footer-paynow-label">Powered by</span>
               <span className="footer-paynow-name">PayNow</span>
@@ -433,7 +390,7 @@ export default function Footer() {
           padding-bottom: 0.6rem;
           border-bottom: 1px solid rgba(212, 175, 55, 0.15);
         }
-        /* .footer-link styles moved to globals.css — styled-jsx scoping bug
+        /* .footer-link styles moved to globals.css, styled-jsx scoping bug
            prevents them from applying to next/link <a> elements. */
         .footer-mojang {
           font-size: 0.76rem;

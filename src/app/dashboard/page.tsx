@@ -5,6 +5,7 @@ import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon, type IconName } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
 import { apiFetch, formatAmount } from '@/lib/api';
 import type { PlayerProfile, PlayerBalances, PlayerStats } from '@/lib/types';
 import { CURRENCIES, toRoman, PROGRESSION } from '@/lib/gamedata';
@@ -48,7 +49,7 @@ function DashboardOverview() {
         if (s.status === 'fulfilled') setStats(s.value);
         if (sv.status === 'fulfilled') setServer(sv.value);
         // Only show error if the fetch itself failed (network/backend down).
-        // A 200 with "not available yet" is NOT an error — the player just hasn't
+        // A 200 with "not available yet" is NOT an error, the player just hasn't
         // joined the server yet. Show a friendly welcome instead.
         if (p.status === 'rejected') {
           // Check if it's a 503 (backend unreachable) vs other errors
@@ -110,9 +111,31 @@ function DashboardOverview() {
   const prestige = profile?.prestige ?? 0;
   const playtimeHours = stats?.playtimeHours ?? 0;
 
+  const { items: cartItems, count: cartCount, subtotal: cartSubtotal } = useCart();
+
   return (
     <div className="overview">
       <Styles />
+
+      {/* Abandoned cart reminder */}
+      {cartCount > 0 ? (
+        <div style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          gap: '1rem', flexWrap: 'wrap', padding: '0.75rem 1.25rem',
+          background: 'rgba(212, 175, 55, 0.08)', border: '1px solid rgba(212, 175, 55, 0.25)',
+          borderRadius: '10px', marginBottom: '1.5rem',
+        }}>
+          <div>
+            <span style={{ fontWeight: 700, color: 'var(--imperium-gold)', fontSize: '0.9rem' }}>
+              You have {cartCount} item{cartCount > 1 ? 's' : ''} in your cart
+            </span>
+            <span style={{ marginLeft: '0.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+              (${cartSubtotal.toFixed(2)} subtotal)
+            </span>
+          </div>
+          <Link href="/store" className="btn btn-gold btn-sm">Complete checkout</Link>
+        </div>
+      ) : null}
 
       <header className="page-header">
         <div className="page-header-top">
@@ -318,10 +341,10 @@ function DashboardOverview() {
   );
 }
 
-/** Daily reward claim card — shows claimable state with a countdown-style CTA. */
+/** Daily reward claim card, shows claimable state with a countdown-style CTA. */
 // NOTE: This card uses hardcoded local state and is not yet wired to the
 // backend. The reward values, streak, and "claimed" status below are
-// illustrative only — claiming here does not grant anything server-side.
+// illustrative only, claiming here does not grant anything server-side.
 function ComingSoonCard({ title, desc, icon }: { title: string; desc: string; icon: IconName }) {
   return (
     <div className="card reward-card claimed">

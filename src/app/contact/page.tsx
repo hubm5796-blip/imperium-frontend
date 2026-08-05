@@ -7,7 +7,7 @@ import { Icon, type IconName } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Contact & Support — Send a Messenger | ImperiumMC',
+  title: 'Contact & Support, Send a Messenger | ImperiumMC',
   description:
     'Reach the ImperiumMC team: Discord and email support channels, a contact form, FAQ quick links, response time expectations, and bug report guidelines. The fastest way to reach us is Discord.',
   alternates: { canonical: '/contact' },

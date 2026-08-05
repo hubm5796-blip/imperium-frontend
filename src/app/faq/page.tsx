@@ -6,7 +6,7 @@ import Styles from '@/components/Styles';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'FAQ — Questions from the Forum',
+  title: 'FAQ, Questions from the Forum',
   description:
     'Comprehensive Imperium FAQ: how to join, supported versions (1.8–26.2) and all Bedrock devices, ranks, enchants, the 8 prestige eras, the four currencies, and the supporter store.',
   alternates: { canonical: '/faq' },
@@ -22,11 +22,11 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'What is Imperium?',
-        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, 8 prestige eras, and persistent cosmetics — with a supporter store full of perks that enhance your journey.',
+        a: 'Imperium is a free, Rome-themed OP prison Minecraft server built around grind-based progression, a true player economy, skill-based PvP, branching faction story, 8 prestige eras, and persistent cosmetics, with a supporter store full of perks that enhance your journey.',
       },
       {
         q: 'How do I join the server?',
-        a: 'Launch Minecraft Java Edition, open the Direct Connect or multiplayer menu, and add the Imperium network. Once the realm launches in 2026, the exact address appears on the homepage and in our Discord. Bedrock players join through Geyser — see the Bedrock questions below.',
+        a: 'Launch Minecraft Java Edition, open the Direct Connect or multiplayer menu, and add the Imperium network. Once the realm launches in 2026, the exact address appears on the homepage and in our Discord. Bedrock players join through Geyser, see the Bedrock questions below.',
       },
       {
         q: 'What version of Minecraft do I need?',
@@ -34,7 +34,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Can Bedrock players join?',
-        a: 'Yes. Geyser bridges every Bedrock device to the Java server — Windows 10/11, Xbox, PlayStation, Switch, Android, and iOS can all connect using the Bedrock connect address. No Java account required.',
+        a: 'Yes. Geyser bridges every Bedrock device to the Java server, Windows 10/11, Xbox, PlayStation, Switch, Android, and iOS can all connect using the Bedrock connect address. No Java account required.',
       },
       {
         q: 'What are the basic controls?',
@@ -42,7 +42,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Is it free to play?',
-        a: 'Completely. There is no purchase required to access the full game, climb every rank, earn every currency, and reach the top of every leaderboard. The store offers cosmetics and convenience perks that enhance your experience — supporting the server is entirely optional.',
+        a: 'Completely. There is no purchase required to access the full game, climb every rank, earn every currency, and reach the top of every leaderboard. The store offers cosmetics and convenience perks that enhance your experience, supporting the server is entirely optional.',
       },
     ],
   },
@@ -53,15 +53,15 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'How do ranks work?',
-        a: 'There are ten ranks at launch (I–X), with plans to expand to 100 over time. Each rank increases your currency multiplier and gates new content. You climb by paying the Denarius unlock cost — earned entirely in-game, never bought with real money.',
+        a: 'There are ten ranks at launch (I–X), with plans to expand to 100 over time. Each rank increases your currency multiplier and gates new content. You climb by paying the Denarius unlock cost, earned entirely in-game, never bought with real money.',
       },
       {
         q: 'What are enchants?',
-        a: 'Imperium ships 126 bespoke enchantments themed to Roman lore — from Mars\u2019 Fury to Vulcan\u2019s Forge. Each has real gameplay impact on your pickaxe, armor, and weapons, and every enchant is earned in-game. Mix and match to build your ideal loadout.',
+        a: 'Imperium ships 126 bespoke enchantments themed to Roman lore, from Mars\u2019 Fury to Vulcan\u2019s Forge. Each has real gameplay impact on your pickaxe, armor, and weapons, and every enchant is earned in-game. Mix and match to build your ideal loadout.',
       },
       {
         q: 'How do I prestige?',
-        a: 'Once you reach the top rank, you can prestige to restart the climb. There are 8 prestige eras, each a new historical period of Rome — from the Early Republic (Prestige 1) to the Byzantine Ascendancy (Prestige 8). Your cosmetics and era badges carry forward forever.',
+        a: 'Once you reach the top rank, you can prestige to restart the climb. There are 8 prestige eras, each a new historical period of Rome, from the Early Republic (Prestige 1) to the Byzantine Ascendancy (Prestige 8). Your cosmetics and era badges carry forward forever.',
       },
       {
         q: 'Any mining tips for a new citizen?',
@@ -69,7 +69,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'How does PvP work?',
-        a: 'PvP is skill-based and balanced. Enter the arena for 1v1 duels or free-for-all brawls; kill/death ratios are tracked across seasons and tournaments. Your reflexes and build decide every fight — the arena rewards skill above all else.',
+        a: 'PvP is skill-based and balanced. Enter the arena for 1v1 duels or free-for-all brawls; kill/death ratios are tracked across seasons and tournaments. Your reflexes and build decide every fight, the arena rewards skill above all else.',
       },
       {
         q: 'What is the branching story?',
@@ -77,7 +77,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Are there quests?',
-        a: 'Yes — daily, weekly, and story quests reward all four currencies. Quests guide new players through the ranks and give veterans steady goals between prestige runs.',
+        a: 'Yes, daily, weekly, and story quests reward all four currencies. Quests guide new players through the ranks and give veterans steady goals between prestige runs.',
       },
     ],
   },
@@ -100,7 +100,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'How does the trade exchange work?',
-        a: 'The marketplace is entirely player-run. You list items for sale at any price you choose, browse other citizens\u2019 listings, haggle, and build a merchant empire. Prices reflect real supply and demand — the store never sets or overrides them.',
+        a: 'The marketplace is entirely player-run. You list items for sale at any price you choose, browse other citizens\u2019 listings, haggle, and build a merchant empire. Prices reflect real supply and demand, the store never sets or overrides them.',
       },
       {
         q: 'Can I trade between currencies?',
@@ -115,7 +115,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'How do I join a legion?',
-        a: 'Legions are player-run guilds. Use /legions to browse open legions, read their charters, and apply — or found your own once you meet the requirement. Legion membership unlocks Civitas payouts, group events, and shared goals.',
+        a: 'Legions are player-run guilds. Use /legions to browse open legions, read their charters, and apply, or found your own once you meet the requirement. Legion membership unlocks Civitas payouts, group events, and shared goals.',
       },
       {
         q: 'Can players marry?',
@@ -123,7 +123,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Is there a friends list?',
-        a: 'Yes — /friend add lets you build a friends list, see who is online, and warp to friends across the server. Friends also appear in your dashboard social panel once you have linked your account.',
+        a: 'Yes, /friend add lets you build a friends list, see who is online, and warp to friends across the server. Friends also appear in your dashboard social panel once you have linked your account.',
       },
       {
         q: 'Is there a mentorship system?',
@@ -146,7 +146,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'Which Bedrock devices can connect?',
-        a: 'All of them — Windows 10/11, Xbox One and Series X|S, PlayStation 4 and 5, Nintendo Switch, and Android and iOS phones and tablets. Geyser bridges each device to the Java server with no extra software on console and mobile.',
+        a: 'All of them, Windows 10/11, Xbox One and Series X|S, PlayStation 4 and 5, Nintendo Switch, and Android and iOS phones and tablets. Geyser bridges each device to the Java server with no extra software on console and mobile.',
       },
       {
         q: 'Does the chat auto-translate?',
@@ -173,11 +173,11 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
       },
       {
         q: 'What is the refund policy?',
-        a: 'All purchases are final and non-refundable, including chargebacks — filing a chargeback will result in account termination. If a purchase was made fraudulently or in error, contact support through the dashboard ticket system within 48 hours. See the Refund Policy page for full details.',
+        a: 'All purchases are final and non-refundable, including chargebacks, filing a chargeback will result in account termination. If a purchase was made fraudulently or in error, contact support through the dashboard ticket system within 48 hours. See the Refund Policy page for full details.',
       },
       {
         q: 'Is everything EULA compliant?',
-        a: 'Yes. Imperium complies with the Minecraft EULA and Mojang\u2019s Commercial Usage Guidelines. The store offers cosmetics and convenience perks — supporter tiers that grant sell bonuses, boosters, auto-sell, and monthly Aureus. We are not affiliated with Mojang AB or Microsoft.',
+        a: 'Yes. Imperium complies with the Minecraft EULA and Mojang\u2019s Commercial Usage Guidelines. The store offers cosmetics and convenience perks, supporter tiers that grant sell bonuses, boosters, auto-sell, and monthly Aureus. We are not affiliated with Mojang AB or Microsoft.',
       },
       {
         q: 'What exactly does the store sell?',

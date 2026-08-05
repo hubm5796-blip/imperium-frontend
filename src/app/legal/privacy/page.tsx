@@ -29,7 +29,7 @@ const COLLECTED: { icon: IconName; label: string; desc: string }[] = [
   {
     icon: 'activity',
     label: 'Gameplay Stats',
-    desc: 'Blocks mined, ranks, prestige level, PvP results, currency balances, quest progress, and other gameplay data — used for progression, leaderboards, and your dashboard.',
+    desc: 'Blocks mined, ranks, prestige level, PvP results, currency balances, quest progress, and other gameplay data, used for progression, leaderboards, and your dashboard.',
   },
   {
     icon: 'lock',
@@ -47,7 +47,7 @@ const USES: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'trophy',
     title: 'Leaderboards & Stats',
-    body: 'Aggregate stats — blocks mined, kill/death ratios, prestige, economy activity — appear on public leaderboards and your personal dashboard.',
+    body: 'Aggregate stats, blocks mined, kill/death ratios, prestige, economy activity, appear on public leaderboards and your personal dashboard.',
   },
   {
     icon: 'shield',
@@ -229,8 +229,8 @@ export default function PrivacyPage() {
               CCPA), you may have the right to access, correct, or delete your personal data, to
               export a copy of your data in a portable format, to object to certain processing, or
               to withdraw consent. To exercise any of these rights, open a ticket in our Discord and
-              we will respond within the timeframe required by law (30 days under GDPR, 45 days
-              under CCPA). We will verify your identity before acting on a request.
+              our average response time is 30 days under GDPR and 45 days
+              under CCPA, though these are averages, not guaranteed deadlines. We will verify your identity before acting on a request.
             </p>
             <p>
               <strong>Children&apos;s privacy:</strong> This Service is not directed to children
@@ -259,24 +259,24 @@ export default function PrivacyPage() {
               Under the EU/UK GDPR, we process your personal data on the following lawful bases:
             </p>
             <p>
-              <strong>Performance of a contract</strong> (Art. 6(1)(b)) — when you create an account,
+              <strong>Performance of a contract</strong> (Art. 6(1)(b)), when you create an account,
               link your Minecraft UUID, or make a purchase, we process the data necessary to provide
               the service you requested (gameplay state, rank, currency balances, order fulfillment).
             </p>
             <p>
-              <strong>Legitimate interests</strong> (Art. 6(1)(f)) — we process gameplay statistics,
+              <strong>Legitimate interests</strong> (Art. 6(1)(f)), we process gameplay statistics,
               IP addresses for anti-cheat and ban-evasion prevention, and leaderboards because these
               are necessary to run a fair, functional multiplayer game. Our legitimate interest is
               maintaining game integrity and community safety. You may object to processing based on
               legitimate interests by contacting us.
             </p>
             <p>
-              <strong>Consent</strong> (Art. 6(1)(a)) — when you choose to link your Discord account,
+              <strong>Consent</strong> (Art. 6(1)(a)), when you choose to link your Discord account,
               you consent to that data transfer. You can withdraw consent at any time by unlinking in
               your dashboard or contacting us.
             </p>
             <p>
-              <strong>Legal obligation</strong> (Art. 6(1)(c)) — we may retain certain data where
+              <strong>Legal obligation</strong> (Art. 6(1)(c)), we may retain certain data where
               required by law (e.g., financial transaction records for tax compliance).
             </p>
           </section>
@@ -306,11 +306,11 @@ export default function PrivacyPage() {
               <strong>Where your data lives:</strong>
             </p>
             <ul style={{ marginLeft: '1.5rem', color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '0.95rem' }}>
-              <li><strong>Cloudflare</strong> (US/global edge) — website hosting, CDN, analytics</li>
-              <li><strong>Neon (PostgreSQL)</strong> (US, AWS us-east-1) — game database</li>
-              <li><strong>Upstash (Redis)</strong> (US/global) — session and heartbeat data</li>
-              <li><strong>Discord</strong> (US) — OAuth login, community</li>
-              <li><strong>PayNow Services, Inc.</strong> (US, Pennsylvania) — payment processing</li>
+              <li><strong>Cloudflare</strong> (US/global edge), website hosting, CDN, analytics</li>
+              <li><strong>Neon (PostgreSQL)</strong> (US, AWS us-east-1), game database</li>
+              <li><strong>Upstash (Redis)</strong> (US/global), session and heartbeat data</li>
+              <li><strong>Discord</strong> (US), OAuth login, community</li>
+              <li><strong>PayNow Services, Inc.</strong> (US, Pennsylvania), payment processing</li>
             </ul>
           </section>
 
@@ -326,12 +326,12 @@ export default function PrivacyPage() {
               personal data on our behalf under their own privacy policies:
             </p>
             <ul style={{ marginLeft: '1.5rem', color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '0.95rem' }}>
-              <li><strong>Cloudflare, Inc.</strong> — web hosting, DNS, security, cookieless analytics</li>
-              <li><strong>Neon</strong> — PostgreSQL database hosting</li>
-              <li><strong>Upstash</strong> — Redis cache and session storage</li>
-              <li><strong>Discord (Discord Inc.)</strong> — OAuth2 authentication, community platform</li>
-              <li><strong>PayNow Services, Inc.</strong> — merchant of record, payment processing</li>
-              <li><strong>Mojang Studios / Microsoft</strong> — Minecraft UUID and username resolution</li>
+              <li><strong>Cloudflare, Inc.</strong>, web hosting, DNS, security, cookieless analytics</li>
+              <li><strong>Neon</strong>, PostgreSQL database hosting</li>
+              <li><strong>Upstash</strong>, Redis cache and session storage</li>
+              <li><strong>Discord (Discord Inc.)</strong>, OAuth2 authentication, community platform</li>
+              <li><strong>PayNow Services, Inc.</strong>, merchant of record, payment processing</li>
+              <li><strong>Mojang Studios / Microsoft</strong>, Minecraft UUID and username resolution</li>
             </ul>
             <p>
               We do not sell your personal data to any third party, and we do not share it for
@@ -363,7 +363,7 @@ export default function PrivacyPage() {
             <p>
               To exercise any CCPA right, contact us at{' '}
               <a href="mailto:privacy@imperiummc.net">privacy@imperiummc.net</a> or via Discord. We
-              will verify your identity before responding, within 45 days as required by law.
+              will verify your identity before responding, within approximately 45 days on average (not guaranteed).
             </p>
           </section>
         </Reveal>

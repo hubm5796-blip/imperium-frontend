@@ -14,12 +14,12 @@ import { SITE_URL } from '@/lib/api';
 
 const siteUrl = SITE_URL || 'https://imperiummc.net';
 const description =
-  'Imperium MC is a free Rome-themed OP Prison Minecraft server — grind through ten ranks (I–X) in the Roman Empire, build wealth in a true player economy, and prestige through history. Not a roleplay or nations server. Coming 2026.';
+  'Imperium MC is a free Rome-themed OP Prison Minecraft server, grind through ten ranks (I–X) in the Roman Empire, build wealth in a true player economy, and prestige through history. Not a roleplay or nations server. Coming 2026.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Imperium MC — Rome-Themed OP Prison Minecraft Server | play.imperiummc.net',
+    default: 'Imperium MC, Rome-Themed OP Prison Minecraft Server | play.imperiummc.net',
     template: '%s | Imperium MC',
   },
   description,
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'Imperium MC',
-    title: 'Imperium — Rome-Themed OP Prison Server | Free Minecraft 1.20',
+    title: 'Imperium, Rome-Themed OP Prison Server | Free Minecraft 1.20',
     description:
       'Climb the ranks in a Rome-themed OP prison with grind-based progression, a true economy, and supporter perks. Free-to-play, persistent cosmetics. Coming 2026.',
     images: [
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
         url: '/banner.png',
         width: 1200,
         height: 630,
-        alt: 'Imperium MC — Rome-Themed OP Prison Server',
+        alt: 'Imperium MC, Rome-Themed OP Prison Server',
         type: 'image/png',
       },
     ],
@@ -120,11 +120,11 @@ const jsonLd = {
   about: {
     '@type': 'Thing',
     name: 'Ancient Rome OP Prison Server',
-    description: 'A grind-based OP Prison Minecraft server themed around the Roman Empire — mine, rank up through ten tiers (I-X), earn virtual currency (Denarius, Aureus), and prestige through history. Not a nations roleplay or geopolitics server.',
+    description: 'A grind-based OP Prison Minecraft server themed around the Roman Empire, mine, rank up through ten tiers (I-X), earn virtual currency (Denarius, Aureus), and prestige through history. Not a nations roleplay or geopolitics server.',
   },
 };
 
-// Organization schema — gives search engines the entity behind the game, with
+// Organization schema, gives search engines the entity behind the game, with
 // social profiles (sameAs) that power knowledge-panel enrichment.
 const orgLd = {
   '@context': 'https://schema.org',
@@ -141,7 +141,7 @@ const orgLd = {
   ],
 };
 
-// WebSite schema with SearchAction — enables Google sitelinks search box and
+// WebSite schema with SearchAction, enables Google sitelinks search box and
 // helps AI models understand the site structure.
 const siteLd = {
   '@context': 'https://schema.org',
@@ -170,7 +170,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }}
         />
-        {/* Cloudflare Web Analytics — privacy-friendly, no cookies, no consent needed.
+        {/* Cloudflare Web Analytics, privacy-friendly, no cookies, no consent needed.
             Set NEXT_PUBLIC_CF_ANALYTICS_TOKEN to your CF Web Analytics beacon ID to enable. */}
         {process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ? (
           <script

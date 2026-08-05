@@ -44,13 +44,13 @@ const NEWS: NewsItem[] = [
     title: 'The Realm Prepares for Beta',
     category: 'Announcements',
     excerpt:
-      'The first closed beta wave opens to legionnaires next month. Priority access goes to active Discord citizens and veteran voters — the walls of Rome are nearly built.',
+      'The first closed beta wave opens to legionnaires next month. Priority access goes to active Discord citizens and veteran voters, the walls of Rome are nearly built.',
     readHref: '/blog',
     pinned: true,
   },
   {
     date: '22 July 2026',
-    title: 'Patch v0.9.3 — Economy Rebalance',
+    title: 'Patch v0.9.3, Economy Rebalance',
     category: 'Updates',
     excerpt:
       'Wealth tax brackets retuned, transaction tax lowered to 4%, and 14 new currency sinks added across the enchanting and cosmetics categories to harden against inflation.',
@@ -66,7 +66,7 @@ const NEWS: NewsItem[] = [
   },
   {
     date: '08 July 2026',
-    title: 'Patch v0.9.2 — Combat & Crystals',
+    title: 'Patch v0.9.2, Combat & Crystals',
     category: 'Updates',
     excerpt:
       'ELO PvP matchmaking tightened, crystal socketing rebalanced, and three new boss phases added to the Colosseum dungeons. Full notes and reasoning in the dev blog.',
@@ -82,7 +82,7 @@ const NEWS: NewsItem[] = [
   },
   {
     date: '24 June 2026',
-    title: 'Patch v0.9.1 — The Forum Mercatorum',
+    title: 'Patch v0.9.1, The Forum Mercatorum',
     category: 'Updates',
     excerpt:
       'The trade exchange goes live with live price history, category search, and the secure trade window. Auction anti-snipe timers and the 5% treasury fee are detailed within.',
@@ -117,7 +117,7 @@ const SPOTLIGHTS: { icon: IconName; title: string; desc: string; accent: string 
   {
     icon: 'swords',
     title: 'Inside ELO PvP',
-    desc: 'A true rating system where skill — not store gear — decides the victor. How the arena ladder works and what the season rewards.',
+    desc: 'A true rating system where skill, not store gear, decides the victor. How the arena ladder works and what the season rewards.',
     accent: '#e0533a',
   },
   {
@@ -328,7 +328,7 @@ export default function NewsPage() {
           <span className="eyebrow">In Focus</span>
           <h2 className="news-block-title">Feature spotlights</h2>
           <p className="news-block-lead">
-            Evergreen primers on the systems that define the realm — worth a read no matter the date.
+            Evergreen primers on the systems that define the realm, worth a read no matter the date.
           </p>
         </Reveal>
         <div className="spotlight-grid">
@@ -355,7 +355,7 @@ export default function NewsPage() {
           <span className="eyebrow">From the Forge</span>
           <h2 className="news-block-title">Development blog</h2>
           <p className="news-block-lead">
-            Long-form notes from the builders of Rome — the reasoning behind the grind, the economy,
+            Long-form notes from the builders of Rome, the reasoning behind the grind, the economy,
             and every system you&apos;ll touch.
           </p>
         </Reveal>
@@ -380,7 +380,7 @@ export default function NewsPage() {
           <span className="eyebrow">Stay Informed</span>
           <h2>The freshest news lives in Discord</h2>
           <p>
-            Dispatches land here as we approach and pass the 2026 launch — but the day-to-day lives
+            Dispatches land here as we approach and pass the 2026 launch, but the day-to-day lives
             in the legion. Join us and help shape what we report on.
           </p>
           <div className="news-cta-actions">

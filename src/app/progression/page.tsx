@@ -15,9 +15,9 @@ import {
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Progression — The Rank Ladder & Eight Eras',
+  title: 'Progression, The Rank Ladder & Eight Eras',
   description:
-    'The ImperiumMC progression ladder: ten ranks at launch (I–X), expanding to one hundred over time, then eight prestige eras spanning Roman history — all earned through grind alone, never bought.',
+    'The ImperiumMC progression ladder: ten ranks at launch (I–X), expanding to one hundred over time, then eight prestige eras spanning Roman history, all earned through grind alone, never bought.',
   alternates: { canonical: '/progression' },
 };
 
@@ -122,7 +122,7 @@ export default function ProgressionPage() {
           <Reveal delay={200}>
             <p className="pg-lead">
               Climb ten ranks at launch (Rank I–Rank X), with one hundred planned for the future.
-              Beyond Rank X lie the eight prestige eras — a march through Roman history from the
+              Beyond Rank X lie the eight prestige eras, a march through Roman history from the
               Early Republic to the Byzantine Ascendancy. Every rung is earned through grind alone;
               money never advances your standing.
             </p>
@@ -170,7 +170,7 @@ export default function ProgressionPage() {
             <h2>The rank ladder</h2>
             <p>
               At launch, the ladder runs from Rank I to Rank X. Each rank costs Denarius and raises
-              your global sell multiplier — the higher you climb, the faster you earn. Ranks XI–C
+              your global sell multiplier, the higher you climb, the faster you earn. Ranks XI–C
               will be added gradually in future updates as the world expands.
             </p>
           </Reveal>
@@ -199,7 +199,7 @@ export default function ProgressionPage() {
                     <strong>Unlock: </strong>
                     {r.cost > 0
                       ? `${r.cost.toLocaleString('en-US')} Denarius`
-                      : 'Starting rank — free for every player.'}
+                      : 'Starting rank, free for every player.'}
                   </p>
                   <div className="pg-diff">
                     <span className="pg-diff-lbl">Sell multiplier</span>
@@ -217,7 +217,7 @@ export default function ProgressionPage() {
           <Reveal>
             <p className="pg-roadmap-note">
               <Icon name="arrow-right" /> Ranks I–X are live today. Ranks XI–C are planned for future
-              updates — the ladder keeps growing.
+              updates, the ladder keeps growing.
             </p>
           </Reveal>
         </section>
@@ -228,7 +228,7 @@ export default function ProgressionPage() {
             <span className="eyebrow">The Ladder</span>
             <h2>Ten ranks, ten multipliers</h2>
             <p>
-              The numerical backbone of progression — every launch rank (I–X), its unlock cost in
+              The numerical backbone of progression, every launch rank (I–X), its unlock cost in
               Denarius, and the sell multiplier it grants. This is the full ladder available today.
             </p>
           </Reveal>
@@ -274,7 +274,7 @@ export default function ProgressionPage() {
             <span className="eyebrow">Prestige · Historical Eras</span>
             <h2>Eight prestige eras</h2>
             <p>
-              Reach Rank X, then reset to climb again — up to {PRESTIGE_MAX} times. Each prestige
+              Reach Rank X, then reset to climb again, up to {PRESTIGE_MAX} times. Each prestige
               advances the world into a new historical era of Rome, and your earned cosmetics,
               pets, and era badges persist across every cycle as a permanent record of every empire
               you built.
@@ -286,13 +286,13 @@ export default function ProgressionPage() {
               <h2>The road beyond <span className="text-gradient-gold">Rank X</span></h2>
               <p>
                 The prestige ladder is a march through Roman history. Each of the {PRESTIGE_MAX}{' '}
-                prestiges drops you into a new era — beginning with{' '}
+                prestiges drops you into a new era, beginning with{' '}
                 <em>{ERAS[0].name}</em> ({ERAS[0].year}) and culminating in{' '}
                 <em>{ERAS[ERAS.length - 1].name}</em> ({ERAS[ERAS.length - 1].year}).
               </p>
               <p>
                 Prestige raises the stakes: richer mines, sharper enemies, and grander rewards.
-                Your earned cosmetics, pets, and era badges persist across every cycle — a trophy
+                Your earned cosmetics, pets, and era badges persist across every cycle, a trophy
                 case that grows with every empire you build and abandon.
               </p>
             </Reveal>
@@ -328,7 +328,7 @@ export default function ProgressionPage() {
             <span className="eyebrow">The Economy</span>
             <h2>Four currencies, four roles</h2>
             <p>
-              Each Imperial currency has a distinct purpose — no bloat, just depth. Learn which to
+              Each Imperial currency has a distinct purpose, no bloat, just depth. Learn which to
               earn, which to hoard, and which to spend.
             </p>
           </Reveal>
@@ -352,7 +352,7 @@ export default function ProgressionPage() {
           <section className="card pg-note">
             <p>
               <strong>Note:</strong> Ranks XI–C and further prestige era rewards are planned for
-              future updates. Nothing in the store affects rank or prestige progression speed — every
+              future updates. Nothing in the store affects rank or prestige progression speed, every
               rank on this page is earned through grind alone.
             </p>
             <div className="pg-note-cta">

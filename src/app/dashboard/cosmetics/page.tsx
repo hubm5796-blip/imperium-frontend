@@ -292,7 +292,7 @@ function CosmeticsHub() {
       <section className="block">
         <div className="block-head">
           <h2>Marketplace</h2>
-          <span className="block-sub">Player-to-player trading — Coming Soon</span>
+          <span className="block-sub">Player-to-player trading, Coming Soon</span>
         </div>
         <div className="card" style={{ padding: '2rem', textAlign: 'center' }}>
           <p style={{ color: 'var(--text-muted)' }}>The cosmetics marketplace is being built. Check back after launch!</p>

@@ -6,7 +6,7 @@ import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
 
 export const metadata: Metadata = {
-  title: 'Economy — Four Currencies, One Empire',
+  title: 'Economy, Four Currencies, One Empire',
   description:
     'The Imperium economy explained: Denarius (mining), Auctoritas (enchants), Civitas (crystals & premium), and Aureus (store). Bank, Forum Mercatorum, voting, contracts, the tax system, 98 currency sinks, and anti-inflation measures across the Rome-themed economy.',
   alternates: { canonical: '/economy' },
@@ -37,11 +37,11 @@ const CURRENCIES: CurrencyEntry[] = [
     source: 'Mining & manual labour',
     sink: 'Trades, ranks, NPC vendors',
     blurb:
-      'The standard silver of daily commerce across the empire. Every block you break and every shift you work in the mines pays out in Denarius — the lifeblood of trade between citizens.',
+      'The standard silver of daily commerce across the empire. Every block you break and every shift you work in the mines pays out in Denarius, the lifeblood of trade between citizens.',
     points: [
       'Earned from mining, dungeon clears, boss drops, and quest bounties',
       'Spent on the player marketplace, rank-ups, and NPC vendor shops',
-      'Taxed at the transaction window — the Treasury takes its cut',
+      'Taxed at the transaction window, the Treasury takes its cut',
     ],
   },
   {
@@ -53,11 +53,11 @@ const CURRENCIES: CurrencyEntry[] = [
     source: 'Enchanting & prestige',
     sink: 'Cosmetics, unlocks, fusing',
     blurb:
-      'Influence you cannot buy. Auctoritas accrues from mastery of the arcane — enchanting, fusing, and the long grind of prestige — and is spent on the rare cosmetics and unlocks money cannot reach.',
+      'Influence you cannot buy. Auctoritas accrues from mastery of the arcane, enchanting, fusing, and the long grind of prestige, and is spent on the rare cosmetics and unlocks money cannot reach.',
     points: [
       'Gained by disenchanting gear, completing enchant milestones, and prestiging',
       'Spent on cosmetic trails, hats, kill effects, and enchant reagents',
-      'Untaxed and untradeable — a pure measure of effort, hoarded by the patient',
+      'Untaxed and untradeable, a pure measure of effort, hoarded by the patient',
     ],
   },
   {
@@ -69,7 +69,7 @@ const CURRENCIES: CurrencyEntry[] = [
     source: 'Crystals & community',
     sink: 'Legions, premiums, payouts',
     blurb:
-      'The coin of citizenship and contribution. Civitas flows to those who fund their legion and stand for the realm — bankrolling community premiums and weekly legion payouts alike.',
+      'The coin of citizenship and contribution. Civitas flows to those who fund their legion and stand for the realm, bankrolling community premiums and weekly legion payouts alike.',
     points: [
       'Earned from crystal socketing bonuses, legion dues, and civic events',
       'Funds your legion treasury and unlocks civic perks & premiums',
@@ -111,7 +111,7 @@ const SYSTEMS: {
     points: [
       'Savings vaults pay daily interest on Denarius you lock away',
       'Loans front you capital, repaid with interest over time',
-      'Defaults are tracked — a citizen who owes the Bank cannot rank up',
+      'Defaults are tracked, a citizen who owes the Bank cannot rank up',
     ],
     accent: '#d4af37',
   },
@@ -119,7 +119,7 @@ const SYSTEMS: {
     icon: 'store',
     title: 'Forum Mercatorum',
     latin: 'The Market Square',
-    desc: 'The great trade exchange at the heart of Rome. A living, player-run marketplace where every price is set by supply and demand — never by the server.',
+    desc: 'The great trade exchange at the heart of Rome. A living, player-run marketplace where every price is set by supply and demand, never by the server.',
     points: [
       'List items for sale in Denarius; buyers browse and purchase instantly',
       'A live price history tracks the rise and fall of every commodity',
@@ -143,11 +143,11 @@ const SYSTEMS: {
     icon: 'scroll',
     title: 'Contracts',
     latin: 'Pacta',
-    desc: 'Binding agreements between citizens. Take on a contract to deliver goods, clear a dungeon, or hunt a rival — and be paid handsomely for seeing it through.',
+    desc: 'Binding agreements between citizens. Take on a contract to deliver goods, clear a dungeon, or hunt a rival, and be paid handsomely for seeing it through.',
     points: [
       'Daily and weekly contracts pay Denarius and Auctoritas on completion',
       'Prestige contracts unlock at higher ranks with far richer rewards',
-      'Failure forfeits your deposit — the Treasury keeps the stake',
+      'Failure forfeits your deposit, the Treasury keeps the stake',
     ],
     accent: '#e8c563',
   },
@@ -159,13 +159,13 @@ const FLOW = [
     n: '01',
     kind: 'Faucet',
     title: 'The Faucet',
-    desc: 'Currency enters the world through honest work — mining, voting, dungeons, bosses, events, and contracts. Each pays in its own coin.',
+    desc: 'Currency enters the world through honest work, mining, voting, dungeons, bosses, events, and contracts. Each pays in its own coin.',
   },
   {
     n: '02',
     kind: 'Flow',
     title: 'The Citizen',
-    desc: 'You hold the balance. Earn, bank, trade, and choose where your wealth flows — the economy is yours to shape.',
+    desc: 'You hold the balance. Earn, bank, trade, and choose where your wealth flows, the economy is yours to shape.',
   },
   {
     n: '03',
@@ -189,7 +189,7 @@ const TAXES: { name: string; rate: string; desc: string }[] = [
   },
 ];
 
-/* ── Sink catalog (98 across 10 categories — highlights) ──────────────────── */
+/* ── Sink catalog (98 across 10 categories, highlights) ──────────────────── */
 const SINK_CATEGORIES: { icon: IconName; name: string; count: number; examples: string }[] = [
   { icon: 'crown', name: 'Rank-Ups', count: 10, examples: 'Ten rank-up costs (I–X), each raising your multiplier' },
   { icon: 'landmark', name: 'Banking', count: 12, examples: 'Loan repayments, vault fees, interest sinks' },
@@ -221,7 +221,7 @@ const ANTI_INFLATION: { title: string; desc: string }[] = [
   },
   {
     title: 'Living Sinks',
-    desc: 'Ninety-eight drains — from rank-ups to cosmetics — constantly pull currency back out of circulation.',
+    desc: 'Ninety-eight drains, from rank-ups to cosmetics, constantly pull currency back out of circulation.',
   },
 ];
 
@@ -363,7 +363,7 @@ export default function EconomyPage() {
         </Reveal>
         <Reveal delay={200}>
           <p className="eco-lead">
-            A player-driven economy where wealth flows from work — never from wallets. Four distinct
+            A player-driven economy where wealth flows from work, never from wallets. Four distinct
             currencies, a bank, a trade exchange, taxes, and ninety-eight sinks keep the realm stable
             and the grind sacred.
           </p>
@@ -495,7 +495,7 @@ export default function EconomyPage() {
           <span className="eyebrow">The Levy</span>
           <h2 className="eco-block-title">The tax system</h2>
           <p className="eco-block-lead">
-            Taxes are not punishment — they are the engine that funds legion payouts and keeps the
+            Taxes are not punishment, they are the engine that funds legion payouts and keeps the
             economy balanced. Every denarius collected is recycled back into the realm.
           </p>
         </Reveal>
@@ -520,15 +520,15 @@ export default function EconomyPage() {
           <span className="eyebrow">The Drains</span>
           <h2 className="eco-block-title">The sink catalog</h2>
           <p className="eco-block-lead">
-            Wealth must leave the world as surely as it enters. These drains — spanning ten
-            categories — keep the economy from drowning in its own coin.
+            Wealth must leave the world as surely as it enters. These drains, spanning ten
+            categories, keep the economy from drowning in its own coin.
           </p>
         </Reveal>
         <Reveal>
           <div className="sinks-headline">
             <span className="sinks-big">{SINK_TOTAL}</span>
             <span className="sinks-sub">
-              currency sinks across {SINK_CATEGORIES.length} categories — a few highlights below
+              currency sinks across {SINK_CATEGORIES.length} categories, a few highlights below
             </span>
           </div>
         </Reveal>
@@ -580,7 +580,7 @@ export default function EconomyPage() {
           <span className="eyebrow">The Hustle</span>
           <h2 className="eco-block-title">How to earn your fortune</h2>
           <p className="eco-block-lead">
-            Six honest paths to wealth — each paying in its own currency, at its own pace. Mix them
+            Six honest paths to wealth, each paying in its own currency, at its own pace. Mix them
             to suit your play.
           </p>
         </Reveal>
@@ -611,7 +611,7 @@ export default function EconomyPage() {
           <div className="eco-cta-mark" aria-hidden>✦</div>
           <h2>An economy built on effort</h2>
           <p>
-            The economy runs on player work — mining, trading, and competing set the prices and move
+            The economy runs on player work, mining, trading, and competing set the prices and move
             the wealth. The store offers cosmetics and convenience perks that enhance your journey,
             while the core market stays player-driven and open to everyone.
           </p>

@@ -47,7 +47,7 @@ export default function SiteLayout({
              the native :focus-visible styling is off for tabIndex=-1. */
           outline: none;
         }
-        /* Skip-to-content link — visually hidden until focused by keyboard.
+        /* Skip-to-content link, visually hidden until focused by keyboard.
            Styled globally in globals.css under .skip-link:focus. */
         .skip-link {
           position: absolute;

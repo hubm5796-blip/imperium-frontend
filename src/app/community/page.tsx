@@ -12,7 +12,7 @@ import {
 } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Community — Join the Legion of ImperiumMC',
+  title: 'Community, Join the Legion of ImperiumMC',
   description:
     'The Imperium community hub: join the Discord, meet the staff (Owner, Moderator, Builder, Helper), track live member stats, see the festival and tournament calendar, read the rules, and follow us on TikTok, YouTube, and Twitter.',
   alternates: { canonical: '/community' },
@@ -291,7 +291,7 @@ export default function CommunityPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cm-social"
-                  aria-label={`${s.name} — ${s.handle}`}
+                  aria-label={`${s.name}, ${s.handle}`}
                 >
                   <span className="cm-social-icon" aria-hidden>
                     <Icon name={s.icon} size={22} />

@@ -7,7 +7,7 @@ import { Icon } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'EULA — End User License Agreement',
+  title: 'EULA, End User License Agreement',
   description:
     'Imperium MC store EULA: acknowledgment of Mojang\u2019s Commercial Usage Guidelines and the Minecraft EULA, cosmetic and convenience perks (no unfair competitive advantage), digital goods licensed not sold, no refunds, and loss of access if banned. Not affiliated with Mojang AB or Microsoft.',
   alternates: { canonical: '/legal/eula' },
@@ -24,7 +24,7 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'shield',
     title: '2. Mojang EULA & Commercial Usage Guidelines',
-    body: 'Imperium MC acknowledges and complies with the Minecraft End User License Agreement and Mojang Studios\' Commercial Usage Guidelines. The store offers cosmetic items and convenience perks. We frame everything we sell as cosmetic and convenience enhancements to your experience rather than as a source of unfair competitive advantage. We do not sell anything intended to provide an unfair advantage over other players in competitive play. Perks such as sell bonuses, boosters, and auto-sell are designed as convenience features that make everyday play smoother; they are balanced and capped so the core game remains open and enjoyable for every player, including those who never purchase anything. Non-paying players can earn every gameplay-affecting perk through normal play — sell bonuses are achievable through in-game progression, boosters are time-limited and available to all players during activation, and auto-sell is a quality-of-life feature that does not generate income a free player cannot also earn. The full Minecraft EULA is available at minecraft.net/eula and Mojang\'s Commercial Usage Guidelines at minecraft.net/en-us/usage-guidelines.',
+    body: 'Imperium MC acknowledges and complies with the Minecraft End User License Agreement and Mojang Studios\' Commercial Usage Guidelines. The store offers cosmetic items and convenience perks. We frame everything we sell as cosmetic and convenience enhancements to your experience rather than as a source of unfair competitive advantage. We do not sell anything intended to provide an unfair advantage over other players in competitive play. Perks such as sell bonuses, boosters, and auto-sell are designed as convenience features that make everyday play smoother; they are balanced and capped so the core game remains open and enjoyable for every player, including those who never purchase anything. Non-paying players can earn every gameplay-affecting perk through normal play, sell bonuses are achievable through in-game progression, boosters are time-limited and available to all players during activation, and auto-sell is a quality-of-life feature that does not generate income a free player cannot also earn. The full Minecraft EULA is available at minecraft.net/eula and Mojang\'s Commercial Usage Guidelines at minecraft.net/en-us/usage-guidelines.',
   },
   {
     icon: 'crown',
@@ -38,7 +38,7 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
   },
   {
     icon: 'crown',
-    title: '5. Lifetime & Permanent Items — Server Lifetime Only',
+    title: '5. Lifetime & Permanent Items, Server Lifetime Only',
     body: 'Items described as "Lifetime" or "permanent" are intended to last and, where applicable, carry across all eight prestige eras. However, "Lifetime" means the lifetime of the Imperium MC server, not your lifetime or any fixed term. Imperium MC is a live service. We may modify, rebalance, rework, or retire specific items, features, or the server itself as the realm evolves. If the server shuts down, is sold, or is transferred, Lifetime and permanent perks end with it and are NOT refundable. The permanence of your collection depends on the continued operation of the Service, which is not guaranteed.',
   },
   {
@@ -49,12 +49,12 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'ban',
     title: '7. Bans May Remove Access to Items',
-    body: 'If your account is permanently banned or terminated for any reason — including violations of our Terms of Service, in-game rules, or the Mojang EULA — you may lose access to all purchased items with no refund. Enforcement is at the discretion of our staff and is final. Temporary suspensions typically do not remove item access for the duration of the suspension.',
+    body: 'If your account is permanently banned or terminated for any reason, including violations of our Terms of Service, in-game rules, or the Mojang EULA, you may lose access to all purchased items with no refund. Enforcement is at the discretion of our staff and is final. Temporary suspensions typically do not remove item access for the duration of the suspension.',
   },
   {
     icon: 'alert',
     title: '8. Account & Eligibility',
-    body: 'You must be authorized to make the payment and meet any age requirements in your jurisdiction. You are responsible for all purchases made on your account, including unauthorized purchases made through a compromised account. Keep your Discord and Minecraft accounts secure — we are not liable for unauthorized purchases.',
+    body: 'You must be authorized to make the payment and meet any age requirements in your jurisdiction. You are responsible for all purchases made on your account, including unauthorized purchases made through a compromised account. Keep your Discord and Minecraft accounts secure, we are not liable for unauthorized purchases.',
   },
   {
     icon: 'settings',
