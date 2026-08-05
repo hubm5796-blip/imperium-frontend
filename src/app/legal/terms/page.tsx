@@ -69,7 +69,22 @@ const SECTIONS: Section[] = [
   {
     icon: 'lock',
     title: '11. Limitation of Liability',
-    body: 'To the fullest extent permitted by law, Imperium MC and its operators, staff, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of (or inability to use) the Service. This includes any loss of in-game progress, currency, cosmetics, account access, data, or goodwill, and any amount spent on purchases. Our total liability for any claim arising from the Service shall not exceed the amount you paid us in the three (3) months preceding the claim.',
+    body: 'To the fullest extent permitted by law, Imperium MC and its operators, staff, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of (or inability to use) the Service. This includes any loss of in-game progress, currency, cosmetics, account access, data, or goodwill, and any amount spent on purchases. Our total liability for any claim arising from the Service shall not exceed the amount you paid us in the three (3) months preceding the claim. Payments are processed by PayNow Services, Inc. as merchant of record. Chargeback disputes, payment disputes, and refund requests are handled by PayNow under the PayNow Buyer Agreement and applicable payment network rules (Visa, Mastercard, American Express, Discover, PayPal, and all other supported payment methods). We are not the merchant of record for any transaction and do not control payment dispute resolution.',
+  },
+  {
+    icon: 'scale',
+    title: '11A. Binding Arbitration & Class Action Waiver',
+    body: 'IMPORTANT: BY USING THIS SERVICE, YOU AGREE THAT ANY DISPUTE WILL BE RESOLVED THROUGH BINDING INDIVIDUAL ARBITRATION, NOT IN COURT. You and Imperium MC waive any right to participate in a class action lawsuit or class-wide arbitration. Arbitration is administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules. The arbitrator, not a judge or jury, will resolve the dispute. You may opt out of arbitration within 30 days of creating your account by emailing privacy@imperiummc.net with the subject "Arbitration Opt-Out." If you do not opt out, arbitration replaces your right to go to court. This arbitration provision survives termination of these Terms. (This provision is made pursuant to the Federal Arbitration Act, 9 U.S.C. §§ 1-16.)',
+  },
+  {
+    icon: 'shield',
+    title: '11B. Indemnification',
+    body: 'You agree to indemnify, defend, and hold harmless Imperium MC, its operators, staff, volunteers, and affiliates from any claims, damages, losses, liabilities, costs, or expenses (including reasonable attorneys\' fees) arising from: (a) your violation of these Terms or the in-game rules; (b) your violation of any law or third-party rights; (c) your use of the Service; (d) any chargeback or payment dispute you initiate in violation of these Terms; or (e) any fraudulent or abusive activity on your account. We reserve the right to assume the exclusive defense of any claim subject to indemnification, and you agree to cooperate with us in asserting any available defenses.',
+  },
+  {
+    icon: 'ban',
+    title: '11C. No Chargebacks',
+    body: 'Filing a chargeback or payment dispute with your bank, card issuer, PayPal, or any payment provider for a purchase you authorized, without first contacting us on Discord to resolve the issue, is a material breach of these Terms. All payment disputes are handled by PayNow Services, Inc. as the merchant of record, under PayNow\'s dispute resolution process and the rules of the applicable payment network. Unauthorized chargebacks will result in immediate and permanent account termination, loss of all purchased items without refund, and where applicable, collection action to recover the chargeback amount, associated fees, and costs. If you have a genuine billing issue, contact us on Discord first and we will work with PayNow to resolve it.',
   },
   {
     icon: 'crown',

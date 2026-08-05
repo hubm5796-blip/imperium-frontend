@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon } from '@/components/ui';
 import Reveal from '@/components/Reveal';
@@ -115,6 +116,41 @@ function SettingsView() {
   const [saved, setSaved] = useState(false);
   const [unlinkStatus, setUnlinkStatus] = useState<'idle' | 'working' | 'done' | 'error'>('idle');
   const [unlinkMsg, setUnlinkMsg] = useState('');
+
+  // Subscription state — for easy cancel in settings
+  const [subStatus, setSubStatus] = useState<'loading' | 'active' | 'none'>('loading');
+  const [subTier, setSubTier] = useState<string | null>(null);
+  const [cancelStep, setCancelStep] = useState<'idle' | 'confirming' | 'canceling' | 'done' | 'error'>('idle');
+
+  // Fetch subscription status on mount
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const data = await apiFetch<{ subscriptionId?: string; status?: string }>('/api/store/subscription');
+        if (cancelled) return;
+        if (data.subscriptionId && data.status && data.status !== 'canceled') {
+          setSubStatus('active');
+        } else {
+          setSubStatus('none');
+        }
+      } catch {
+        if (!cancelled) setSubStatus('none');
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  async function handleCancelSub() {
+    setCancelStep('canceling');
+    try {
+      await apiFetch('/api/store/subscription/cancel', { method: 'POST' });
+      setCancelStep('done');
+      setSubStatus('none');
+    } catch {
+      setCancelStep('error');
+    }
+  }
 
   function togglePref(key: keyof NotificationPrefs) {
     setPrefs((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -326,6 +362,68 @@ function SettingsView() {
             <button className="btn btn-blood btn-sm">Request deletion</button>
           </Reveal>
         </div>
+      </section>
+
+      {/* Billing & Subscription — FTC Click-to-Cancel: cancellation must be as
+          easy as subscribing. This section puts a cancel button right in
+          settings, visible without navigating to a separate page. */}
+      <section className="block">
+        <div className="block-head">
+          <h2>Billing &amp; Subscription</h2>
+        </div>
+        {subStatus === 'loading' ? (
+          <Reveal className="card">
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading subscription status...</p>
+          </Reveal>
+        ) : subStatus === 'active' ? (
+          <Reveal className="card danger-card">
+            <div className="danger-info">
+              <div className="danger-label">Active subscription</div>
+              <p className="danger-desc">
+                You have an active monthly subscription. It auto-renews each month until you cancel.
+                You keep your perks until the end of the current billing period.
+              </p>
+              {cancelStep === 'idle' && (
+                <button className="btn btn-blood btn-sm" style={{ marginTop: '0.5rem' }} onClick={() => setCancelStep('confirming')}>
+                  Cancel subscription
+                </button>
+              )}
+              {cancelStep === 'confirming' && (
+                <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <button className="btn btn-blood btn-sm" onClick={() => void handleCancelSub()}>
+                    Yes, cancel my subscription
+                  </button>
+                  <button className="btn btn-outline btn-sm" onClick={() => setCancelStep('idle')}>
+                    Keep my subscription
+                  </button>
+                </div>
+              )}
+              {cancelStep === 'canceling' && <p style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>Canceling...</p>}
+              {cancelStep === 'done' && <div className="alert success" style={{ marginTop: '0.5rem' }}>Subscription canceled. You will keep access until the end of the current billing period.</div>}
+              {cancelStep === 'error' && (
+                <div style={{ marginTop: '0.5rem' }}>
+                  <div className="alert error">Could not cancel. Please try again or visit the subscription page.</div>
+                  <Link href="/dashboard/subscription" className="btn btn-outline btn-sm" style={{ marginTop: '0.5rem' }}>Go to subscription page</Link>
+                </div>
+              )}
+            </div>
+            <Link href="/dashboard/subscription" className="btn btn-outline btn-sm">
+              Manage subscription
+            </Link>
+          </Reveal>
+        ) : (
+          <Reveal className="card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>No active subscription</div>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '0.25rem' }}>
+                  Support the server and unlock perks with a monthly or lifetime tier.
+                </p>
+              </div>
+              <Link href="/store" className="btn btn-gold btn-sm">Browse tiers</Link>
+            </div>
+          </Reveal>
+        )}
       </section>
 
       {/* Danger zone */}
