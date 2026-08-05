@@ -4,6 +4,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import BuyButtons from '@/components/store/BuyButtons';
+import CurrencySwitcher from '@/components/store/CurrencySwitcher';
 import {
   CRATES,
   CRATE_TIERS,
@@ -536,6 +537,11 @@ export default function StorePage() {
            , perks that make the grind smoother and help fund development.
           </p>
         </Reveal>
+        <Reveal delay={300}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
+            <CurrencySwitcher />
+          </div>
+        </Reveal>
       </section>
 
       {/* Promise banner */}
@@ -794,6 +800,41 @@ export default function StorePage() {
                 immediate delivery of digital content, which causes that right to lapse once delivery
                 begins. Refund requests can be submitted to PayNow within 14 days; see our{' '}
                 <Link href="/legal/refunds">Refund Policy</Link>.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>Payment Methods &amp; Processing Times</h3>
+              <p>
+                PayNow supports 120+ payment methods including credit and debit cards (Visa,
+                Mastercard, American Express, Discover, JCB, UnionPay), digital wallets (Apple Pay,
+                Google Pay, PayPal, Cash App Pay, Samsung Pay), buy-now-pay-later (Klarna, Afterpay,
+                Zip), bank transfers, prepaid vouchers (Paysafecard, OXXO), and cryptocurrency.
+                <strong> Most major payment methods (cards, PayPal, Apple Pay, Google Pay) process
+                instantly</strong> and your perks are delivered automatically within seconds of
+                confirmation. Some methods like bank transfers, Paysafecard, and regional options
+                may take longer to confirm (minutes to hours). You will receive your items as soon
+                as PayNow confirms the payment. No manual action is needed from you or our staff.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>Automatic Delivery</h3>
+              <p>
+                All purchases are delivered automatically. When PayNow confirms your payment, the
+                purchased rank and perks are applied to your Minecraft account instantly through
+                PayNow&apos;s product command system. You will see a confirmation message in-game.
+                If you don&apos;t receive your items within 10 minutes of payment confirmation,
+                open a <Link href="/support/tickets">support ticket</Link> and we will resolve it
+                promptly.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>Paysafecard Notice</h3>
+              <p>
+                Paysafecard is available as a prepaid payment option. It may carry additional
+                processing fees (up to 12% depending on region) and processing time may be slower
+                than card payments. Paysafecard purchases are subject to Paysafecard&apos;s own
+                terms and age restrictions, which vary by country. Refunds for Paysafecard
+                purchases follow our standard Refund Policy and PayNow&apos;s 14-day review window.
               </p>
             </div>
           </div>
