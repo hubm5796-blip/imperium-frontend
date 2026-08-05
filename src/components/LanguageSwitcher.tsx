@@ -105,9 +105,17 @@ export default function LanguageSwitcher() {
       'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
     script.async = true;
     script.onerror = () => {
-      // Script failed to load (CSP, network, etc.) — non-fatal.
+      // Script failed to load (adblocker, CSP, network, etc.)
+      // The site still works fine in English. Show a note in the dropdown.
+      setWidgetReady(false);
     };
     document.head.appendChild(script);
+
+    // Timeout: if the widget hasn't initialized in 5 seconds, it's likely blocked
+    const timeout = setTimeout(() => {
+      if (!widgetReady) setWidgetReady(false);
+    }, 5000);
+    return () => clearTimeout(timeout);
   }, []);
 
   // Close on outside click.
@@ -210,7 +218,9 @@ export default function LanguageSwitcher() {
             ))}
           </div>
           <div className="lang-footer">
-            Powered by Google Translate · Machine translation may contain errors
+            {widgetReady
+              ? 'Powered by Google Translate · Machine translation may contain errors'
+              : 'Translation may be blocked by your browser or ad blocker. The site works fine in English.'}
           </div>
         </div>
       ) : null}
