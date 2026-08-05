@@ -81,15 +81,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = useCallback((item: Omit<CartItem, 'key'>) => {
     const key = makeKey(item.productId, item.giftRecipient);
+    // A permanent rank bought for yourself (not a gift) can only ever be
+    // quantity 1 — buying it twice makes no sense. Gifts (each a separate
+    // recipient) aren't capped.
+    const selfLifetimeCap = item.kind === 'lifetime' && !item.giftRecipient;
     setItems((prev) => {
       const existing = prev.find((i) => i.key === key);
       if (existing) {
-        // Same product + same gift recipient → bump quantity.
-        return prev.map((i) =>
-          i.key === key ? { ...i, quantity: Math.min(99, i.quantity + item.quantity) } : i,
-        );
+        const nextQty = selfLifetimeCap ? 1 : Math.min(99, existing.quantity + item.quantity);
+        return prev.map((i) => (i.key === key ? { ...i, quantity: nextQty } : i));
       }
-      return [...prev, { ...item, key }];
+      return [...prev, { ...item, key, quantity: selfLifetimeCap ? 1 : item.quantity }];
     });
     setIsOpen(true); // Open the drawer so the user sees what was added.
   }, []);
@@ -99,8 +101,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const updateQuantity = useCallback((key: string, quantity: number) => {
-    const q = Math.max(1, Math.min(99, Math.floor(quantity)));
-    setItems((prev) => prev.map((i) => (i.key === key ? { ...i, quantity: q } : i)));
+    setItems((prev) =>
+      prev.map((i) => {
+        if (i.key !== key) return i;
+        const selfLifetimeCap = i.kind === 'lifetime' && !i.giftRecipient;
+        const max = selfLifetimeCap ? 1 : 99;
+        return { ...i, quantity: Math.max(1, Math.min(max, Math.floor(quantity))) };
+      }),
+    );
   }, []);
 
   const clear = useCallback(() => setItems([]), []);

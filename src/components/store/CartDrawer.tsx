@@ -97,23 +97,31 @@ export default function CartDrawer() {
                       {item.kind === 'monthly' && !item.giftRecipient ? '/mo' : ''}
                     </div>
                     <div className="cart-item-controls">
-                      <button
-                        type="button"
-                        className="qty-btn"
-                        onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                        disabled={item.quantity <= 1}
-                      >
-                        −
-                      </button>
-                      <span className="qty-val">{item.quantity}</span>
-                      <button
-                        type="button"
-                        className="qty-btn"
-                        onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                        disabled={item.quantity >= 99}
-                      >
-                        +
-                      </button>
+                      {item.kind === 'lifetime' && !item.giftRecipient ? (
+                        <span className="qty-val qty-fixed" title="Permanent ranks are limited to one per account">
+                          Qty 1
+                        </span>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            className="qty-btn"
+                            onClick={() => updateQuantity(item.key, item.quantity - 1)}
+                            disabled={item.quantity <= 1}
+                          >
+                            −
+                          </button>
+                          <span className="qty-val">{item.quantity}</span>
+                          <button
+                            type="button"
+                            className="qty-btn"
+                            onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                            disabled={item.quantity >= 99}
+                          >
+                            +
+                          </button>
+                        </>
+                      )}
                       <button
                         type="button"
                         className="cart-item-remove"
@@ -324,6 +332,12 @@ export default function CartDrawer() {
           text-align: center;
           font-size: 0.85rem;
           font-weight: 600;
+        }
+        .qty-fixed {
+          min-width: auto;
+          color: var(--text-muted);
+          font-weight: 500;
+          cursor: help;
         }
         .cart-item-remove {
           background: none;
