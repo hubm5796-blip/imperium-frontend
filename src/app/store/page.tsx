@@ -17,7 +17,7 @@ import { DISCORD_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Store — Supporter Tiers & Perks',
   description:
-    'Support the Imperium server and unlock perks: eight supporter tiers from Servus to Imperator offering cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus, plus crate keys and the Aureus prestige coin.',
+    'Support the Imperium server and unlock perks: eight supporter tiers from Servus to Imperator offering cosmetics, sell bonuses, and exclusive trails.',
   alternates: { canonical: '/store' },
 };
 
@@ -52,14 +52,13 @@ function trailName(trailId?: string): string | null {
 
 /** Quantifiable benefits that make up a donor tier's value. */
 const TIER_ROWS: {
-  key: keyof Pick<DonorTier, 'monthlyUsd' | 'permanentUsd' | 'cosmeticQuota' | 'monthlyAureus' | 'sellBonusPct'> | 'trail';
+  key: keyof Pick<DonorTier, 'monthlyUsd' | 'permanentUsd' | 'cosmeticQuota' | 'sellBonusPct'> | 'trail';
   label: string;
   hint: string;
 }[] = [
   { key: 'monthlyUsd', label: 'Monthly', hint: 'Recurring subscription price' },
   { key: 'permanentUsd', label: 'Lifetime', hint: 'One-time permanent unlock' },
-  { key: 'cosmeticQuota', label: 'Cosmetic Crates', hint: 'Cosmetic crates granted each month' },
-  { key: 'monthlyAureus', label: 'Aureus / mo', hint: 'Prestige coins granted monthly' },
+  { key: 'cosmeticQuota', label: 'Cosmetics', hint: 'Active cosmetic slots' },
   { key: 'sellBonusPct', label: 'Sell Bonus', hint: 'Bonus on NPC sell prices (capped)' },
   { key: 'trail', label: 'Trail', hint: 'Exclusive cosmetic particle trail' },
 ];
@@ -95,13 +94,6 @@ function TierCellValue({ tier, rowKey }: { tier: DonorTier; rowKey: typeof TIER_
     const pct = tier.sellBonusPct;
     return pct > 0 ? (
       <span className="check">+{pct}%</span>
-    ) : (
-      <span className="dash">—</span>
-    );
-  }
-  if (rowKey === 'monthlyAureus') {
-    return tier.monthlyAureus > 0 ? (
-      <span className="check">{tier.monthlyAureus.toLocaleString()}</span>
     ) : (
       <span className="dash">—</span>
     );
@@ -532,7 +524,7 @@ export default function StorePage() {
         <Reveal delay={200}>
           <p className="page-lead">
             Back the empire and enhance your experience. The eight supporter tiers below (Servus
-            through Imperator) offer cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus
+            through Imperator) offer cosmetics, sell bonuses, and exclusive trails
             — perks that make the grind smoother and help fund development.
           </p>
         </Reveal>
@@ -546,7 +538,7 @@ export default function StorePage() {
           </div>
           <h2>Supporter perks that enhance your journey</h2>
           <p>
-            Every tier bundles cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus to
+            Every tier bundles cosmetics, sell bonuses, and exclusive particle trails to
             make the climb smoother. Your support funds the server&apos;s development and keeps the
             empire running.
           </p>
@@ -566,7 +558,7 @@ export default function StorePage() {
           <p className="block-sub">
             Each tier bundles cosmetic flair with convenience perks that enhance your experience.
             Compare the real, quantifiable benefits below, from the free Servus tier to the gilded
-            Imperator — including sell bonuses, boosters, auto-sell, and monthly Aureus.
+            Imperator — including sell bonuses, cosmetics, and exclusive trails.
           </p>
         </Reveal>
 
@@ -649,10 +641,10 @@ export default function StorePage() {
                   </div>
                   <p className="rank-card-tag">{tier.tagline}</p>
                   <ul className="rank-card-perks">
-                    <li>{quotaLabel(tier.cosmeticQuota)} cosmetic crates / month</li>
-                    <li>{tier.monthlyAureus.toLocaleString()} Aureus / month</li>
+                    <li>{quotaLabel(tier.cosmeticQuota)} cosmetic slots</li>
                     <li>+{tier.sellBonusPct}% sell bonus</li>
                     {tier.trailId ? <li>{trailName(tier.trailId)} unlocked</li> : null}
+                    <li>{tier.permanentKeepQuota} cosmetics kept permanently</li>
                   </ul>
                   <BuyButtons tier={tier} />
                   {tier.slug ? (

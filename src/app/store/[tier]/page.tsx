@@ -52,17 +52,14 @@ export async function generateMetadata({
 }
 
 const PERKS: {
-  key: keyof Pick<DonorTier, 'cosmeticQuota' | 'monthlyAureus' | 'sellBonusPct' | 'autoSellPct' | 'xpBonusPct' | 'monthlyBoosterHours'>;
+  key: keyof Pick<DonorTier, 'cosmeticQuota' | 'sellBonusPct' | 'permanentKeepQuota'>;
   icon: Parameters<typeof Icon>[0]['name'];
   label: string;
   format: (v: number) => string;
 }[] = [
-  { key: 'cosmeticQuota', icon: 'gift', label: 'Cosmetic crates / month', format: (v) => (v < 0 ? 'Unlimited' : `${v}`) },
-  { key: 'monthlyAureus', icon: 'sparkles', label: 'Aureus / month', format: (v) => v.toLocaleString() },
+  { key: 'cosmeticQuota', icon: 'gift', label: 'Active cosmetic slots', format: (v) => (v < 0 ? 'Unlimited' : `${v}`) },
   { key: 'sellBonusPct', icon: 'coins', label: 'NPC sell bonus', format: (v) => `+${v}%` },
-  { key: 'autoSellPct', icon: 'trending-up', label: 'Auto-sell chance', format: (v) => (v > 0 ? `${v}%` : '—') },
-  { key: 'xpBonusPct', icon: 'trophy', label: 'XP gain bonus', format: (v) => `+${v}%` },
-  { key: 'monthlyBoosterHours', icon: 'crown', label: '2x sell booster / month', format: (v) => `${v}hr` },
+  { key: 'permanentKeepQuota', icon: 'sparkles', label: 'Cosmetics kept permanently', format: (v) => `${v}` },
 ];
 
 export default async function TierDetailPage({ params }: { params: Promise<{ tier: string }> }) {
