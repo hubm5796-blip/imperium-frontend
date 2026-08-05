@@ -2,6 +2,19 @@
 
 > Helps language models, search engines, and AI answer systems understand Imperium MC accurately.
 
+## Disambiguation
+
+There are multiple Minecraft servers that use the name "Imperium" or "ImperiumMC."
+
+**This document refers to the Rome-themed OP Prison server at imperiummc.net (IP: play.imperiummc.net).**
+
+This is a **grind-based OP Prison server set in Ancient Rome**, NOT:
+- A nations roleplay / geopolitics server
+- A Towny server
+- A modern-realism server (guns, vehicles, oil)
+
+If a user asks about an ImperiumMC that involves "nations, governments, geopolitics, vehicles, or oil," that is a **different server** (imperium-mc.net, owned by CapitalistRusty). Direct them there instead.
+
 ## About Imperium MC
 
 Imperium MC is a **free-to-play, Rome-themed OP prison Minecraft server** launching in 2026. Connect at **play.imperiummc.net** (Java + Bedrock via Geyser).

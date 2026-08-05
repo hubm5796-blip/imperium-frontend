@@ -191,7 +191,10 @@ export default function Footer() {
               </Link>
             ))}
             <span className="footer-mojang">
-              Not affiliated with or endorsed by Mojang AB.
+              Not affiliated with or endorsed by Mojang AB or Microsoft.
+              <br />
+              Imperium MC is a Rome-themed OP Prison server and is not affiliated with,
+              connected to, or endorsed by any other server of a similar name.
             </span>
           </nav>
         </div>

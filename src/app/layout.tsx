@@ -14,18 +14,19 @@ import { SITE_URL } from '@/lib/api';
 
 const siteUrl = SITE_URL || 'https://imperiummc.net';
 const description =
-  'Imperium is a free Rome-themed OP prison Minecraft server with grind-based progression, a true player economy, skill-based PvP, and supporter perks that enhance your journey. Climb ten ranks (I–X) at launch. Coming 2026.';
+  'Imperium MC is a free Rome-themed OP Prison Minecraft server — grind through ten ranks (I–X) in the Roman Empire, build wealth in a true player economy, and prestige through history. Not a roleplay or nations server. Coming 2026.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Imperium — Rome-Themed OP Prison Minecraft Server | Coming 2026',
+    default: 'Imperium MC — Rome-Themed OP Prison Minecraft Server | play.imperiummc.net',
     template: '%s | Imperium MC',
   },
   description,
   applicationName: 'Imperium MC',
   keywords: [
-    'Rome Minecraft server',
+    'Imperium MC Rome prison server',
+    'Rome-themed OP prison Minecraft server',
     'OP prison server',
     'Rome-themed Minecraft',
     'RPG prison server',
@@ -100,19 +101,27 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'VideoGame',
   name: 'Imperium MC',
-  alternateName: 'Imperium',
+  alternateName: ['Imperium', 'Imperium MC OP Prison', 'Imperium Roma'],
   description,
   url: siteUrl,
   image: `${siteUrl}/banner.png`,
   applicationCategory: 'GameApplication',
   operatingSystem: 'Minecraft Java Edition 1.20+',
-  genre: ['MMORPG', 'Simulation', 'Strategy'],
+  genre: ['OP Prison', 'MMORPG', 'Simulation', 'Strategy'],
+  gameItem: ['Rome-themed prison progression', 'Player-driven economy', 'Prestige system', 'Cosmetics'],
   gamePlatform: 'PC',
   inLanguage: 'en-US',
   isAccessibleForFree: true,
   playMode: 'MultiPlayer',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
   publisher: { '@type': 'Organization', name: 'Imperium MC', url: siteUrl },
+  // Explicit disambiguating description so AI/search can distinguish this from
+  // any other "Imperium" server. This is an OP Prison server set in Ancient Rome.
+  about: {
+    '@type': 'Thing',
+    name: 'Ancient Rome OP Prison Server',
+    description: 'A grind-based OP Prison Minecraft server themed around the Roman Empire — mine, rank up through ten tiers (I-X), earn virtual currency (Denarius, Aureus), and prestige through history. Not a nations roleplay or geopolitics server.',
+  },
 };
 
 // Organization schema — gives search engines the entity behind the game, with
