@@ -923,6 +923,34 @@ export const RANK_UPGRADES: RankUpgrade[] = [
   { fromId: 'CONSUL', toId: 'IMPERATOR', priceUsd: 30, paynowProductId: '587789661796048896' },
 ];
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Aureus packs — direct currency purchases. $1 = 100 base Aureus; larger packs
+// carry a bulk bonus on top of the base amount. Synced 1:1 with the real
+// PayNow products (each delivers via `currency give {player} aureus <total>`).
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface AureusPack {
+  priceUsd: number;
+  baseAureus: number;
+  bonusPct: number;
+  bonusAureus: number;
+  totalAureus: number;
+  paynowProductId: string;
+}
+
+export const AUREUS_PACKS: AureusPack[] = [
+  { priceUsd: 5, baseAureus: 500, bonusPct: 0, bonusAureus: 0, totalAureus: 500, paynowProductId: '588822537060753408' },
+  { priceUsd: 10, baseAureus: 1000, bonusPct: 0, bonusAureus: 0, totalAureus: 1000, paynowProductId: '588822549299724288' },
+  { priceUsd: 15, baseAureus: 1500, bonusPct: 0, bonusAureus: 0, totalAureus: 1500, paynowProductId: '588822560213311488' },
+  { priceUsd: 25, baseAureus: 2500, bonusPct: 2.5, bonusAureus: 63, totalAureus: 2563, paynowProductId: '588822572762660864' },
+  { priceUsd: 50, baseAureus: 5000, bonusPct: 5, bonusAureus: 250, totalAureus: 5250, paynowProductId: '588822585022619648' },
+  { priceUsd: 100, baseAureus: 10000, bonusPct: 10, bonusAureus: 1000, totalAureus: 11000, paynowProductId: '588822595898445824' },
+  { priceUsd: 150, baseAureus: 15000, bonusPct: 15, bonusAureus: 2250, totalAureus: 17250, paynowProductId: '588822608615571456' },
+  { priceUsd: 200, baseAureus: 20000, bonusPct: 20, bonusAureus: 4000, totalAureus: 24000, paynowProductId: '588822619780812800' },
+  { priceUsd: 250, baseAureus: 25000, bonusPct: 25, bonusAureus: 6250, totalAureus: 31250, paynowProductId: '588822632183369728' },
+  { priceUsd: 500, baseAureus: 50000, bonusPct: 50, bonusAureus: 25000, totalAureus: 75000, paynowProductId: '588822644602707968' },
+];
+
 /** Legacy alias kept so older imports still compile. Maps to cosmetic rarity labels. */
 export const COSMETIC_RANKS: string[] = (['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] as CosmeticRarity[]).map(
   (r) => COSMETIC_RARITIES[r].label

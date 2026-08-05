@@ -15,6 +15,7 @@ import {
   DONOR_TIERS,
   PAID_DONOR_TIERS,
   RANK_UPGRADES,
+  AUREUS_PACKS,
 } from '@/lib/gamedata';
 import type { DonorTier } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
@@ -488,6 +489,49 @@ export default function StorePage() {
             font-size: 0.92rem;
             text-align: right;
           }
+          /* Buy Aureus */
+          .aureus-pack-grid {
+            display: grid;
+            gap: 1.1rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            margin-top: 2rem;
+          }
+          .aureus-pack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            padding: 1.4rem;
+          }
+          .aureus-pack-price {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--imperium-gold);
+          }
+          .aureus-pack-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid var(--border);
+          }
+          .aureus-pack-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+          }
+          .aureus-pack-bonus {
+            color: #7df9c0;
+          }
+          .aureus-pack-total {
+            margin-top: 0.2rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed var(--border);
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.95rem;
+          }
           /* CTA */
           .store-legal {
             max-width: 1080px;
@@ -779,8 +823,8 @@ export default function StorePage() {
               </div>
               <div className="aureus-name">Aureus</div>
               <p className="aureus-tag">
-                The coin of accomplishment. Every Aureus in your vault is proof of a milestone reached
-               , a permanent record of effort, not expenditure.
+                The coin of accomplishment. Every Aureus in your vault is proof of a milestone
+                reached — a permanent record of effort, not expenditure.
               </p>
             </div>
           </Reveal>
@@ -794,6 +838,45 @@ export default function StorePage() {
               ))}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Buy Aureus */}
+      <section className="section">
+        <Reveal className="block-head">
+          <span className="eyebrow">Buy Aureus</span>
+          <h2 className="block-title">Top up your prestige coin</h2>
+          <p className="block-sub">
+            $1 = 100 Aureus. Bigger packs include a bulk bonus on top of the base amount.
+          </p>
+        </Reveal>
+        <div className="aureus-pack-grid">
+          {AUREUS_PACKS.map((pack, i) => (
+            <Reveal key={pack.paynowProductId} delay={(i % 5) * 60}>
+              <div className="card aureus-pack">
+                <div className="aureus-pack-price">
+                  <PriceTag usd={pack.priceUsd} />
+                </div>
+                <div className="aureus-pack-breakdown">
+                  <div className="aureus-pack-row">
+                    <span>Base</span>
+                    <span>{pack.baseAureus.toLocaleString()}</span>
+                  </div>
+                  {pack.bonusPct > 0 ? (
+                    <div className="aureus-pack-row aureus-pack-bonus">
+                      <span>Bonus (+{pack.bonusPct}%)</span>
+                      <span>+{pack.bonusAureus.toLocaleString()}</span>
+                    </div>
+                  ) : null}
+                  <div className="aureus-pack-row aureus-pack-total">
+                    <span>Total</span>
+                    <span>{pack.totalAureus.toLocaleString()} Aureus</span>
+                  </div>
+                </div>
+                <UpgradeButton productId={pack.paynowProductId} label="Buy" />
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 

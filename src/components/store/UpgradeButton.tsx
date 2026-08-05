@@ -10,7 +10,7 @@ interface CheckoutResponse {
 
 /** One-off checkout button for a lifetime rank-upgrade product (pay the
  *  difference between two lifetime tiers). Not a subscription purchase. */
-export default function UpgradeButton({ productId }: { productId: string }) {
+export default function UpgradeButton({ productId, label = 'Upgrade' }: { productId: string; label?: string }) {
   const { user } = useAuth();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +37,7 @@ export default function UpgradeButton({ productId }: { productId: string }) {
   return (
     <div className="upgrade-btn-wrap">
       <button type="button" className="btn btn-outline btn-sm" onClick={() => void buy()} disabled={pending}>
-        {pending ? 'Redirecting…' : 'Upgrade'}
+        {pending ? 'Redirecting…' : label}
       </button>
       {error ? <p className="upgrade-error">{error}</p> : null}
       <style jsx>{`
