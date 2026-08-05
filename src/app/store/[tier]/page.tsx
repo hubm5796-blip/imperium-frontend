@@ -195,6 +195,36 @@ export default async function TierDetailPage({ params }: { params: Promise<{ tie
         </section>
       ) : null}
 
+      {/* FAQ for this tier */}
+      <section className="section">
+        <Reveal className="block-head">
+          <span className="eyebrow">Questions</span>
+          <h2 className="block-title">Common questions about {tier.name}</h2>
+        </Reveal>
+        <div className="tier-faq">
+          <Reveal className="card">
+            <h3>Do these perks give me an advantage over free players?</h3>
+            <p>No. All perks are cosmetic and convenience features. Sell bonuses are capped and earnable by everyone through gameplay. The server follows Mojang&apos;s Commercial Usage Guidelines strictly.</p>
+          </Reveal>
+          <Reveal className="card" delay={50}>
+            <h3>Can I cancel my monthly subscription?</h3>
+            <p>Yes. Cancel anytime from your <Link href="/dashboard/subscription">subscription page</Link> or <Link href="/dashboard/settings">settings</Link>. Cancellation stops future charges. You keep your perks until the end of the current billing period.</p>
+          </Reveal>
+          <Reveal className="card" delay={100}>
+            <h3>What does &ldquo;Lifetime&rdquo; mean?</h3>
+            <p>Lifetime means the lifetime of the Imperium MC server, not your lifetime. One payment, no recurring charge, for as long as the server operates.</p>
+          </Reveal>
+          <Reveal className="card" delay={150}>
+            <h3>What happens if I get banned?</h3>
+            <p>If your account is permanently banned for rule violations, you may lose access to all purchased items with no refund. See our <Link href="/legal/terms">Terms</Link> and <Link href="/legal/refunds">Refund Policy</Link>.</p>
+          </Reveal>
+          <Reveal className="card" delay={200}>
+            <h3>How are payments processed?</h3>
+            <p>All payments are processed by PayNow Services, Inc. as the merchant of record. PayNow handles taxes, chargebacks, and refunds. We never see your card or payment details.</p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Other tiers */}
       <section className="section">
         <Reveal className="block-head">
