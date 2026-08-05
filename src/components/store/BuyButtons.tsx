@@ -89,11 +89,13 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
         </button>
         <button
           type="button"
-          className="btn btn-ghost btn-sm"
+          className="btn btn-ghost btn-sm btn-gift"
           onClick={() => setGiftOpen((v) => !v)}
           aria-expanded={giftOpen}
+          aria-label="Gift this tier"
+          title="Gift this tier"
         >
-          Gift
+          🎁
         </button>
       </div>
 
@@ -148,17 +150,26 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
         }
         .buy-row {
           display: flex;
-          flex-wrap: wrap;
-          gap: 0.6rem;
+          flex-wrap: nowrap;
+          gap: 0.5rem;
         }
         .btn-sm {
-          padding: 0.55rem 1rem;
-          font-size: 0.85rem;
+          flex: 1 1 auto;
+          min-width: 0;
+          padding: 0.55rem 0.7rem;
+          font-size: 0.8rem;
+          white-space: nowrap;
         }
         .btn-ghost {
           background: transparent;
           border: 1px solid var(--border);
           color: var(--text-muted);
+        }
+        .btn-gift {
+          flex: 0 0 auto;
+          padding: 0.55rem 0.7rem;
+          font-size: 1rem;
+          line-height: 1;
         }
         .buy-error {
           width: 100%;

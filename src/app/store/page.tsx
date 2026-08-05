@@ -329,6 +329,27 @@ export default function StorePage() {
             font-size: 0.9rem;
             line-height: 1.6;
           }
+          .rank-card-perks {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-top: 0.25rem;
+          }
+          .rank-card-perks li {
+            position: relative;
+            padding-left: 1.4rem;
+            font-size: 0.85rem;
+            color: var(--text);
+          }
+          .rank-card-perks li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--rank-color);
+            font-size: 0.65rem;
+            top: 0.25rem;
+          }
           /* Rank upgrades */
           .upgrade-list {
             display: flex;
@@ -661,6 +682,12 @@ export default function StorePage() {
                     </div>
                   </div>
                   <p className="rank-card-tag">{tier.tagline}</p>
+                  <ul className="rank-card-perks">
+                    <li>{quotaLabel(tier.cosmeticQuota)} cosmetic crates / month</li>
+                    <li>{tier.monthlyAureus.toLocaleString()} Aureus / month</li>
+                    <li>+{tier.sellBonusPct}% sell bonus</li>
+                    {tier.trailId ? <li>{trailName(tier.trailId)} unlocked</li> : null}
+                  </ul>
                   <BuyButtons tier={tier} />
                 </RankCardLink>
               </Reveal>
