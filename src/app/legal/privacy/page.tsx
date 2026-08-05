@@ -226,10 +226,17 @@ export default function PrivacyPage() {
             </div>
             <p>
               Depending on your jurisdiction (for example, the EU/UK GDPR or California&apos;s
-              CCPA), you may have the right to access, correct, or delete your personal data, or to
-              object to certain processing. To exercise any of these rights, open a ticket in our
-              Discord and we will respond within the timeframe required by law. We will verify your
-              identity before acting on a request.
+              CCPA), you may have the right to access, correct, or delete your personal data, to
+              export a copy of your data in a portable format, to object to certain processing, or
+              to withdraw consent. To exercise any of these rights, open a ticket in our Discord and
+              we will respond within the timeframe required by law (30 days under GDPR, 45 days
+              under CCPA). We will verify your identity before acting on a request.
+            </p>
+            <p>
+              <strong>Children&apos;s privacy:</strong> This Service is not directed to children
+              under 13. We do not knowingly collect personal information from children under 13
+              (COPPA, 15 U.S.C. §§ 6501–6506). If you believe a child under 13 has provided us
+              personal information, contact us on Discord and we will delete it immediately.
             </p>
             <p>
               When you sign in with Discord, Discord processes some data under their own policy. Read

@@ -766,6 +766,16 @@ export default function StorePage() {
               </p>
             </div>
             <div className="store-legal-item">
+              <h3>Subscriptions Auto-Renew</h3>
+              <p>
+                Monthly subscriptions automatically renew each month until you cancel. Cancel anytime
+                from your{' '}
+                <Link href="/dashboard/subscription">dashboard</Link> — cancellation stops future
+                charges but does not refund the current period. You will not be charged again after
+                cancelling.
+              </p>
+            </div>
+            <div className="store-legal-item">
               <h3>Minecraft EULA</h3>
               <p>
                 We comply with Mojang&apos;s{' '}
@@ -774,6 +784,15 @@ export default function StorePage() {
                 </a>{' '}
                 and Commercial Usage Guidelines. Perks are cosmetic and convenience features, not
                 pay-to-win. Not affiliated with Mojang AB or Microsoft.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>EU Consumer Rights</h3>
+              <p>
+                EU/UK consumers have a 14-day withdrawal right, but by purchasing you consent to
+                immediate delivery of digital content, which causes that right to lapse once delivery
+                begins. Refund requests can be submitted to PayNow within 14 days; see our{' '}
+                <Link href="/legal/refunds">Refund Policy</Link>.
               </p>
             </div>
           </div>

@@ -115,6 +115,35 @@ const jsonLd = {
   publisher: { '@type': 'Organization', name: 'Imperium MC', url: siteUrl },
 };
 
+// Organization schema — gives search engines the entity behind the game, with
+// social profiles (sameAs) that power knowledge-panel enrichment.
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Imperium MC',
+  url: siteUrl,
+  logo: `${siteUrl}/Logo.png`,
+  description,
+  sameAs: [
+    'https://discord.gg/9qdP3Uqx3q',
+    'https://x.com/PlayImperiumMC',
+    'https://www.youtube.com/@PlayImperiumMC',
+    'https://www.tiktok.com/@playimperium_mc',
+  ],
+};
+
+// WebSite schema with SearchAction — enables Google sitelinks search box and
+// helps AI models understand the site structure.
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Imperium MC',
+  url: siteUrl,
+  description,
+  inLanguage: 'en-US',
+  publisher: { '@type': 'Organization', name: 'Imperium MC', url: siteUrl },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -124,6 +153,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }}
+        />
+        {/* Cloudflare Web Analytics — privacy-friendly, no cookies, no consent needed.
+            Set NEXT_PUBLIC_CF_ANALYTICS_TOKEN to your CF Web Analytics beacon ID to enable. */}
+        {process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ? (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({
+              token: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN,
+            })}
+          />
+        ) : null}
       </body>
     </html>
   );

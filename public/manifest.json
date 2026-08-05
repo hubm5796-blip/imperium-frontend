@@ -1,17 +1,38 @@
 {
   "name": "Imperium MC — Rome-Themed OP Prison",
   "short_name": "Imperium MC",
-  "description": "Imperium is a free Rome-themed OP prison Minecraft server with grind-based progression, a true player economy, and zero pay-to-win.",
+  "description": "Imperium is a free Rome-themed OP prison Minecraft server with grind-based progression, a true player economy, and zero pay-to-win. Connect at play.imperiummc.net.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",
   "theme_color": "#d4af37",
+  "lang": "en-US",
+  "orientation": "any",
+  "categories": ["games", "entertainment"],
   "icons": [
     {
       "src": "/Logo.png",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

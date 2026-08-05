@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
 import {
   DISCORD_URL,
   NAV_ITEMS,
@@ -36,6 +37,7 @@ export default function NavBar() {
   const [copied, setCopied] = useState(false);
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const { count, toggle: toggleCart } = useCart();
   const moreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -177,6 +179,15 @@ export default function NavBar() {
           ) : (
             <Link href="/login" className="nav-btn nav-btn-outline">Login</Link>
           )}
+
+          <button type="button" className="nav-cart-btn" onClick={toggleCart} aria-label={`Cart (${count} items)`}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            {count > 0 ? <span className="nav-cart-badge">{count}</span> : null}
+          </button>
 
           <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="nav-btn nav-btn-gold">
             <DiscordIcon size={16} /> Discord

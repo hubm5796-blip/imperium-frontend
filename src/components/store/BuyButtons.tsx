@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
 import { apiFetch } from '@/lib/api';
 import type { DonorTier } from '@/lib/gamedata';
 
@@ -13,9 +14,10 @@ interface CheckoutResponse {
 /** Default Floodgate prefix for Bedrock players joining via Geyser. */
 const BEDROCK_PREFIX = '.';
 
-/** "Subscribe" + "Buy Lifetime" + "Gift" for a single donor tier card. */
+/** "Subscribe" + "Buy Lifetime" + "Gift" + "Add to Cart" for a single donor tier card. */
 export default function BuyButtons({ tier }: { tier: DonorTier }) {
   const { user } = useAuth();
+  const { addItem } = useCart();
   const [pending, setPending] = useState<'monthly' | 'lifetime' | 'gift' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,6 +43,53 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
       return false;
     }
     return true;
+  }
+
+  /** Add a tier (monthly or lifetime) to the cart for self-purchase. */
+  function addToCart(kind: 'monthly' | 'lifetime') {
+    if (!requireAuth()) return;
+    const productId = kind === 'monthly' ? tier.paynowSubscriptionProductId : tier.paynowLifetimeProductId;
+    if (!productId) return;
+    const priceUsd = kind === 'monthly' ? tier.monthlyUsd : tier.permanentUsd;
+    addItem({
+      tierId: tier.id,
+      tierName: tier.name,
+      productId,
+      kind,
+      quantity: 1,
+      priceUsd,
+      icon: tier.icon,
+      color: tier.color,
+    });
+    setError(null);
+  }
+
+  /** Add a lifetime gift for a named recipient to the cart. */
+  function addGiftToCart() {
+    if (!requireAuth()) return;
+    const productId = tier.paynowLifetimeProductId;
+    if (!productId) return;
+    const typed = recipient.trim();
+    if (!typed) {
+      setError('Enter the recipient’s username.');
+      return;
+    }
+    const recipientUsername =
+      platform === 'bedrock' && !typed.startsWith(BEDROCK_PREFIX) ? `${BEDROCK_PREFIX}${typed}` : typed;
+    addItem({
+      tierId: tier.id,
+      tierName: tier.name,
+      productId,
+      kind: 'lifetime',
+      quantity: 1,
+      priceUsd: tier.permanentUsd,
+      giftRecipient: recipientUsername,
+      icon: tier.icon,
+      color: tier.color,
+    });
+    setGiftOpen(false);
+    setRecipient('');
+    setError(null);
   }
 
   async function buy(kind: 'monthly' | 'lifetime') {
@@ -124,6 +173,24 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
         </button>
       </div>
 
+      {/* Add to cart — for multi-item checkout */}
+      <div className="cart-row">
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm cart-add-btn"
+          onClick={() => addToCart('monthly')}
+        >
+          + Monthly to Cart
+        </button>
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm cart-add-btn"
+          onClick={() => addToCart('lifetime')}
+        >
+          + Lifetime to Cart
+        </button>
+      </div>
+
       {/* Checkout agreement — required before any purchase */}
       <label className="checkout-agree">
         <input
@@ -179,9 +246,16 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
               onClick={() => void sendGift()}
               disabled={pending !== null}
             >
-              {pending === 'gift' ? 'Redirecting…' : 'Send Gift'}
+              {pending === 'gift' ? 'Redirecting…' : 'Buy Now'}
             </button>
           </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm gift-cart-btn"
+            onClick={() => addGiftToCart()}
+          >
+            + Add Gift to Cart
+          </button>
           {platform === 'bedrock' && recipient.trim() ? (
             <p className="gift-preview">
               Will deliver to: <code>{recipient.trim().startsWith(BEDROCK_PREFIX) ? recipient.trim() : `${BEDROCK_PREFIX}${recipient.trim()}`}</code>
@@ -208,6 +282,33 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
           background: transparent;
           border: 1px solid var(--border);
           color: var(--text-muted);
+        }
+        .cart-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-top: 0.5rem;
+        }
+        .cart-add-btn {
+          font-size: 0.78rem;
+          opacity: 0.75;
+          transition: opacity 0.2s;
+        }
+        .cart-add-btn:hover {
+          opacity: 1;
+          border-color: var(--imperium-gold);
+          color: var(--imperium-gold);
+        }
+        .gift-cart-btn {
+          margin-top: 0.5rem;
+          width: 100%;
+          font-size: 0.78rem;
+          opacity: 0.75;
+        }
+        .gift-cart-btn:hover {
+          opacity: 1;
+          border-color: var(--imperium-gold);
+          color: var(--imperium-gold);
         }
         .checkout-agree {
           display: flex;

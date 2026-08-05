@@ -83,8 +83,8 @@ const SECTIONS: Section[] = [
   },
   {
     icon: 'user',
-    title: '14. Age Requirement — 18+',
-    body: 'You must be at least 18 years of age (or the age of legal majority in your jurisdiction, whichever is higher) to use this website or purchase anything from our store. By using the Service and completing a purchase, you represent and warrant that you are 18 or older and have the legal capacity to enter into a binding agreement. If we discover that you are under 18, your account may be terminated and all purchases voided without refund. This age requirement exists because our payment processor, PayNow, requires all users to be adults, and because purchases constitute legally binding contracts.',
+    title: '14. Age Requirement — 18+ & Children&apos;s Privacy',
+    body: 'You must be at least 18 years of age (or the age of legal majority in your jurisdiction, whichever is higher) to use this website or purchase anything from our store. By using the Service and completing a purchase, you represent and warrant that you are 18 or older and have the legal capacity to enter into a binding agreement. If we discover that you are under 18, your account may be terminated and all purchases voided without refund. This age requirement exists because our payment processor, PayNow, requires all users to be adults, and because purchases constitute legally binding contracts. This Service is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us personal information, contact us immediately and we will delete it. (COPPA, 15 U.S.C. §§ 6501–6506.)',
   },
   {
     icon: 'crown',

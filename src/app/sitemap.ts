@@ -26,6 +26,14 @@ const PUBLIC_ROUTES: {
   { path: '/contact', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/support/tickets', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/store', priority: 0.6, changeFrequency: 'monthly' },
+  // Store tier detail pages — each is a static, indexable product page
+  { path: '/store/peregrinus', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/store/plebeian', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/store/libertus', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/store/eques', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/store/patrician', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/store/consul', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/store/imperator', priority: 0.5, changeFrequency: 'monthly' },
   // Legal pages — included so search engines and PayNow's review team can find them
   { path: '/legal/terms', priority: 0.4, changeFrequency: 'monthly' },
   { path: '/legal/privacy', priority: 0.4, changeFrequency: 'monthly' },
