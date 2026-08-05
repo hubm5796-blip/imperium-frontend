@@ -764,7 +764,16 @@ export default function StorePage() {
                     <span className="upgrade-tier" style={{ color: to.color }}>{to.name}</span>
                   </div>
                   <span className="upgrade-price"><PriceTag usd={up.priceUsd} /></span>
-                  <UpgradeButton productId={up.paynowProductId} />
+                  <UpgradeButton
+                    productId={up.paynowProductId}
+                    tierId={to.id}
+                    tierName={`${from.name} → ${to.name} Upgrade`}
+                    priceUsd={up.priceUsd}
+                    kind="lifetime"
+                    icon={to.icon}
+                    color={to.color}
+                    label="Upgrade"
+                  />
                 </div>
               </Reveal>
             );
@@ -873,7 +882,14 @@ export default function StorePage() {
                     <span>{pack.totalAureus.toLocaleString()} Aureus</span>
                   </div>
                 </div>
-                <UpgradeButton productId={pack.paynowProductId} label="Buy" />
+                <UpgradeButton
+                  productId={pack.paynowProductId}
+                  tierId={`aureus-${pack.totalAureus}`}
+                  tierName={`${pack.baseAureus.toLocaleString()} Aureus`}
+                  priceUsd={pack.priceUsd}
+                  kind="currency"
+                  label="Buy"
+                />
               </div>
             </Reveal>
           ))}

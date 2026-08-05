@@ -89,7 +89,9 @@ export default function CartDrawer() {
                           ? `Gift → ${item.giftRecipient}`
                           : item.kind === 'monthly'
                             ? 'Monthly'
-                            : 'Lifetime'}
+                            : item.kind === 'currency'
+                              ? 'Aureus'
+                              : 'Lifetime'}
                       </span>
                     </div>
                     <div className="cart-item-price">
@@ -300,6 +302,10 @@ export default function CartDrawer() {
         .cart-item-kind.monthly {
           background: rgba(59, 130, 246, 0.15);
           color: #60a5fa;
+        }
+        .cart-item-kind.currency {
+          background: rgba(125, 249, 192, 0.15);
+          color: #7df9c0;
         }
         .cart-item-price {
           font-size: 0.85rem;

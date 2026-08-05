@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-export type CartItemKind = 'monthly' | 'lifetime';
+export type CartItemKind = 'monthly' | 'lifetime' | 'currency';
 
 export interface CartItem {
   /** Unique key for this cart line: productId (+ giftRecipient if set). */
