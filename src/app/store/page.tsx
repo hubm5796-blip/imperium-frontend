@@ -860,15 +860,13 @@ export default function StorePage() {
             <div className="store-legal-item">
               <h3>Payment Methods &amp; Processing Times</h3>
               <p>
-                PayNow supports 120+ payment methods including credit and debit cards (Visa,
-                Mastercard, American Express, Discover, JCB, UnionPay), digital wallets (Apple Pay,
-                Google Pay, PayPal, Cash App Pay, Samsung Pay), buy-now-pay-later (Klarna, Afterpay,
-                Zip), bank transfers, prepaid vouchers (OXXO), and cryptocurrency.
-                <strong> Most major payment methods (cards, PayPal, Apple Pay, Google Pay) process
-                instantly</strong> and your perks are delivered automatically within seconds of
-                confirmation. Some methods like bank transfers and regional options may take longer
-                to confirm (minutes to hours). You will receive your items as soon as PayNow
-                confirms the payment. No manual action is needed from you or our staff.
+                PayNow supports 120+ payment methods worldwide, including major credit and debit
+                cards, digital wallets like Apple Pay and Google Pay, PayPal, buy-now-pay-later
+                options, bank transfers, and cryptocurrency. <strong>Most payment methods process
+                instantly</strong>, and your perks are delivered automatically within seconds of
+                confirmation. A small number of options may take longer to confirm, from minutes
+                up to a few hours. Either way, you&apos;ll receive your items as soon as PayNow
+                confirms the payment, no manual action needed from you or our staff.
               </p>
             </div>
             <div className="store-legal-item">
