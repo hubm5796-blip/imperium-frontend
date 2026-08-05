@@ -24,7 +24,7 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'shield',
     title: '2. Mojang EULA & Commercial Usage Guidelines',
-    body: 'Imperium MC acknowledges and complies with the Minecraft End User License Agreement and Mojang Studios\' Commercial Usage Guidelines. The store offers cosmetic items and convenience perks. We frame everything we sell as cosmetic and convenience enhancements to your experience rather than as a source of unfair competitive advantage. We do not sell anything intended to provide an unfair advantage over other players in competitive play. Perks such as sell bonuses, boosters, and auto-sell are designed as convenience features that make everyday play smoother; they are balanced and capped so the core game remains open and enjoyable for every player, including those who never purchase anything. The full Minecraft EULA is available at minecraft.net/eula and Mojang\'s Commercial Usage Guidelines at minecraft.net/en-us/usageguidelines.',
+    body: 'Imperium MC acknowledges and complies with the Minecraft End User License Agreement and Mojang Studios\' Commercial Usage Guidelines. The store offers cosmetic items and convenience perks. We frame everything we sell as cosmetic and convenience enhancements to your experience rather than as a source of unfair competitive advantage. We do not sell anything intended to provide an unfair advantage over other players in competitive play. Perks such as sell bonuses, boosters, and auto-sell are designed as convenience features that make everyday play smoother; they are balanced and capped so the core game remains open and enjoyable for every player, including those who never purchase anything. Non-paying players can earn every gameplay-affecting perk through normal play — sell bonuses are achievable through in-game progression, boosters are time-limited and available to all players during activation, and auto-sell is a quality-of-life feature that does not generate income a free player cannot also earn. The full Minecraft EULA is available at minecraft.net/eula and Mojang\'s Commercial Usage Guidelines at minecraft.net/en-us/usage-guidelines.',
   },
   {
     icon: 'crown',
@@ -68,7 +68,7 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
   },
 ];
 
-const LAST_UPDATED = 'August 3, 2026';
+const LAST_UPDATED = 'August 5, 2026';
 
 const CSS = `
 .legal-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }

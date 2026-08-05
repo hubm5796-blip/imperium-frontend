@@ -552,6 +552,7 @@ export default function StorePage() {
           </p>
           <span className="promise-pill">
             <span className="pill pill-gold">Cosmetic &amp; Convenience Perks</span>
+            <span className="pill pill-dim">No Pay-to-Win</span>
             <span className="pill pill-dim">Funds Development</span>
           </span>
         </section>

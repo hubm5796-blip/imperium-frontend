@@ -92,13 +92,33 @@ const SECTIONS: Section[] = [
     body: 'All payments on this website are processed by PayNow Services, Inc., which acts as the merchant of record and our commercial agent for payment processing. PayNow handles payment authorization, tax calculation and remittance, chargeback disputes, and refund reviews. When you make a purchase, you also agree to the PayNow Terms of Use, the PayNow Buyer Agreement, and the PayNow Platform End User License Agreement, all of which are linked on our PayNow Compliance page. PayNow\u2019s arbitration, limitation of liability, and governing law (Pennsylvania) provisions apply to every transaction.',
   },
   {
+    icon: 'coins',
+    title: '16. Payment Methods & Processing',
+    body: 'PayNow supports 120+ payment methods globally, including credit and debit cards (Visa, Mastercard, American Express, Discover, JCB, UnionPay), digital wallets (Apple Pay, Google Pay, PayPal, Cash App Pay, Venmo, Samsung Pay, Amazon Pay), buy-now-pay-later services (Klarna, Afterpay, Zip), bank transfers (SEPA, iDEAL, BLIK, Bancontact, UPI, Pix, Pay by Bank), prepaid vouchers (PaysafecCard, OXXO), cryptocurrency, Steam Skins, and numerous regional and local payment methods. The specific methods available to you depend on your country and are presented at the PayNow checkout page. We do not store, process, or transmit any payment card data — all payment information is handled directly by PayNow and its payment processors under PCI-DSS compliance. We never see your card number, bank account, or wallet credentials. By using this store, you agree to PayNow\u2019s processing of your payment through any of these methods, subject to the terms of your card issuer, bank, or wallet provider (including but not limited to Visa, Mastercard, Amex, Discover, JCB, UnionPay, PayPal, Klarna, Cash App, Apple Pay, Google Pay, and any other provider\u2019s applicable terms).',
+  },
+  {
+    icon: 'clock',
+    title: '17. Subscription Billing & Auto-Renewal Disclosure',
+    body: 'Monthly subscriptions automatically renew each billing cycle until you cancel. By subscribing, you authorize PayNow to charge your payment method on a recurring monthly basis until cancellation. You may cancel at any time from your dashboard at imperiummc.net/dashboard/subscription — cancellation stops future charges but does not refund the current billing period. You will continue to receive subscriber benefits until the end of the period you have already paid for. If your payment method fails, PayNow may retry the charge; if it cannot be processed, your subscription will be deactivated after a grace period. Pricing is displayed in USD; taxes are calculated and added by PayNow based on your jurisdiction. To cancel, avoid future charges, or update your payment method, visit your dashboard or contact us on Discord before your next billing date. (Cal. Bus. & Prof. Code § 17600 et seq.; similar auto-renewal laws apply in other U.S. states and jurisdictions.)',
+  },
+  {
+    icon: 'shield',
+    title: '18. Digital Goods & Lifetime License Terms',
+    body: 'All items sold are digital goods delivered electronically. Lifetime purchases grant a perpetual license to use the item for the lifetime of the Imperium MC server — not your lifetime or any fixed term. One-time (lifetime) purchases are a single non-recurring charge with no automatic renewal. Subscriptions are recurring charges that renew until cancelled. In-game currencies (Denarius, Aureus, Auctoritas, Civitas) have no real-world monetary value and cannot be exchanged for real money, refunded for cash, or transferred outside the game. Cosmetics, trails, and visual effects are non-transferable between accounts. All items are licensed, not sold — you receive a limited, non-exclusive, non-transferable, revocable license to use them within Imperium MC.',
+  },
+  {
+    icon: 'scale',
+    title: '19. Export & Sanctions Compliance',
+    body: 'By using this store, you represent that you are not located in a country subject to a U.S. government embargo or trade restriction, and that you are not on any restricted-party list maintained by the U.S. government (including the Specially Designated Nationals List). You agree to comply with all applicable export and import laws. (50 U.S.C. § 1701 et seq.; 15 C.F.R. Parts 730-774.)',
+  },
+  {
     icon: 'message',
-    title: '16. Contact',
-    body: 'Questions about these Terms, account issues, or any dispute should be raised first through the ticket system in our Discord. Reaching out directly lets our staff resolve most matters quickly before they escalate.',
+    title: '20. Contact',
+    body: 'Questions about these Terms, account issues, billing, or any dispute should be raised first through the ticket system in our Discord. Reaching out directly lets our staff resolve most matters quickly before they escalate. For privacy or data requests, email privacy@imperiummc.net.',
   },
 ];
 
-const LAST_UPDATED = 'August 3, 2026';
+const LAST_UPDATED = 'August 5, 2026';
 
 const CSS = `
 .legal-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }
