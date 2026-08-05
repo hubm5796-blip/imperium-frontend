@@ -24,6 +24,18 @@
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
 	},
+	// Declared here (not just the dashboard) because Workers Builds treats this
+	// file as authoritative on every Git-triggered deploy -- a binding set only
+	// via the dashboard gets silently dropped on the next deploy. Backs
+	// OpenNext's incremental cache (see open-next.config.ts) so pages don't
+	// fully re-render from scratch on every single request, which was causing
+	// "Worker exceeded resource limits" under repeated rapid navigation.
+	"r2_buckets": [
+		{
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "imperiummc-cache"
+		}
+	],
 	"vars": {
 		// Plaintext vars declared here are baked into the deploy. Secrets
 		// (JWT_SECRET, BOT_API_TOKEN) are NOT declared here — they're set in the
