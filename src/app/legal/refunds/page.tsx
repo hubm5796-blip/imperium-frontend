@@ -128,7 +128,7 @@ const CSS = `
 
 export default function RefundsPage() {
   return (
-    <SiteLayout>
+    <SiteLayout notranslate>
       <Styles css={CSS} />
 
       <section className="legal-head">

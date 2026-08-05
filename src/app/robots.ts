@@ -23,11 +23,20 @@ const AI_CRAWLERS = [
   'cohere-ai',
   'Bytespider',
   'Amazonbot',
+  'Applebot',
   'Applebot-Extended',
   'Meta-ExternalAgent',
   'FacebookBot',
   'CCBot',
   'MojeekBot',
+  'YouBot',
+  'Diffbot',
+  'Omgili',
+  'Omgilibot',
+  'ImagesiftBot',
+  'PiplBot',
+  'AdsBot-Google',
+  'anthropic-ai',
 ];
 
 export default function robots(): MetadataRoute.Robots {

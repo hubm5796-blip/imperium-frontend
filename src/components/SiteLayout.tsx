@@ -12,13 +12,18 @@ import Footer from './Footer';
 export default function SiteLayout({
   children,
   width = 'default',
+  notranslate = false,
 }: {
   children: ReactNode;
   width?: 'default' | 'wide' | 'full';
+  /** When true, adds translate="no" to prevent Google Translate from machine-translating
+   *  this page. Used on legal pages (binding terms must stay in original English) and
+   *  the dashboard (live game data, UUIDs, numbers would be corrupted by translation). */
+  notranslate?: boolean;
 }) {
   const maxW = width === 'full' ? '100%' : width === 'wide' ? '1340px' : '1240px';
   return (
-    <div className="site-shell">
+    <div className="site-shell" translate={notranslate ? 'no' : undefined}>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>

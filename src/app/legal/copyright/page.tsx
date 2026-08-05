@@ -93,7 +93,7 @@ const CSS = `
 
 export default function CopyrightPage() {
   return (
-    <SiteLayout>
+    <SiteLayout notranslate>
       <Styles css={CSS} />
 
       <section className="legal-head">

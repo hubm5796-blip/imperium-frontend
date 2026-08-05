@@ -45,10 +45,13 @@ const PUBLIC_ROUTES: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Fixed date per deploy — Google ignores lastModified when it detects every URL reporting
+  // "now" on every fetch. A stable date tied to the actual deploy is more useful to crawlers
+  // and tells them when the content genuinely changed.
+  const lastModified = new Date('2026-08-04');
   return PUBLIC_ROUTES.map(({ path, priority, changeFrequency }) => ({
     url: `${siteUrl}${path}`,
-    lastModified: now,
+    lastModified,
     changeFrequency,
     priority,
   }));

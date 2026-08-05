@@ -119,7 +119,7 @@ const CSS = `
 
 export default function EulaPage() {
   return (
-    <SiteLayout>
+    <SiteLayout notranslate>
       <Styles css={CSS} />
 
       <section className="legal-head">

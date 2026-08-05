@@ -225,7 +225,7 @@ function ToCText() {
 
 export default function TermsPage() {
   return (
-    <SiteLayout>
+    <SiteLayout notranslate>
       <ToCText />
     </SiteLayout>
   );

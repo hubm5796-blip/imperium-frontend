@@ -61,7 +61,7 @@ const USES: { icon: IconName; title: string; body: string }[] = [
   },
 ];
 
-const LAST_UPDATED = 'July 29, 2026';
+const LAST_UPDATED = 'August 4, 2026';
 
 const CSS = `
 .legal-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }
@@ -108,7 +108,7 @@ const CSS = `
 
 export default function PrivacyPage() {
   return (
-    <SiteLayout>
+    <SiteLayout notranslate>
       <Styles css={CSS} />
 
       <section className="legal-head">
@@ -247,6 +247,125 @@ export default function PrivacyPage() {
               for details on what they handle.
             </p>
           </section>
+
+          <section className="card legal-card">
+            <div className="legal-card-head">
+              <span className="legal-card-icon" aria-hidden>
+                <Icon name="scale" size={22} />
+              </span>
+              <h2>Lawful basis for processing (GDPR Art. 6)</h2>
+            </div>
+            <p>
+              Under the EU/UK GDPR, we process your personal data on the following lawful bases:
+            </p>
+            <p>
+              <strong>Performance of a contract</strong> (Art. 6(1)(b)) — when you create an account,
+              link your Minecraft UUID, or make a purchase, we process the data necessary to provide
+              the service you requested (gameplay state, rank, currency balances, order fulfillment).
+            </p>
+            <p>
+              <strong>Legitimate interests</strong> (Art. 6(1)(f)) — we process gameplay statistics,
+              IP addresses for anti-cheat and ban-evasion prevention, and leaderboards because these
+              are necessary to run a fair, functional multiplayer game. Our legitimate interest is
+              maintaining game integrity and community safety. You may object to processing based on
+              legitimate interests by contacting us.
+            </p>
+            <p>
+              <strong>Consent</strong> (Art. 6(1)(a)) — when you choose to link your Discord account,
+              you consent to that data transfer. You can withdraw consent at any time by unlinking in
+              your dashboard or contacting us.
+            </p>
+            <p>
+              <strong>Legal obligation</strong> (Art. 6(1)(c)) — we may retain certain data where
+              required by law (e.g., financial transaction records for tax compliance).
+            </p>
+          </section>
+
+          <section className="card legal-card">
+            <div className="legal-card-head">
+              <span className="legal-card-icon" aria-hidden>
+                <Icon name="shield" size={22} />
+              </span>
+              <h2>International data transfers</h2>
+            </div>
+            <p>
+              Your data is processed by services hosted primarily in the United States. When we
+              transfer personal data outside the EU/UK, we rely on the{' '}
+              <a
+                href="https://www.dataprivacyframework.gov/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                EU-U.S. Data Privacy Framework
+              </a>{' '}
+              and the UK Extension to the DPF, under which our U.S.-based providers (Cloudflare,
+              Neon, PayNow) are certified or covered. For providers not covered by the DPF, we rely
+              on Standard Contractual Clauses or equivalent safeguards.
+            </p>
+            <p>
+              <strong>Where your data lives:</strong>
+            </p>
+            <ul style={{ marginLeft: '1.5rem', color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <li><strong>Cloudflare</strong> (US/global edge) — website hosting, CDN, analytics</li>
+              <li><strong>Neon (PostgreSQL)</strong> (US, AWS us-east-1) — game database</li>
+              <li><strong>Upstash (Redis)</strong> (US/global) — session and heartbeat data</li>
+              <li><strong>Discord</strong> (US) — OAuth login, community</li>
+              <li><strong>PayNow Services, Inc.</strong> (US, Pennsylvania) — payment processing</li>
+            </ul>
+          </section>
+
+          <section className="card legal-card">
+            <div className="legal-card-head">
+              <span className="legal-card-icon" aria-hidden>
+                <Icon name="settings" size={22} />
+              </span>
+              <h2>Sub-processors</h2>
+            </div>
+            <p>
+              We use the following third-party services to operate Imperium MC. Each processes
+              personal data on our behalf under their own privacy policies:
+            </p>
+            <ul style={{ marginLeft: '1.5rem', color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '0.95rem' }}>
+              <li><strong>Cloudflare, Inc.</strong> — web hosting, DNS, security, cookieless analytics</li>
+              <li><strong>Neon</strong> — PostgreSQL database hosting</li>
+              <li><strong>Upstash</strong> — Redis cache and session storage</li>
+              <li><strong>Discord (Discord Inc.)</strong> — OAuth2 authentication, community platform</li>
+              <li><strong>PayNow Services, Inc.</strong> — merchant of record, payment processing</li>
+              <li><strong>Mojang Studios / Microsoft</strong> — Minecraft UUID and username resolution</li>
+            </ul>
+            <p>
+              We do not sell your personal data to any third party, and we do not share it for
+              advertising purposes.
+            </p>
+          </section>
+
+          <section className="card legal-card">
+            <div className="legal-card-head">
+              <span className="legal-card-icon" aria-hidden>
+                <Icon name="ban" size={22} />
+              </span>
+              <h2>California privacy rights (CCPA / CPRA)</h2>
+            </div>
+            <p>
+              If you are a California resident, under the California Consumer Privacy Act (CCPA) and
+              California Privacy Rights Act (CPRA), you have the right to: know what personal data we
+              collect; request deletion of your data; request correction; opt out of the &ldquo;sale&rdquo;
+              or &ldquo;sharing&rdquo; of your personal data; and not be discriminated against for
+              exercising these rights.
+            </p>
+            <p>
+              <strong>Do Not Sell or Share:</strong> Imperium MC does not sell or share your personal
+              data for monetary or other valuable consideration, as those terms are defined under
+              CCPA. We do not engage in cross-context behavioral advertising. No opt-out is needed
+              because we do not engage in these practices. If our practices change, we will provide
+              a &ldquo;Do Not Sell or Share My Personal Information&rdquo; link on this page.
+            </p>
+            <p>
+              To exercise any CCPA right, contact us at{' '}
+              <a href="mailto:privacy@imperiummc.net">privacy@imperiummc.net</a> or via Discord. We
+              will verify your identity before responding, within 45 days as required by law.
+            </p>
+          </section>
         </Reveal>
       </div>
 
@@ -254,8 +373,10 @@ export default function PrivacyPage() {
         <section className="card legal-foot">
           <h2>Have a privacy question?</h2>
           <p>
-            Open a ticket in our Discord for any access, correction, or deletion request. A staff
-            member will help verify your identity and respond.
+            For any access, correction, deletion, or export request, contact us at{' '}
+            <a href="mailto:privacy@imperiummc.net">privacy@imperiummc.net</a> or open a ticket in our
+            Discord. A staff member will help verify your identity and respond within the timeframe
+            required by your jurisdiction&apos;s law.
           </p>
           <div className="legal-cta">
             <a

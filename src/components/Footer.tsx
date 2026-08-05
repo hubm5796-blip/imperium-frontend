@@ -11,6 +11,7 @@ import {
   NAV_ITEMS,
   SERVER_IP,
 } from '@/lib/site';
+import LanguageSwitcher from './LanguageSwitcher';
 
 /* A subset of NAV_ITEMS for the "Quick Links" column — the full game pages. */
 const QUICK_LINKS = NAV_ITEMS;
@@ -207,6 +208,10 @@ export default function Footer() {
             </p>
           </div>
           <div className="footer-bottom-right">
+            {/* Language switcher — notranslate so it stays functional in all languages */}
+            <div className="notranslate" translate="no">
+              <LanguageSwitcher />
+            </div>
             <a
               href="https://paynow.gg/legal/terms-of-use"
               target="_blank"

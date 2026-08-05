@@ -157,7 +157,7 @@ const CSS = `
 
 export default function PayNowCompliancePage() {
   return (
-    <SiteLayout>
+    <SiteLayout notranslate>
       <Styles css={CSS} />
 
       <section className="legal-head">

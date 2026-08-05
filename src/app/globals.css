@@ -681,6 +681,28 @@ h1, h2, h3, h4, h5 {
   body { background-attachment: scroll; }
 }
 
+/* ===================== Accessibility: Windows high contrast ===================== */
+@media (forced-colors: active) {
+  /* Let the OS high-contrast theme control colors. Borders become visible and
+     gold accent colors are replaced with the user's system highlight color. */
+  .btn, .card, .legal-card, .platform-btn, .nav-cart-btn, .checkout-agree,
+  .cart-agree, .gift-panel, .nav-btn, .status-pill {
+    border: 1px solid CanvasText !important;
+  }
+  .btn-gold, .nav-btn-gold, .cart-checkout-btn {
+    forced-color-adjust: none;
+    background: HighlightText !important;
+    color: Highlight !important;
+    border-color: Highlight !important;
+  }
+  .text-gradient-gold, .imperium-gold, [style*="d4af37"] {
+    forced-color-adjust: none;
+    color: Highlight !important;
+  }
+  /* Keep icons and decorative SVGs visible */
+  svg { fill: currentColor !important; }
+}
+
 /* ===================== Accessibility: focus-visible ===================== */
 /* Visible, high-contrast focus ring for keyboard navigation only
    (mouse/tap users don't see it). Gold outline meets WCAG AA against

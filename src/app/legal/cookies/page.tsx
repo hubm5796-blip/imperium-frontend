@@ -94,7 +94,7 @@ const CSS = `
 
 export default function CookiePage() {
   return (
-    <SiteLayout>
+    <SiteLayout notranslate>
       <Styles css={CSS} />
 
       <section className="legal-head">

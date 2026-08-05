@@ -2,11 +2,12 @@
 const ContentSecurityPolicy = [
   "default-src 'self'",
   // Next.js injects inline style tags, so 'unsafe-inline' is required for styles.
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https:",
+  // Google Translate widget needs its scripts/styles/images from translate.google.com.
+  "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com",
+  "style-src 'self' 'unsafe-inline' https: https://translate.googleapis.com",
   "img-src 'self' data: https: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.imperiummc.net https://discord.com https://cdn.discordapp.com https://mc-heads.net",
+  "connect-src 'self' https://api.imperiummc.net https://discord.com https://cdn.discordapp.com https://mc-heads.net https://translate.google.com https://translate.googleapis.com",
   "frame-ancestors 'none'",
   "form-action 'self' https://discord.com",
   "base-uri 'self'",
