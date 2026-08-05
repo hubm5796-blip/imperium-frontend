@@ -7,6 +7,10 @@ import {
   TWITTER_URL,
   YOUTUBE_URL,
   TIKTOK_URL,
+  FACEBOOK_URL,
+  TWITCH_URL,
+  INSTAGRAM_URL,
+  REDDIT_URL,
   NAV_ITEMS,
   SERVER_IP,
 } from '@/lib/site';
@@ -36,15 +40,19 @@ const LEGAL_LINKS: { label: string; href: string }[] = [
 const SOCIALS: {
   label: string;
   href: string;
-  icon: 'discord' | 'tiktok' | 'youtube' | 'x';
+  icon: 'discord' | 'tiktok' | 'youtube' | 'x' | 'facebook' | 'twitch' | 'instagram' | 'reddit';
 }[] = [
   { label: 'Discord', href: DISCORD_URL, icon: 'discord' },
   { label: 'TikTok', href: TIKTOK_URL, icon: 'tiktok' },
   { label: 'YouTube', href: YOUTUBE_URL, icon: 'youtube' },
   { label: 'X / Twitter', href: TWITTER_URL, icon: 'x' },
+  { label: 'Instagram', href: INSTAGRAM_URL, icon: 'instagram' },
+  { label: 'Facebook', href: FACEBOOK_URL, icon: 'facebook' },
+  { label: 'Twitch', href: TWITCH_URL, icon: 'twitch' },
+  { label: 'Reddit', href: REDDIT_URL, icon: 'reddit' },
 ];
 
-function SocialIcon({ name }: { name: 'discord' | 'tiktok' | 'youtube' | 'x' }) {
+function SocialIcon({ name }: { name: 'discord' | 'tiktok' | 'youtube' | 'x' | 'facebook' | 'twitch' | 'instagram' | 'reddit' }) {
   switch (name) {
     case 'discord':
       return (
@@ -68,6 +76,33 @@ function SocialIcon({ name }: { name: 'discord' | 'tiktok' | 'youtube' | 'x' }) 
       return (
         <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+        </svg>
+      );
+    case 'facebook':
+      return (
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.77l-.44 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z" />
+        </svg>
+      );
+    case 'twitch':
+      return (
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <path d="M4.15 2 2 6.6v13.25h5v2.15h3.1L12.85 20H17l4-4V2H4.15Zm15 13.15-2.5 2.5h-4l-2.15 2.15V17.65H6.7V3.85h12.45v11.3Z" />
+          <path d="M15.5 6.9h-1.85v5.65h1.85V6.9ZM10.6 6.9H8.75v5.65h1.85V6.9Z" />
+        </svg>
+      );
+    case 'instagram':
+      return (
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+          <circle cx="12" cy="12" r="4.4" />
+          <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'reddit':
+      return (
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <path d="M22 12.29c0-1.24-1.01-2.25-2.25-2.25-.6 0-1.15.24-1.55.62-1.5-1.03-3.55-1.7-5.82-1.78l1.15-3.66 3.14.75a1.65 1.65 0 1 0 .2-.9l-3.5-.84a.47.47 0 0 0-.56.32l-1.3 4.13c-2.32.05-4.42.72-5.94 1.77a2.24 2.24 0 0 0-1.54-.61A2.25 2.25 0 0 0 2.75 12.3c0 .85.45 1.6 1.12 2.02a3.6 3.6 0 0 0-.05.58c0 2.87 3.55 5.2 7.93 5.2s7.93-2.33 7.93-5.2c0-.2-.02-.39-.05-.58.67-.42 1.12-1.17 1.12-2.02Zm-13.98 1.4a1.32 1.32 0 1 1 2.64 0 1.32 1.32 0 0 1-2.64 0Zm7.28 3.63c-.85.85-2.47.91-2.94.91-.47 0-2.1-.06-2.94-.91a.47.47 0 0 1 .67-.67c.5.5 1.6.68 2.27.68.67 0 1.78-.18 2.27-.68a.47.47 0 0 1 .67.67Zm-.22-2.3a1.32 1.32 0 1 1 0-2.64 1.32 1.32 0 0 1 0 2.64Z" />
         </svg>
       );
   }

@@ -7,6 +7,10 @@ export const DISCORD_URL = 'https://discord.gg/9qdP3Uqx3q';
 export const TWITTER_URL = 'https://x.com/PlayImperiumMC';
 export const YOUTUBE_URL = 'https://www.youtube.com/@PlayImperiumMC';
 export const TIKTOK_URL = 'https://www.tiktok.com/@playimperium_mc';
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61591393622123';
+export const TWITCH_URL = 'https://www.twitch.tv/playimperiummc';
+export const INSTAGRAM_URL = 'https://www.instagram.com/playimperium_mc/';
+export const REDDIT_URL = 'https://www.reddit.com/r/ImperiumMC/';
 
 /** Minecraft server IP shown in the navbar pill / footer. */
 export const SERVER_IP = 'play.imperiummc.net';

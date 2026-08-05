@@ -139,6 +139,10 @@ const orgLd = {
     'https://x.com/PlayImperiumMC',
     'https://www.youtube.com/@PlayImperiumMC',
     'https://www.tiktok.com/@playimperium_mc',
+    'https://www.facebook.com/profile.php?id=61591393622123',
+    'https://www.twitch.tv/playimperiummc',
+    'https://www.instagram.com/playimperium_mc/',
+    'https://www.reddit.com/r/ImperiumMC/',
   ],
 };
 

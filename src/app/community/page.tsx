@@ -9,6 +9,10 @@ import {
   TWITTER_URL,
   YOUTUBE_URL,
   TIKTOK_URL,
+  FACEBOOK_URL,
+  TWITCH_URL,
+  INSTAGRAM_URL,
+  REDDIT_URL,
 } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -65,6 +69,10 @@ const SOCIALS: { name: string; handle: string; href: string; icon: IconName; acc
   { name: 'TikTok', handle: '@playimperium_mc', href: TIKTOK_URL, icon: 'sparkles', accent: '#ff0050' },
   { name: 'YouTube', handle: '@PlayImperiumMC', href: YOUTUBE_URL, icon: 'star', accent: '#ff0000' },
   { name: 'Twitter', handle: '@PlayImperiumMC', href: TWITTER_URL, icon: 'message', accent: '#1d9bf0' },
+  { name: 'Instagram', handle: '@playimperium_mc', href: INSTAGRAM_URL, icon: 'palette', accent: '#e1306c' },
+  { name: 'Facebook', handle: 'Imperium MC', href: FACEBOOK_URL, icon: 'users', accent: '#1877f2' },
+  { name: 'Twitch', handle: 'playimperiummc', href: TWITCH_URL, icon: 'activity', accent: '#9146ff' },
+  { name: 'Reddit', handle: 'r/ImperiumMC', href: REDDIT_URL, icon: 'megaphone', accent: '#ff4500' },
 ];
 
 const CSS = `
