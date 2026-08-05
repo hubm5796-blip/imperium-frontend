@@ -1,6 +1,7 @@
 import './globals.css';
 import './font-faces.css';
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Providers } from './Providers';
 import { SITE_URL } from '@/lib/api';
 
@@ -181,10 +182,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             })}
           />
         ) : null}
-        {/* Google Translate Website Widget is loaded client-side by the
-            LanguageSwitcher component (see LanguageSwitcher.tsx useEffect).
-            We don't inject it here because dangerouslySetInnerHTML scripts
-            don't execute on Cloudflare Workers / OpenNext runtime. */}
+        {/* Google Translate Website Widget — loaded via next/script which works
+            on Cloudflare Workers. The init callback creates the hidden widget
+            element that the LanguageSwitcher uses for language switching. */}
+        <Script
+          id="google-translate-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              function googleTranslateElementInit() {
+                if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+                  new google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: 'en,es,pt,pt-BR,fr,de,it,ru,pl,nl,tr,ar,ja,ko,zh-CN,zh-TW,vi,th,id,ms,fil,hi,bn,ur,fa,uk,cs,sv,da,fi,no,el,ro,hu,he',
+                    layout: 0,
+                    autoDisplay: false,
+                  }, 'google_translate_element');
+                }
+              }
+            `,
+          }}
+        />
+        <Script
+          id="google-translate-script"
+          src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
