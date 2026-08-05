@@ -1,4 +1,4 @@
-import { signJWT, AUTH_COOKIE } from '@/lib/jwt';
+import { signJWT, AUTH_COOKIE, SESSION_TTL_SECONDS } from '@/lib/jwt';
 
 export const runtime = 'nodejs';
 
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     status: 200,
     headers: {
       'Content-Type': 'application/json',
-      'Set-Cookie': `${AUTH_COOKIE}=${jwt}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800`,
+      'Set-Cookie': `${AUTH_COOKIE}=${jwt}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`,
     },
   });
 }

@@ -204,10 +204,16 @@ export default function Footer() {
             </p>
           </div>
           <div className="footer-bottom-right">
-            <span className="footer-paynow" title="Powered by PayNow">
+            <a
+              href="https://paynow.gg/legal/terms-of-use"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-paynow"
+              title="Payments powered by PayNow — Terms of Service"
+            >
               <span className="footer-paynow-label">Powered by</span>
               <span className="footer-paynow-name">PayNow</span>
-            </span>
+            </a>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { signJWT, AUTH_COOKIE } from '@/lib/jwt';
+import { signJWT, AUTH_COOKIE, SESSION_TTL_SECONDS } from '@/lib/jwt';
 import { resolveMcUuid, BACKEND_URL } from '@/lib/session';
 
 export const runtime = 'nodejs';
@@ -93,7 +93,7 @@ export async function GET(request: Request) {
   return new Response(null, {
     status: 302,
     headers: {
-      'Set-Cookie': `${AUTH_COOKIE}=${jwt}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800`,
+      'Set-Cookie': `${AUTH_COOKIE}=${jwt}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`,
       Location: new URL('/dashboard', request.url).toString(),
     },
   });

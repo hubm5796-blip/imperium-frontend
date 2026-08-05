@@ -76,10 +76,21 @@ export interface SessionPayload {
   mcUuid?: string;
 }
 
+// 400 days — the practical ceiling for a cookie's lifetime (Chrome and the
+// current cookie spec both hard-cap Max-Age there; asking for longer just
+// gets silently clamped). A session should only end because the user logs
+// out or clears cookies, not because of an arbitrary shorter expiry, so this
+// is set to the actual maximum rather than something shorter like 7 or 30
+// days. Exported so every Set-Cookie header uses the exact same number as
+// the JWT's own exp claim — if they drift, the cookie could outlive the
+// token's signature validity (or vice versa), and only one of the two
+// mismatches is obvious to a user hitting it.
+export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 400;
+
 /** Sign a session payload into an HS256 JWT valid for `ttlSeconds`. */
 export async function signJWT(
   payload: SessionPayload,
-  ttlSeconds = 60 * 60 * 24 * 7
+  ttlSeconds = SESSION_TTL_SECONDS
 ): Promise<string> {
   const header = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
   const now = Math.floor(Date.now() / 1000);
