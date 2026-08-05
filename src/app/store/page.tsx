@@ -863,12 +863,12 @@ export default function StorePage() {
                 PayNow supports 120+ payment methods including credit and debit cards (Visa,
                 Mastercard, American Express, Discover, JCB, UnionPay), digital wallets (Apple Pay,
                 Google Pay, PayPal, Cash App Pay, Samsung Pay), buy-now-pay-later (Klarna, Afterpay,
-                Zip), bank transfers, prepaid vouchers (Paysafecard, OXXO), and cryptocurrency.
+                Zip), bank transfers, prepaid vouchers (OXXO), and cryptocurrency.
                 <strong> Most major payment methods (cards, PayPal, Apple Pay, Google Pay) process
                 instantly</strong> and your perks are delivered automatically within seconds of
-                confirmation. Some methods like bank transfers, Paysafecard, and regional options
-                may take longer to confirm (minutes to hours). You will receive your items as soon
-                as PayNow confirms the payment. No manual action is needed from you or our staff.
+                confirmation. Some methods like bank transfers and regional options may take longer
+                to confirm (minutes to hours). You will receive your items as soon as PayNow
+                confirms the payment. No manual action is needed from you or our staff.
               </p>
             </div>
             <div className="store-legal-item">
@@ -880,16 +880,6 @@ export default function StorePage() {
                 If you don&apos;t receive your items within 10 minutes of payment confirmation,
                 open a <Link href="/support/tickets">support ticket</Link> and we will resolve it
                 promptly.
-              </p>
-            </div>
-            <div className="store-legal-item">
-              <h3>Paysafecard Notice</h3>
-              <p>
-                Paysafecard is available as a prepaid payment option. It may carry additional
-                processing fees (up to 12% depending on region) and processing time may be slower
-                than card payments. Paysafecard purchases are subject to Paysafecard&apos;s own
-                terms and age restrictions, which vary by country. Refunds for Paysafecard
-                purchases follow our standard Refund Policy and PayNow&apos;s 14-day review window.
               </p>
             </div>
           </div>
