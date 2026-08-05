@@ -28,6 +28,9 @@ const LEGAL_LINKS: { label: string; href: string }[] = [
   { label: 'Privacy Policy', href: '/legal/privacy' },
   { label: 'EULA', href: '/legal/eula' },
   { label: 'Refund Policy', href: '/legal/refunds' },
+  { label: 'Cookie Policy', href: '/legal/cookies' },
+  { label: 'Copyright Policy', href: '/legal/copyright' },
+  { label: 'PayNow Compliance', href: '/legal/paynow' },
 ];
 
 const SOCIALS: {

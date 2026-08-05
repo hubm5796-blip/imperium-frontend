@@ -24,7 +24,7 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'shield',
     title: '2. Mojang EULA & Commercial Usage Guidelines',
-    body: 'Imperium MC acknowledges and complies with the Minecraft End User License Agreement and Mojang Studios\' Commercial Usage Guidelines. The store offers cosmetic items and convenience perks. We frame everything we sell as cosmetic and convenience enhancements to your experience rather than as a source of unfair competitive advantage. We do not sell anything intended to provide an unfair advantage over other players in competitive play. Perks such as sell bonuses, boosters, and auto-sell are designed as convenience features that make everyday play smoother; they are balanced and capped so the core game remains open and enjoyable for every player, including those who never purchase anything.',
+    body: 'Imperium MC acknowledges and complies with the Minecraft End User License Agreement and Mojang Studios\' Commercial Usage Guidelines. The store offers cosmetic items and convenience perks. We frame everything we sell as cosmetic and convenience enhancements to your experience rather than as a source of unfair competitive advantage. We do not sell anything intended to provide an unfair advantage over other players in competitive play. Perks such as sell bonuses, boosters, and auto-sell are designed as convenience features that make everyday play smoother; they are balanced and capped so the core game remains open and enjoyable for every player, including those who never purchase anything. The full Minecraft EULA is available at minecraft.net/eula and Mojang\'s Commercial Usage Guidelines at minecraft.net/en-us/usageguidelines.',
   },
   {
     icon: 'crown',
@@ -61,9 +61,14 @@ const SECTIONS: { icon: IconName; title: string; body: string }[] = [
     title: '9. Changes to This EULA',
     body: 'We may update this EULA as the store evolves. Material changes will be announced in our Discord and reflected in the "last updated" date. Continued use of purchased items after changes take effect constitutes acceptance of the revised EULA.',
   },
+  {
+    icon: 'crown',
+    title: '10. PayNow Platform EULA Also Applies',
+    body: 'Because payments are processed by PayNow Services, Inc. as the merchant of record, your purchase is also subject to the PayNow Platform End User License Agreement. Under that agreement, items are licensed (not sold) on a non-transferable basis, AS-IS with no warranty, and PayNow\'s liability is capped at $50. Refund requests may be submitted to PayNow within 14 days of purchase. The full PayNow Platform EULA is linked on our PayNow Compliance page. See also our Terms of Service and Refund Policy for the complete picture.',
+  },
 ];
 
-const LAST_UPDATED = 'July 29, 2026';
+const LAST_UPDATED = 'August 3, 2026';
 
 const CSS = `
 .legal-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }

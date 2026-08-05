@@ -26,6 +26,14 @@ const PUBLIC_ROUTES: {
   { path: '/contact', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/support/tickets', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/store', priority: 0.6, changeFrequency: 'monthly' },
+  // Legal pages — included so search engines and PayNow's review team can find them
+  { path: '/legal/terms', priority: 0.4, changeFrequency: 'monthly' },
+  { path: '/legal/privacy', priority: 0.4, changeFrequency: 'monthly' },
+  { path: '/legal/eula', priority: 0.4, changeFrequency: 'monthly' },
+  { path: '/legal/refunds', priority: 0.4, changeFrequency: 'monthly' },
+  { path: '/legal/cookies', priority: 0.3, changeFrequency: 'monthly' },
+  { path: '/legal/copyright', priority: 0.3, changeFrequency: 'monthly' },
+  { path: '/legal/paynow', priority: 0.4, changeFrequency: 'monthly' },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

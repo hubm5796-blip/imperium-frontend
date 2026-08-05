@@ -46,6 +46,11 @@ const POLICY_POINTS: { icon: IconName; title: string; body: string }[] = [
     title: 'Where Non-Waivable Law Requires It',
     body: 'Some jurisdictions give consumers a statutory right to a refund or withdrawal that cannot be waived or contracted away — for example, certain protections for unauthorized or fraudulent transactions. Where a non-waivable legal right genuinely applies, we will honor it. Voluntary change-of-mind refunds and the EU/UK 14-day cooling-off period do NOT apply here, because you consent to immediate delivery of digital content at the time of purchase and that right lapses once delivery begins. Contact us to invoke a legal right.',
   },
+  {
+    icon: 'crown',
+    title: 'PayNow as Merchant of Record',
+    body: 'All payments on this site are processed by PayNow Services, Inc., which acts as the merchant of record and our commercial agent. Per the PayNow Platform EULA, refund requests may be submitted to PayNow within fourteen (14) days of the transaction date. PayNow reviews all refund requests in its sole discretion. If PayNow denies your request, you may escalate it to us directly via Discord. Note that PayNow retains the original transaction fees on any refund processed, and approved refunds are returned to your original payment method where possible.',
+  },
 ];
 
 const STEPS: { step: string; title: string; body: string }[] = [
@@ -66,7 +71,7 @@ const STEPS: { step: string; title: string; body: string }[] = [
   },
 ];
 
-const LAST_UPDATED = 'July 29, 2026';
+const LAST_UPDATED = 'August 3, 2026';
 
 const CSS = `
 .legal-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }

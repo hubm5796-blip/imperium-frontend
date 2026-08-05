@@ -82,13 +82,23 @@ const SECTIONS: Section[] = [
     body: 'We may update these Terms at any time. Material changes will be announced in our Discord, and the "last updated" date below will reflect the revision. Continued use of the Service after changes take effect constitutes your acceptance of the updated Terms. It is your responsibility to review these Terms periodically.',
   },
   {
+    icon: 'user',
+    title: '14. Age Requirement — 18+',
+    body: 'You must be at least 18 years of age (or the age of legal majority in your jurisdiction, whichever is higher) to use this website or purchase anything from our store. By using the Service and completing a purchase, you represent and warrant that you are 18 or older and have the legal capacity to enter into a binding agreement. If we discover that you are under 18, your account may be terminated and all purchases voided without refund. This age requirement exists because our payment processor, PayNow, requires all users to be adults, and because purchases constitute legally binding contracts.',
+  },
+  {
+    icon: 'crown',
+    title: '15. PayNow as Merchant of Record',
+    body: 'All payments on this website are processed by PayNow Services, Inc., which acts as the merchant of record and our commercial agent for payment processing. PayNow handles payment authorization, tax calculation and remittance, chargeback disputes, and refund reviews. When you make a purchase, you also agree to the PayNow Terms of Use, the PayNow Buyer Agreement, and the PayNow Platform End User License Agreement, all of which are linked on our PayNow Compliance page. PayNow\u2019s arbitration, limitation of liability, and governing law (Pennsylvania) provisions apply to every transaction.',
+  },
+  {
     icon: 'message',
-    title: '14. Contact',
+    title: '16. Contact',
     body: 'Questions about these Terms, account issues, or any dispute should be raised first through the ticket system in our Discord. Reaching out directly lets our staff resolve most matters quickly before they escalate.',
   },
 ];
 
-const LAST_UPDATED = 'July 29, 2026';
+const LAST_UPDATED = 'August 3, 2026';
 
 const CSS = `
 .legal-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }

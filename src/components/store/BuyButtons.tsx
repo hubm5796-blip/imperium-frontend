@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 import type { DonorTier } from '@/lib/gamedata';
@@ -22,6 +23,9 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
   const [recipient, setRecipient] = useState('');
   const [platform, setPlatform] = useState<'java' | 'bedrock'>('java');
 
+  // Checkout agreement — user must confirm 18+ and agree to terms before we redirect to PayNow.
+  const [agreed, setAgreed] = useState(false);
+
   function requireAuth(): boolean {
     if (!user) {
       // Send to login page (NOT Discord) — user can choose webcode or Discord
@@ -31,9 +35,18 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
     return true;
   }
 
+  function requireAgreement(): boolean {
+    if (!agreed) {
+      setError('Please confirm you are 18+ and agree to the Terms, EULA, and Refund Policy.');
+      return false;
+    }
+    return true;
+  }
+
   async function buy(kind: 'monthly' | 'lifetime') {
     setError(null);
     if (!requireAuth()) return;
+    if (!requireAgreement()) return;
 
     const productId =
       kind === 'monthly' ? tier.paynowSubscriptionProductId : tier.paynowLifetimeProductId;
@@ -55,6 +68,7 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
   async function sendGift() {
     setError(null);
     if (!requireAuth()) return;
+    if (!requireAgreement()) return;
 
     const productId = tier.paynowLifetimeProductId;
     if (!productId) return;
@@ -109,6 +123,23 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
           Gift
         </button>
       </div>
+
+      {/* Checkout agreement — required before any purchase */}
+      <label className="checkout-agree">
+        <input
+          type="checkbox"
+          checked={agreed}
+          onChange={(e) => setAgreed(e.target.checked)}
+        />
+        <span>
+          I am 18 or older and agree to the{' '}
+          <Link href="/legal/terms" target="_blank">Terms</Link>,{' '}
+          <Link href="/legal/eula" target="_blank">EULA</Link>, and{' '}
+          <Link href="/legal/refunds" target="_blank">Refund Policy</Link>. Payments are processed by
+          PayNow as merchant of record; the{' '}
+          <Link href="/legal/paynow" target="_blank">PayNow agreements</Link> also apply.
+        </span>
+      </label>
 
       {giftOpen ? (
         <div className="gift-panel">
@@ -177,6 +208,25 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
           background: transparent;
           border: 1px solid var(--border);
           color: var(--text-muted);
+        }
+        .checkout-agree {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.5rem;
+          margin-top: 0.75rem;
+          font-size: 0.75rem;
+          color: var(--text-muted);
+          line-height: 1.5;
+          cursor: pointer;
+        }
+        .checkout-agree input {
+          margin-top: 0.15rem;
+          flex-shrink: 0;
+          accent-color: var(--imperium-gold);
+        }
+        .checkout-agree a {
+          color: var(--imperium-gold);
+          text-decoration: underline;
         }
         .buy-error {
           width: 100%;

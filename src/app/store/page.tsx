@@ -461,6 +461,38 @@ export default function StorePage() {
             text-align: right;
           }
           /* CTA */
+          .store-legal {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.5rem 1rem;
+          }
+          .store-legal-grid {
+            display: grid;
+            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+          }
+          .store-legal-item {
+            padding: 1.2rem 1.35rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg, 12px);
+            background: var(--bg-card);
+          }
+          .store-legal-item h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--imperium-gold);
+            margin-bottom: 0.5rem;
+          }
+          .store-legal-item p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0;
+          }
+          .store-legal-item a {
+            color: var(--imperium-gold);
+            text-decoration: underline;
+          }
           .cta {
             text-align: center;
             padding: clamp(2rem, 5vw, 3.25rem);
@@ -702,6 +734,51 @@ export default function StorePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Store legal disclosures */}
+      <Reveal>
+        <section className="store-legal">
+          <div className="store-legal-grid">
+            <div className="store-legal-item">
+              <h3>Payments &amp; Taxes</h3>
+              <p>
+                All payments are processed by <strong>PayNow Services, Inc.</strong> as the merchant
+                of record, acting on our behalf. PayNow handles payment processing, global tax
+                calculation and remittance, and chargeback disputes. See our{' '}
+                <Link href="/legal/paynow">PayNow Compliance</Link> page for the full agreements.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>No Refunds</h3>
+              <p>
+                All purchases are final and non-refundable — these are digital goods delivered
+                instantly. Chargebacks result in account termination. See our{' '}
+                <Link href="/legal/refunds">Refund Policy</Link> for details.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>18+ Only</h3>
+              <p>
+                You must be 18 or older to purchase. By checking out, you confirm you are of legal
+                age and agree to our <Link href="/legal/terms">Terms</Link>,{' '}
+                <Link href="/legal/eula">EULA</Link>, and{' '}
+                <Link href="/legal/refunds">Refund Policy</Link>.
+              </p>
+            </div>
+            <div className="store-legal-item">
+              <h3>Minecraft EULA</h3>
+              <p>
+                We comply with Mojang&apos;s{' '}
+                <a href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener noreferrer">
+                  EULA
+                </a>{' '}
+                and Commercial Usage Guidelines. Perks are cosmetic and convenience features, not
+                pay-to-win. Not affiliated with Mojang AB or Microsoft.
+              </p>
+            </div>
+          </div>
+        </section>
+      </Reveal>
 
       {/* CTA */}
       <Reveal>
