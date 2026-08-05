@@ -900,6 +900,29 @@ export const DONOR_TIERS: DonorTier[] = [
 /** Paid donor tiers (excludes the free Servus tier). */
 export const PAID_DONOR_TIERS: DonorTier[] = DONOR_TIERS.filter((t) => t.level > 0);
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Lifetime rank upgrades — pay-the-difference PayNow products that swap a
+// player's LuckPerms donor group from one lifetime tier to the next. Only
+// for players who already own a lifetime tier (not monthly subscribers —
+// those change tiers via the dashboard's subscription preview/change flow).
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface RankUpgrade {
+  fromId: string;
+  toId: string;
+  priceUsd: number;
+  paynowProductId: string;
+}
+
+export const RANK_UPGRADES: RankUpgrade[] = [
+  { fromId: 'PEREGRINUS', toId: 'PLEBEIAN', priceUsd: 15, paynowProductId: '587789607240728576' },
+  { fromId: 'PLEBEIAN', toId: 'LIBERTUS', priceUsd: 15, paynowProductId: '587789619249029120' },
+  { fromId: 'LIBERTUS', toId: 'EQUES', priceUsd: 15, paynowProductId: '587789629961273344' },
+  { fromId: 'EQUES', toId: 'PATRICIAN', priceUsd: 30, paynowProductId: '587789640614805504' },
+  { fromId: 'PATRICIAN', toId: 'CONSUL', priceUsd: 30, paynowProductId: '587789652820234240' },
+  { fromId: 'CONSUL', toId: 'IMPERATOR', priceUsd: 30, paynowProductId: '587789661796048896' },
+];
+
 /** Legacy alias kept so older imports still compile. Maps to cosmetic rarity labels. */
 export const COSMETIC_RANKS: string[] = (['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] as CosmeticRarity[]).map(
   (r) => COSMETIC_RARITIES[r].label

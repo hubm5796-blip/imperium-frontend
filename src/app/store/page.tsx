@@ -5,12 +5,14 @@ import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import BuyButtons from '@/components/store/BuyButtons';
 import RankCardLink from '@/components/store/RankCardLink';
+import UpgradeButton from '@/components/store/UpgradeButton';
 import {
   CRATES,
   CRATE_TIERS,
   materialGlyph,
   DONOR_TIERS,
   PAID_DONOR_TIERS,
+  RANK_UPGRADES,
 } from '@/lib/gamedata';
 import type { DonorTier } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
@@ -346,6 +348,38 @@ export default function StorePage() {
             font-size: 0.65rem;
             top: 0.25rem;
           }
+          /* Rank upgrades */
+          .upgrade-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 2rem;
+          }
+          .upgrade-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            flex-wrap: wrap;
+          }
+          .upgrade-path {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+          }
+          .upgrade-arrow {
+            color: var(--text-dim);
+          }
+          .upgrade-price {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: var(--imperium-gold);
+            margin-left: auto;
+          }
           /* Crates */
           .crate-grid {
             display: grid;
@@ -649,6 +683,38 @@ export default function StorePage() {
                   </ul>
                   <BuyButtons tier={tier} />
                 </RankCardLink>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Lifetime rank upgrades */}
+      <section className="section">
+        <Reveal className="block-head">
+          <span className="eyebrow">Already a Supporter?</span>
+          <h2 className="block-title">Upgrade your lifetime rank</h2>
+          <p className="block-sub">
+            If you already own a lifetime tier, pay only the difference to move up to the next one
+            &mdash; no need to buy the higher tier from scratch.
+          </p>
+        </Reveal>
+        <div className="upgrade-list">
+          {RANK_UPGRADES.map((up) => {
+            const from = DONOR_TIERS.find((t) => t.id === up.fromId);
+            const to = DONOR_TIERS.find((t) => t.id === up.toId);
+            if (!from || !to) return null;
+            return (
+              <Reveal key={up.paynowProductId}>
+                <div className="upgrade-row card">
+                  <div className="upgrade-path">
+                    <span className="upgrade-tier" style={{ color: from.color }}>{from.name}</span>
+                    <span className="upgrade-arrow" aria-hidden>→</span>
+                    <span className="upgrade-tier" style={{ color: to.color }}>{to.name}</span>
+                  </div>
+                  <span className="upgrade-price">${up.priceUsd.toFixed(2)}</span>
+                  <UpgradeButton productId={up.paynowProductId} />
+                </div>
               </Reveal>
             );
           })}
