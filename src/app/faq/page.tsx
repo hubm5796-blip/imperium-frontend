@@ -169,7 +169,7 @@ const CATEGORIES: { name: string; blurb: string; icon: string; items: QA[] }[] =
     items: [
       {
         q: 'What payment methods are accepted?',
-        a: 'The store accepts major credit and debit cards, PayPal, and regional options where available. The full checkout opens alongside the server launch; join the Discord to be notified when it goes live.',
+        a: 'PayNow supports 120+ payment methods worldwide, including major credit and debit cards, PayPal, Apple Pay, Google Pay, and a wide range of regional options. The exact methods shown at checkout depend on your country.',
       },
       {
         q: 'What is the refund policy?',
