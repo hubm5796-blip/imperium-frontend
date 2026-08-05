@@ -3,9 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * Languages offered in the dropdown. These cover the major regions where Minecraft
- * players are concentrated. The full Google Translate list (~100 languages) is
- * available via the widget, but this curated set keeps the dropdown usable.
+ * Languages offered in the dropdown. Curated for major Minecraft player regions.
  */
 const LANGUAGES: { code: string; name: string; flag: string }[] = [
   { code: 'en', name: 'English', flag: '🇬🇧' },
@@ -45,20 +43,71 @@ const LANGUAGES: { code: string; name: string; flag: string }[] = [
   { code: 'he', name: 'עברית', flag: '🇮🇱' },
 ];
 
+declare global {
+  interface Window {
+    google?: any;
+    googleTranslateElementInit?: () => void;
+  }
+}
+
 /**
- * Custom language switcher using the Google Translate Website Widget under the hood.
- * Renders a Roman/gold-themed dropdown that matches the site design (not Google's default bar).
- * Persists the choice via the googtrans cookie.
+ * Language switcher using the Google Translate Website Widget.
+ * Loads the widget script client-side (not via dangerouslySetInnerHTML which
+ * doesn't execute on Cloudflare Workers). Uses a solid background dropdown.
  */
 export default function LanguageSwitcher() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('en');
+  const [widgetReady, setWidgetReady] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
   // Read the current language from the googtrans cookie on mount.
   useEffect(() => {
-    const match = document.cookie.match(/googtrans=\/[a-z]{2}\/([a-z\-]{2,5})/i);
-    if (match?.[1]) setCurrent(match[1]);
+    const match = document.cookie.match(/googtrans=\/[a-z-]+\/([a-z-]{2,5})/i);
+    if (match?.[1]) setCurrent(match[1].toLowerCase());
+  }, []);
+
+  // Load the Google Translate script client-side and initialize the widget.
+  // This is done in useEffect (not in layout.tsx) because Cloudflare Workers
+  // doesn't execute scripts injected via dangerouslySetInnerHTML.
+  useEffect(() => {
+    // Define the init callback BEFORE loading the script.
+    window.googleTranslateElementInit = () => {
+      if (window.google?.translate?.TranslateElement) {
+        try {
+          new window.google.translate.TranslateElement(
+            {
+              pageLanguage: 'en',
+              includedLanguages:
+                'en,es,pt,pt-BR,fr,de,it,ru,pl,nl,tr,ar,ja,ko,zh-CN,zh-TW,vi,th,id,ms,fil,hi,bn,ur,fa,uk,cs,sv,da,fi,no,el,ro,hu,he',
+              layout: 0, // INLINE_LAYOUT_SIMPLE
+              autoDisplay: false,
+            },
+            'google_translate_element',
+          );
+          setWidgetReady(true);
+        } catch {
+          // Widget failed to init — non-fatal, cookie approach still works.
+        }
+      }
+    };
+
+    // Check if script already loaded (e.g. after client-side navigation).
+    if (document.querySelector('script[src*="translate.google.com"]')) {
+      // Already loaded — re-init
+      window.googleTranslateElementInit();
+      return;
+    }
+
+    // Inject the script tag.
+    const script = document.createElement('script');
+    script.src =
+      'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    script.async = true;
+    script.onerror = () => {
+      // Script failed to load (CSP, network, etc.) — non-fatal.
+    };
+    document.head.appendChild(script);
   }, []);
 
   // Close on outside click.
@@ -71,26 +120,53 @@ export default function LanguageSwitcher() {
     return () => document.removeEventListener('mousedown', onClick);
   }, [open]);
 
-  const switchLanguage = useCallback((code: string) => {
-    if (code === 'en') {
-      // Switching back to English: clear the googtrans cookie and reload.
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname;
+  const switchLanguage = useCallback(
+    (code: string) => {
+      if (code === 'en') {
+        // Clear googtrans cookie completely
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${window.location.hostname}`;
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${window.location.hostname.replace(/^www\./, '')}`;
+        window.location.reload();
+        return;
+      }
+
+      // Set the googtrans cookie. Format: /source/target (e.g. /en/es)
+      // Must set on multiple domain variations to ensure it sticks.
+      const value = `/en/${code}`;
+      const host = window.location.hostname;
+      const bareHost = host.replace(/^www\./, '');
+
+      // Set on current path/domain
+      document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax`;
+      // Set on bare domain
+      document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax; domain=.${bareHost}`;
+      // Set on full host
+      document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax; domain=${host}`;
+
+      // Also try to trigger the widget directly if it's loaded (avoids reload flicker)
+      if (widgetReady) {
+        const select = document.querySelector<HTMLSelectElement>(
+          '#google_translate_element select.goog-te-combo',
+        );
+        if (select) {
+          select.value = code;
+          select.dispatchEvent(new Event('change'));
+          setOpen(false);
+          return;
+        }
+      }
+
+      // Fallback: reload the page — the widget will read the cookie on load
       window.location.reload();
-      return;
-    }
-    // Set the googtrans cookie: format is /source/target (e.g. /en/es)
-    const domain = '.' + window.location.hostname.replace(/^www\./, '');
-    const value = `/en/${code}`;
-    document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax`;
-    document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax; domain=${domain}`;
-    window.location.reload();
-  }, []);
+    },
+    [widgetReady],
+  );
 
   const currentLang = LANGUAGES.find((l) => l.code === current) ?? LANGUAGES[0];
 
   return (
-    <div className="lang-switcher" ref={ref}>
+    <div className="lang-switcher notranslate" ref={ref} translate="no">
       <button
         type="button"
         className="lang-trigger"
@@ -139,8 +215,14 @@ export default function LanguageSwitcher() {
         </div>
       ) : null}
 
-      {/* Hidden Google Translate element mount — required by the widget to initialize */}
-      <div id="google_translate_element" style={{ display: 'none' }} aria-hidden />
+      {/* Google Translate widget mount — must be in DOM but visually hidden.
+          display:none can prevent the widget from initializing, so use off-screen
+          positioning instead. */}
+      <div
+        id="google_translate_element"
+        style={{ position: 'absolute', left: '-9999px', top: '-9999px', opacity: 0 }}
+        aria-hidden
+      />
 
       <style jsx>{`
         .lang-switcher {
@@ -189,11 +271,12 @@ export default function LanguageSwitcher() {
           max-height: 420px;
           display: flex;
           flex-direction: column;
-          background: var(--bg-card, #111);
-          border: 1px solid var(--border);
+          /* Solid opaque background — NOT var(--bg-card) which can be semi-transparent */
+          background: #0a0a0a;
+          border: 1px solid rgba(212, 175, 55, 0.3);
           border-radius: var(--radius-md, 10px);
-          box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
-          z-index: 100;
+          box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.8);
+          z-index: 1000;
           overflow: hidden;
         }
         .lang-search-hint {
@@ -202,13 +285,15 @@ export default function LanguageSwitcher() {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: var(--text-dim, #8a8578);
-          border-bottom: 1px solid var(--border);
+          color: #8a8578;
+          border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+          background: #0a0a0a;
         }
         .lang-list {
           flex: 1;
           overflow-y: auto;
           padding: 0.25rem;
+          background: #0a0a0a;
         }
         .lang-option {
           display: flex;
@@ -218,7 +303,7 @@ export default function LanguageSwitcher() {
           padding: 0.5rem 0.65rem;
           font-size: 0.82rem;
           font-family: inherit;
-          color: var(--text);
+          color: #f0ede5;
           background: transparent;
           border: none;
           border-radius: 6px;
@@ -227,11 +312,11 @@ export default function LanguageSwitcher() {
           text-align: left;
         }
         .lang-option:hover {
-          background: rgba(212, 175, 55, 0.08);
+          background: rgba(212, 175, 55, 0.1);
         }
         .lang-option.active {
-          background: rgba(212, 175, 55, 0.12);
-          color: var(--imperium-gold);
+          background: rgba(212, 175, 55, 0.15);
+          color: #d4af37;
         }
         .lang-option-flag {
           font-size: 1.05rem;
@@ -245,17 +330,18 @@ export default function LanguageSwitcher() {
           text-overflow: ellipsis;
         }
         .lang-check {
-          color: var(--imperium-gold);
+          color: #d4af37;
           font-size: 0.8rem;
           flex-shrink: 0;
         }
         .lang-footer {
           padding: 0.45rem 0.85rem;
           font-size: 0.65rem;
-          color: var(--text-dim, #8a8578);
+          color: #8a8578;
           text-align: center;
-          border-top: 1px solid var(--border);
+          border-top: 1px solid rgba(212, 175, 55, 0.15);
           line-height: 1.4;
+          background: #0a0a0a;
         }
         @media (max-width: 640px) {
           .lang-trigger .lang-name {

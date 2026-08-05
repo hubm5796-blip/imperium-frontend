@@ -181,31 +181,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             })}
           />
         ) : null}
-        {/* Google Translate Website Widget — powers the LanguageSwitcher dropdown.
-            The script initializes the hidden #google_translate_element. The
-            LanguageSwitcher component sets the googtrans cookie and reloads to
-            trigger translation. The widget only activates when a language is
-            selected (the site is English by default). */}
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              function googleTranslateElementInit() {
-                new google.translate.TranslateElement({
-                  pageLanguage: 'en',
-                  includedLanguages: 'en,es,pt,pt-BR,fr,de,it,ru,pl,nl,tr,ar,ja,ko,zh-CN,zh-TW,vi,th,id,ms,fil,hi,bn,ur,fa,uk,cs,sv,da,fi,no,el,ro,hu,he',
-                  layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                  autoDisplay: false,
-                }, 'google_translate_element');
-              }
-            `,
-          }}
-        />
-        <script
-          type="text/javascript"
-          src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-          defer
-        />
+        {/* Google Translate Website Widget is loaded client-side by the
+            LanguageSwitcher component (see LanguageSwitcher.tsx useEffect).
+            We don't inject it here because dangerouslySetInnerHTML scripts
+            don't execute on Cloudflare Workers / OpenNext runtime. */}
       </body>
     </html>
   );
