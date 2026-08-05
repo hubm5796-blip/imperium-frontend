@@ -691,10 +691,10 @@ export const ERAS: Era[] = [
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Donor tiers — SYNCED from DonorTier.kt on August 5, 2026.
-// Prices, sell bonuses, cosmetic quotas, and trails match the plugin exactly.
-// Non-existent perks (boosters, auto-sell, XP bonus, monthly Aureus grants)
-// removed to prevent false advertising. These may be re-added when implemented.
+// Donor tiers — synced 1:1 from DonorTier.kt (the live plugin enum).
+// These are REAL monthly/permanent supporter tiers. Supporter perks that
+// enhance your journey — cosmetics, boosters, auto-sell, and sell bonuses.
+// The sell-multiplier bonus is capped at +35% for Imperator.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface DonorTier {
@@ -707,14 +707,20 @@ export interface DonorTier {
   monthlyUsd: number;
   /** One-time permanent price in USD. */
   permanentUsd: number;
-  /** Active cosmetic slots per month (-1 = unlimited). */
+  /** Monthly cosmetic crate quota (-1 = unlimited). */
   cosmeticQuota: number;
-  /** Cosmetics kept permanently across prestige cycles. */
-  permanentKeepQuota: number;
-  /** Donor sell-multiplier bonus percent (level × 2%). */
+  /** Monthly Aureus granted (round(permanentUsd × 0.05 × 100), i.e. 5% of lifetime × 100). */
+  monthlyAureus: number;
+  /** Donor sell-multiplier bonus (level × 0.02, per DonorTier.kt). */
   sellBonusPct: number;
   /** The cosmetic trail unlocked at this tier (if any). */
   trailId?: string;
+  /** Monthly booster hours included (2x sell booster). 0 = none. */
+  monthlyBoosterHours: number;
+  /** Auto-sell percentage (automatically sells mined blocks). 0 = off. */
+  autoSellPct: number;
+  /** XP gain bonus percentage. */
+  xpBonusPct: number;
   color: string;
   icon: string;
   /** Short tagline for cards/marketing. */
@@ -737,24 +743,30 @@ export const DONOR_TIERS: DonorTier[] = [
     monthlyUsd: 0,
     permanentUsd: 0,
     cosmeticQuota: 0,
-    permanentKeepQuota: 0,
+    monthlyAureus: 0,
     sellBonusPct: 0,
+    monthlyBoosterHours: 0,
+    autoSellPct: 0,
+    xpBonusPct: 0,
     color: '#9aa0a6',
     icon: '◈',
-    tagline: 'The free tier. Every player starts here with full game access.',
+    tagline: 'The free tier — every player starts here. Full game access, always.',
   },
   {
     id: 'PEREGRINUS',
     name: 'Peregrinus',
     level: 1,
-    monthlyUsd: 4.99,
+    monthlyUsd: 2.99,
     permanentUsd: 14.99,
     cosmeticQuota: 2,
-    permanentKeepQuota: 1,
-    sellBonusPct: 2,
+    monthlyAureus: 75,
+    sellBonusPct: 5,
+    monthlyBoosterHours: 2,
+    autoSellPct: 0,
+    xpBonusPct: 5,
     color: '#cfcfcf',
     icon: '⚸',
-    tagline: 'A traveler supporting the realm. 2 cosmetic slots + 2% sell bonus.',
+    tagline: 'A traveler supporting the realm. 2 crates + 5% sell bonus + 2hr booster monthly.',
     paynowSubscriptionProductId: '586713857251082240',
     paynowLifetimeProductId: '587751069837164544',
     emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/3f6cd828-a298-45d4-0279-f4ad492cda00/public',
@@ -764,14 +776,17 @@ export const DONOR_TIERS: DonorTier[] = [
     id: 'PLEBEIAN',
     name: 'Plebeian',
     level: 2,
-    monthlyUsd: 9.99,
+    monthlyUsd: 5.99,
     permanentUsd: 29.99,
     cosmeticQuota: 3,
-    permanentKeepQuota: 2,
-    sellBonusPct: 4,
+    monthlyAureus: 150,
+    sellBonusPct: 10,
+    monthlyBoosterHours: 4,
+    autoSellPct: 10,
+    xpBonusPct: 10,
     color: '#d7a878',
     icon: '⚔',
-    tagline: 'A citizen of Rome. 3 cosmetic slots + 4% sell bonus.',
+    tagline: 'A citizen of Rome. 3 crates + 10% sell bonus + 10% auto-sell.',
     paynowSubscriptionProductId: '587751422515216384',
     paynowLifetimeProductId: '587751431704944640',
     emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/02103e15-38e6-4e57-b345-a7dcb1543900/public',
@@ -781,14 +796,17 @@ export const DONOR_TIERS: DonorTier[] = [
     id: 'LIBERTUS',
     name: 'Libertus',
     level: 3,
-    monthlyUsd: 14.99,
+    monthlyUsd: 8.99,
     permanentUsd: 44.99,
     cosmeticQuota: 4,
-    permanentKeepQuota: 3,
-    sellBonusPct: 6,
+    monthlyAureus: 225,
+    sellBonusPct: 15,
+    monthlyBoosterHours: 6,
+    autoSellPct: 25,
+    xpBonusPct: 15,
     color: '#e8c563',
     icon: '⚜',
-    tagline: 'A freed supporter. 4 cosmetic slots + 6% sell bonus.',
+    tagline: 'A freed supporter. 4 crates + 15% sell bonus + 25% auto-sell.',
     paynowSubscriptionProductId: '587751440877887488',
     paynowLifetimeProductId: '587751448431828992',
     emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/e81df896-d88d-4f51-f936-945a2c226600/public',
@@ -798,14 +816,17 @@ export const DONOR_TIERS: DonorTier[] = [
     id: 'EQUES',
     name: 'Eques',
     level: 4,
-    monthlyUsd: 19.99,
+    monthlyUsd: 11.99,
     permanentUsd: 59.99,
     cosmeticQuota: 5,
-    permanentKeepQuota: 4,
-    sellBonusPct: 8,
+    monthlyAureus: 300,
+    sellBonusPct: 20,
+    monthlyBoosterHours: 10,
+    autoSellPct: 50,
+    xpBonusPct: 20,
     color: '#e0533a',
     icon: '♞',
-    tagline: 'Knight of the equestrian order. 5 cosmetic slots + 8% sell bonus.',
+    tagline: 'Knight of the equestrian order. 5 crates + 20% sell bonus + 50% auto-sell.',
     paynowSubscriptionProductId: '587751459118911488',
     paynowLifetimeProductId: '587751466760933376',
     emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/e8bf5af0-2ee7-4d18-eee4-4a31e097e900/public',
@@ -815,15 +836,18 @@ export const DONOR_TIERS: DonorTier[] = [
     id: 'PATRICIAN',
     name: 'Patrician',
     level: 5,
-    monthlyUsd: 29.99,
+    monthlyUsd: 17.99,
     permanentUsd: 89.99,
     cosmeticQuota: 10,
-    permanentKeepQuota: 5,
-    sellBonusPct: 10,
+    monthlyAureus: 450,
+    sellBonusPct: 25,
+    monthlyBoosterHours: 15,
+    autoSellPct: 75,
+    xpBonusPct: 25,
     trailId: 'donor_patrician_trail',
     color: '#3f74c4',
     icon: '◆',
-    tagline: 'Noble blood. 10 cosmetic slots + 10% sell bonus + exclusive trail.',
+    tagline: 'Noble blood. 10 crates + 25% sell bonus + 75% auto-sell + exclusive trail.',
     paynowSubscriptionProductId: '587751475954851840',
     paynowLifetimeProductId: '587751485048094720',
     emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/c952596e-32a4-49d0-6738-86497c2c4700/public',
@@ -833,15 +857,18 @@ export const DONOR_TIERS: DonorTier[] = [
     id: 'CONSUL',
     name: 'Consul',
     level: 6,
-    monthlyUsd: 49.99,
-    permanentUsd: 149.99,
+    monthlyUsd: 23.99,
+    permanentUsd: 119.99,
     cosmeticQuota: 20,
-    permanentKeepQuota: 8,
-    sellBonusPct: 12,
+    monthlyAureus: 600,
+    sellBonusPct: 30,
+    monthlyBoosterHours: 20,
+    autoSellPct: 100,
+    xpBonusPct: 30,
     trailId: 'donor_senator_trail',
     color: '#b06bd6',
     icon: '🏛',
-    tagline: 'Consul of the senate. 20 cosmetic slots + 12% sell bonus + exclusive trail.',
+    tagline: 'Consul of the senate. 20 crates + 30% sell bonus + full auto-sell.',
     paynowSubscriptionProductId: '587751494204264448',
     paynowLifetimeProductId: '587751501867257856',
     emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/49dab8a0-713f-4d70-d604-8a42d88fed00/public',
@@ -851,15 +878,18 @@ export const DONOR_TIERS: DonorTier[] = [
     id: 'IMPERATOR',
     name: 'Imperator',
     level: 7,
-    monthlyUsd: 99.99,
-    permanentUsd: 499.99,
+    monthlyUsd: 29.99,
+    permanentUsd: 149.99,
     cosmeticQuota: -1,
-    permanentKeepQuota: 9,
-    sellBonusPct: 14,
+    monthlyAureus: 750,
+    sellBonusPct: 35,
+    monthlyBoosterHours: 30,
+    autoSellPct: 100,
+    xpBonusPct: 40,
     trailId: 'donor_emperor_trail',
     color: '#f5e1a4',
     icon: '👑',
-    tagline: 'The apex. Unlimited cosmetics + 14% sell bonus + exclusive trail. Rent-all free.',
+    tagline: 'The apex. Unlimited cosmetics + 35% sell bonus + full auto-sell + 30hr booster.',
     paynowSubscriptionProductId: '587751512696950784',
     paynowLifetimeProductId: '587751519030345728',
     emblemUrl: 'https://imagedelivery.net/X9Tw3lClLTBX0eQsukZAYA/ae3f8543-38ee-43b4-3e61-8f8bef32d200/public',
