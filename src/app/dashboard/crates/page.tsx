@@ -5,6 +5,7 @@ import Link from 'next/link';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { Icon } from '@/components/ui';
 import Reveal from '@/components/Reveal';
+import { apiFetch } from '@/lib/api';
 import {
   CRATES,
   CRATE_TIERS,
@@ -60,6 +61,29 @@ function CratesHub() {
   const [keys, setKeys] = useState<Record<string, number>>(INITIAL_KEYS);
   const [opening, setOpening] = useState<Crate | null>(null);
   const [history, setHistory] = useState<Opening[]>([]);
+
+  // Fetch real key counts from the backend on mount
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const data = await apiFetch<{ keys: Record<string, number> }>('/api/player/crates');
+        if (!cancelled && data.keys) {
+          // Merge real data with the initial structure so all crate types appear
+          setKeys((prev) => {
+            const merged = { ...prev };
+            for (const [type, count] of Object.entries(data.keys)) {
+              merged[type] = count;
+            }
+            return merged;
+          });
+        }
+      } catch {
+        // Backend unreachable or no data yet — keep INITIAL_KEYS as fallback
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   const totalKeys = Object.values(keys).reduce((s, n) => s + n, 0);
   const pityPct = Math.round((PITY_CURRENT / PITY_CAP) * 100);
