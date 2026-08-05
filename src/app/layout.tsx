@@ -198,7 +198,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 if (window.google && window.google.translate && window.google.translate.TranslateElement) {
                   new google.translate.TranslateElement({
                     pageLanguage: 'en',
-                    includedLanguages: 'en,es,pt,pt-BR,fr,de,it,ru,pl,nl,tr,ar,ja,ko,zh-CN,zh-TW,vi,th,id,ms,fil,hi,bn,ur,fa,uk,cs,sv,da,fi,no,el,ro,hu,he',
+                    includedLanguages: 'en,cs,et,es,fr,nl,no,pt,pt-BR,ru,pl,de,it,tr,ar,ja,ko,zh-CN,zh-TW,vi,th,id,ms,fil,hi,bn,ur,fa,uk,sv,da,fi,el,ro,hu,he,lt,lv,sl,sk,bg,sr,hr,is,ga,mt,eu,ca,gl,af,sw,sq,mk,az,kk,uz,hy,ka,mo,be',
                     layout: 0,
                     autoDisplay: false,
                   }, 'google_translate_element');
