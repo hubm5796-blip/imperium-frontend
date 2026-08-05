@@ -61,13 +61,14 @@ export default function CurrencySwitcher() {
             position: 'absolute',
             top: 'calc(100% + 0.4rem)',
             right: 0,
-            minWidth: '160px',
+            minWidth: '180px',
+            maxHeight: '380px',
+            overflowY: 'auto',
             background: '#0a0a0a',
             border: '1px solid rgba(212, 175, 55, 0.3)',
             borderRadius: '10px',
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.8)',
             zIndex: 1000,
-            overflow: 'hidden',
             padding: '0.3rem',
           }}
         >
