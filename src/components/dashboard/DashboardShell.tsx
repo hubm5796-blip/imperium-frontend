@@ -26,6 +26,7 @@ const NAV_ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: '/dashboard/leaderboards', label: 'Leaderboards', icon: 'trophy' },
   { href: '/dashboard/balances', label: 'Balances', icon: 'coins' },
   { href: '/dashboard/referrals', label: 'Referrals', icon: 'users' },
+  { href: '/dashboard/marketplace', label: 'Marketplace', icon: 'shopping-bag' },
   { href: '/dashboard/subscription', label: 'Subscription', icon: 'crown' },
   { href: '/dashboard/stats', label: 'Stats', icon: 'trending-up' },
   { href: '/dashboard/link', label: 'Link Account', icon: 'link' },
