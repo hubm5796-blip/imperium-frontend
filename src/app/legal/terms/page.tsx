@@ -127,8 +127,18 @@ const SECTIONS: Section[] = [
     body: 'By using this store, you represent that you are not located in a country subject to a U.S. government embargo or trade restriction, and that you are not on any restricted-party list maintained by the U.S. government (including the Specially Designated Nationals List). You agree to comply with all applicable export and import laws. (50 U.S.C. § 1701 et seq.; 15 C.F.R. Parts 730-774.)',
   },
   {
+    icon: 'handshake',
+    title: '20. Contact Us Before Escalating',
+    body: 'If you have any issue with a purchase, a charge, a bug, or any dispute, you agree to contact us first through our Discord ticket system and give us a reasonable opportunity to resolve it before filing a chargeback, contacting PayNow, filing a complaint with a government agency, or initiating legal proceedings. We are committed to working with you to find a fair resolution. Contacting PayNow or your payment provider without first giving us a chance to help may slow down the resolution process. For billing issues, open a ticket on Discord or email support@imperiummc.net. Response times are averages, not guarantees.',
+  },
+  {
+    icon: 'sparkles',
+    title: '21. Bug Bounty Program',
+    body: 'We welcome responsible bug reports from our community. If you find a bug, exploit, or security issue, report it through our Discord ticket system. Our staff reviews each report. If we determine a bug is significant, staff and management may award an Aureus (in-game currency) bounty at their sole discretion. The amount varies based on severity and impact. This is entirely discretionary and not guaranteed. Reporting a bug does not entitle you to any reward. Response times to bug reports are averages and not guaranteed. We appreciate all reports that help make Imperium MC better for everyone.',
+  },
+  {
     icon: 'message',
-    title: '20. Contact',
+    title: '22. Contact',
     body: 'Questions about these Terms, account issues, billing, or any dispute should be raised first through the ticket system in our Discord. Reaching out directly lets our staff resolve most matters quickly before they escalate. For privacy or data requests, email privacy@imperiummc.net.',
   },
 ];

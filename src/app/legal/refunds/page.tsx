@@ -67,7 +67,7 @@ const STEPS: { step: string; title: string; body: string }[] = [
   {
     step: '3',
     title: 'We Investigate',
-    body: 'Our staff reviews the transaction and replies, usually within 24 hours. We only approve a refund or credit if the charge is confirmed as fraudulent, duplicated, or a clear technical error on our end — not for change of mind. Approved refunds are processed through your original payment method where possible.',
+    body: 'Our staff reviews the transaction and replies, on average within 24 hours (though this is not guaranteed). We only approve a refund or credit if the charge is confirmed as fraudulent, duplicated, or a clear technical error on our end — not for change of mind. Approved refunds are processed through your original payment method where possible.',
   },
 ];
 

@@ -229,8 +229,8 @@ export default function PrivacyPage() {
               CCPA), you may have the right to access, correct, or delete your personal data, to
               export a copy of your data in a portable format, to object to certain processing, or
               to withdraw consent. To exercise any of these rights, open a ticket in our Discord and
-              we will respond within the timeframe required by law (30 days under GDPR, 45 days
-              under CCPA). We will verify your identity before acting on a request.
+              our average response time is 30 days under GDPR and 45 days
+              under CCPA, though these are averages, not guaranteed deadlines. We will verify your identity before acting on a request.
             </p>
             <p>
               <strong>Children&apos;s privacy:</strong> This Service is not directed to children
@@ -363,7 +363,7 @@ export default function PrivacyPage() {
             <p>
               To exercise any CCPA right, contact us at{' '}
               <a href="mailto:privacy@imperiummc.net">privacy@imperiummc.net</a> or via Discord. We
-              will verify your identity before responding, within 45 days as required by law.
+              will verify your identity before responding, within approximately 45 days on average (not guaranteed).
             </p>
           </section>
         </Reveal>

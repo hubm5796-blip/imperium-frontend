@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui';
 import Reveal from '@/components/Reveal';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
+import { DISCORD_URL } from '@/lib/site';
 
 interface NotificationPrefs {
   rankUps: boolean;
@@ -121,6 +122,43 @@ function SettingsView() {
   const [subStatus, setSubStatus] = useState<'loading' | 'active' | 'none'>('loading');
   const [subTier, setSubTier] = useState<string | null>(null);
   const [cancelStep, setCancelStep] = useState<'idle' | 'confirming' | 'canceling' | 'done' | 'error'>('idle');
+
+  // Data export/delete state
+  const [dataStatus, setDataStatus] = useState<'idle' | 'exporting' | 'exported' | 'export-error'>('idle');
+  const [deleteStep, setDeleteStep] = useState<'idle' | 'confirming' | 'done'>('idle');
+
+  // Export player data as a downloadable JSON file
+  async function handleExportData() {
+    setDataStatus('exporting');
+    try {
+      const [profile, balances, stats] = await Promise.all([
+        apiFetch<Record<string, unknown>>('/api/player/profile').catch(() => null),
+        apiFetch<Record<string, number>>('/api/player/balances').catch(() => null),
+        apiFetch<Record<string, unknown>>('/api/player/stats').catch(() => null),
+      ]);
+      const data = {
+        exportedAt: new Date().toISOString(),
+        username: mc?.username ?? 'Unknown',
+        uuid: mc?.uuid ?? 'Unknown',
+        profile,
+        balances,
+        stats,
+        note: 'This is your personal data export from Imperium MC, provided under GDPR Article 20 (data portability) and CCPA.',
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `imperiummc-data-export-${mc?.username ?? 'player'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setDataStatus('exported');
+    } catch {
+      setDataStatus('export-error');
+    }
+  }
 
   // Fetch subscription status on mount
   useEffect(() => {
@@ -346,20 +384,50 @@ function SettingsView() {
             <div className="privacy-body">
               <div className="privacy-label">Export your data</div>
               <p className="privacy-desc">
-                Download a copy of your account data, stats, and transaction history.
+                Download a copy of your account data, stats, and transaction history as a JSON file.
               </p>
+              {dataStatus === 'exporting' && <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Collecting your data...</p>}
+              {dataStatus === 'exported' && <div className="alert success" style={{ marginTop: '0.5rem' }}>Data exported! Check your downloads.</div>}
+              {dataStatus === 'export-error' && <div className="alert error" style={{ marginTop: '0.5rem' }}>Could not export. Try again or open a Discord ticket.</div>}
             </div>
-            <button className="btn btn-outline btn-sm">Request export</button>
+            <button
+              className="btn btn-outline btn-sm"
+              disabled={dataStatus === 'exporting'}
+              onClick={() => void handleExportData()}
+            >
+              {dataStatus === 'exporting' ? 'Exporting...' : 'Export my data'}
+            </button>
           </Reveal>
           <Reveal className="card privacy-card" delay={80}>
             <div className="privacy-icon danger" aria-hidden><Icon name="alert" size={20} /></div>
             <div className="privacy-body">
               <div className="privacy-label danger">Delete your data</div>
               <p className="privacy-desc">
-                Permanently erase your account and all associated data. This cannot be undone.
+                Request permanent deletion of your account data. Our staff will process your request.
+                To comply with GDPR/CCPA, open a ticket on Discord and we will delete your data.
               </p>
+              {deleteStep === 'idle' && (
+                <button className="btn btn-blood btn-sm" onClick={() => setDeleteStep('confirming')}>
+                  Request deletion
+                </button>
+              )}
+              {deleteStep === 'confirming' && (
+                <div>
+                  <p style={{ fontSize: '0.8rem', color: '#fca5a5', marginTop: '0.5rem' }}>
+                    This will open a Discord ticket to process your deletion request. Continue?
+                  </p>
+                  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+                    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="btn btn-blood btn-sm" onClick={() => setDeleteStep('done')}>
+                      Yes, open ticket
+                    </a>
+                    <button className="btn btn-outline btn-sm" onClick={() => setDeleteStep('idle')}>
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
+              {deleteStep === 'done' && <div className="alert success" style={{ marginTop: '0.5rem' }}>Discord opened. Tell staff you want your data deleted under GDPR/CCPA.</div>}
             </div>
-            <button className="btn btn-blood btn-sm">Request deletion</button>
           </Reveal>
         </div>
       </section>
