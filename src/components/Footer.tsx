@@ -344,7 +344,7 @@ export default function Footer() {
           /* 44px touch target (WCAG 2.5.5) */
           width: 44px;
           height: 44px;
-          border-radius: 50%;
+          border-radius: 8px;
           border: 1px solid var(--border);
           background: rgba(10, 10, 10, 0.5);
           color: var(--text-muted);
