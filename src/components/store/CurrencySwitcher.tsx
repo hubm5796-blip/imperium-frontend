@@ -39,7 +39,7 @@ export default function CurrencySwitcher() {
           fontSize: '0.8rem',
           fontFamily: 'inherit',
           color: 'var(--text-muted)',
-          background: 'rgba(212, 175, 55, 0.04)',
+          background: '#0a0a0a',
           border: '1px solid var(--border)',
           borderRadius: '8px',
           cursor: 'pointer',

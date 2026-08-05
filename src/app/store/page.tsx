@@ -7,6 +7,7 @@ import BuyButtons from '@/components/store/BuyButtons';
 import RankCardLink from '@/components/store/RankCardLink';
 import UpgradeButton from '@/components/store/UpgradeButton';
 import CurrencySwitcher from '@/components/store/CurrencySwitcher';
+import PriceTag from '@/components/store/PriceTag';
 import {
   CRATES,
   CRATE_TIERS,
@@ -92,7 +93,7 @@ function TierCellValue({ tier, rowKey }: { tier: DonorTier; rowKey: typeof TIER_
   if (rowKey === 'monthlyUsd' || rowKey === 'permanentUsd') {
     const value = tier[rowKey];
     return (
-      <span className={value <= 0 ? 'dash' : ''}>{priceLabel(value)}</span>
+      <span className={value <= 0 ? 'dash' : ''}><PriceTag usd={value} /></span>
     );
   }
   if (rowKey === 'sellBonusPct') {
@@ -559,8 +560,8 @@ export default function StorePage() {
         <Reveal delay={200}>
           <p className="page-lead">
             Back the empire and enhance your experience. The eight supporter tiers below (Servus
-            through Imperator) offer cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus
-           , perks that make the grind smoother and help fund development.
+            through Imperator) offer cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus —
+            perks that make the grind smoother and help fund development.
           </p>
         </Reveal>
         <Reveal delay={300}>
@@ -676,7 +677,7 @@ export default function StorePage() {
                         {featured ? ' ★' : ''}
                       </div>
                       <div className="rank-card-latin">
-                        {priceLabel(tier.monthlyUsd)}/mo · {priceLabel(tier.permanentUsd)} lifetime
+                        <PriceTag usd={tier.monthlyUsd} />/mo · <PriceTag usd={tier.permanentUsd} /> lifetime
                       </div>
                     </div>
                   </div>
@@ -718,7 +719,7 @@ export default function StorePage() {
                     <span className="upgrade-arrow" aria-hidden>→</span>
                     <span className="upgrade-tier" style={{ color: to.color }}>{to.name}</span>
                   </div>
-                  <span className="upgrade-price">${up.priceUsd.toFixed(2)}</span>
+                  <span className="upgrade-price"><PriceTag usd={up.priceUsd} /></span>
                   <UpgradeButton productId={up.paynowProductId} />
                 </div>
               </Reveal>

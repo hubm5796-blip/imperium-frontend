@@ -221,7 +221,7 @@ h1, h2, h3, h4, h5 {
 
 .btn-gold {
   background: linear-gradient(135deg, var(--imperium-gold-light), var(--imperium-gold-dark));
-  color: var(--imperium-gold-light);
+  color: #1a1208;
   font-weight: 700;
   box-shadow: 0 8px 24px -8px rgba(212, 175, 55, 0.5);
 }

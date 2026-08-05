@@ -48,25 +48,25 @@ function SocialIcon({ name }: { name: 'discord' | 'tiktok' | 'youtube' | 'x' }) 
   switch (name) {
     case 'discord':
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.444.882-.608 1.283a18.27 18.27 0 0 0-5.554 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.7 8.81.875 13.13 1.287 17.39a19.9 19.9 0 0 0 6.073 3.058c.49-.667.927-1.376 1.302-2.122a12.9 12.9 0 0 1-2.05-.978c.172-.125.34-.255.502-.39a14.2 14.2 0 0 0 12.07 0c.164.139.332.269.502.39-.653.385-1.343.713-2.053.98.375.745.81 1.453 1.302 2.121a19.84 19.84 0 0 0 6.075-3.057c.485-4.945-.829-9.226-3.493-13.021ZM8.02 14.86c-1.182 0-2.157-1.083-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.337-.955 2.42-2.157 2.42Zm7.96 0c-1.183 0-2.157-1.083-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.337-.946 2.42-2.157 2.42Z" />
         </svg>
       );
     case 'tiktok':
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
         </svg>
       );
     case 'youtube':
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14c.5-1.88.5-5.8.5-5.8s0-3.92-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
         </svg>
       );
     case 'x':
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
         </svg>
       );
@@ -91,9 +91,7 @@ export default function Footer() {
           {/* Col 1: Brand + Social */}
           <div className="footer-brand">
             <div className="footer-brand-row">
-              <span className="footer-seal" aria-hidden>
-                <Image src="/Logo.png" alt="" width={34} height={34} className="brand-logo" />
-              </span>
+              <Image src="/Logo.png" alt="" width={40} height={40} className="brand-logo" />
               <div className="footer-brand-text">
                 <span className="footer-brand-name">IMPERIUM MC</span>
                 <span className="footer-brand-tagline">Roma Aeterna</span>
@@ -298,22 +296,12 @@ export default function Footer() {
           gap: 0.75rem;
           margin-bottom: 1rem;
         }
-        .footer-seal {
-          display: grid;
-          place-items: center;
-          width: 46px;
-          height: 46px;
-          border-radius: 50%;
-          background: radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.25), rgba(18, 18, 18, 0.6) 70%);
-          border: 1px solid var(--border-strong);
-          box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.15);
-          flex-shrink: 0;
-        }
         .brand-logo {
-          border-radius: 6px;
-          height: 26px;
-          width: 26px;
+          border-radius: 8px;
+          height: 40px;
+          width: 40px;
           object-fit: cover;
+          flex-shrink: 0;
         }
         .footer-brand-text {
           display: flex;
