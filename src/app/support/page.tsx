@@ -37,7 +37,7 @@ const CHANNELS: {
     title: 'Email',
     desc: 'For partnerships, press, and matters that need a longer written record. Replies arrive within a few business days.',
     cta: 'Email the Team',
-    href: 'mailto:support@imperiummc.com',
+    href: 'mailto:support@imperiummc.net',
     accent: '#d4af37',
   },
   {

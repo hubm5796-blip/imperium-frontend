@@ -27,7 +27,7 @@ const CHANNELS: { icon: IconName; title: string; desc: string; cta: string; href
     title: 'Email',
     desc: 'For partnerships, press, and business inquiries. Full contact details arrive with the launch.',
     cta: 'Email the team',
-    href: 'mailto:contact@imperiummc.com',
+    href: 'mailto:contact@imperiummc.net',
     accent: '#d4af37',
   },
   {
