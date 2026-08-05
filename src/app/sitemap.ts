@@ -28,6 +28,8 @@ const PUBLIC_ROUTES: {
   { path: '/support', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/support/tickets', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/store', priority: 0.6, changeFrequency: 'monthly' },
+  // SEO landing pages for keyword targeting
+  { path: '/op-prison-server', priority: 0.9, changeFrequency: 'weekly' },
   // Store tier detail pages — each is a static, indexable product page
   { path: '/store/peregrinus', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/store/plebeian', priority: 0.5, changeFrequency: 'monthly' },
