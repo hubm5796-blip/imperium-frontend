@@ -4,6 +4,7 @@ import SiteLayout from '@/components/SiteLayout';
 import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 import BuyButtons from '@/components/store/BuyButtons';
+import RankCardLink from '@/components/store/RankCardLink';
 import {
   CRATES,
   CRATE_TIERS,
@@ -280,6 +281,7 @@ export default function StorePage() {
             flex-direction: column;
             gap: 0.85rem;
             border-top: 3px solid var(--rank-color);
+            cursor: pointer;
           }
           .rank-card-top {
             display: flex;
@@ -304,16 +306,6 @@ export default function StorePage() {
             object-fit: cover;
             border: 1px solid color-mix(in srgb, var(--rank-color) 40%, transparent);
             flex-shrink: 0;
-          }
-          .rank-card-details {
-            margin-top: -0.2rem;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            text-decoration: none;
-            transition: var(--transition);
-          }
-          .rank-card-details:hover {
-            color: var(--rank-color);
           }
           .rank-card-name {
             font-family: var(--font-display);
@@ -625,7 +617,8 @@ export default function StorePage() {
             const featured = tier.id === FEATURED_TIER_ID;
             return (
               <Reveal key={tier.id} delay={(i % 3) * 70}>
-                <article
+                <RankCardLink
+                  href={tier.slug ? `/store/${tier.slug}` : '#'}
                   className="card card-hover rank-card"
                   style={{ ['--rank-color' as string]: tier.color }}
                 >
@@ -655,12 +648,7 @@ export default function StorePage() {
                     {tier.trailId ? <li>{trailName(tier.trailId)} unlocked</li> : null}
                   </ul>
                   <BuyButtons tier={tier} />
-                  {tier.slug ? (
-                    <Link href={`/store/${tier.slug}`} className="rank-card-details">
-                      Full breakdown →
-                    </Link>
-                  ) : null}
-                </article>
+                </RankCardLink>
               </Reveal>
             );
           })}
