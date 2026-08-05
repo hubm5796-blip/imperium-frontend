@@ -20,10 +20,12 @@ const PUBLIC_ROUTES: {
   { path: '/stats', priority: 0.7, changeFrequency: 'daily' },
   { path: '/community', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/blog', priority: 0.7, changeFrequency: 'weekly' },
+  { path: '/blog/how-to-start', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/news', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/roadmap', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/support', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/support/tickets', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/store', priority: 0.6, changeFrequency: 'monthly' },
   // Store tier detail pages — each is a static, indexable product page
