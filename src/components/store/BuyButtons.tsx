@@ -1,32 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
-import { apiFetch } from '@/lib/api';
 import type { DonorTier } from '@/lib/gamedata';
-
-interface CheckoutResponse {
-  url: string;
-}
 
 /** Default Floodgate prefix for Bedrock players joining via Geyser. */
 const BEDROCK_PREFIX = '.';
 
-/** "Subscribe" + "Buy Lifetime" + "Gift" + "Add to Cart" for a single donor tier card. */
+/** "Subscribe" + "Buy Lifetime" + "Gift" for a single donor tier card.
+ *  All three just add the item to the cart and open it — the cart drawer
+ *  owns the single 18+/Terms agreement checkbox and the actual checkout. */
 export default function BuyButtons({ tier }: { tier: DonorTier }) {
   const { user } = useAuth();
-  const { addItem } = useCart();
-  const [pending, setPending] = useState<'monthly' | 'lifetime' | 'gift' | null>(null);
+  const { addItem, open } = useCart();
   const [error, setError] = useState<string | null>(null);
 
   const [giftOpen, setGiftOpen] = useState(false);
   const [recipient, setRecipient] = useState('');
   const [platform, setPlatform] = useState<'java' | 'bedrock'>('java');
-
-  // Checkout agreement, user must confirm 18+ and agree to terms before we redirect to PayNow.
-  const [agreed, setAgreed] = useState(false);
 
   function requireAuth(): boolean {
     if (!user) {
@@ -37,16 +29,9 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
     return true;
   }
 
-  function requireAgreement(): boolean {
-    if (!agreed) {
-      setError('Please confirm you are 18+ and agree to the Terms, EULA, and Refund Policy.');
-      return false;
-    }
-    return true;
-  }
-
-  /** Add a tier (monthly or lifetime) to the cart for self-purchase. */
+  /** Add a tier (monthly or lifetime) to the cart and open it. */
   function addToCart(kind: 'monthly' | 'lifetime') {
+    setError(null);
     if (!requireAuth()) return;
     const productId = kind === 'monthly' ? tier.paynowSubscriptionProductId : tier.paynowLifetimeProductId;
     if (!productId) return;
@@ -61,11 +46,12 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
       icon: tier.icon,
       color: tier.color,
     });
-    setError(null);
+    open();
   }
 
-  /** Add a lifetime gift for a named recipient to the cart. */
+  /** Add a lifetime gift for a named recipient to the cart and open it. */
   function addGiftToCart() {
+    setError(null);
     if (!requireAuth()) return;
     const productId = tier.paynowLifetimeProductId;
     if (!productId) return;
@@ -89,124 +75,27 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
     });
     setGiftOpen(false);
     setRecipient('');
-    setError(null);
-  }
-
-  async function buy(kind: 'monthly' | 'lifetime') {
-    setError(null);
-    if (!requireAuth()) return;
-    if (!requireAgreement()) return;
-
-    const productId =
-      kind === 'monthly' ? tier.paynowSubscriptionProductId : tier.paynowLifetimeProductId;
-    if (!productId) return;
-
-    setPending(kind);
-    try {
-      const res = await apiFetch<CheckoutResponse>('/api/store/checkout', {
-        method: 'POST',
-        body: JSON.stringify({ productId, subscription: kind === 'monthly' }),
-      });
-      window.location.href = res.url;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Checkout failed. Please try again.');
-      setPending(null);
-    }
-  }
-
-  async function sendGift() {
-    setError(null);
-    if (!requireAuth()) return;
-    if (!requireAgreement()) return;
-
-    const productId = tier.paynowLifetimeProductId;
-    if (!productId) return;
-
-    const typed = recipient.trim();
-    if (!typed) {
-      setError('Enter the recipient’s username.');
-      return;
-    }
-    const recipientUsername =
-      platform === 'bedrock' && !typed.startsWith(BEDROCK_PREFIX) ? `${BEDROCK_PREFIX}${typed}` : typed;
-
-    setPending('gift');
-    try {
-      const res = await apiFetch<CheckoutResponse>('/api/store/gift-checkout', {
-        method: 'POST',
-        body: JSON.stringify({ productId, recipientUsername }),
-      });
-      window.location.href = res.url;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gift checkout failed. Please try again.');
-      setPending(null);
-    }
+    open();
   }
 
   return (
     <div className="buy-buttons">
       <div className="buy-row">
-        <button
-          type="button"
-          className="btn btn-gold btn-sm"
-          onClick={() => void buy('monthly')}
-          disabled={pending !== null}
-        >
-          {pending === 'monthly' ? 'Redirecting…' : 'Subscribe'}
+        <button type="button" className="btn btn-gold btn-sm" onClick={() => addToCart('monthly')}>
+          Subscribe
         </button>
-        <button
-          type="button"
-          className="btn btn-outline btn-sm"
-          onClick={() => void buy('lifetime')}
-          disabled={pending !== null}
-        >
-          {pending === 'lifetime' ? 'Redirecting…' : 'Buy Lifetime'}
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => addToCart('lifetime')}>
+          Buy Lifetime
         </button>
         <button
           type="button"
           className="btn btn-ghost btn-sm"
           onClick={() => setGiftOpen((v) => !v)}
-          disabled={pending !== null}
           aria-expanded={giftOpen}
         >
           Gift
         </button>
       </div>
-
-      {/* Add to cart, for multi-item checkout */}
-      <div className="cart-row">
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm cart-add-btn"
-          onClick={() => addToCart('monthly')}
-        >
-          + Monthly to Cart
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm cart-add-btn"
-          onClick={() => addToCart('lifetime')}
-        >
-          + Lifetime to Cart
-        </button>
-      </div>
-
-      {/* Checkout agreement, required before any purchase */}
-      <label className="checkout-agree">
-        <input
-          type="checkbox"
-          checked={agreed}
-          onChange={(e) => setAgreed(e.target.checked)}
-        />
-        <span>
-          I am 18 or older and agree to the{' '}
-          <Link href="/legal/terms" target="_blank">Terms</Link>,{' '}
-          <Link href="/legal/eula" target="_blank">EULA</Link>, and{' '}
-          <Link href="/legal/refunds" target="_blank">Refund Policy</Link>. Payments are processed by
-          PayNow as merchant of record; the{' '}
-          <Link href="/legal/paynow" target="_blank">PayNow agreements</Link> also apply.
-        </span>
-      </label>
 
       {giftOpen ? (
         <div className="gift-panel">
@@ -240,22 +129,10 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
               maxLength={32}
               className="gift-input"
             />
-            <button
-              type="button"
-              className="btn btn-gold btn-sm"
-              onClick={() => void sendGift()}
-              disabled={pending !== null}
-            >
-              {pending === 'gift' ? 'Redirecting…' : 'Buy Now'}
+            <button type="button" className="btn btn-gold btn-sm" onClick={addGiftToCart}>
+              Add to Cart
             </button>
           </div>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm gift-cart-btn"
-            onClick={() => addGiftToCart()}
-          >
-            + Add Gift to Cart
-          </button>
           {platform === 'bedrock' && recipient.trim() ? (
             <p className="gift-preview">
               Will deliver to: <code>{recipient.trim().startsWith(BEDROCK_PREFIX) ? recipient.trim() : `${BEDROCK_PREFIX}${recipient.trim()}`}</code>
@@ -282,52 +159,6 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
           background: transparent;
           border: 1px solid var(--border);
           color: var(--text-muted);
-        }
-        .cart-row {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.5rem;
-          margin-top: 0.5rem;
-        }
-        .cart-add-btn {
-          font-size: 0.78rem;
-          opacity: 0.75;
-          transition: opacity 0.2s;
-        }
-        .cart-add-btn:hover {
-          opacity: 1;
-          border-color: var(--imperium-gold);
-          color: var(--imperium-gold);
-        }
-        .gift-cart-btn {
-          margin-top: 0.5rem;
-          width: 100%;
-          font-size: 0.78rem;
-          opacity: 0.75;
-        }
-        .gift-cart-btn:hover {
-          opacity: 1;
-          border-color: var(--imperium-gold);
-          color: var(--imperium-gold);
-        }
-        .checkout-agree {
-          display: flex;
-          align-items: flex-start;
-          gap: 0.5rem;
-          margin-top: 0.75rem;
-          font-size: 0.75rem;
-          color: var(--text-muted);
-          line-height: 1.5;
-          cursor: pointer;
-        }
-        .checkout-agree input {
-          margin-top: 0.15rem;
-          flex-shrink: 0;
-          accent-color: var(--imperium-gold);
-        }
-        .checkout-agree a {
-          color: var(--imperium-gold);
-          text-decoration: underline;
         }
         .buy-error {
           width: 100%;
