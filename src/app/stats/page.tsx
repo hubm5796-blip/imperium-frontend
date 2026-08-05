@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal';
 import Styles from '@/components/Styles';
 
 export const metadata: Metadata = {
-  title: 'Server Stats — The Empire by the Numbers',
+  title: 'Server Stats, The Empire by the Numbers',
   description:
     'Imperium server statistics: feature counts (100 mines, 126 enchants, 22 pets, 50 story chapters), the version support matrix from Java 1.8 to 26.2 plus all Bedrock devices, 45 supported languages, and the system architecture.',
   alternates: { canonical: '/stats' },
@@ -361,7 +361,7 @@ export default function StatsPage() {
         </Reveal>
         <Reveal delay={200}>
           <p className="page-lead">
-            The scope of the realm at a glance — every mine, every enchant, every supported device.
+            The scope of the realm at a glance, every mine, every enchant, every supported device.
             Live player counters switch on the moment the gates open.
           </p>
         </Reveal>
@@ -424,7 +424,7 @@ export default function StatsPage() {
             <div className="card panel">
               <h3 className="panel-title">📱 Bedrock Edition</h3>
               <p className="bedrock-note">
-                Geyser bridges every Bedrock device to the Java server — no extra software on console
+                Geyser bridges every Bedrock device to the Java server, no extra software on console
                 or mobile.
               </p>
               <div className="device-grid">

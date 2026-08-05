@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { forwardRef, ButtonHTMLAttributes, ReactNode } from 'react';
 
 /**
- * ImperiumMC shared component kit — Button.
+ * ImperiumMC shared component kit, Button.
  * Wraps the .btn / .btn-{variant} primitives from globals.css into a typed
  * component. Renders as a <button>, an internal <Link>, or an external <a>
  * depending on the props passed (design system 01-DESIGN-SYSTEM.md §6).
  *
- * One clear primary per action group — never two golds side by side.
+ * One clear primary per action group, never two golds side by side.
  */
 export type ButtonVariant = 'gold' | 'outline' | 'blood' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';

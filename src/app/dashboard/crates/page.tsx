@@ -36,7 +36,7 @@ const INITIAL_KEYS: Record<string, number> = {
   godly: 0,
 };
 
-// Demo pity state — guaranteed-mythic after N openings without one.
+// Demo pity state, guaranteed-mythic after N openings without one.
 const PITY_CAP = 30;
 const PITY_CURRENT = 11;
 
@@ -79,7 +79,7 @@ function CratesHub() {
           });
         }
       } catch {
-        // Backend unreachable or no data yet — keep INITIAL_KEYS as fallback
+        // Backend unreachable or no data yet, keep INITIAL_KEYS as fallback
       }
     })();
     return () => { cancelled = true; };
@@ -123,7 +123,7 @@ function CratesHub() {
             <h1>
               The <span className="text-gradient-gold">Treasury Vaults</span>
             </h1>
-            <p>Spend your keys on seven tiers of chests — from Common to the Divine Pantheon.</p>
+            <p>Spend your keys on seven tiers of chests, from Common to the Divine Pantheon.</p>
           </div>
           <div className="key-pill">
             <span className="key-pill-icon" aria-hidden>🗝</span>
@@ -223,7 +223,7 @@ function CratesHub() {
         {history.length === 0 ? (
           <Reveal className="card feed-empty">
             <span className="feed-empty-icon" aria-hidden><Icon name="gift" size={28} /></span>
-            <p>No openings yet — open a crate to see your rewards here.</p>
+            <p>No openings yet, open a crate to see your rewards here.</p>
           </Reveal>
         ) : (
           <div className="card activity-card">

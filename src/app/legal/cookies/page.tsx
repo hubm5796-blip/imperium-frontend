@@ -19,7 +19,7 @@ const COOKIE_TYPES: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'shield',
     title: 'Strictly Necessary Cookies',
-    body: 'These cookies are required for the website to function. The primary example is our authentication session token, which keeps you logged in as you navigate between pages. Without it, you would need to re-enter your login code on every page load. These cookies cannot be disabled — the site does not work without them.',
+    body: 'These cookies are required for the website to function. The primary example is our authentication session token, which keeps you logged in as you navigate between pages. Without it, you would need to re-enter your login code on every page load. These cookies cannot be disabled, the site does not work without them.',
   },
   {
     icon: 'settings',
@@ -42,7 +42,7 @@ const MANAGEMENT: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'alert',
     title: 'Do Not Track',
-    body: 'We respect Do Not Track (DNT) signals where required by law. Because our analytics (when active) are aggregate and anonymized, DNT primarily affects any optional tracking — it does not change the strictly necessary authentication cookies required to use the site.',
+    body: 'We respect Do Not Track (DNT) signals where required by law. Because our analytics (when active) are aggregate and anonymized, DNT primarily affects any optional tracking, it does not change the strictly necessary authentication cookies required to use the site.',
   },
   {
     icon: 'ban',

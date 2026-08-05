@@ -19,32 +19,32 @@ const POLICY_POINTS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'ban',
     title: 'All Purchases Are Final & Non-Refundable',
-    body: 'Every purchase in the Imperium store — supporter tiers, cosmetics, crate keys, and all other digital items — is final and non-refundable. These are digital goods delivered and usable the instant you complete checkout, so we do not offer refunds, credits, exchanges, or price adjustments under any circumstances, except where a refund is required by applicable non-waivable consumer-protection law. Please review your cart carefully before you pay.',
+    body: 'Every purchase in the Imperium store, supporter tiers, cosmetics, crate keys, and all other digital items, is final and non-refundable. These are digital goods delivered and usable the instant you complete checkout, so we do not offer refunds, credits, exchanges, or price adjustments under any circumstances, except where a refund is required by applicable non-waivable consumer-protection law. Please review your cart carefully before you pay.',
   },
   {
     icon: 'alert',
     title: 'Chargebacks Result in Account Termination',
-    body: 'Filing a payment dispute or chargeback through your bank, card issuer, or PayPal — for any reason, including regret or misunderstanding — is a violation of these terms. Doing so will result in immediate and permanent termination of your account and loss of access to everything on it, with no refund. If something went wrong with a transaction, you must contact us on Discord first and give us the chance to resolve it before involving your payment provider.',
+    body: 'Filing a payment dispute or chargeback through your bank, card issuer, or PayPal, for any reason, including regret or misunderstanding, is a violation of these terms. Doing so will result in immediate and permanent termination of your account and loss of access to everything on it, with no refund. If something went wrong with a transaction, you must contact us on Discord first and give us the chance to resolve it before involving your payment provider.',
   },
   {
     icon: 'clock',
-    title: 'Fraudulent or Erroneous Purchases — 48-Hour Window',
+    title: 'Fraudulent or Erroneous Purchases, 48-Hour Window',
     body: 'If a purchase was made fraudulently (for example, an unauthorized charge on your card) or in clear error on our end (a duplicate charge or a failed delivery), contact us through Discord within 48 hours of the transaction with your order details. We will investigate and, if we confirm the charge was fraudulent or a clear technical error on our part, we will refund or credit it. Reports made after 48 hours may not be eligible. Buyer\'s remorse, changing your mind, or no longer wanting an item are not valid reasons for a refund.',
   },
   {
     icon: 'alert',
     title: 'Lifetime Perks Are NOT Refundable If the Server Shuts Down',
-    body: '"Lifetime" and "permanent" perks last only as long as the Imperium MC server is operational. If the server shuts down, is sold, is transferred, or otherwise ceases to operate — for any reason — Lifetime and permanent perks end with it and are NOT refundable. You are not entitled to a refund, credit, compensation, or prorated return for any Lifetime or permanent purchase if the server closes. We will try our best to keep the server running, but we cannot guarantee it will operate indefinitely.',
+    body: '"Lifetime" and "permanent" perks last only as long as the Imperium MC server is operational. If the server shuts down, is sold, is transferred, or otherwise ceases to operate, for any reason, Lifetime and permanent perks end with it and are NOT refundable. You are not entitled to a refund, credit, compensation, or prorated return for any Lifetime or permanent purchase if the server closes. We will try our best to keep the server running, but we cannot guarantee it will operate indefinitely.',
   },
   {
     icon: 'ban',
     title: 'Bans Do Not Trigger Refunds',
-    body: 'If your account is banned or terminated for any reason — including violations of our Terms of Service, in-game rules, or the Mojang EULA — you are not entitled to a refund for any items, perks, or currency you can no longer access. Enforcement decisions are final.',
+    body: 'If your account is banned or terminated for any reason, including violations of our Terms of Service, in-game rules, or the Mojang EULA, you are not entitled to a refund for any items, perks, or currency you can no longer access. Enforcement decisions are final.',
   },
   {
     icon: 'scale',
     title: 'Where Non-Waivable Law Requires It',
-    body: 'Some jurisdictions give consumers a statutory right to a refund or withdrawal that cannot be waived or contracted away — for example, certain protections for unauthorized or fraudulent transactions. Where a non-waivable legal right genuinely applies, we will honor it. Voluntary change-of-mind refunds and the EU/UK 14-day cooling-off period do NOT apply here, because you consent to immediate delivery of digital content at the time of purchase and that right lapses once delivery begins. Contact us to invoke a legal right.',
+    body: 'Some jurisdictions give consumers a statutory right to a refund or withdrawal that cannot be waived or contracted away, for example, certain protections for unauthorized or fraudulent transactions. Where a non-waivable legal right genuinely applies, we will honor it. Voluntary change-of-mind refunds and the EU/UK 14-day cooling-off period do NOT apply here, because you consent to immediate delivery of digital content at the time of purchase and that right lapses once delivery begins. Contact us to invoke a legal right.',
   },
   {
     icon: 'crown',
@@ -62,12 +62,12 @@ const STEPS: { step: string; title: string; body: string }[] = [
   {
     step: '2',
     title: 'Describe the Issue',
-    body: 'Tell us what happened within 48 hours of the transaction — a duplicate charge, a failed delivery, an unauthorized or fraudulent charge, or a clear technical error on our end. Note that change-of-mind requests are not eligible.',
+    body: 'Tell us what happened within 48 hours of the transaction, a duplicate charge, a failed delivery, an unauthorized or fraudulent charge, or a clear technical error on our end. Note that change-of-mind requests are not eligible.',
   },
   {
     step: '3',
     title: 'We Investigate',
-    body: 'Our staff reviews the transaction and replies, on average within 24 hours (though this is not guaranteed). We only approve a refund or credit if the charge is confirmed as fraudulent, duplicated, or a clear technical error on our end — not for change of mind. Approved refunds are processed through your original payment method where possible.',
+    body: 'Our staff reviews the transaction and replies, on average within 24 hours (though this is not guaranteed). We only approve a refund or credit if the charge is confirmed as fraudulent, duplicated, or a clear technical error on our end, not for change of mind. Approved refunds are processed through your original payment method where possible.',
   },
 ];
 
@@ -158,7 +158,7 @@ export default function RefundsPage() {
         <div className="legal-callout">
           <Icon name="coins" size={24} />
           <p>
-            <strong>All purchases are final — no refunds.</strong> Every store item is a digital good
+            <strong>All purchases are final, no refunds.</strong> Every store item is a digital good
             delivered instantly, and chargebacks will result in account termination. Read this policy
             in full before you buy.
           </p>

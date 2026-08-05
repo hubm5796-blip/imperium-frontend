@@ -63,7 +63,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'sparkles',
         title: 'Enchant Fusing',
-        desc: 'Fuse duplicates to push an enchant toward its cap. A risk-and-reward forge where higher tiers demand rarer reagents — the heart of the late-game itemization system.',
+        desc: 'Fuse duplicates to push an enchant toward its cap. A risk-and-reward forge where higher tiers demand rarer reagents, the heart of the late-game itemization system.',
       },
       {
         icon: 'shield',
@@ -181,13 +181,13 @@ const CATEGORIES: Category[] = [
     icon: 'sparkles',
     title: 'Cosmetics & Collectibles',
     blurb:
-      'A trophy case that endures forever. Pets, crates, gadgets, and cosmetics earned through play — never swiped.',
+      'A trophy case that endures forever. Pets, crates, gadgets, and cosmetics earned through play, never swiped.',
     accent: '#b06bd6',
     features: [
       {
         icon: 'gift',
         title: '22 Pets',
-        desc: 'Twenty-two collectible companions — from the loyal Lupa to the divine Aquila — each with passive perks and a permanent place at your side.',
+        desc: 'Twenty-two collectible companions, from the loyal Lupa to the divine Aquila, each with passive perks and a permanent place at your side.',
         stat: '22',
         statLabel: 'Pets',
       },
@@ -201,7 +201,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'palette',
         title: 'Gadgets',
-        desc: 'Cosmetic toys and gizmos — fireworks, paintball launchers, disco balls — pure fun with zero combat impact. Earn them, never buy power.',
+        desc: 'Cosmetic toys and gizmos, fireworks, paintball launchers, disco balls, pure fun with zero combat impact. Earn them, never buy power.',
       },
       {
         icon: 'zap',
@@ -215,7 +215,7 @@ const CATEGORIES: Category[] = [
     icon: 'map',
     title: 'Content & Accessibility',
     blurb:
-      'Parkour, professions, and a server that speaks forty-five languages — a Rome built for every player on earth.',
+      'Parkour, professions, and a server that speaks forty-five languages, a Rome built for every player on earth.',
     accent: '#17b978',
     features: [
       {
@@ -238,7 +238,7 @@ const CATEGORIES: Category[] = [
       {
         icon: 'sparkles',
         title: 'Holograms & World Flavor',
-        desc: 'Floating holographic leaderboards, scoreboards, and lore markers throughout the capital — a world that always feels alive and legible.',
+        desc: 'Floating holographic leaderboards, scoreboards, and lore markers throughout the capital, a world that always feels alive and legible.',
       },
     ],
   },
@@ -328,7 +328,7 @@ export default function FeaturesPage() {
               <p className="fx-lead">
                 Over a hundred mines, a hundred-plus enchantments, a dozen dungeons, a fifty-chapter
                 story, and forty-five languages of chat. This is the complete feature ledger of
-                ImperiumMC — and it is all earned, never bought.
+                ImperiumMC, and it is all earned, never bought.
               </p>
             </Reveal>
           </div>

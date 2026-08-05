@@ -14,13 +14,13 @@ import {
 } from '@/lib/gamedata';
 
 export const metadata: Metadata = {
-  title: 'Cosmetics — Dress Like an Emperor',
+  title: 'Cosmetics, Dress Like an Emperor',
   description:
     'The Imperium cosmetics showcase: 65 pickaxe skins, the crystal socketing system, 22+ collectible pets, 10 fun gadgets, trails and effects, and Roman tags and titles. All earned through play and supporter tiers.',
   alternates: { canonical: '/cosmetics' },
 };
 
-// ── Pickaxe skins (65 available — themed to metals and eras) ─────────────────
+// ── Pickaxe skins (65 available, themed to metals and eras) ─────────────────
 const PICKAXE_SKINS: { name: string; rarity: string; color: string; glyph: string }[] = [
   { name: 'Stone Hewer', rarity: 'Common', color: '#9aa0a6', glyph: '⛏️' },
   { name: 'Iron Striker', rarity: 'Common', color: '#9aa0a6', glyph: '⛏️' },
@@ -39,12 +39,12 @@ const PICKAXE_TOTAL = 65;
 
 // ── Crystal socketing ────────────────────────────────────────────────────────
 const CRYSTAL_TYPES: { name: string; color: string; glyph: string; effect: string }[] = [
-  { name: 'Ruby', color: '#e0533a', glyph: '🔴', effect: 'Cosmetic glow — warm crimson aura.' },
-  { name: 'Sapphire', color: '#3f74c4', glyph: '🔵', effect: 'Cosmetic glow — deep ocean hue.' },
-  { name: 'Emerald', color: '#17b978', glyph: '🟢', effect: 'Cosmetic glow — verdant trail.' },
-  { name: 'Topaz', color: '#e8c563', glyph: '🟡', effect: 'Cosmetic glow — radiant gold light.' },
-  { name: 'Amethyst', color: '#b06bd6', glyph: '🟣', effect: 'Cosmetic glow — royal violet shimmer.' },
-  { name: 'Onyx', color: '#8a6a4a', glyph: '⚫', effect: 'Cosmetic glow — shadowed edge.' },
+  { name: 'Ruby', color: '#e0533a', glyph: '🔴', effect: 'Cosmetic glow, warm crimson aura.' },
+  { name: 'Sapphire', color: '#3f74c4', glyph: '🔵', effect: 'Cosmetic glow, deep ocean hue.' },
+  { name: 'Emerald', color: '#17b978', glyph: '🟢', effect: 'Cosmetic glow, verdant trail.' },
+  { name: 'Topaz', color: '#e8c563', glyph: '🟡', effect: 'Cosmetic glow, radiant gold light.' },
+  { name: 'Amethyst', color: '#b06bd6', glyph: '🟣', effect: 'Cosmetic glow, royal violet shimmer.' },
+  { name: 'Onyx', color: '#8a6a4a', glyph: '⚫', effect: 'Cosmetic glow, shadowed edge.' },
 ];
 const SOCKETS = 4;
 
@@ -83,7 +83,7 @@ export default function CosmeticsPage() {
   // Pull trails/effects from existing gamedata, grouped by type.
   const byType = (t: CosmeticType) => COSMETICS.filter((c) => c.type === t).slice(0, 8);
 
-  // Tags grouped by rarity — show a curated sample across rarities.
+  // Tags grouped by rarity, show a curated sample across rarities.
   const tagSample = TAGS.slice(0, 16);
 
   return (
@@ -365,7 +365,7 @@ export default function CosmeticsPage() {
         </Reveal>
         <Reveal delay={200}>
           <p className="page-lead">
-            A showcase of the visual flair coming to Imperium — pickaxe skins, crystal socketing, a
+            A showcase of the visual flair coming to Imperium, pickaxe skins, crystal socketing, a
             pet menagerie, fun gadgets, trails and effects, and Roman tags. All earned through play
             and prestige, never sold for power.
           </p>
@@ -379,7 +379,7 @@ export default function CosmeticsPage() {
           <h2 className="block-title">65 skins for your blade</h2>
           <p className="block-sub">
             Every pickaxe can wear a skin themed to metals, eras, and the Roman pantheon. Pure visual
-            flair — no mining speed, no fortune, just style.
+            flair, no mining speed, no fortune, just style.
           </p>
           <span className="count-chip">{PICKAXE_TOTAL} Skins Available</span>
         </Reveal>
@@ -410,7 +410,7 @@ export default function CosmeticsPage() {
           <h2 className="block-title">Socket your steel with light</h2>
           <p className="block-sub">
             Crystal slots on your pickaxe and gear hold gems that emit a cosmetic glow. {SOCKETS}{' '}
-            sockets per weapon — mix gems to find your signature hue.
+            sockets per weapon, mix gems to find your signature hue.
           </p>
         </Reveal>
         <div className="crystal-grid">
@@ -446,7 +446,7 @@ export default function CosmeticsPage() {
               ))}
             </div>
             <p className="socket-caption">
-              {SOCKETS} sockets — example loadout: {CRYSTAL_TYPES.slice(0, SOCKETS)
+              {SOCKETS} sockets, example loadout: {CRYSTAL_TYPES.slice(0, SOCKETS)
                 .map((c) => c.name)
                 .join(' · ')}
             </p>
@@ -461,7 +461,7 @@ export default function CosmeticsPage() {
           <h2 className="block-title">A menagerie of {PET_TOTAL}+ companions</h2>
           <p className="block-sub">
             Beasts of myth and Rome follow at your heel through the forum. Each pet is a cosmetic
-            companion — they never fight for you and never grant power.
+            companion, they never fight for you and never grant power.
           </p>
           <span className="count-chip">{PET_TOTAL}+ Pets to Collect</span>
         </Reveal>
@@ -486,7 +486,7 @@ export default function CosmeticsPage() {
           <span className="eyebrow">Gadgets</span>
           <h2 className="block-title">10 tools of pure revelry</h2>
           <p className="block-sub">
-            Gadgets are fun, harmless toys for the plaza — fireworks, mounts, banners, and fanfares.
+            Gadgets are fun, harmless toys for the plaza, fireworks, mounts, banners, and fanfares.
             Not a single one touches combat or progression.
           </p>
           <span className="count-chip">{GADGETS.length} Gadgets</span>
@@ -515,7 +515,7 @@ export default function CosmeticsPage() {
           <h2 className="block-title">The wake of a god</h2>
           <p className="block-sub">
             {COSMETIC_TYPE_LABELS.TRAIL}, hats, kill effects, and mine effects themed to the Roman
-            pantheon. These come straight from the live cosmetic config — exactly what ships in-game.
+            pantheon. These come straight from the live cosmetic config, exactly what ships in-game.
           </p>
         </Reveal>
         <div className="cos-grid">
@@ -564,7 +564,7 @@ export default function CosmeticsPage() {
           <span className="eyebrow">Tags &amp; Titles</span>
           <h2 className="block-title">A name etched in legend</h2>
           <p className="block-sub">
-            Tags appear before your name in chat — earned through rank, prestige, achievement, and
+            Tags appear before your name in chat, earned through rank, prestige, achievement, and
             season. They signal where you have been, not what you have bought.
           </p>
         </Reveal>
@@ -586,7 +586,7 @@ export default function CosmeticsPage() {
             </div>
             <p className="tag-note">
               A sample of {TAGS.length} total tags across {Object.keys(TAG_RARITIES).length} rarity
-              tiers — from Common to Legion and Achievement.
+              tiers, from Common to Legion and Achievement.
             </p>
           </div>
         </Reveal>

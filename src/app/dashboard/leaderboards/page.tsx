@@ -321,7 +321,7 @@ function Leaderboards() {
   );
 }
 
-/** Scoped <style> — matches the dashboard page's Styles() pattern. */
+/** Scoped <style>, matches the dashboard page's Styles() pattern. */
 function Styles() {
   return <style dangerouslySetInnerHTML={{ __html: LB_CSS }} />;
 }

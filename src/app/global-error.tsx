@@ -6,7 +6,7 @@
  * This catches errors that escape every nested route/layout, including
  * failures in the root layout itself. Because the root layout (and its
  * <html><body>) does NOT render here, this component must provide its own
- * document shell, its own font, and its own inline styling — it replaces
+ * document shell, its own font, and its own inline styling, it replaces
  * the entire page.
  *
  * See: https://nextjs.org/docs/app/api-reference/file-conventions/global-error
@@ -21,7 +21,7 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body>
-        {/* Inline styles — globals.css is not guaranteed to be loaded here. */}
+        {/* Inline styles, globals.css is not guaranteed to be loaded here. */}
         <style
           dangerouslySetInnerHTML={{
             __html: `

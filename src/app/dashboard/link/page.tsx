@@ -65,10 +65,10 @@ function LinkAccountView() {
     setUnlinking(true);
     try {
       // Best-effort unlink via the backend. Failures are surfaced but never
-      // block the local UX — the user can still retry.
+      // block the local UX, the user can still retry.
       await apiFetch('/api/player/unlink', { method: 'POST' });
     } catch {
-      /* swallow — surface state regardless */
+      /* swallow, surface state regardless */
     } finally {
       await refreshUser();
       setUnlinking(false);
@@ -167,7 +167,7 @@ function LinkAccountView() {
                 onClick={handleUnlink}
                 disabled={unlinking}
               >
-                {unlinking ? 'Severing…' : 'I understand — unlink'}
+                {unlinking ? 'Severing…' : 'I understand, unlink'}
               </button>
             </div>
           )}
@@ -290,7 +290,7 @@ function copyToClipboard(text: string) {
   }
 }
 
-/** Scoped <style> — matches the dashboard page's Styles() pattern. */
+/** Scoped <style>, matches the dashboard page's Styles() pattern. */
 function Styles() {
   return <style dangerouslySetInnerHTML={{ __html: LINK_CSS }} />;
 }

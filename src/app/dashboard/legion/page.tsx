@@ -158,7 +158,7 @@ function LegionView() {
         </Reveal>
       </section>
 
-      {/* Projects + Upgrades — Coming Soon */}
+      {/* Projects + Upgrades, Coming Soon */}
       <section className="block duo-grid">
         <div className="sub-block">
           <div className="block-head">

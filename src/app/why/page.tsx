@@ -7,7 +7,7 @@ import { Icon, type IconName } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Why Play ImperiumMC — A Different Kind of Prison Server',
+  title: 'Why Play ImperiumMC, A Different Kind of Prison Server',
   description:
     'Why play ImperiumMC? Handcrafted (not AI-generated) content, a solo owner who answers to the community, a supporter store full of cosmetics and convenience perks, cross-platform support for Java and Bedrock, and 45-language auto-translating chat. Built for players.',
   alternates: { canonical: '/why' },
@@ -33,28 +33,28 @@ const DIFFERENTIATORS: Differentiator[] = [
     icon: 'users',
     title: 'One Owner. No Investors.',
     tagline: 'Solo-owner transparency',
-    desc: 'ImperiumMC is built and owned by a single person — no publisher breathing down development, no shareholders demanding monetization, no staff layers between you and the decision-maker. Roadmaps, finances, and reasoning are shared openly in the community.',
+    desc: 'ImperiumMC is built and owned by a single person, no publisher breathing down development, no shareholders demanding monetization, no staff layers between you and the decision-maker. Roadmaps, finances, and reasoning are shared openly in the community.',
     accent: '#3f74c4',
   },
   {
     icon: 'scale',
     title: 'Honest Supporter Perks',
     tagline: 'Enhance your journey',
-    desc: 'The store sells cosmetics and quality-of-life perks alongside supporter tiers that bundle sell bonuses, boosters, auto-sell, and monthly Aureus. We are upfront about exactly what each tier includes — no hidden mechanics, no mystery boxes of power.',
+    desc: 'The store sells cosmetics and quality-of-life perks alongside supporter tiers that bundle sell bonuses, boosters, auto-sell, and monthly Aureus. We are upfront about exactly what each tier includes, no hidden mechanics, no mystery boxes of power.',
     accent: '#17b978',
   },
   {
     icon: 'link',
     title: 'Cross-Platform from Day One',
     tagline: 'Java + Bedrock together',
-    desc: 'Play from Java editions 1.8 through 26.2 or from Bedrock on console, mobile, and Windows. One shared Rome, one shared economy, one shared community — regardless of where your friends log in from.',
+    desc: 'Play from Java editions 1.8 through 26.2 or from Bedrock on console, mobile, and Windows. One shared Rome, one shared economy, one shared community, regardless of where your friends log in from.',
     accent: '#b06bd6',
   },
   {
     icon: 'message',
     title: '45-Language Auto-Translating Chat',
     tagline: 'The whole world, one chat',
-    desc: 'Type in your language, read it in theirs. Real-time translation across forty-five languages dissolves the barrier between players on every continent. The empire speaks your tongue — and everyone else\'s.',
+    desc: 'Type in your language, read it in theirs. Real-time translation across forty-five languages dissolves the barrier between players on every continent. The empire speaks your tongue, and everyone else\'s.',
     accent: '#e0533a',
   },
 ];
@@ -68,7 +68,7 @@ interface ComparisonRow {
 const COMPARISON: ComparisonRow[] = [
   {
     aspect: 'Progression',
-    imperium: 'Pure grind. Ten ranks and eight prestige eras — all earned, never bought.',
+    imperium: 'Pure grind. Ten ranks and eight prestige eras, all earned, never bought.',
     typical: 'Rank packages in the store. Pay to skip the ladder.',
   },
   {
@@ -99,11 +99,11 @@ const COMPARISON: ComparisonRow[] = [
 ];
 
 const PROMISES: { icon: IconName; text: string }[] = [
-  { icon: 'check', text: 'Every store perk is listed up front — no mystery boxes or hidden mechanics.' },
+  { icon: 'check', text: 'Every store perk is listed up front, no mystery boxes or hidden mechanics.' },
   { icon: 'check', text: 'No AI-generated quests, dialogue, or world content.' },
   { icon: 'check', text: 'No content locks behind a paywall.' },
   { icon: 'check', text: 'No publisher or investor steering the design.' },
-  { icon: 'check', text: 'No split community — one world for Java and Bedrock.' },
+  { icon: 'check', text: 'No split community, one world for Java and Bedrock.' },
 ];
 
 export default function WhyPage() {
@@ -190,7 +190,7 @@ export default function WhyPage() {
               <Reveal delay={200}>
                 <p className="why-lead">
                   <span className="why-lead-mark" aria-hidden>“</span>
-                  Most prison servers sell the climb. ImperiumMC <em>respects your time</em> — handcrafted
+                  Most prison servers sell the climb. ImperiumMC <em>respects your time</em>, handcrafted
                   by one owner, with an honest supporter store, cross-platform, and open to forty-five
                   languages of chat. Here is exactly what sets the empire apart.
                 </p>
@@ -205,7 +205,7 @@ export default function WhyPage() {
             <span className="eyebrow">What Makes Us Different</span>
             <h2>Five commitments, not marketing slogans</h2>
             <p>
-              These are the load-bearing decisions behind the empire — the things that stay true no
+              These are the load-bearing decisions behind the empire, the things that stay true no
               matter how the meta shifts.
             </p>
           </Reveal>
@@ -276,7 +276,7 @@ export default function WhyPage() {
                 <span className="eyebrow">The Five Promises</span>
                 <h2>What will <span className="text-gradient-gold">never</span> change</h2>
                 <p>
-                  A pledge to the community — written down so it can be held against us.
+                  A pledge to the community, written down so it can be held against us.
                 </p>
               </div>
               <div className="why-promises">

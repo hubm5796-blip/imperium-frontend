@@ -107,7 +107,7 @@ export default function NavBar() {
   };
 
   // Discord and webcode are both just sign-in methods for the same Minecraft
-  // account — always show the MC skin head, not whichever login method
+  // account, always show the MC skin head, not whichever login method
   // happens to have its own avatar. mc-heads.net renders it from the UUID,
   // no API key needed.
   const avatarUrl = user?.minecraft?.uuid ? `https://mc-heads.net/avatar/${user.minecraft.uuid}/22` : null;
@@ -118,7 +118,7 @@ export default function NavBar() {
   return (
     <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="navbar-inner">
-        {/* Brand — just the IMC logo, no text wordmark */}
+        {/* Brand, just the IMC logo, no text wordmark */}
         <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="Imperium MC home">
           <Image src="/Logo.png" alt="Imperium MC" width={40} height={40} priority className="brand-logo" />
         </Link>

@@ -20,7 +20,7 @@ type RarityFilter = 'ALL' | TagRarity;
 // while everything else is a chat "tag" shown before the name.
 const TITLE_RARITIES: TagRarity[] = ['LEGENDARY', 'PRESTIGE', 'STAFF'];
 
-// Tags owned state starts empty — no backend endpoint for tags yet.
+// Tags owned state starts empty, no backend endpoint for tags yet.
 // The tag catalog (names, rarities) is static gamedata, which is correct.
 // When a /api/player/tags endpoint ships, fetch owned tags from there.
 

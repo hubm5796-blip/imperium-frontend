@@ -9,7 +9,7 @@ import { checkAdminPermissions, type AdminPermissions } from '@/lib/admin';
 import { apiFetch, formatAmount } from '@/lib/api';
 
 // ──────────────────────────────────────────────────────────────────────────
-// Types — match the backend admin contract (and degrade gracefully when the
+// Types, match the backend admin contract (and degrade gracefully when the
 // backend returns partial / "not yet implemented" payloads).
 // ──────────────────────────────────────────────────────────────────────────
 
@@ -73,7 +73,7 @@ export default function AdminPage() {
 function AdminGate() {
   // The client-side perms come from the shared AdminContext (used by the
   // sidebar too). But the page also re-checks on load directly so the gate
-  // can't be spoofed by a stale cache — and the API routes verify again
+  // can't be spoofed by a stale cache, and the API routes verify again
   // server-side, so even this is just a UX layer.
   const { perms: ctxPerms, loading } = useAdmin();
   const [perms, setPerms] = useState<AdminPermissions>(ctxPerms);
@@ -349,7 +349,7 @@ function ServerStatus({
 
       {status?.source === 'fallback' && (
         <div className="status-note">
-          <Icon name="alert" size={14} /> Detailed server metrics unavailable — showing fallback
+          <Icon name="alert" size={14} /> Detailed server metrics unavailable, showing fallback
           data. The backend may not be connected yet.
         </div>
       )}
@@ -1392,7 +1392,7 @@ const ADMIN_CSS = `
 `;
 
 // ──────────────────────────────────────────────────────────────────────────
-// Support Tickets — shows all tickets, allows staff to respond
+// Support Tickets, shows all tickets, allows staff to respond
 // ──────────────────────────────────────────────────────────────────────────
 
 interface AdminTicket {

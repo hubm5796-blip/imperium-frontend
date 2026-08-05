@@ -87,14 +87,14 @@ export default function LanguageSwitcher() {
           );
           setWidgetReady(true);
         } catch {
-          // Widget failed to init — non-fatal, cookie approach still works.
+          // Widget failed to init, non-fatal, cookie approach still works.
         }
       }
     };
 
     // Check if script already loaded (e.g. after client-side navigation).
     if (document.querySelector('script[src*="translate.google.com"]')) {
-      // Already loaded — re-init
+      // Already loaded, re-init
       window.googleTranslateElementInit();
       return;
     }
@@ -165,7 +165,7 @@ export default function LanguageSwitcher() {
         }
       }
 
-      // Fallback: reload the page — the widget will read the cookie on load
+      // Fallback: reload the page, the widget will read the cookie on load
       window.location.reload();
     },
     [widgetReady],
@@ -225,7 +225,7 @@ export default function LanguageSwitcher() {
         </div>
       ) : null}
 
-      {/* Google Translate widget mount — must be in DOM but visually hidden.
+      {/* Google Translate widget mount, must be in DOM but visually hidden.
           display:none can prevent the widget from initializing, so use off-screen
           positioning instead. */}
       <div
@@ -281,7 +281,7 @@ export default function LanguageSwitcher() {
           max-height: 420px;
           display: flex;
           flex-direction: column;
-          /* Solid opaque background — NOT var(--bg-card) which can be semi-transparent */
+          /* Solid opaque background, NOT var(--bg-card) which can be semi-transparent */
           background: #0a0a0a;
           border: 1px solid rgba(212, 175, 55, 0.3);
           border-radius: var(--radius-md, 10px);

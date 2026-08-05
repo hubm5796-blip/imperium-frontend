@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-/* ── Hero uses a pure CSS Roman marble/stone gradient — no stock photo.
+/* ── Hero uses a pure CSS Roman marble/stone gradient, no stock photo.
    Dark stone texture + warm gold/blood ambient glows + subtle grain. */
 const HERO_IMG = '';
 const CTA_IMG = '';
@@ -50,7 +50,7 @@ const FEATURES: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'shield',
     title: 'Custom Enchantments',
-    desc: 'Over a hundred Roman-themed enchantments — Mars\u2019 Fury, Vulcan\u2019s Forge — each with real impact.',
+    desc: 'Over a hundred Roman-themed enchantments, Mars\u2019 Fury, Vulcan\u2019s Forge, each with real impact.',
   },
   {
     icon: 'palette',
@@ -78,7 +78,7 @@ const STATS: StatItem[] = [
 const FEATURED_TIER_ID = 'PATRICIAN';
 const HOME_TIERS = PAID_DONOR_TIERS;
 
-/* Progression journey section removed — the rank ladder below covers
+/* Progression journey section removed, the rank ladder below covers
    progression more concisely. The /progression page has the full detail. */
 
 const CSS = `
@@ -127,7 +127,7 @@ const CSS = `
   inset: 0;
   z-index: -2;
   background:
-    /* Center glow behind the text — lifts the title off the dark bg */
+    /* Center glow behind the text, lifts the title off the dark bg */
     radial-gradient(ellipse 60% 50% at 50% 45%, rgba(212, 175, 55, 0.08), transparent 65%),
     radial-gradient(ellipse 70% 60% at 50% 100%, rgba(10, 10, 10, 0.85), transparent 70%),
     radial-gradient(ellipse 90% 80% at 50% 0%, rgba(10, 10, 10, 0.4), transparent 65%),

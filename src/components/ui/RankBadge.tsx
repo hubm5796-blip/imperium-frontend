@@ -1,11 +1,11 @@
 /**
- * RankBadge — the signature shield/laurel frame with a Roman numeral center
+ * RankBadge, the signature shield/laurel frame with a Roman numeral center
  * (design system §6/§7). Same component everywhere a player's rank shows:
  * dashboard hero, leaderboards, profile.
  *
  * Rank NAMES are deferred this sprint (kept as Rank I–X), so this renders the
  * numeral + tier color only. When names are ratified, add an optional `name`
- * prop — no rework needed.
+ * prop, no rework needed.
  */
 export function RankBadge({
   roman,

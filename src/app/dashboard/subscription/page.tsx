@@ -229,7 +229,7 @@ function TierChangeCard({ tier, currentTier }: { tier: DonorTier; currentTier: D
         setFlow({ step: 'verifying', code: '' });
         return;
       }
-      // Applied (or pending payment/renewal) — reload to pick up the new state.
+      // Applied (or pending payment/renewal), reload to pick up the new state.
       window.location.reload();
     } catch (err) {
       setFlow({ step: 'error', message: err instanceof Error ? err.message : 'Change failed.' });

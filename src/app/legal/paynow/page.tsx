@@ -90,7 +90,7 @@ const COMPLIANCE: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'settings',
     title: 'Deliverable Fulfillment',
-    body: 'Purchases are fulfilled automatically — PayNow\u2019s product commands run in-game delivery commands on our Minecraft server at checkout to grant the purchased rank, and PayNow webhooks keep our subscription cache in sync for renewals and cancellations. If delivery fails, buyers can report it via Discord or through PayNow\u2019s refund request process within the 14-day window.',
+    body: 'Purchases are fulfilled automatically, PayNow\u2019s product commands run in-game delivery commands on our Minecraft server at checkout to grant the purchased rank, and PayNow webhooks keep our subscription cache in sync for renewals and cancellations. If delivery fails, buyers can report it via Discord or through PayNow\u2019s refund request process within the 14-day window.',
   },
   {
     icon: 'scale',

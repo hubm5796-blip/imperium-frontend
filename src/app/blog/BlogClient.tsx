@@ -7,7 +7,7 @@ import Styles from '@/components/Styles';
 import { Icon, type IconName } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
-/* ── Roman Colosseum imagery (Unsplash, https — CSP-safe for background-image). */
+/* ── Roman Colosseum imagery (Unsplash, https, CSP-safe for background-image). */
 const FEATURED_IMG =
   'https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1600&q=80';
 
@@ -37,7 +37,7 @@ const CATEGORIES: ('All' | Category)[] = [
 const FEATURED: Post = {
   id: 0,
   category: 'Development',
-  title: 'Forging the Empire — Our Vision for a Grind-First Rome',
+  title: 'Forging the Empire, Our Vision for a Grind-First Rome',
   excerpt:
     'Why we are building a grind-first Rome-themed prison server where effort outshines gold. A look at the founding philosophy, the ten-rank ladder, and what makes Imperium unlike any server before it.',
   date: 'Coming with launch',
@@ -53,7 +53,7 @@ const POSTS: Post[] = [
     category: 'Development',
     title: 'Designing the Ten-Rank Ladder',
     excerpt:
-      'How we designed the rank ladder — ten ranks at launch (I–X), each with rising costs and multipliers, expanding to 100 over time.',
+      'How we designed the rank ladder, ten ranks at launch (I–X), each with rising costs and multipliers, expanding to 100 over time.',
     date: 'Coming soon',
     read: '6 min',
     icon: 'pickaxe',
@@ -62,7 +62,7 @@ const POSTS: Post[] = [
   {
     id: 2,
     category: 'Community',
-    title: 'Citizens of the Week — First Spotlight',
+    title: 'Citizens of the Week, First Spotlight',
     excerpt:
       'Meet the grinders, builders, and gladiators shaping the early legion. A celebration of the players forging the empire before a single stone has been mined on launch day.',
     date: 'Coming soon',
@@ -73,9 +73,9 @@ const POSTS: Post[] = [
   {
     id: 3,
     category: 'Lore',
-    title: 'The Prestige Cycle — Cosmetics Earned, Never Bought',
+    title: 'The Prestige Cycle, Cosmetics Earned, Never Bought',
     excerpt:
-      'A look at the prestige rewards waiting at the top of the climb — cosmetic flair unlocked through effort alone, growing richer as you ascend the prestige ladder again and again.',
+      'A look at the prestige rewards waiting at the top of the climb, cosmetic flair unlocked through effort alone, growing richer as you ascend the prestige ladder again and again.',
     date: 'Coming soon',
     read: '7 min',
     icon: 'scroll',
@@ -84,7 +84,7 @@ const POSTS: Post[] = [
   {
     id: 4,
     category: 'Updates',
-    title: 'Patch Scroll I — Closed Beta Notes',
+    title: 'Patch Scroll I, Closed Beta Notes',
     excerpt:
       'The first balance pass: economy tuning, ELO matchmaking tweaks, crystal socket math, and the Saturnalia festival rework. Everything changing as we march toward launch.',
     date: 'Coming soon',
@@ -106,9 +106,9 @@ const POSTS: Post[] = [
   {
     id: 6,
     category: 'Lore',
-    title: 'The Fall of Rome — How Your Choices Reshape It',
+    title: 'The Fall of Rome, How Your Choices Reshape It',
     excerpt:
-      'A branching fifty-chapter epic with multiple endings. How faction allegiance, civic deeds, and arena glory lock and unlock content — and reward cosmetics no one else can wear.',
+      'A branching fifty-chapter epic with multiple endings. How faction allegiance, civic deeds, and arena glory lock and unlock content, and reward cosmetics no one else can wear.',
     date: 'Coming soon',
     read: '8 min',
     icon: 'scroll',

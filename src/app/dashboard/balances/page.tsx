@@ -174,7 +174,7 @@ function BalancesView() {
   );
 }
 
-/** Scoped <style> — matches the dashboard page's Styles() pattern. */
+/** Scoped <style>, matches the dashboard page's Styles() pattern. */
 function Styles() {
   return <style dangerouslySetInnerHTML={{ __html: BALANCES_CSS }} />;
 }

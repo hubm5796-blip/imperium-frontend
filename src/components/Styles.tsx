@@ -2,7 +2,7 @@ import { CSSProperties } from 'react';
 
 /**
  * Renders a plain <style> tag. Usable from Server Components (unlike
- * styled-jsx). The CSS is global — callers should use scoped class names
+ * styled-jsx). The CSS is global, callers should use scoped class names
  * to avoid collisions.
  */
 export default function Styles({ css }: { css: string }) {

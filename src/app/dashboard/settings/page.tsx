@@ -118,7 +118,7 @@ function SettingsView() {
   const [unlinkStatus, setUnlinkStatus] = useState<'idle' | 'working' | 'done' | 'error'>('idle');
   const [unlinkMsg, setUnlinkMsg] = useState('');
 
-  // Subscription state — for easy cancel in settings
+  // Subscription state, for easy cancel in settings
   const [subStatus, setSubStatus] = useState<'loading' | 'active' | 'none'>('loading');
   const [subTier, setSubTier] = useState<string | null>(null);
   const [cancelStep, setCancelStep] = useState<'idle' | 'confirming' | 'canceling' | 'done' | 'error'>('idle');
@@ -432,7 +432,7 @@ function SettingsView() {
         </div>
       </section>
 
-      {/* Billing & Subscription — FTC Click-to-Cancel: cancellation must be as
+      {/* Billing & Subscription, FTC Click-to-Cancel: cancellation must be as
           easy as subscribing. This section puts a cancel button right in
           settings, visible without navigating to a separate page. */}
       <section className="block">

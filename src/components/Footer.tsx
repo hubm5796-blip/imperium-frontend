@@ -12,7 +12,7 @@ import {
 } from '@/lib/site';
 import LanguageSwitcher from './LanguageSwitcher';
 
-/* A subset of NAV_ITEMS for the "Quick Links" column — the full game pages. */
+/* A subset of NAV_ITEMS for the "Quick Links" column, the full game pages. */
 const QUICK_LINKS = NAV_ITEMS;
 
 const SUPPORT_LINKS: { label: string; href: string }[] = [
@@ -168,7 +168,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="footer-bottom-right">
-            {/* Language switcher — notranslate so it stays functional in all languages */}
+            {/* Language switcher, notranslate so it stays functional in all languages */}
             <div className="notranslate" translate="no">
               <LanguageSwitcher />
             </div>
@@ -177,7 +177,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="footer-paynow"
-              title="Payments powered by PayNow — Terms of Service"
+              title="Payments powered by PayNow, Terms of Service"
             >
               <span className="footer-paynow-label">Powered by</span>
               <span className="footer-paynow-name">PayNow</span>
@@ -390,7 +390,7 @@ export default function Footer() {
           padding-bottom: 0.6rem;
           border-bottom: 1px solid rgba(212, 175, 55, 0.15);
         }
-        /* .footer-link styles moved to globals.css — styled-jsx scoping bug
+        /* .footer-link styles moved to globals.css, styled-jsx scoping bug
            prevents them from applying to next/link <a> elements. */
         .footer-mojang {
           font-size: 0.76rem;

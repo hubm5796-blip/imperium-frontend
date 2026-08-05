@@ -24,7 +24,7 @@ const SECTIONS: Section[] = [
   {
     icon: 'ban',
     title: '2. All Purchases Are Final & Non-Refundable',
-    body: 'All purchases in the Imperium store — including supporter tiers, cosmetics, crate keys, and any other digital items — are final and non-refundable. Because these are digital goods delivered and usable instantly upon purchase, we do not offer refunds, credits, or exchanges except where a refund is required by applicable non-waivable consumer-protection law. Filing a payment chargeback or dispute without first contacting us will be treated as a violation of these Terms and will result in termination of your account. See our Refund Policy page for the full details.',
+    body: 'All purchases in the Imperium store, including supporter tiers, cosmetics, crate keys, and any other digital items, are final and non-refundable. Because these are digital goods delivered and usable instantly upon purchase, we do not offer refunds, credits, or exchanges except where a refund is required by applicable non-waivable consumer-protection law. Filing a payment chargeback or dispute without first contacting us will be treated as a violation of these Terms and will result in termination of your account. See our Refund Policy page for the full details.',
   },
   {
     icon: 'alert',
@@ -34,7 +34,7 @@ const SECTIONS: Section[] = [
   {
     icon: 'clock',
     title: '4. "Lifetime" Means the Server Lifetime',
-    body: 'Where any perk, tier, or item is described as "Lifetime" or "permanent", that means it lasts for as long as the Imperium MC server is operational — nothing more. If the server shuts down, is sold, is transferred to new ownership, or otherwise ceases to operate, all Lifetime and permanent perks end with it. You are NOT entitled to a refund, credit, compensation, or any continuation of perks if the server shuts down or changes hands. We will try our best to keep the server running, but we cannot guarantee indefinite operation.',
+    body: 'Where any perk, tier, or item is described as "Lifetime" or "permanent", that means it lasts for as long as the Imperium MC server is operational, nothing more. If the server shuts down, is sold, is transferred to new ownership, or otherwise ceases to operate, all Lifetime and permanent perks end with it. You are NOT entitled to a refund, credit, compensation, or any continuation of perks if the server shuts down or changes hands. We will try our best to keep the server running, but we cannot guarantee indefinite operation.',
   },
   {
     icon: 'settings',
@@ -59,7 +59,7 @@ const SECTIONS: Section[] = [
   {
     icon: 'ban',
     title: '9. We May Ban or Terminate Access',
-    body: 'The Imperium MC team reserves the right to warn, mute, kick, temporarily suspend, permanently ban, or otherwise terminate access to the Service for any player, at any time, for any reason — including (but not limited to) violations of these Terms, the in-game rules, or the Mojang EULA. Enforcement decisions are made at the discretion of our staff and are final. If your account is terminated, you may lose access to all purchased items with no refund. Bans may be appealed through the ticket system in our Discord, but are not guaranteed to be overturned.',
+    body: 'The Imperium MC team reserves the right to warn, mute, kick, temporarily suspend, permanently ban, or otherwise terminate access to the Service for any player, at any time, for any reason, including (but not limited to) violations of these Terms, the in-game rules, or the Mojang EULA. Enforcement decisions are made at the discretion of our staff and are final. If your account is terminated, you may lose access to all purchased items with no refund. Bans may be appealed through the ticket system in our Discord, but are not guaranteed to be overturned.',
   },
   {
     icon: 'scale',
@@ -98,7 +98,7 @@ const SECTIONS: Section[] = [
   },
   {
     icon: 'user',
-    title: '14. Age Requirement — 18+ & Children&apos;s Privacy',
+    title: '14. Age Requirement, 18+ & Children&apos;s Privacy',
     body: 'You must be at least 18 years of age (or the age of legal majority in your jurisdiction, whichever is higher) to use this website or purchase anything from our store. By using the Service and completing a purchase, you represent and warrant that you are 18 or older and have the legal capacity to enter into a binding agreement. If we discover that you are under 18, your account may be terminated and all purchases voided without refund. This age requirement exists because our payment processor, PayNow, requires all users to be adults, and because purchases constitute legally binding contracts. This Service is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us personal information, contact us immediately and we will delete it. (COPPA, 15 U.S.C. §§ 6501–6506.)',
   },
   {
@@ -109,17 +109,17 @@ const SECTIONS: Section[] = [
   {
     icon: 'coins',
     title: '16. Payment Methods & Processing',
-    body: 'PayNow supports 120+ payment methods globally, including credit and debit cards (Visa, Mastercard, American Express, Discover, JCB, UnionPay), digital wallets (Apple Pay, Google Pay, PayPal, Cash App Pay, Venmo, Samsung Pay, Amazon Pay), buy-now-pay-later services (Klarna, Afterpay, Zip), bank transfers (SEPA, iDEAL, BLIK, Bancontact, UPI, Pix, Pay by Bank), prepaid vouchers (PaysafecCard, OXXO), cryptocurrency, Steam Skins, and numerous regional and local payment methods. The specific methods available to you depend on your country and are presented at the PayNow checkout page. We do not store, process, or transmit any payment card data — all payment information is handled directly by PayNow and its payment processors under PCI-DSS compliance. We never see your card number, bank account, or wallet credentials. By using this store, you agree to PayNow\u2019s processing of your payment through any of these methods, subject to the terms of your card issuer, bank, or wallet provider (including but not limited to Visa, Mastercard, Amex, Discover, JCB, UnionPay, PayPal, Klarna, Cash App, Apple Pay, Google Pay, and any other provider\u2019s applicable terms).',
+    body: 'PayNow supports 120+ payment methods globally, including credit and debit cards (Visa, Mastercard, American Express, Discover, JCB, UnionPay), digital wallets (Apple Pay, Google Pay, PayPal, Cash App Pay, Venmo, Samsung Pay, Amazon Pay), buy-now-pay-later services (Klarna, Afterpay, Zip), bank transfers (SEPA, iDEAL, BLIK, Bancontact, UPI, Pix, Pay by Bank), prepaid vouchers (PaysafecCard, OXXO), cryptocurrency, Steam Skins, and numerous regional and local payment methods. The specific methods available to you depend on your country and are presented at the PayNow checkout page. We do not store, process, or transmit any payment card data, all payment information is handled directly by PayNow and its payment processors under PCI-DSS compliance. We never see your card number, bank account, or wallet credentials. By using this store, you agree to PayNow\u2019s processing of your payment through any of these methods, subject to the terms of your card issuer, bank, or wallet provider (including but not limited to Visa, Mastercard, Amex, Discover, JCB, UnionPay, PayPal, Klarna, Cash App, Apple Pay, Google Pay, and any other provider\u2019s applicable terms).',
   },
   {
     icon: 'clock',
     title: '17. Subscription Billing & Auto-Renewal Disclosure',
-    body: 'Monthly subscriptions automatically renew each billing cycle until you cancel. By subscribing, you authorize PayNow to charge your payment method on a recurring monthly basis until cancellation. You may cancel at any time from your dashboard at imperiummc.net/dashboard/subscription — cancellation stops future charges but does not refund the current billing period. You will continue to receive subscriber benefits until the end of the period you have already paid for. If your payment method fails, PayNow may retry the charge; if it cannot be processed, your subscription will be deactivated after a grace period. Pricing is displayed in USD; taxes are calculated and added by PayNow based on your jurisdiction. To cancel, avoid future charges, or update your payment method, visit your dashboard or contact us on Discord before your next billing date. (Cal. Bus. & Prof. Code § 17600 et seq.; similar auto-renewal laws apply in other U.S. states and jurisdictions.)',
+    body: 'Monthly subscriptions automatically renew each billing cycle until you cancel. By subscribing, you authorize PayNow to charge your payment method on a recurring monthly basis until cancellation. You may cancel at any time from your dashboard at imperiummc.net/dashboard/subscription, cancellation stops future charges but does not refund the current billing period. You will continue to receive subscriber benefits until the end of the period you have already paid for. If your payment method fails, PayNow may retry the charge; if it cannot be processed, your subscription will be deactivated after a grace period. Pricing is displayed in USD; taxes are calculated and added by PayNow based on your jurisdiction. To cancel, avoid future charges, or update your payment method, visit your dashboard or contact us on Discord before your next billing date. (Cal. Bus. & Prof. Code § 17600 et seq.; similar auto-renewal laws apply in other U.S. states and jurisdictions.)',
   },
   {
     icon: 'shield',
     title: '18. Digital Goods & Lifetime License Terms',
-    body: 'All items sold are digital goods delivered electronically. Lifetime purchases grant a perpetual license to use the item for the lifetime of the Imperium MC server — not your lifetime or any fixed term. One-time (lifetime) purchases are a single non-recurring charge with no automatic renewal. Subscriptions are recurring charges that renew until cancelled. In-game currencies (Denarius, Aureus, Auctoritas, Civitas) have no real-world monetary value and cannot be exchanged for real money, refunded for cash, or transferred outside the game. Cosmetics, trails, and visual effects are non-transferable between accounts. All items are licensed, not sold — you receive a limited, non-exclusive, non-transferable, revocable license to use them within Imperium MC.',
+    body: 'All items sold are digital goods delivered electronically. Lifetime purchases grant a perpetual license to use the item for the lifetime of the Imperium MC server, not your lifetime or any fixed term. One-time (lifetime) purchases are a single non-recurring charge with no automatic renewal. Subscriptions are recurring charges that renew until cancelled. In-game currencies (Denarius, Aureus, Auctoritas, Civitas) have no real-world monetary value and cannot be exchanged for real money, refunded for cash, or transferred outside the game. Cosmetics, trails, and visual effects are non-transferable between accounts. All items are licensed, not sold, you receive a limited, non-exclusive, non-transferable, revocable license to use them within Imperium MC.',
   },
   {
     icon: 'scale',

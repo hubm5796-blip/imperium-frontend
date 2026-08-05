@@ -1,13 +1,13 @@
 import { CurrencyKey } from '@/lib/gamedata';
 
 /**
- * CurrencyGlyph — custom SVG currency marks (design system §2/§5).
+ * CurrencyGlyph, custom SVG currency marks (design system §2/§5).
  * Replaces the emoji salad (💰⛁⎈🪙) with crisp, platform-identical vector
  * shapes. The shapes are: a struck coin (Denarius), a stacked-talent (Auctoritas),
  * a civic helm-wheel (Civitas), and a premium star (Aureus).
  *
  * Rendered identically on web. For Discord (no SVG) the unicode fallback lives
- * in the backend embed config — the shapes match by design.
+ * in the backend embed config, the shapes match by design.
  */
 
 const STROKE = 'currentColor';
@@ -45,7 +45,7 @@ export function CurrencyGlyph({
         </svg>
       );
     case 'auctoritas':
-      // Stacked talents (authority/weight) — three horizontal bars in a frame.
+      // Stacked talents (authority/weight), three horizontal bars in a frame.
       return (
         <svg {...common}>
           <path d="M4 6h16M4 12h16M4 18h16" />
@@ -64,7 +64,7 @@ export function CurrencyGlyph({
         </svg>
       );
     case 'aureus':
-      // Premium star (use sparingly — Aureus is premium).
+      // Premium star (use sparingly, Aureus is premium).
       return (
         <svg {...common}>
           <path

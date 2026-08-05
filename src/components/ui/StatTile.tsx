@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 
 /**
- * StatTile — square card: muted Lucide icon, big mono number, caption label
+ * StatTile, square card: muted Lucide icon, big mono number, caption label
  * below (design system §6). Used for blocks, kills, playtime. Consistent across
  * dashboard + bot /stats.
  */

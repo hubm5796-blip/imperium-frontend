@@ -7,7 +7,7 @@ import { Icon, type IconName } from '@/components/ui';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Marketplace — The Trading Hub of the Empire',
+  title: 'Marketplace, The Trading Hub of the Empire',
   description:
     'The Imperium marketplace: an auction house for rare loot, a player-run trading post, NPC vendor shops, secure player-to-player trade, and a contraband black market. Four currencies, dynamic pricing, player-driven prices.',
   alternates: { canonical: '/marketplace' },
@@ -30,10 +30,10 @@ const AVENUES: Avenue[] = [
     latin: 'Auctio',
     title: 'Auction House',
     tagline: 'Bid on the rarest loot in the realm',
-    desc: 'The grand auction where legendary gear, rare cosmetics, and one-of-a-kind drops change hands. Outbid your rivals in Denarius — or set a buyout and walk away the victor.',
+    desc: 'The grand auction where legendary gear, rare cosmetics, and one-of-a-kind drops change hands. Outbid your rivals in Denarius, or set a buyout and walk away the victor.',
     points: [
       'List items with a starting bid and an optional instant-buyout price',
-      'Outbidding extends the timer — no last-second sniping steals your prize',
+      'Outbidding extends the timer, no last-second sniping steals your prize',
       'A 5% auction fee flows into the treasury to fund legion payouts',
     ],
     accent: '#d4af37',
@@ -56,10 +56,10 @@ const AVENUES: Avenue[] = [
     latin: 'Taberna',
     title: 'The Shop',
     tagline: 'The NPC vendor of last resort',
-    desc: 'When no citizen will take your wares, the imperial vendor will — at a price. A baseline floor and ceiling for common goods, selling reagents, repair bills, and staple stock.',
+    desc: 'When no citizen will take your wares, the imperial vendor will, at a price. A baseline floor and ceiling for common goods, selling reagents, repair bills, and staple stock.',
     points: [
       'Sells reagents, repair materials, and common consumables for Denarius',
-      'Buys unwanted loot at a fixed floor — your safety net against a flooded market',
+      'Buys unwanted loot at a fixed floor, your safety net against a flooded market',
       'Vendor prices set the baseline against which player prices are measured',
     ],
     accent: '#3e7cb1',
@@ -72,7 +72,7 @@ const AVENUES: Avenue[] = [
     desc: 'A handshake deal, made safe. Meet a citizen in the trade plaza, lay out your offers in a secure window, and confirm only when both sides are satisfied. No scams, no grief.',
     points: [
       'Both players must confirm the final offer before any item moves',
-      'Any change to either side resets confirmation — nothing slips through',
+      'Any change to either side resets confirmation, nothing slips through',
       'Trade tax applies to high-value exchanges, paid to the treasury',
     ],
     accent: '#e8c563',
@@ -82,10 +82,10 @@ const AVENUES: Avenue[] = [
     latin: 'Contraband',
     title: 'The Contraband Market',
     tagline: 'High reward. Higher risk.',
-    desc: 'The shadow bazaar where forbidden goods change hands for staggering sums. The payouts are unmatched — but every deal carries a chance the Praetorian Guard seizes your haul.',
+    desc: 'The shadow bazaar where forbidden goods change hands for staggering sums. The payouts are unmatched, but every deal carries a chance the Praetorian Guard seizes your haul.',
     points: [
       'Contraband items sell for far more than their lawful market value',
-      'Each deal carries a seizure risk — lose the goods and pay a fine',
+      'Each deal carries a seizure risk, lose the goods and pay a fine',
       'Repeated smuggling raises your heat, increasing the odds of a bust',
     ],
     accent: '#8b0000',
@@ -215,7 +215,7 @@ export default function MarketplacePage() {
         <Reveal delay={200}>
           <p className="mkt-lead">
             Five avenues of commerce, four currencies, and prices set entirely by citizens. Whether
-            you outbid rivals at auction, run a stall, or smuggle contraband past the guard — the
+            you outbid rivals at auction, run a stall, or smuggle contraband past the guard, the
             market is yours to master.
           </p>
         </Reveal>
@@ -239,7 +239,7 @@ export default function MarketplacePage() {
           <span className="eyebrow">The Avenues</span>
           <h2 className="mkt-block-title">Five ways to trade</h2>
           <p className="mkt-block-lead">
-            From the open auction to the shadow bazaar, every avenue of commerce in Imperium — each
+            From the open auction to the shadow bazaar, every avenue of commerce in Imperium, each
             with its own rhythm, risk, and reward.
           </p>
         </Reveal>
@@ -279,7 +279,7 @@ export default function MarketplacePage() {
           <h2 className="mkt-block-title">Featured wares</h2>
           <p className="mkt-block-lead">
             A glimpse of the treasures moving through the market today. Prices and listings shown are
-            illustrative — the real catalogue is set by the citizens come launch.
+            illustrative, the real catalogue is set by the citizens come launch.
           </p>
         </Reveal>
         <div className="featured-grid">

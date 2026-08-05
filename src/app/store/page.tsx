@@ -15,13 +15,13 @@ import type { DonorTier } from '@/lib/gamedata';
 import { DISCORD_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Store — Supporter Tiers & Perks',
+  title: 'Store, Supporter Tiers & Perks',
   description:
     'Support the Imperium server and unlock perks: eight supporter tiers from Servus to Imperator offering cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus, plus crate keys and the Aureus prestige coin.',
   alternates: { canonical: '/store' },
 };
 
-// The featured tier — a mid-range supporter package worth highlighting.
+// The featured tier, a mid-range supporter package worth highlighting.
 const FEATURED_TIER_ID = 'PATRICIAN';
 
 /** Friendly label for a monthly cosmetic quota (-1 means unlimited). */
@@ -533,7 +533,7 @@ export default function StorePage() {
           <p className="page-lead">
             Back the empire and enhance your experience. The eight supporter tiers below (Servus
             through Imperator) offer cosmetics, sell bonuses, boosters, auto-sell, and monthly Aureus
-            — perks that make the grind smoother and help fund development.
+           , perks that make the grind smoother and help fund development.
           </p>
         </Reveal>
       </section>
@@ -566,7 +566,7 @@ export default function StorePage() {
           <p className="block-sub">
             Each tier bundles cosmetic flair with convenience perks that enhance your experience.
             Compare the real, quantifiable benefits below, from the free Servus tier to the gilded
-            Imperator — including sell bonuses, boosters, auto-sell, and monthly Aureus.
+            Imperator, including sell bonuses, boosters, auto-sell, and monthly Aureus.
           </p>
         </Reveal>
 
@@ -705,7 +705,7 @@ export default function StorePage() {
           <span className="eyebrow">The Prestige Coin</span>
           <h2 className="block-title">What is Aureus?</h2>
           <p className="block-sub">
-            Aureus is the prestige gold coin of the empire — earned through milestones and
+            Aureus is the prestige gold coin of the empire, earned through milestones and
             achievements, granted monthly by supporter tiers, and spent on crate keys and rare
             cosmetics.
           </p>
@@ -719,7 +719,7 @@ export default function StorePage() {
               <div className="aureus-name">Aureus</div>
               <p className="aureus-tag">
                 The coin of accomplishment. Every Aureus in your vault is proof of a milestone reached
-                — a permanent record of effort, not expenditure.
+               , a permanent record of effort, not expenditure.
               </p>
             </div>
           </Reveal>
@@ -752,7 +752,7 @@ export default function StorePage() {
             <div className="store-legal-item">
               <h3>No Refunds</h3>
               <p>
-                All purchases are final and non-refundable — these are digital goods delivered
+                All purchases are final and non-refundable, these are digital goods delivered
                 instantly. Chargebacks result in account termination. See our{' '}
                 <Link href="/legal/refunds">Refund Policy</Link> for details.
               </p>
@@ -771,7 +771,7 @@ export default function StorePage() {
               <p>
                 Monthly subscriptions automatically renew each month until you cancel. Cancel anytime
                 from your{' '}
-                <Link href="/dashboard/subscription">dashboard</Link> — cancellation stops future
+                <Link href="/dashboard/subscription">dashboard</Link>, cancellation stops future
                 charges but does not refund the current period. You will not be charged again after
                 cancelling.
               </p>

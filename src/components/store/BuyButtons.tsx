@@ -25,12 +25,12 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
   const [recipient, setRecipient] = useState('');
   const [platform, setPlatform] = useState<'java' | 'bedrock'>('java');
 
-  // Checkout agreement — user must confirm 18+ and agree to terms before we redirect to PayNow.
+  // Checkout agreement, user must confirm 18+ and agree to terms before we redirect to PayNow.
   const [agreed, setAgreed] = useState(false);
 
   function requireAuth(): boolean {
     if (!user) {
-      // Send to login page (NOT Discord) — user can choose webcode or Discord
+      // Send to login page (NOT Discord), user can choose webcode or Discord
       window.location.href = '/login?redirect=/store';
       return false;
     }
@@ -173,7 +173,7 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
         </button>
       </div>
 
-      {/* Add to cart — for multi-item checkout */}
+      {/* Add to cart, for multi-item checkout */}
       <div className="cart-row">
         <button
           type="button"
@@ -191,7 +191,7 @@ export default function BuyButtons({ tier }: { tier: DonorTier }) {
         </button>
       </div>
 
-      {/* Checkout agreement — required before any purchase */}
+      {/* Checkout agreement, required before any purchase */}
       <label className="checkout-agree">
         <input
           type="checkbox"

@@ -34,7 +34,7 @@ export default function StatBar({ stats }: { stats: StatItem[] }) {
     const el = ref.current;
     if (!el) return;
 
-    // Manual viewport check — works everywhere and catches the "already visible
+    // Manual viewport check, works everywhere and catches the "already visible
     // on load" case that IntersectionObserver can miss on some browsers.
     const checkVisible = () => {
       const rect = el.getBoundingClientRect();

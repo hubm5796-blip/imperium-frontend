@@ -48,7 +48,7 @@ function DashboardOverview() {
         if (s.status === 'fulfilled') setStats(s.value);
         if (sv.status === 'fulfilled') setServer(sv.value);
         // Only show error if the fetch itself failed (network/backend down).
-        // A 200 with "not available yet" is NOT an error — the player just hasn't
+        // A 200 with "not available yet" is NOT an error, the player just hasn't
         // joined the server yet. Show a friendly welcome instead.
         if (p.status === 'rejected') {
           // Check if it's a 503 (backend unreachable) vs other errors
@@ -318,10 +318,10 @@ function DashboardOverview() {
   );
 }
 
-/** Daily reward claim card — shows claimable state with a countdown-style CTA. */
+/** Daily reward claim card, shows claimable state with a countdown-style CTA. */
 // NOTE: This card uses hardcoded local state and is not yet wired to the
 // backend. The reward values, streak, and "claimed" status below are
-// illustrative only — claiming here does not grant anything server-side.
+// illustrative only, claiming here does not grant anything server-side.
 function ComingSoonCard({ title, desc, icon }: { title: string; desc: string; icon: IconName }) {
   return (
     <div className="card reward-card claimed">

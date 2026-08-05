@@ -45,7 +45,7 @@ export async function generateMetadata({
   const tier = findTier(slug);
   if (!tier) return {};
   return {
-    title: `${tier.name} — Supporter Tier`,
+    title: `${tier.name}, Supporter Tier`,
     description: tier.tagline,
     alternates: { canonical: `/store/${tier.slug}` },
   };
@@ -161,7 +161,7 @@ export default async function TierDetailPage({ params }: { params: Promise<{ tie
                 <Icon name="coins" size={18} /> Subscribe monthly
               </h3>
               <p>
-                Billed at {priceLabel(tier.monthlyUsd)} every month. Cancel anytime from your dashboard — perks apply for as
+                Billed at {priceLabel(tier.monthlyUsd)} every month. Cancel anytime from your dashboard, perks apply for as
                 long as the subscription is active. Switch tiers later and pay only the prorated difference.
               </p>
             </div>
@@ -172,7 +172,7 @@ export default async function TierDetailPage({ params }: { params: Promise<{ tie
               </h3>
               <p>
                 One payment of {priceLabel(tier.permanentUsd)}. The rank and its perks are yours for as long as ImperiumMC
-                operates — no recurring charge, ever.
+                operates, no recurring charge, ever.
               </p>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default async function TierDetailPage({ params }: { params: Promise<{ tie
               <Icon name="trending-up" size={20} />
               <p>
                 Already own <strong>{prevTier.name}</strong> for life? Upgrade straight to {tier.name} for just{' '}
-                <strong>{priceLabel(upgradeDelta)}</strong> — the price difference, not the full rate. Look for the
+                <strong>{priceLabel(upgradeDelta)}</strong>, the price difference, not the full rate. Look for the
                 upgrade listing in the store or your dashboard.
               </p>
             </div>

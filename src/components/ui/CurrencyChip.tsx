@@ -2,7 +2,7 @@ import { CurrencyGlyph } from './CurrencyGlyph';
 import { CURRENCIES } from '@/lib/gamedata';
 
 /**
- * CurrencyChip — glyph + amount, currency-color glyph, monospace numerals
+ * CurrencyChip, glyph + amount, currency-color glyph, monospace numerals
  * (design system §6). Replaces the ad-hoc balance tiles. One consistent shape
  * everywhere a currency amount is shown.
  */

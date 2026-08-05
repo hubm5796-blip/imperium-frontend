@@ -52,12 +52,12 @@ import {
 } from 'lucide-react';
 
 /**
- * Icon — the single Lucide-based icon system (design system §5). Maps semantic
+ * Icon, the single Lucide-based icon system (design system §5). Maps semantic
  * Roman-themed keys to Lucide line-icons so data stays serializable (RSC-safe)
  * while the UI renders crisp, platform-identical vectors instead of emoji.
  *
  * To add an icon: pick a Lucide component, add it to the map, and use the key in
- * a feature grid / stat tile. Keep the set curated — no duplicate concepts.
+ * a feature grid / stat tile. Keep the set curated, no duplicate concepts.
  */
 export const ICONS = {
   // Combat / progression
