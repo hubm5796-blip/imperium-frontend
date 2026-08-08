@@ -52,6 +52,28 @@ const SHARE: { rank: string; mult: string }[] = [
   { rank: 'Recruit', mult: '0.5x' },
 ];
 
+const WAR_SCORE: { action: string; points: string }[] = [
+  { action: 'Kill an enemy member', points: '+10 war score' },
+  { action: 'Capture a territory node', points: '+50 war score (and holds generate points over time)' },
+  { action: 'Win a legion-vs-legion arena duel', points: '+25 war score' },
+  { action: 'Out-mine the enemy during a war window', points: 'Civitas delta adds to war score' },
+  { action: 'Lose a member to the enemy', points: '-10 war score' },
+];
+
+const WAR_REWARDS: { outcome: string; reward: string }[] = [
+  { outcome: 'Victory (highest war score)', reward: 'A Civitas and Denarius payout, plus bragging rights and a temporary war-banner cosmetic.' },
+  { outcome: 'Draw', reward: 'Smaller split payout to both legions.' },
+  { outcome: 'Defeat', reward: 'No payout, but no permanent penalty either — wars are low-stakes by design.' },
+];
+
+const PROJECTS: { project: string; cost: string; benefit: string }[] = [
+  { project: 'Roads & Aqueducts', cost: 'Civitas + Denarius', benefit: 'Permanent movement-speed boost inside your legion\'s territory.' },
+  { project: 'Forum Marketplace', cost: 'Civitas', benefit: 'Discounted shop prices and a private trader NPC for members.' },
+  { project: 'Barracks', cost: 'Civitas + Auctoritas', benefit: 'Buffed respawn and a dedicated PVP kit vendor.' },
+  { project: 'Temple', cost: 'Civitas + Aureus', benefit: 'A passive XP and enchant-proc boost while inside the territory.' },
+  { project: 'Walls & Defenses', cost: 'Civitas + Denarius', benefit: 'Stronger territory control during wars; harder for enemies to capture your nodes.' },
+];
+
 const COMMANDS: { cmd: string; desc: string }[] = [
   { cmd: '/legion', desc: 'Open the Legion menu.' },
   { cmd: '/legion create <name>', desc: 'Create a new Legion (costs 50,000 Civitas).' },
@@ -60,6 +82,16 @@ const COMMANDS: { cmd: string; desc: string }[] = [
   { cmd: '/legion leave', desc: 'Leave your current Legion.' },
   { cmd: '/legion info', desc: "See your Legion's stats and members." },
   { cmd: '/legion vault', desc: 'Open the shared Legion vault.' },
+  { cmd: '/legion ally <legion>', desc: 'Propose an alliance with another Legion (Co-Leader+).' },
+  { cmd: '/legion enemy <legion>', desc: 'Declare war on another Legion (Co-Leader+). Starts a 24h war.' },
+  { cmd: '/legion warp set <name>', desc: 'Set a Legion warp at your location (Officer+).' },
+  { cmd: '/legion warp <name>', desc: 'Teleport to a Legion warp (any member).' },
+  { cmd: '/legion warp del <name>', desc: 'Delete a Legion warp (Officer+).' },
+  { cmd: '/legion home', desc: 'Teleport to the Legion home base.' },
+  { cmd: '/legion sethome', desc: 'Set the Legion home base (Leader).' },
+  { cmd: '/legion chat', desc: 'Toggle Legion-only chat.' },
+  { cmd: '/legion project', desc: 'View and contribute to active Legion projects.' },
+  { cmd: '/legion war', desc: 'See active wars, war score, and time remaining.' },
 ];
 
 export default function LegionsPage() {
@@ -160,25 +192,78 @@ export default function LegionsPage() {
 
       <section>
         <h2>Legion Wars (Enemies and Allies)</h2>
-        <p>Legions can form political relationships with each other.</p>
+        <p>
+          Legions can form political relationships with each other. This is where the social meta of
+          Imperium lives — alliances, betrayals, and coordinated wars.
+        </p>
         <h3>Allies</h3>
         <ul>
           <li>Up to <strong>3 allies</strong> per Legion.</li>
-          <li>Both Legions must approve the alliance.</li>
+          <li>Both Legions must approve the alliance (<code>/legion ally &lt;legion&gt;</code>).</li>
           <li>Allied Legions can chat together and support each other in wars.</li>
+          <li>Alliances can be broken at any time by either side.</li>
         </ul>
-        <h3>Enemies</h3>
+        <h3>Enemies and Wars</h3>
         <ul>
           <li>Up to <strong>5 enemies</strong> per Legion.</li>
-          <li>Declaring someone an enemy starts a <strong>war</strong> that lasts <strong>24 hours</strong>.</li>
-          <li>During a war, the two Legions compete for <strong>war score</strong> (kills, captures, etc.).</li>
-          <li>Winning a war can earn rewards for the victorious Legion.</li>
+          <li>Declaring someone an enemy with <code>/legion enemy &lt;legion&gt;</code> starts a <strong>war</strong> that lasts <strong>24 hours</strong>.</li>
+          <li>During a war, the two Legions compete for <strong>war score</strong>.</li>
+          <li>Winning a war earns rewards for the victorious Legion (see below).</li>
+          <li>Track live wars with <code>/legion war</code>.</li>
         </ul>
+        <h3>How war score is earned</h3>
+        <WikiTable head={['Action', 'War score']}>
+          {WAR_SCORE.map((w) => (
+            <tr key={w.action}>
+              <td><strong>{w.action}</strong></td>
+              <td><code>{w.points}</code></td>
+            </tr>
+          ))}
+        </WikiTable>
+        <h3>War rewards</h3>
+        <WikiTable head={['Outcome', 'Reward']}>
+          {WAR_REWARDS.map((w) => (
+            <tr key={w.outcome}>
+              <td><strong>{w.outcome}</strong></td>
+              <td>{w.reward}</td>
+            </tr>
+          ))}
+        </WikiTable>
+        <WikiNote icon="swords">
+          <p>
+            <strong>Strategy:</strong> coordinate wars on Discord, stack members online for the war
+            window, and prioritize capturing territory nodes — they generate war score passively and
+            are the most reliable path to victory.
+          </p>
+        </WikiNote>
         <h3>Territory capture</h3>
         <p>
           At certain landmarks around the map (The Forum, Infernal Gate, Mithraeum Altar), Legions
           can <strong>stand in the zone to capture it</strong>. The controlling Legion earns a{' '}
-          <strong>Civitas bonus</strong> for as long as they hold it.
+          <strong>Civitas bonus</strong> for as long as they hold it. During a war, captured
+          territories also feed war score, making them the central objective of any conflict.
+        </p>
+      </section>
+
+      <section>
+        <h2>Legion Projects</h2>
+        <p>
+          Beyond the permanent upgrade tree, Legions can pool resources into <strong>projects</strong>{' '}
+          — one-time builds that grant lasting benefits inside the legion&apos;s territory. Any
+          member can contribute resources; Officers approve and place the build.
+        </p>
+        <WikiTable head={['Project', 'Cost', 'Benefit']}>
+          {PROJECTS.map((p) => (
+            <tr key={p.project}>
+              <td><strong>{p.project}</strong></td>
+              <td>{p.cost}</td>
+              <td>{p.benefit}</td>
+            </tr>
+          ))}
+        </WikiTable>
+        <p>
+          Contribute and track projects from <code>/legion project</code>. Projects persist across
+          the week and do not reset at payout — they are permanent legion assets.
         </p>
       </section>
 
@@ -224,9 +309,14 @@ export default function LegionsPage() {
         <h3>Legion Warps</h3>
         <ul>
           <li>Up to <strong>10 warps</strong> per Legion.</li>
-          <li>Members can teleport to any Legion warp instantly.</li>
-          <li>Officers and above can set warps.</li>
+          <li>Members can teleport to any Legion warp instantly with <code>/legion warp &lt;name&gt;</code>.</li>
+          <li>Officers and above set warps with <code>/legion warp set &lt;name&gt;</code> and delete them with <code>/legion warp del &lt;name&gt;</code>.</li>
+          <li>Warps are how a Legion rallies — set one at each territory node, the legion vault, and a PVP-mine entrance so members can converge fast.</li>
         </ul>
+        <p>
+          Warps share the same combat-tag rules as normal teleports: you cannot warp while
+          combat-tagged, so plan your escape before a fight starts.
+        </p>
         <h3>Legion Home</h3>
         <ul>
           <li>A single home base for the whole Legion.</li>

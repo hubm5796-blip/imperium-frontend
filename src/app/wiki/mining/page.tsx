@@ -22,6 +22,17 @@ const BLOCK_VALUES: { block: string; value: string }[] = [
   { block: 'Netherite Block', value: '1,800.00' },
 ];
 
+const MINE_TIERS: { mine: string; unlock: string; ores: string }[] = [
+  { mine: 'Mine I – X', unlock: 'Ranks 1–10', ores: 'Mostly stone and coal, with some iron. Starter income.' },
+  { mine: 'Mine XI – XXV', unlock: 'Ranks 11–25', ores: 'Iron and coal dominate; gold starts appearing.' },
+  { mine: 'Mine XXVI – XL', unlock: 'Ranks 26–40', ores: 'Gold ore prominent; first diamonds appear.' },
+  { mine: 'Mine XLI – L', unlock: 'Ranks 41–50', ores: 'Diamond ore unlocked — real money starts here.' },
+  { mine: 'Mine LI – LX', unlock: 'Ranks 51–60', ores: 'Ancient Debris unlocks. Big jump in per-block value.' },
+  { mine: 'Mine LXI – LXXV', unlock: 'Ranks 61–75', ores: 'End-tier materials and dense netherite pockets.' },
+  { mine: 'Mine LXXVI – C', unlock: 'Ranks 76–100', ores: 'The richest normal mines in the game. Netherite blocks common.' },
+  { mine: 'PVP Mine', unlock: '1 hour playtime', ores: 'Richest of all — but PvP is always on. See the PVP Mine article.' },
+];
+
 const ABILITIES: { name: string; effect: string; cooldown: string }[] = [
   { name: 'Super Breaker', effect: '30 seconds of instant-break mining plus 2x Auctoritas tokens.', cooldown: '5 min' },
   { name: 'Mass Detonate', effect: 'Instantly destroys every block within 10 blocks of you.', cooldown: '10 min' },
@@ -83,7 +94,21 @@ export default function MiningPage() {
           <li>Open it with <code>/backpack</code>.</li>
           <li>Blocks inside are sold when you run <code>/sellall</code>.</li>
           <li>It never fills up, so you can mine for hours without stopping.</li>
+          <li>Right-click the Sarcina item in your hand to open its menu — you can sell directly from there too.</li>
         </ul>
+        <h3>Sarcina vs inventory vs vault</h3>
+        <p>
+          The Sarcina is mining-only. Regular items you pick up (loot, gear) go to your normal
+          inventory, and long-term storage lives in your <code>/vault</code> or a rented{' '}
+          <a href="/wiki/island-cells">player cell</a>. Only mined blocks enter the Sarcina.
+        </p>
+        <WikiNote icon="help">
+          <p>
+            You cannot lose blocks in your Sarcina on death — they are sold or carried with you. But
+            if you are heading into the <a href="/wiki/pvp-mine">PVP Mine</a>, sell first so a death
+            does not waste a full run.
+          </p>
+        </WikiNote>
       </section>
 
       <section>
@@ -115,6 +140,56 @@ export default function MiningPage() {
           ))}
         </WikiTable>
         <p>Higher mines have richer ores, so ranking up directly increases your income.</p>
+      </section>
+
+      <section>
+        <h2>Mine Tiers and What They Contain</h2>
+        <p>
+          There are <strong>100 public mines</strong> (Mine I through Mine C), each unlocked by your
+          rank. Higher mines contain denser, more valuable ores. Climbing the mine ladder is the most
+          direct way to grow your income.
+        </p>
+        <WikiTable head={['Mine range', 'Unlocked at', 'What you will find']}>
+          {MINE_TIERS.map((m) => (
+            <tr key={m.mine}>
+              <td><strong>{m.mine}</strong></td>
+              <td>{m.unlock}</td>
+              <td>{m.ores}</td>
+            </tr>
+          ))}
+        </WikiTable>
+        <p>
+          You can always go back to a lower mine if you want a quieter spot, but the ores there pay
+          less. Always mine at the <strong>highest mine you have unlocked</strong> for maximum
+          income.
+        </p>
+      </section>
+
+      <section>
+        <h2>Mine Resets and Refills</h2>
+        <p>
+          Public mines do not stay mined-out. Each one <strong>refills itself automatically</strong>{' '}
+          as blocks are removed:
+        </p>
+        <ul>
+          <li>A mine refills when it gets roughly <strong>half empty</strong>, so you never run out of blocks to break.</li>
+          <li>Refills are <strong>instant</strong> — the walls pop back to full and ore distribution is rerolled fresh.</li>
+          <li>Personal mines (<code>/mine</code>) work differently: you control resets with <code>/mine reset</code> on your own timer.</li>
+        </ul>
+        <WikiNote icon="sparkles">
+          <p>
+            <strong>Reset surfing:</strong> the moment a public mine refills, the fresh ore pockets
+            are richest. Experienced miners hop between a couple of adjacent mines to catch resets
+            back-to-back.
+          </p>
+        </WikiNote>
+        <h3>Personal mines</h3>
+        <p>
+          As you progress you can create a <strong>personal mine</strong> with{' '}
+          <code>/mine create &lt;name&gt;</code>. It is yours alone (or shared with friends you
+          invite), resets on your command with <code>/mine reset</code>, and can be made public for
+          other players to visit and rate. See the commands table below.
+        </p>
       </section>
 
       <section>
@@ -151,6 +226,27 @@ export default function MiningPage() {
             <strong>rank</strong>, so it pays more as you progress.
           </li>
         </ul>
+        <h3>How the auto-sell multiplier stacks</h3>
+        <p>
+          Your final per-block payout is the product of several multipliers, all of which apply to
+          auto-sell:
+        </p>
+        <ul>
+          <li><strong>Base block value</strong> (see the table above).</li>
+          <li><strong>Rank sell multiplier</strong> — roughly +1.5% per rank, up to ~2.49x at Rank 100.</li>
+          <li><strong>Prestige sell multiplier</strong> — +5% per prestige level (up to +125% at Prestige 25).</li>
+          <li><strong>Mining streak bonus</strong> — up to +20% while you keep mining non-stop.</li>
+          <li><strong>Enchant multipliers</strong> — Denarius Boost, multipliers, combo enchants.</li>
+          <li><strong>Legion upgrades</strong> — Money Boost and Auto Sell Boost from your legion.</li>
+          <li><strong>Active boosters</strong> — personal and server Money Boosters.</li>
+        </ul>
+        <WikiNote icon="star">
+          <p>
+            Because all of these stack multiplicatively, late-game players can earn{' '}
+            <strong>hundreds or thousands of Denarius per block</strong> with auto-sell on. Turning
+            auto-sell off is essentially throwing money away.
+          </p>
+        </WikiNote>
       </section>
 
       <section>

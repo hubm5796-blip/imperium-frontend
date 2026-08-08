@@ -15,9 +15,27 @@ const COMMANDS: { cmd: string; desc: string }[] = [
   { cmd: '/balancetop', desc: 'See the richest players on the server (alias /baltop).' },
   { cmd: '/pay <player> <amount>', desc: 'Send Denarius to another player.' },
   { cmd: '/withdraw <amount>', desc: 'Create a physical banknote.' },
+  { cmd: '/redeem', desc: 'Cash in a banknote (or right-click it).' },
   { cmd: '/bank', desc: 'Open the bank menu (deposit, withdraw, loan).' },
-  { cmd: '/sellall', desc: 'Sell all mined blocks for Denarius.' },
+  { cmd: '/loan', desc: 'Manage bank loans.' },
+  { cmd: '/sellall', desc: 'Sell all mined blocks for Denarius, or toggle auto-sell.' },
   { cmd: '/shop', desc: 'Open the shop to buy and sell items.' },
+  { cmd: '/ah', desc: 'Open the Auction House (alias /auction).' },
+  { cmd: '/trade <player>', desc: 'Trade items and money face-to-face with another player.' },
+  { cmd: '/casino', desc: 'Open the casino (coinflip, crash, roulette).' },
+  { cmd: '/coinflip <amount>', desc: 'Wager Denarius on a 50/50 flip (alias /cf).' },
+  { cmd: '/crash <amount>', desc: 'Wager on the rising multiplier; cash out before the crash.' },
+  { cmd: '/vault', desc: 'Open your personal item vault (alias /pv).' },
+  { cmd: '/boosts', desc: 'View your active boosters (alias /boosters).' },
+];
+
+const SYSTEMS: { system: string; use: string; link: string }[] = [
+  { system: 'Auction House (/ah)', use: 'List items for sale to the whole server asynchronously.', link: '/wiki/auction-house' },
+  { system: 'Player Trading (/trade)', use: 'Safe two-confirmation swaps of items and money.', link: '/wiki/trading' },
+  { system: 'Casino', use: 'Wager Denarius on coinflip, crash, and roulette.', link: '/wiki/casino' },
+  { system: 'Boosters', use: 'Stack temporary multipliers on money, tokens, XP, and Civitas.', link: '/wiki/boosters' },
+  { system: 'Bank & Banknotes', use: 'Store Denarius, withdraw physical notes, take loans.', link: '/wiki/economy' },
+  { system: 'Vault (/vault)', use: 'Portable shared item storage that travels with you.', link: '/wiki/island-cells' },
 ];
 
 export default function EconomyPage() {
@@ -189,6 +207,84 @@ export default function EconomyPage() {
         <p>
           Taxes only affect players who have built up large fortunes — new and casual players are
           completely protected.
+        </p>
+      </section>
+
+      <section>
+        <h2>The Broader Money Ecosystem</h2>
+        <p>
+          Mining is the engine of the economy, but Denarius flows through a whole ecosystem of
+          systems. Each one is a tool for moving money around safely or multiplying it:
+        </p>
+        <WikiTable head={['System', 'What it is for', 'Deep dive']}>
+          {SYSTEMS.map((s) => (
+            <tr key={s.system}>
+              <td><strong>{s.system}</strong></td>
+              <td>{s.use}</td>
+              <td><a href={s.link}>Read more</a></td>
+            </tr>
+          ))}
+        </WikiTable>
+      </section>
+
+      <section>
+        <h2>Auction House and Player Trading</h2>
+        <p>
+          Beyond <code>/pay</code>, there are two main ways to move value between players:
+        </p>
+        <h3>Auction House (<code>/ah</code>)</h3>
+        <p>
+          The server-wide marketplace. List an item, set a price, and anyone can buy it. Best for
+          asynchronous selling — you list and walk away. A small listing fee and sale tax apply. See
+          the <a href="/wiki/auction-house">Auction House article</a>.
+        </p>
+        <h3>Player Trading (<code>/trade</code>)</h3>
+        <p>
+          Face-to-face swaps using a secure two-confirmation window. Best for trading items plus money
+          together with a specific player. No item-loss risk if you re-check the window before the
+          final confirm. See the <a href="/wiki/trading">Player Trading article</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>The Casino</h2>
+        <p>
+          For the thrill-seekers, the <a href="/wiki/casino">casino</a> lets you wager Denarius on
+          <strong> coinflip</strong> (50/50), <strong>crash</strong> (cash out before the multiplier
+          crashes), and <strong>roulette</strong> (classic wheel bets). Every game has a house edge,
+          so treat it as entertainment — over thousands of bets the casino always wins. Set a budget,
+          use fixed bet sizes, and walk away while ahead.
+        </p>
+      </section>
+
+      <section>
+        <h2>Boosters: Multiplying Your Income</h2>
+        <p>
+          <a href="/wiki/boosters">Boosters</a> are temporary multipliers (money, tokens, XP,
+          Civitas) that stack on top of your rank and prestige bonuses. Personal boosters apply only
+          to you; server boosters (often bought from the store) apply to everyone online. Stack a
+          personal Money Booster with an active server Money Booster and your mining income briefly
+          multiplies several times over.
+        </p>
+      </section>
+
+      <section>
+        <h2>The Vault: Portable Item Storage</h2>
+        <p>
+          The <code>/vault</code> (alias <code>/pv</code>, for &quot;player vaults&quot;) is your
+          portable shared inventory. Unlike the Sarcina (mining-only) or a{' '}
+          <a href="/wiki/island-cells">cell</a> (fixed in place), the vault travels with you across
+          sessions and worlds.
+        </p>
+        <ul>
+          <li>Store backup gear, valuables, and loot you want to keep.</li>
+          <li>Multiple pages, unlocked by rank and donor tier.</li>
+          <li>Accessible from anywhere with <code>/vault</code>.</li>
+          <li>Items inside are safe on death.</li>
+        </ul>
+        <p>
+          Pair the vault with the bank for full financial security: banknotes for wealth, vault for
+          items, Sarcina for blocks.
         </p>
       </section>
 

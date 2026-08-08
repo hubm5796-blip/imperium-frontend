@@ -24,9 +24,28 @@ const TIERS: { tier: string; name: string; quality: string }[] = [
   { tier: 'Uncommon', name: "Legionary's Chest", quality: 'Medium money, some Civitas' },
   { tier: 'Rare', name: "Centurion's Coffer", quality: 'Big money, prestige tokens, cosmetics' },
   { tier: 'Epic', name: "Praetorian's Vault", quality: 'Huge money, Aureus, free rank-ups' },
-  { tier: 'Legendary', name: "Senator's Reliquary", quality: 'Massive money, rare cosmetics' },
-  { tier: 'Mythic', name: 'Top-tier crates', quality: 'Best rewards in the game' },
-  { tier: 'Godly', name: 'Special event crates', quality: 'Limited-time, ultra-rare' },
+  { tier: 'Legendary', name: "Senator's Treasury", quality: 'Massive money, rare cosmetics' },
+  { tier: 'Mythic', name: "Caesar's Imperial Chest", quality: 'Best rewards in the game' },
+  { tier: 'Godly', name: "Pantheon's Blessing", quality: 'Limited-time, ultra-rare' },
+];
+
+const ROMAN_CRATES: { tier: string; name: string }[] = [
+  { tier: 'Recruit', name: "Recruit's Bounty" },
+  { tier: 'Legionary', name: "Legionary's Spoils" },
+  { tier: 'Centurion', name: "Centurion's Armory" },
+  { tier: 'Praetorian', name: 'Praetorian Vault' },
+  { tier: 'Consul', name: "Consul's Treasury" },
+  { tier: 'Triumph', name: 'Triumphus Maximus' },
+];
+
+const SPECIAL_CRATES: { name: string; theme: string }[] = [
+  { name: 'Saturnalia', theme: 'Festival gift crate — seasonal, available during the Saturnalia event.' },
+  { name: 'Bacchanal', theme: 'Mystery crate — chaotic, high-variance rewards.' },
+  { name: 'Gladiator', theme: 'Arena rewards — combat-themed loot and gear.' },
+  { name: 'Merchant', theme: 'Caravan deals — economy-focused bundles.' },
+  { name: 'Oracle', theme: 'Prophecy crate — unpredictable but often valuable.' },
+  { name: 'Vestal', theme: 'Flame rewards — cosmetic and enchantment themed.' },
+  { name: 'Augur', theme: 'Divination crate — rare enchant books and tokens.' },
 ];
 
 const REWARDS: { type: string; examples: string }[] = [
@@ -100,6 +119,18 @@ export default function CratesPage() {
           You can also open by command: <code>/crate open &lt;type&gt;</code> (for example,{' '}
           <code>/crate open vote</code>).
         </p>
+        <h3>The opening animation</h3>
+        <p>
+          Each open plays a short <strong>spin animation</strong> — the reward tiles scroll and
+          slow down before landing on your prize. Higher-tier crates have flashier animations and
+          longer suspense. You can skip the animation for bulk opens (see below).
+        </p>
+        <WikiNote icon="sparkles">
+          <p>
+            The animation is purely cosmetic. The reward is rolled the instant you open, so skipping
+            or watching does not change your odds.
+          </p>
+        </WikiNote>
       </section>
 
       <section>
@@ -134,6 +165,43 @@ export default function CratesPage() {
       </section>
 
       <section>
+        <h2>Roman-Themed Crates</h2>
+        <p>
+          Alongside the seven progression tiers, Imperium runs a second family of{' '}
+          <strong>Roman-themed crates</strong> themed around the military and political ranks. These
+          are often earned through events, dungeons, and the store:
+        </p>
+        <WikiTable head={['Tier', 'Crate name']}>
+          {ROMAN_CRATES.map((c) => (
+            <tr key={c.tier}>
+              <td><strong>{c.tier}</strong></td>
+              <td>{c.name}</td>
+            </tr>
+          ))}
+        </WikiTable>
+      </section>
+
+      <section>
+        <h2>Special and Event Crates</h2>
+        <p>
+          A third family of <strong>special crates</strong> appears during events, festivals, and as
+          niche rewards. They use unique reward tables:
+        </p>
+        <WikiTable head={['Crate', 'Theme']}>
+          {SPECIAL_CRATES.map((c) => (
+            <tr key={c.name}>
+              <td><strong>{c.name}</strong></td>
+              <td>{c.theme}</td>
+            </tr>
+          ))}
+        </WikiTable>
+        <p>
+          Special crates are often <strong>limited-time</strong> — grab them while an event is live,
+          because they may not return for a year.
+        </p>
+      </section>
+
+      <section>
         <h2>The Pity System (Guaranteed Good Rewards)</h2>
         <p>
           Crates are random, but Imperium has a <strong>pity system</strong> so you never get
@@ -144,6 +212,8 @@ export default function CratesPage() {
           <li>Every time you open a crate and <strong>do not</strong> get a rare reward, your pity counter goes up.</li>
           <li>After <strong>50 opens</strong> without a rare reward, the <strong>next open is guaranteed to be rare</strong>.</li>
           <li>&ldquo;Rare&rdquo; means any reward in the bottom 20% of drop weights — the good stuff.</li>
+          <li>Pity is tracked <strong>per crate type</strong>, so your Vote Crate pity is separate from your Legendary Crate pity.</li>
+          <li>A Crate Luck Booster accelerates pity progress, making guaranteed rares come faster.</li>
         </ul>
         <p>
           So if you open a crate 50 times and keep getting small money, the 51st open will give you
@@ -151,8 +221,15 @@ export default function CratesPage() {
         </p>
         <p>
           Type <code>/crate luck</code> or <code>/crate stats</code> to see your current pity
-          progress.
+          progress per crate type.
         </p>
+        <WikiNote icon="gift">
+          <p>
+            <strong>Why bulk opening matters:</strong> saving keys for a bulk open lets you push
+            through to the 50-open pity threshold in one session. The guaranteed rare is a much
+            better deal than dripping keys one at a time over weeks.
+          </p>
+        </WikiNote>
       </section>
 
       <section>

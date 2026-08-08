@@ -10,20 +10,29 @@ export const metadata: Metadata = {
   alternates: { canonical: `/wiki/${article.slug}` },
 };
 
-const CATEGORIES: { name: string; desc: string }[] = [
-  { name: 'Denarius', desc: 'Earn more money per block.' },
-  { name: 'Auctoritas', desc: 'Earn more tokens per block.' },
-  { name: 'Civitas', desc: 'Earn more Civitas (legion currency) per block.' },
-  { name: 'Multipliers', desc: 'Big multipliers on all your earnings.' },
-  { name: 'Luck', desc: 'Better rare ores and special drops.' },
-  { name: 'Explosions', desc: 'Break many blocks at once.' },
-  { name: 'Lightning', desc: 'Lightning-themed powers.' },
-  { name: 'Lasers', desc: 'Energy-beam powers (Archimedes\' Beams).' },
-  { name: 'Utility', desc: 'Helpful extras: teleports, vein mining, etc.' },
-  { name: 'Combo', desc: 'Powers that build as you mine non-stop.' },
-  { name: 'AFK', desc: 'Earn while you are away from keyboard.' },
-  { name: 'Prestige', desc: 'Only unlockable after prestiging.' },
-  { name: 'Cosmic / Dimensional / Ultimate / Endgame', desc: 'Very high-tier, late-game enchants.' },
+const CATEGORIES: { name: string; desc: string; example: string }[] = [
+  { name: 'Denarius', desc: 'Earn more money per block. The bread-and-butter income category.', example: 'Denarius Boost, Fortuna\'s Favor' },
+  { name: 'Auctoritas', desc: 'Earn more tokens per block. Funds your next enchants.', example: 'Auctoritas Boost' },
+  { name: 'Civitas', desc: 'Earn more Civitas (legion currency) per block for legion upgrades.', example: 'Civitas Boost' },
+  { name: 'Multipliers', desc: 'Big multipliers on all your earnings. Scales every other category.', example: 'Denarius Multiplier' },
+  { name: 'Luck', desc: 'Better rare ores and special drops. Find more diamonds, debris, gems.', example: 'Argentum\'s Grace' },
+  { name: 'Explosions', desc: 'Break many blocks at once. Huge for clearing veins fast.', example: 'Mass Detonate-triggered blasts' },
+  { name: 'Lightning', desc: 'Lightning-themed powers. Chains damage and breaks across nearby blocks.', example: 'Jupiter\'s Chain' },
+  { name: 'Lasers', desc: 'Energy-beam powers (Archimedes\' Beams) that mine in straight lines.', example: 'Archimedes\' Beam' },
+  { name: 'Utility', desc: 'Helpful extras: teleports, vein mining, auto-pickup, magnetism.', example: 'Vein Miner, Magnet' },
+  { name: 'Combo', desc: 'Powers that build as you mine non-stop. Reward streak play.', example: 'Usurer\'s Compound, Centurion\'s Combo' },
+  { name: 'AFK', desc: 'Earn while you are away from keyboard. Passive income for long sessions.', example: 'Somnus (sleep income)' },
+  { name: 'Prestige', desc: 'Only unlockable after prestiging. The strongest enchants in the game.', example: 'Maioratus, Numen' },
+  { name: 'Cosmic', desc: 'Very high-tier enchants themed around the heavens. Late-game power.', example: 'Sidus, Astra' },
+  { name: 'Dimensional', desc: 'Reality-bending enchants that warp mining mechanics.', example: 'Rift, Void Touched' },
+  { name: 'Ultimate', desc: 'Top-shelf enchants that combine multiple effects.', example: 'Imperium, Omnia' },
+  { name: 'Endgame', desc: 'The final tier. Only the most dedicated miners can equip these.', example: 'Summum Bonum' },
+  { name: 'Jackpots', desc: 'Tiny-chance, huge-payout enchants. Lottery-style income spikes.', example: 'Raid on the Aerarium' },
+  { name: 'Social', desc: 'Earn from or for other players. Group-synergy enchants.', example: 'Publican\'s Levy' },
+  { name: 'Stipends', desc: 'Periodic lump-sum bonuses based on your recent activity.', example: 'Legion\'s Stipend' },
+  { name: 'Soldier', desc: 'Combat-adjacent enchants that also help mining (Gladiator line).', example: 'Gladiator\'s Strike' },
+  { name: 'Forge', desc: 'Enchants that improve other enchants or your pickaxe itself.', example: 'Forge Master' },
+  { name: 'Active Abilities', desc: 'Triggered powers (Super Breaker, Mass Detonate, Token Storm).', example: 'Super Breaker' },
 ];
 
 const RARITIES: { name: string; desc: string }[] = [
@@ -126,12 +135,17 @@ export default function EnchantsPage() {
 
       <section>
         <h2>Enchant Categories</h2>
-        <p>Enchants are sorted into 22 categories to help you find what you need. The main ones:</p>
-        <WikiTable head={['Category', 'What it is']}>
+        <p>
+          Enchants are sorted into <strong>22 categories</strong> to help you find what you need.
+          Each category groups enchants by what they do. Here is the full list with an example
+          enchant from each:
+        </p>
+        <WikiTable head={['Category', 'What it is', 'Example enchants']}>
           {CATEGORIES.map((c) => (
             <tr key={c.name}>
               <td><strong>{c.name}</strong></td>
               <td>{c.desc}</td>
+              <td><em>{c.example}</em></td>
             </tr>
           ))}
         </WikiTable>
@@ -242,6 +256,57 @@ export default function EnchantsPage() {
       </section>
 
       <section>
+        <h2>Which Currency Each Enchant Costs</h2>
+        <p>
+          Most enchants cost <strong>Auctoritas</strong> (tokens), but the strongest ones cost other
+          currencies. Roughly:
+        </p>
+        <WikiTable head={['Currency', 'What kind of enchants it buys']}>
+          <tr><td><strong>Auctoritas</strong></td><td>The default. 90%+ of enchants, including all early-game buys.</td></tr>
+          <tr><td><strong>Denarius</strong></td><td>Mid-tier money enchants and some utility enchants.</td></tr>
+          <tr><td><strong>Civitas</strong></td><td>Legion-themed enchants and a few high-end upgrades.</td></tr>
+          <tr><td><strong>Aureus</strong></td><td>The most powerful enchants in the game — prestige and endgame tiers.</td></tr>
+        </WikiTable>
+        <p>
+          This is why a balanced economy matters: you mine for Denarius and Auctoritas, contribute to
+          a legion for Civitas, and vote for Aureus. Every currency feeds your pickaxe eventually.
+        </p>
+      </section>
+
+      <section>
+        <h2>Re-Specing: Extract, Fuse, Swap</h2>
+        <p>
+          You are never locked into an enchant choice. The enchant menu lets you completely rearrange
+          your build:
+        </p>
+        <h3>Extract</h3>
+        <p>
+          Pull an enchant off your pickaxe and turn it into a tradeable book. You keep the levels you
+          bought. Useful when you outgrow an enchant or want to sell it on the{' '}
+          <a href="/wiki/auction-house">Auction House</a>.
+        </p>
+        <h3>Fuse</h3>
+        <p>
+          Combine two identical books of the same level into a single higher-level book. This is how
+          dedicated miners build absurdly high-level enchant books over time — fuse hundreds of small
+          books into one monster.
+        </p>
+        <h3>Apply</h3>
+        <p>
+          Hold a book in your hand and the target pickaxe in your other hand (or inventory) to apply
+          it — if the pickaxe has a free slot and meets the requirements. Books are also tradeable
+          via <a href="/wiki/trading">/trade</a> and the AH.
+        </p>
+        <WikiNote icon="sparkles">
+          <p>
+            <strong>Workflow:</strong> mine with cheap enchants early, extract them into books when
+            you unlock better ones, fuse the books up, and either re-equip or sell them. Nothing is
+            wasted.
+          </p>
+        </WikiNote>
+      </section>
+
+      <section>
         <h2>Tips for Choosing Enchants</h2>
         <ol>
           <li><strong>Start with passive money and token enchants.</strong> Denarius Boost, Auctoritas Boost, and the multipliers should be your first purchases.</li>
@@ -249,6 +314,8 @@ export default function EnchantsPage() {
           <li><strong>Check unlock requirements.</strong> Do not waste a slot on an enchant you will outgrow — some unlock better versions at higher ranks.</li>
           <li><strong>Combo enchants love streaks.</strong> If you mine non-stop, combo and compound-interest enchants are extremely strong.</li>
           <li><strong>Re-spec when needed.</strong> You can extract enchants back into books to rearrange your build.</li>
+          <li><strong>Prestige for more slots.</strong> Each prestige grants +1 enchant slot — the single biggest long-term power increase for your pickaxe.</li>
+          <li><strong>Fuse, do not re-buy.</strong> Extracting and fusing books preserves your investment. Re-buying from scratch wastes tokens.</li>
         </ol>
       </section>
 

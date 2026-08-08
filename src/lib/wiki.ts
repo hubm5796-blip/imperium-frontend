@@ -146,6 +146,116 @@ export const WIKI_ARTICLES: WikiArticleMeta[] = [
     description:
       'Every player-facing command on Imperium, grouped by category: getting started, mining, enchants, ranks, economy, crates, PvP, voting, legions, cosmetics, and more.',
   },
+  {
+    slug: 'pickaxe',
+    title: 'Pickaxe Guide',
+    blurb: 'Your soulbound prison pickaxe: how to get one, level it, read every stat, and the /pickaxe menu.',
+    icon: 'pickaxe',
+    accent: '#d7a878',
+    category: 'Getting Started',
+    pageTitle: 'Pickaxe Guide — Stats, Levels & Upgrades',
+    description:
+      'The Imperium prison pickaxe: how to reclaim a lost pickaxe, pickaxe levels and XP, every stat on the /pickaxe panel, durability and soulbinding, and how enchants plug into it.',
+  },
+  {
+    slug: 'prestige',
+    title: 'Prestige',
+    blurb: 'Reset Rank 100 for permanent multipliers, titles, and the long climb to Summus Deus.',
+    icon: 'star',
+    accent: '#d4af37',
+    category: 'Progression',
+    pageTitle: 'Prestige — Reset for Permanent Power',
+    description:
+      'The Imperium prestige system: requirements to prestige, the 25 prestige levels, sell/token/mining/XP multipliers, extra enchant slots, prestige titles, milestone rewards, and whether to prestige or /rankskip.',
+  },
+  {
+    slug: 'auction-house',
+    title: 'Auction House',
+    blurb: 'List items for sale to the whole server, browse listings, buy, and claim your earnings.',
+    icon: 'store',
+    accent: '#c9a227',
+    category: 'Economy',
+    pageTitle: 'Auction House — List, Buy & Claim',
+    description:
+      'The Imperium Auction House (/ah): how to list an item, set a price, duration, listing fees, browse and buy listings, claim expired or sold items, and the /ah command family.',
+  },
+  {
+    slug: 'trading',
+    title: 'Player Trading',
+    blurb: 'Safe face-to-face trades with a confirmation window — items, money, and tokens, no scams.',
+    icon: 'handshake',
+    accent: '#3e7cb1',
+    category: 'Economy',
+    pageTitle: 'Player Trading — Safe Two-Window Trades',
+    description:
+      'Player-to-player trading on Imperium: how to start a trade with /trade, the secure two-confirmation window, what you can trade, trading etiquette, and how to avoid scams.',
+  },
+  {
+    slug: 'daily-rewards',
+    title: 'Daily Rewards',
+    blurb: 'Claim Denarius, tokens, keys, and Aureus every day, week, and month — plus playtime perks.',
+    icon: 'gift',
+    accent: '#2ecc71',
+    category: 'Economy',
+    pageTitle: 'Daily Rewards — Daily, Weekly, Monthly & Loyalty',
+    description:
+      'Imperium reward systems: /daily, /weekly, /monthly claim streaks, the /rewards menu, loyalty/playtime rewards, and how to never miss a free payout.',
+  },
+  {
+    slug: 'boosters',
+    title: 'Boosters',
+    blurb: 'Stack temporary multipliers on money, tokens, and XP — personal and server-wide.',
+    icon: 'trending-up',
+    accent: '#e8c563',
+    category: 'Economy',
+    pageTitle: 'Boosters — Personal & Server Multipliers',
+    description:
+      'Boosters in Imperium: personal vs server-wide boosters, money/token/XP/Civitas multipliers, stacking rules, durations, how to get them, and the /boosts panel.',
+  },
+  {
+    slug: 'casino',
+    title: 'Casino',
+    blurb: 'Wager Denarius on coinflip, crash, and roulette — double your money or lose it all.',
+    icon: 'coins',
+    accent: '#e0533a',
+    category: 'Economy',
+    pageTitle: 'Casino — Coinflip, Crash & Roulette',
+    description:
+      'The Imperium casino: how to gamble Denarius on /coinflip, /crash, and /roulette, house edges, win odds, the gambit of streaks, and how to play responsibly.',
+  },
+  {
+    slug: 'island-cells',
+    title: 'Player Cells',
+    blurb: 'Rent a private plot to build, store gear, and afk in peace — your own Roman villa.',
+    icon: 'landmark',
+    accent: '#3e7cb1',
+    category: 'Community',
+    pageTitle: 'Player Cells — Rent, Build & Store',
+    description:
+      'Imperium player cells: how to rent a cell, monthly rent, the cell menu, storage chests, building rules, cell warps, and what happens when rent expires.',
+  },
+  {
+    slug: 'pvp-mine',
+    title: 'PvP Mine',
+    blurb: 'The richest ores in the empire, locked behind a free-for-all where anyone can kill you.',
+    icon: 'swords',
+    accent: '#8b0000',
+    category: 'Combat',
+    pageTitle: 'PvP Mine — Risk, Reward & Combat',
+    description:
+      'The Imperium PVP Mine: how to enter, block values, combat tagging, kill and bounty rewards, killstreaks, the 1.8 vs 1.9 combat toggle, and survival tips.',
+  },
+  {
+    slug: 'frequently-asked',
+    title: 'FAQ',
+    blurb: 'The questions every new citizen asks, answered — pickaxes, ranks, money, and more.',
+    icon: 'help',
+    accent: '#b8b2a5',
+    category: 'Reference',
+    pageTitle: 'FAQ — Frequently Asked Questions',
+    description:
+      'The Imperium FAQ: answers to common questions about joining, pickaxes, ranking up, the four currencies, prestiges, legions, trading, crates, and where to get help.',
+  },
 ];
 
 /** Quick lookup of slug -> article metadata. */

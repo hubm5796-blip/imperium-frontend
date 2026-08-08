@@ -341,8 +341,11 @@ export default function WikiAdminPage() {
         <nav aria-label="Section index" className="flex flex-wrap gap-2 justify-center">
           {[
             ['#server-setup', '🖥️ Server Setup'],
+            ['#integrations', '🔌 Plugins & Integrations'],
             ['#commands', '⌨️ Command Reference'],
             ['#tutorials', '🎓 Setup Tutorials'],
+            ['#story-npcs', '📖 Story NPC Guide'],
+            ['#tasks', '✅ Tasks for Staff'],
             ['#troubleshooting', '🛠️ Troubleshooting'],
           ].map(([href, label]) => (
             <a

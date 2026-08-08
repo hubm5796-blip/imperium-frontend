@@ -53,7 +53,7 @@ const GROUPS: Group[] = [
   {
     title: 'Pickaxe & Enchants',
     rows: [
-      { cmd: '/pickaxe', desc: 'View and upgrade your pickaxe.' },
+      { cmd: '/pickaxe', desc: 'View stats, reclaim, upgrade, and manage enchants on your pickaxe.' },
       { cmd: '/enchant', desc: 'Open the enchant menu on your held pickaxe.' },
       { cmd: '/kit', desc: 'Open the kits menu (includes starter pickaxe).' },
       { cmd: '/ability', desc: 'View and manage your active abilities.' },
@@ -75,12 +75,14 @@ const GROUPS: Group[] = [
     rows: [
       { cmd: '/balance', desc: 'See your balances in all four currencies (alias /bal).' },
       { cmd: '/balancetop', desc: 'See the richest players on the server (alias /baltop).' },
-      { cmd: '/pay <player> <amount>', desc: 'Send Denarius to another player.' },
+      { cmd: '/pay <player> <amount>', desc: 'Send Denarius to another player (3% transfer tax).' },
       { cmd: '/withdraw <amount>', desc: 'Create a physical banknote (paper item).' },
+      { cmd: '/redeem', desc: 'Cash in a banknote (or right-click it while held).' },
       { cmd: '/bank', desc: 'Open the bank menu (deposit, withdraw, loan).' },
       { cmd: '/loan', desc: 'Manage bank loans.' },
-      { cmd: '/sellall', desc: 'Sell all mined blocks for Denarius.' },
+      { cmd: '/sellall', desc: 'Sell all mined blocks for Denarius, OR toggle auto-sell.' },
       { cmd: '/shop', desc: 'Open the shop to buy and sell items.' },
+      { cmd: '/vault', desc: 'Open your personal item vault (alias /pv for playervaults).' },
     ],
   },
   {
@@ -101,6 +103,7 @@ const GROUPS: Group[] = [
   {
     title: 'PvP',
     rows: [
+      { cmd: '/pvpmine', desc: 'Teleport to the PVP Mine (requires 1 hour playtime).' },
       { cmd: '/pvpmode', desc: 'See or change your combat style (1.8 vs 1.9).' },
       { cmd: '/pvpmode 1.8', desc: 'No-cooldown combat (legacy).' },
       { cmd: '/pvpmode 1.9', desc: 'Cooldown-bar combat (modern).' },
@@ -129,6 +132,16 @@ const GROUPS: Group[] = [
       { cmd: '/legion leave', desc: 'Leave your current Legion.' },
       { cmd: '/legion info', desc: "See your Legion's stats and members." },
       { cmd: '/legion vault', desc: 'Open the shared Legion vault.' },
+      { cmd: '/legion ally <legion>', desc: 'Propose an alliance with another Legion (Co-Leader+).' },
+      { cmd: '/legion enemy <legion>', desc: 'Declare war on another Legion — starts a 24h war.' },
+      { cmd: '/legion war', desc: 'See active wars, war score, and time remaining.' },
+      { cmd: '/legion warp set <name>', desc: 'Set a Legion warp at your location (Officer+).' },
+      { cmd: '/legion warp <name>', desc: 'Teleport to a Legion warp (any member).' },
+      { cmd: '/legion warp del <name>', desc: 'Delete a Legion warp (Officer+).' },
+      { cmd: '/legion home', desc: 'Teleport to the Legion home base.' },
+      { cmd: '/legion sethome', desc: 'Set the Legion home base (Leader).' },
+      { cmd: '/legion chat', desc: 'Toggle Legion-only chat.' },
+      { cmd: '/legion project', desc: 'View and contribute to active Legion projects.' },
     ],
   },
   {
@@ -181,9 +194,48 @@ const GROUPS: Group[] = [
     title: 'Trading & Market',
     rows: [
       { cmd: '/ah', desc: 'Open the Auction House (alias /auction).' },
+      { cmd: '/ah sell <price>', desc: 'List the item in your hand for a Denarius price.' },
+      { cmd: '/ah sell <price> <amount>', desc: 'List a specific quantity of a stackable item.' },
+      { cmd: '/ah listings', desc: 'View and manage your own active listings.' },
+      { cmd: '/ah expired', desc: 'Collect items whose listings expired unsold.' },
+      { cmd: '/ah claimed', desc: 'Collect Denarius from items that sold while offline.' },
+      { cmd: '/ah search <term>', desc: 'Filter the auction house by item name.' },
+      { cmd: '/ah category <cat>', desc: 'Browse a category: weapons, tools, blocks, misc.' },
       { cmd: '/trade <player>', desc: 'Start a player-to-player trade.' },
+      { cmd: '/trade accept | deny | cancel', desc: 'Accept, decline, or cancel a trade request.' },
       { cmd: '/shop', desc: 'Open the server shop.' },
       { cmd: '/bounty', desc: 'View, place, or claim bounties.' },
+    ],
+  },
+  {
+    title: 'Casino & Gambling',
+    rows: [
+      { cmd: '/casino', desc: 'Open the casino menu.' },
+      { cmd: '/coinflip <amount>', desc: 'Wager Denarius on a 50/50 flip (alias /cf).' },
+      { cmd: '/crash <amount>', desc: 'Wager on the rising multiplier; cash out before the crash.' },
+      { cmd: '/roulette <amount> <bet>', desc: 'Place a roulette bet (color, parity, range, or number).' },
+    ],
+  },
+  {
+    title: 'Boosters & Multipliers',
+    rows: [
+      { cmd: '/boosts', desc: 'View your active boosters and remaining time (alias /boosters).' },
+      { cmd: '/boost activate <type>', desc: 'Activate a personal booster from your inventory.' },
+      { cmd: '/boost send <type>', desc: 'Activate a server-wide booster for everyone online.' },
+    ],
+  },
+  {
+    title: 'Player Cells & Housing',
+    rows: [
+      { cmd: '/cell', desc: 'Open the player cell menu — rent, manage, and teleport.' },
+      { cmd: '/cell home', desc: 'Teleport to your rented cell.' },
+      { cmd: '/cell rent <tier>', desc: 'Rent a cell of the chosen tier.' },
+      { cmd: '/cell info', desc: 'See your cell tier, rent due date, and rent cost.' },
+      { cmd: '/cell invite <player>', desc: 'Invite a player to enter and build in your cell.' },
+      { cmd: '/cell uninvite <player>', desc: "Revoke a player's cell access." },
+      { cmd: '/cell visit <player>', desc: "Visit another player's cell if permitted." },
+      { cmd: '/cell public', desc: 'Toggle whether other players can visit your cell.' },
+      { cmd: '/cell evict', desc: 'Surrender your cell early (items remain claimable for a grace period).' },
     ],
   },
   {
