@@ -36,6 +36,7 @@ export const NAV_PRIMARY: { href: string; label: string }[] = [
 
 /** Secondary nav — grouped under the "More" dropdown to declutter the bar. */
 export const NAV_SECONDARY: { href: string; label: string }[] = [
+  { href: '/wiki', label: 'Wiki' },
   { href: '/economy', label: 'Economy' },
   { href: '/community', label: 'Community' },
   { href: '/blog', label: 'Blog' },

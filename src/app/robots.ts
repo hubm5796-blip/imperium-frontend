@@ -3,7 +3,10 @@ import { SITE_URL } from '@/lib/api';
 
 const siteUrl = SITE_URL || 'https://imperiummc.net';
 
-const DISALLOW = ['/dashboard/', '/account/', '/login', '/api/'];
+// /wiki/admin is the unlinked internal staff guide. It's also blocked via
+// robots metadata in src/app/wiki/admin/layout.tsx — listed here too so the
+// disallow applies to every crawler including the explicitly-allowed AI bots.
+const DISALLOW = ['/dashboard/', '/account/', '/login', '/api/', '/wiki/admin'];
 
 // Answer-engine / AI model crawlers to explicitly allow onto public content.
 // This covers: OpenAI (GPTBot+OAI-SearchBot), Anthropic (Claude-Web+ClaudeBot),
