@@ -432,6 +432,94 @@ export const WIKI_ARTICLES: WikiArticleMeta[] = [
     description:
       'The Imperium FAQ: answers to common questions about joining, pickaxes, ranking up, the four currencies, prestiges, legions, trading, crates, and where to get help.',
   },
+  {
+    slug: 'mastery',
+    title: 'Mastery',
+    blurb: 'Fifteen long-game ladders, each with five tiers and a Grandmaster broadcast — plus permanent passive bonuses.',
+    icon: 'trophy',
+    accent: '#d4af37',
+    category: 'Progression',
+    pageTitle: 'Mastery — Tiers, Grandmaster & Passive Bonuses',
+    description:
+      'Imperium mastery: fifteen categories (Mining, Economy, Enchanting, Prestige, and more), five tiers from Apprentice to Grandmaster, automatic payouts, permanent passive bonuses, the /mastery board, and the enchant Category Mastery rewards.',
+  },
+  {
+    slug: 'marriage',
+    title: 'Marriage',
+    blurb: 'Marry another citizen for a mining fortune bonus, /marry home, /marry heal, and private spouse chat.',
+    icon: 'handshake',
+    accent: '#9b59b6',
+    category: 'Community',
+    pageTitle: 'Marriage — Conubium, Fortune Bonus & Spouse Perks',
+    description:
+      'Imperium marriage (Conubium): how to propose and wed, the proximity fortune bonus, spouse perks (/marry home, /marry msg, /marry heal), divorce with its 24-hour cooldown, and tips for co-mining couples.',
+  },
+  {
+    slug: 'mentor',
+    title: 'Mentor',
+    blurb: 'Veterans adopt rookies for a mutual mining income bonus and a lump-sum graduation reward at $1M earned.',
+    icon: 'users',
+    accent: '#2ecc71',
+    category: 'Community',
+    pageTitle: 'Mentor — Adopt Rookies, Graduate, Get Paid',
+    description:
+      'The Imperium mentor system: eligibility (24h mentor / 5h mentee playtime), /mentor adopt and /mentor request, the +10% mentee and +5% mentor income bonus, $1M graduation target, rewards, and the /mentor command family.',
+  },
+  {
+    slug: 'outpost',
+    title: 'Outposts',
+    blurb: 'Two capturable zones that grant a permanent +5% money or +5% tokens to the holding legion — hold by presence.',
+    icon: 'shield',
+    accent: '#3e7cb1',
+    category: 'Combat',
+    pageTitle: 'Outposts — Capture, Hold & Legion Boosts',
+    description:
+      'Imperium outposts: the Denarius and Auctoritas capture zones, the 5-minute presence capture rules, contesting and decay, the legion-wide passive boosts, the BossBar, /outpost info, and tips for holding territory.',
+  },
+  {
+    slug: 'killstreak',
+    title: 'Killstreaks',
+    blurb: 'Chain PvP kills without dying for escalating milestone broadcasts and bonuses — die and reset to zero.',
+    icon: 'swords',
+    accent: '#8b0000',
+    category: 'Combat',
+    pageTitle: 'Killstreaks — Milestones, Broadcasts & Trophies',
+    description:
+      'Imperium killstreaks: how consecutive kills build and reset on death, kill rewards (money, tokens, bounties, trophies), milestone broadcasts and bonuses, /killstreak and /killstreak top, and tips for keeping a run alive.',
+  },
+  {
+    slug: 'elo',
+    title: 'Arena Ranking (ELO)',
+    blurb: 'Ranked 1v1 PvP with matchmaking — climb six tiers from Bronze to Master and earn tier-scaled Denarius.',
+    icon: 'scale',
+    accent: '#d4af37',
+    category: 'Combat',
+    pageTitle: 'Arena Ranking — ELO Tiers, Queue & Seasons',
+    description:
+      'Imperium Arena Ranking (ELO): the six tiers from Bronze to Master, ±200-rating matchmaking, /elo queue, the standard ELO formula with K=32, win/loss rewards, monthly seasonal resets, the /elo leaderboard, and tips for climbing.',
+  },
+  {
+    slug: 'lucky-block',
+    title: 'Lucky Blocks',
+    blurb: 'Place and break mystery sponge blocks for weighted-random cash, tokens, Civitas, or a free rank-up.',
+    icon: 'package',
+    accent: '#e0533a',
+    category: 'Economy',
+    pageTitle: 'Lucky Blocks — Types, Pools & Rewards',
+    description:
+      'Imperium lucky blocks: how to place and break them, the Common and Rare reward pools with weighted odds, the four payout types (money, tokens, beacons, command), how to get blocks, persistence across restarts, and the /luckyblock commands.',
+  },
+  {
+    slug: 'wave-defense',
+    title: 'Wave Defense',
+    blurb: 'Endless solo PvE — survive escalating waves of mobs for a per-wave Denarius payout that scales with depth.',
+    icon: 'skull',
+    accent: '#8b0000',
+    category: 'Combat',
+    pageTitle: 'Wave Defense — Endless Survival & Rewards',
+    description:
+      'Imperium Endless Wave Survival: how to /wave start a session, wave scaling (mob count, health, damage), the four mob types, the 10-second break, wave × $10,000 rewards, personal-best records, the leaderboard, and survival tips.',
+  },
 ];
 
 /** Quick lookup of slug -> article metadata. */
